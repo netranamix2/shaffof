@@ -130,12 +130,21 @@
 
 ## 5. Файлы данных (`data/processed/`, делает Ходжи)
 
-- **`deals.parquet`**: `deal_id, lot_id, portal, deal_date, customer_inn, customer_name, winner_inn, winner_name, winner_is_individual, start_price, contract_price, n_bidders, region, raw_category`
-- **`lots.parquet`**: `lot_id, category, category_group, method, financing, items_count, description`
+- **`deals.parquet`**: `deal_id, lot_id, portal, deal_date, customer_inn, customer_name, winner_inn, winner_name, winner_is_individual, start_price, contract_price, n_bidders, region, raw_category, currency`
+  - `currency`: `UZS / USD / EUR / RUB / CNY` (~2% сделок не в сумах). Цены — в валюте сделки, **не складывать цены разных валют**; отношения (contract/start) считать можно.
+  - `region` в DealsList нет → здесь null. `raw_category` — это на самом деле описание лота, а не категория. Регион и категорию брать из `lots.parquet` (join по `lot_id`).
+- **`lots.parquet`**: `lot_id, category, category_group, region, method, financing, items_count, description` (из GetTrade; пока только лоты последних 12 месяцев)
+  - `category` — самая частая `Category_Name` в позициях лота; `region` — регион поставки (иначе регион заказчика).
+  - `category_group` — 15–25 укрупнённых групп для норм категории. Пока GetTrade не скачан, грубая группа по ключевым словам из описания лежит в `category_groups.parquet` (`lot_id, category_group`, для всех сделок); `lots.parquet` важнее, если лот есть в обоих.
 - **`bids.parquet`**: `lot_id, participant_name, participant_inn, company_key, is_individual, price_with_vat, price_without_vat, score, submitted_at, is_winner, is_reserve, disqualified`
+  - `disqualified = true`: участник «O'ta olmagan» (не прошёл квалификацию) — цены и балла нет, в статистику ставок не брать.
+  - ИНН в протоколе есть только у победителя и резервного; у остальных `company_key = name:<имя>`.
 - **`companies.parquet`**: `company_key, inn, name_norm, display_name, is_individual, aliases`
 - **`parse_failures.csv`**: `lot_id, reason`
-- **`data/external/labeled_tenders.parquet`**: `source (swiss/japan), tender_id, n_bids, cv, spd, diffp, rd, kurt, skew, winner_to_start (если есть), collusion (0/1)`
+- **`data/external/labeled_tenders.parquet`**: `source (swiss/japan/italy), tender_id, n_bids, cv, spd, diffp, rd, kurt, skew, winner_to_start (если есть), collusion (0/1), n_tenders`
+  - **Важно:** в датасете Mendeley (Imhof & Wallimann 2021, x8jwmbcpgn) нет сырых ставок. Строка — коалиция из 3 фирм; скрины посчитаны по каждому тендеру и сведены по `n_tenders` тендерам, где эти фирмы участвовали вместе. Здесь берём медианный тендер: `cv = median3cvbid/100`, `spd = median3Spread`, `diffp = median3Diffperc/100`, `rd = median3RD1`, `skew = median3skew1`.
+  - `n_bids`, `kurt`, `winner_to_start` в данных нет → null. `tender_id = <source>:<строка>:<коалиция>`.
+- **`data/external/labeled_coalitions.parquet`**: `source, tender_id, coalition` (id трёх фирм, напр. `(1,11,46)`), `n_tenders`, 36 скринов `{min3,max3,mean3,median3} × {cvbid, skew1, D, RD1, RDnorm, RDalter, Diffperc, Spread, Kolmo_stat}` как в файлах (cvbid и Diffperc в процентах), `collusion` (= `cartelperiod`). Для обучения так, как в статье.
 
 Синтетика для проверки (`data/synth/gen_a|gen_b/`): те же схемы `deals`, `bids` + `labels.csv` (`lot_id, injected, cartel_id, pattern`). Картели подмешиваются в копию реальных лотов.
 
