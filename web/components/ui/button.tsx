@@ -4,22 +4,21 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber/60 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.5]",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[14px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.5]",
   {
     variants: {
       variant: {
-        default: "bg-white/[0.09] text-fg ring-1 ring-white/15 hover:bg-white/[0.13]",
+        default: "bg-white/[0.1] text-fg ring-1 ring-white/20 hover:bg-white/[0.14]",
         accent:
-          "bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#1A1205] shadow-[0_0_0_1px_rgba(245,158,11,0.6),0_8px_32px_-6px_rgba(245,158,11,0.55)] hover:shadow-[0_0_0_1px_rgba(251,191,36,0.9),0_10px_44px_-4px_rgba(245,158,11,0.75)] hover:brightness-105",
-        glass:
-          "border border-white/10 bg-white/[0.05] text-fg backdrop-blur-xl hover:border-amber/40 hover:bg-white/[0.08] hover:shadow-[0_0_28px_-6px_rgba(245,158,11,0.45)]",
-        outline: "border border-white/10 bg-white/[0.03] text-fg hover:border-white/20 hover:bg-white/[0.07]",
-        ghost: "text-fg-muted hover:bg-white/[0.06] hover:text-fg",
-        link: "text-amber underline-offset-4 hover:underline",
+          "bg-amber text-[#1A1205] shadow-[0_8px_28px_-10px_rgba(245,158,11,0.7)] hover:bg-[#FBBF24]",
+        light: "bg-fg text-[#060B16] hover:bg-white",
+        outline: "border border-hairline-strong text-fg hover:border-white/30 hover:bg-white/[0.04]",
+        ghost: "text-fg-muted hover:bg-white/[0.05] hover:text-fg",
+        link: "text-fg underline underline-offset-4 decoration-white/30 hover:decoration-white",
       },
       size: {
         default: "h-10 px-4",
-        sm: "h-8 rounded-lg px-3 text-xs",
+        sm: "h-8 px-3 text-[13px]",
         lg: "h-12 px-6 text-[15px]",
         icon: "h-9 w-9",
       },

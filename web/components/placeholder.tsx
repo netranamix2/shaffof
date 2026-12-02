@@ -1,5 +1,4 @@
 import { PageShell } from "@/components/page-shell";
-import { Card } from "@/components/ui/card";
 
 /** Stub screen: title + what will be here (docs/04_Hoji_data_front.md, part 4). */
 export function Placeholder({
@@ -16,29 +15,25 @@ export function Placeholder({
   children?: React.ReactNode;
 }) {
   return (
-    <PageShell className="space-y-8">
-      <div>
-        <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-fg-faint">
-          <span className="h-1.5 w-1.5 rounded-full bg-fg-faint" /> Экран в разработке
-        </div>
-        <h1 className="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">{title}</h1>
-        {subtitle && <p className="num mt-3 text-fg-muted">{subtitle}</p>}
-      </div>
-      <Card className="max-w-3xl p-6 sm:p-8">
-        <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-fg-muted">Что здесь будет</div>
-        <ul className="mt-5 space-y-3">
+    <PageShell>
+      <div className="text-[14px] text-fg-faint">Экран в разработке</div>
+      <h1 className="serif mt-3 text-[44px] sm:text-[64px]">{title}</h1>
+      {subtitle && <p className="num mt-3 text-[15px] text-fg-muted">{subtitle}</p>}
+      <div className="mt-12 max-w-3xl">
+        <div className="text-[14px] text-fg-faint">Что здесь будет</div>
+        <ol className="mt-3 border-t border-hairline">
           {planned.map((p, i) => (
-            <li key={p} className="flex items-baseline gap-4 text-[15px]">
-              <span className="num text-[12px] text-amber">0{i + 1}</span>
+            <li key={p} className="flex items-baseline gap-5 border-b border-hairline py-3.5 text-[16px]">
+              <span className="num text-[13px] text-fg-faint">0{i + 1}</span>
               <span>{p}</span>
             </li>
           ))}
-        </ul>
-        <div className="mt-7 border-t border-white/[0.07] pt-5 text-[12px] text-fg-faint">
-          Источник данных: <code className="num rounded-md bg-white/[0.05] px-2 py-0.5 text-fg-muted">{endpoint}</code>
+        </ol>
+        <div className="mt-5 text-[13px] text-fg-faint">
+          Источник данных: <code className="num text-fg-muted">{endpoint}</code>
         </div>
         {children}
-      </Card>
+      </div>
     </PageShell>
   );
 }

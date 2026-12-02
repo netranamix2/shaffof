@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { Background } from "@/components/fx/background";
 import { SmoothScroll } from "@/components/fx/smooth-scroll";
 import { Providers } from "@/components/providers";
@@ -8,6 +8,8 @@ import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin", "cyrillic"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "cyrillic"] });
+// Display serif with Cyrillic (Instrument Serif and Fraunces ship Latin only).
+const display = Cormorant_Garamond({ variable: "--font-display", subsets: ["latin", "cyrillic"], weight: ["500", "600"] });
 
 export const metadata: Metadata = {
   title: "Tracer — ИИ-ассистент антикартельного следователя",
@@ -19,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#060B16" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
+      <body className={`${geist.variable} ${geistMono.variable} ${display.variable} font-sans antialiased`}>
         <Background />
         <SmoothScroll />
         <Providers>

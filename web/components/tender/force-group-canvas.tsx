@@ -24,7 +24,7 @@ const idOf = (v: unknown) => (typeof v === "object" && v ? (v as N).id : (v as s
 
 /**
  * Co-bidding graph: companies are nodes, shared tenders are links (thicker = more shared).
- * Amber = this tender's winner, slate = perennial losers. Drag nodes; hover shows a company's ties.
+ * Filled = this tender's winner, hollow = others; every node has the same size. Hover shows a company's ties.
  */
 export default function ForceGroupCanvas({
   nodes,
@@ -57,7 +57,6 @@ export default function ForceGroupCanvas({
     () => ({ nodes: nodes.map((n) => ({ ...n })), links: links.map((l) => ({ ...l })) }),
     [nodes, links],
   );
-  const maxWins = Math.max(1, ...nodes.map((n) => n.wins));
   const neighbours = useMemo(() => {
     const m = new Map<string, Set<string>>();
     links.forEach((l) => {
@@ -99,29 +98,27 @@ export default function ForceGroupCanvas({
           }}
           nodeLabel={(n) => `${n.name}: побед ${n.wins}`}
           linkLabel={(l) => `Совместных торгов: ${l.shared}`}
-          linkColor={(l) => (linkLit(l) ? "rgba(245,158,11,0.9)" : hover ? "rgba(255,255,255,0.06)" : "rgba(148,180,220,0.28)")}
-          linkWidth={(l) => (linkLit(l) ? 1.5 : 0.6) + Math.min(l.shared, 40) / 12}
-          linkDirectionalParticles={(l) => (linkLit(l) && !reduce ? 3 : 0)}
-          linkDirectionalParticleWidth={2.5}
-          linkDirectionalParticleColor={() => "#FBBF24"}
+          linkColor={(l) => (linkLit(l) ? "rgba(232,238,247,0.75)" : hover ? "rgba(255,255,255,0.06)" : "rgba(232,238,247,0.22)")}
+          linkWidth={(l) => 0.6 + Math.min(l.shared, 40) / 16}
           nodeCanvasObject={(n, ctx, scale) => {
             zoomRef.current = scale;
-            const r = (6 + (n.wins / maxWins) * 7) / scale;
+            const r = 6 / scale;
             const dim = nodeDim(String(n.id));
-            const color = n.isWinner ? "#F59E0B" : n.loser ? "#64748B" : "#9FC3E7";
             ctx.save();
             ctx.globalAlpha = dim ? 0.25 : 1;
-            ctx.shadowColor = n.isWinner ? "rgba(245,158,11,0.9)" : n.loser ? "rgba(100,116,139,0.5)" : "rgba(159,195,231,0.6)";
-            ctx.shadowBlur = n.id === hover ? 26 : 14;
             ctx.beginPath();
             ctx.arc(n.x!, n.y!, r, 0, 2 * Math.PI);
-            ctx.fillStyle = color;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-            ctx.lineWidth = 1.5 / scale;
-            ctx.strokeStyle = "rgba(6,11,22,0.9)";
-            ctx.stroke();
-            const fs = 11 / scale;
+            if (n.isWinner) {
+              ctx.fillStyle = "#e8eef7";
+              ctx.fill();
+            } else {
+              ctx.fillStyle = "#0a1428";
+              ctx.fill();
+              ctx.lineWidth = 2 / scale;
+              ctx.strokeStyle = n.loser ? "#8d9bb3" : "#b3bed0";
+              ctx.stroke();
+            }
+            const fs = 13 / scale;
             ctx.font = `500 ${fs}px ${font}`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";

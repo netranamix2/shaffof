@@ -6,46 +6,44 @@ import { CountUp } from "@/components/fx/count-up";
 import { fmtMoney } from "@/lib/format";
 import type { Tender } from "@/lib/types";
 
-/** Overpay estimate: the range fills in, then the point estimate slides into place on it. */
-export function Overpay({ overpay }: { overpay: NonNullable<Tender["overpay"]> }) {
+/** Overpay estimate: a neutral range line with the point estimate marked on it. */
+export function Overpay({ overpay, compact }: { overpay: NonNullable<Tender["overpay"]>; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
   const play = inView || !!reduce;
   const [lo, hi] = overpay.range;
   const at = Math.min(100, Math.max(0, ((overpay.uzs - lo) / Math.max(hi - lo, 1)) * 100));
 
   return (
-    <div ref={ref} className="space-y-5">
-      <div>
-        <div className="num text-[38px] font-semibold leading-none tracking-[-0.04em] text-glow">
-          <CountUp value={overpay.uzs} format={(n) => fmtMoney(n)} duration={1.6} />
-        </div>
-        <div className="mt-2 text-[12px] text-fg-faint">оценка, середина диапазона</div>
+    <div ref={ref} className="space-y-3">
+      <div className="num text-[28px] leading-none tracking-[-0.02em] text-fg">
+        <CountUp value={overpay.uzs} format={(n) => fmtMoney(n)} duration={1.4} />
       </div>
-      <div className="pt-2">
-        <div className="relative h-2.5">
-          <div className="absolute inset-0 rounded-full bg-white/[0.06]" />
+      <div className="pt-1">
+        <div className="relative h-3">
           <motion.div
-            className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-amber/20 via-amber/60 to-amber/20"
+            className="absolute inset-x-0 top-1/2 h-px origin-left bg-white/30"
             initial={reduce ? false : { scaleX: 0 }}
             animate={play ? { scaleX: 1 } : {}}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           />
-          <motion.div
-            className="absolute top-1/2 h-6 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg shadow-[0_0_14px_3px_rgba(245,158,11,0.75)]"
+          <span className="absolute left-0 top-0 h-3 w-px bg-white/30" />
+          <span className="absolute right-0 top-0 h-3 w-px bg-white/30" />
+          <motion.span
+            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg"
             initial={reduce ? false : { left: "0%", opacity: 0 }}
             animate={play ? { left: `${at}%`, opacity: 1 } : {}}
             style={reduce ? { left: `${at}%` } : undefined}
-            transition={{ left: { type: "spring", stiffness: 70, damping: 14, delay: 0.6 }, opacity: { delay: 0.6 } }}
+            transition={{ left: { type: "spring", stiffness: 70, damping: 14, delay: 0.4 }, opacity: { delay: 0.4 } }}
           />
         </div>
-        <div className="num mt-2.5 flex justify-between text-[11px] text-fg-faint">
+        <div className="num mt-1.5 flex justify-between text-[13px] text-fg-faint">
           <span>{fmtMoney(lo)}</span>
           <span>{fmtMoney(hi)}</span>
         </div>
       </div>
-      <p className="text-[13px] leading-relaxed text-fg-muted">{overpay.explanation}</p>
+      {!compact && <p className="text-[14px] leading-relaxed text-fg-muted">{overpay.explanation}</p>}
     </div>
   );
 }

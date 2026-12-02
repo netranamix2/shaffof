@@ -1,24 +1,17 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Card({
-  className,
-  hover = false,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { hover?: boolean }) {
-  return <div className={cn("glass text-card-foreground", hover && "glass-hover", className)} {...props} />;
+/** Floating glass panel — only for layers that float above the page (sticky panels, overlays). */
+export function Panel({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("glass text-card-foreground", className)} {...props} />;
 }
-export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("relative flex flex-col gap-1 p-5 pb-3 sm:p-6 sm:pb-4", className)} {...props} />;
+
+/** A content section on the page: hairline on top, no box. */
+export function Section({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
+  return <section className={cn("border-t border-hairline pt-6", className)} {...props} />;
 }
-export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return (
-    <h3
-      className={cn("text-[11px] font-medium uppercase tracking-[0.16em] text-fg-muted", className)}
-      {...props}
-    />
-  );
-}
-export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("relative p-5 pt-0 sm:p-6 sm:pt-0", className)} {...props} />;
+
+/** Sentence-case label for a block. */
+export function Label({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("text-[13px] font-medium text-fg-faint", className)} {...props} />;
 }

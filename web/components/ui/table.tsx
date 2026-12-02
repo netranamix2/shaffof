@@ -1,10 +1,11 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+/** Horizontally scrollable on narrow screens; never clipped. */
 export function Table({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="relative w-full overflow-x-auto">
-      <table className={cn("w-full caption-bottom border-separate border-spacing-0 text-sm", className)} {...props} />
+    <div className="relative -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 sm:mx-0 sm:w-full sm:px-0">
+      <table className={cn("w-full min-w-[560px] border-separate border-spacing-0 text-[14px]", className)} {...props} />
     </div>
   );
 }
@@ -15,13 +16,13 @@ export function TableBody({ className, ...props }: React.HTMLAttributes<HTMLTabl
   return <tbody className={cn(className)} {...props} />;
 }
 export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn("[&>td]:border-b [&>td]:border-white/[0.05]", className)} {...props} />;
+  return <tr className={cn("[&>td]:border-b [&>td]:border-hairline", className)} {...props} />;
 }
 export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
       className={cn(
-        "h-11 border-b border-white/[0.08] px-3 text-left align-middle text-[10.5px] font-medium uppercase tracking-[0.14em] text-fg-faint",
+        "h-10 border-b border-hairline-strong px-3 text-left align-middle text-[13px] font-normal text-fg-faint",
         className,
       )}
       {...props}
@@ -29,5 +30,5 @@ export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTa
   );
 }
 export function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-3 py-3.5 align-middle", className)} {...props} />;
+  return <td className={cn("px-3 py-3 align-middle", className)} {...props} />;
 }

@@ -74,22 +74,22 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="glass w-full max-w-md !bg-[#0b1628]/80 p-6"
+              className="glass w-full max-w-md p-6"
               initial={{ y: 16, scale: 0.97, opacity: 0 }}
               animate={{ y: 0, scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
             >
-              <div className="relative mb-1 text-[11px] font-medium uppercase tracking-[0.18em] text-amber">
+              <div className="mb-1 text-[13px] text-fg-faint">
                 Досье · лот <span className="num">{d.tender_id}</span>
               </div>
-              <div className="relative mb-5 text-xl font-semibold tracking-tight">Собираем улики</div>
-              <ul className="relative space-y-2.5">
+              <div className="serif mb-5 text-[32px]">Собираем улики</div>
+              <ul className="space-y-2.5">
                 {steps.map((s, i) => {
                   const done = i < step;
                   return (
                     <motion.li
                       key={s + i}
-                      className="flex items-center gap-3 text-sm"
+                      className="flex items-center gap-3 text-[14px]"
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: i <= step ? 1 : 0.25, x: 0 }}
                       transition={{ delay: reduce ? 0 : i * 0.05 }}
@@ -97,8 +97,8 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
                       <span
                         className={
                           done
-                            ? "flex h-5 w-5 items-center justify-center rounded-full bg-amber text-[#1a1205] shadow-[0_0_12px_rgba(245,158,11,0.7)]"
-                            : "flex h-5 w-5 items-center justify-center rounded-full border border-white/20"
+                            ? "flex h-5 w-5 items-center justify-center rounded-full bg-fg text-[#0a1428]"
+                            : "flex h-5 w-5 items-center justify-center rounded-full border border-hairline-strong"
                         }
                       >
                         {done && <Check className="h-3 w-3 stroke-[2.5]" />}
@@ -108,9 +108,9 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
                   );
                 })}
               </ul>
-              <div className="relative mt-6 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <div className="mt-6 h-px overflow-hidden bg-hairline">
                 <motion.div
-                  className="h-full rounded-full bg-amber shadow-[0_0_10px_rgba(245,158,11,0.8)]"
+                  className="h-full bg-amber"
                   animate={{ width: `${(Math.min(step, steps.length) / steps.length) * 100}%` }}
                   transition={{ duration: 0.3 }}
                 />

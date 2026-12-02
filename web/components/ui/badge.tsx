@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva("num inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium", {
+const badgeVariants = cva("num inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-medium", {
   variants: {
     variant: {
       default: "bg-white/10 text-fg",

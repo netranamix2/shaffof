@@ -1,54 +1,52 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Tracer design tokens — the single source for colors, surfaces and type.
-   "Night HQ of an investigator": deep navy, glass, amber = evidence.
+   Tracer design tokens — "case file".
+   Content sits on the dark page, separated by hairlines and space.
+   Glass is reserved for floating layers (top bar, verdict panel, overlays).
+   Amber = evidence: at most one accent per screen region.
    ========================================================================== */
 :root {
-  /* Base */
+  /* Page */
   --bg-0: #060b16;
   --bg-1: #0b1f3a;
-  --glow-teal: rgba(13, 148, 136, 0.1);
-  --glow-amber: rgba(245, 158, 11, 0.065);
-  --glow-blue: rgba(37, 99, 235, 0.07);
+  --glow-teal: rgba(13, 148, 136, 0.07);
+  --glow-amber: rgba(245, 158, 11, 0.045);
+  --glow-blue: rgba(37, 99, 235, 0.06);
 
-  /* Glass surfaces */
-  --glass: rgba(255, 255, 255, 0.045);
-  --glass-strong: rgba(255, 255, 255, 0.07);
-  --glass-hover: rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
-  --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.7), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  /* Lines */
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+
+  /* Floating glass (top bar, verdict panel, overlays only) */
+  --glass: rgba(13, 22, 40, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   --blur: 20px;
-  --radius: 14px;
 
-  /* Text */
+  /* Text — readable text never darker than --fg-faint (#8D9BB3) */
   --fg: #e8eef7;
-  --fg-muted: #8d9bb3;
-  --fg-faint: #56657f;
+  --fg-muted: #b3bed0;
+  --fg-faint: #8d9bb3;
+  --decor: #3a4a63; /* non-text marks only: ticks, inactive dots */
 
   /* Evidence */
   --amber: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.14);
-  --amber-glow: rgba(245, 158, 11, 0.35);
-  --teal: #2dd4bf;
+  --amber-soft: rgba(245, 158, 11, 0.12);
 
   /* Risk levels — used only for levels */
-  --risk-high: #ef4444;
-  --risk-high-from: #f59e0b;
-  --risk-high-glow: rgba(239, 68, 68, 0.45);
-  --risk-medium: #b4862f;
-  --risk-low: #64748b;
+  --risk-high: #ef5a4c;
+  --risk-medium: #c89b46;
+  --risk-low: #7a879c;
 
   /* shadcn-compatible aliases */
   --background: var(--bg-0);
   --foreground: var(--fg);
-  --card: var(--glass);
+  --card: transparent;
   --card-foreground: var(--fg);
   --muted: rgba(255, 255, 255, 0.04);
   --muted-foreground: var(--fg-muted);
-  --border: var(--line);
+  --border: var(--hairline);
   --ring: var(--amber);
   --primary: #e8eef7;
   --primary-foreground: #060b16;
@@ -72,18 +70,18 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-navy: var(--navy);
   --color-amber: var(--amber);
-  --color-teal: var(--teal);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-fg-faint: var(--fg-faint);
-  --color-line: var(--line);
-  --color-glass: var(--glass);
+  --color-decor: var(--decor);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
   --color-risk-high: var(--risk-high);
   --color-risk-medium: var(--risk-medium);
   --color-risk-low: var(--risk-low);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
-  --radius-card: var(--radius);
+  --font-serif: var(--font-display), "Times New Roman", serif;
 }
 
 html {
@@ -94,6 +92,7 @@ html {
 body {
   color: var(--fg);
   min-height: 100dvh;
+  font-size: 15px;
 }
 
 ::selection {
@@ -108,65 +107,38 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Editorial display serif — headlines, lot titles, key statements only. */
+.serif {
+  font-family: var(--font-display), "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+
 /* --------------------------------------------------------------------------
-   Glass
+   Floating glass — top bar, verdict panel, overlays. Nothing else.
    -------------------------------------------------------------------------- */
 .glass {
   position: relative;
-  background: var(--highlight), var(--glass);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 30%),
+    var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
   backdrop-filter: blur(var(--blur)) saturate(130%);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
-  box-shadow: var(--shadow-lg);
-}
-
-/* Lift + light sheen sweep on hover. */
-.glass-hover {
-  overflow: hidden;
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background 0.35s,
-    border-color 0.35s;
-}
-.glass-hover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.07) 50%, transparent 65%);
-  transform: translateX(-120%);
-  pointer-events: none;
-}
-.glass-hover:hover {
-  transform: translateY(-2px);
-  background: var(--glass-hover);
-  border-color: var(--line-strong);
-}
-.glass-hover:hover::after {
-  transform: translateX(120%);
-  transition: transform 0.9s ease;
-}
-
-/* Amber "evidence" glow. */
-.glow-amber {
-  box-shadow:
-    0 0 0 1px rgba(245, 158, 11, 0.45),
-    0 0 24px -4px var(--amber-glow),
-    inset 0 0 18px -8px var(--amber-glow);
-}
-.text-glow {
-  text-shadow: 0 0 24px var(--amber-glow);
+  box-shadow: var(--glass-shadow);
 }
 
 /* --------------------------------------------------------------------------
-   Background: gradient + drifting glows + grain
+   Background: gradient + slow glows + grain
    -------------------------------------------------------------------------- */
 .bg-scene {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 0%, var(--bg-1) 0%, #081428 45%, var(--bg-0) 100%);
+  background: radial-gradient(120% 90% at 50% 0%, #0a1a33 0%, #071226 45%, var(--bg-0) 100%);
 }
 .bg-glow {
   position: absolute;
@@ -199,24 +171,18 @@ body {
   animation: drift3 52s ease-in-out infinite alternate;
 }
 @keyframes drift1 {
-  to {
-    transform: translate3d(12vw, 8vh, 0) scale(1.1);
-  }
+  to { transform: translate3d(12vw, 8vh, 0) scale(1.1); }
 }
 @keyframes drift2 {
-  to {
-    transform: translate3d(-10vw, -6vh, 0) scale(0.92);
-  }
+  to { transform: translate3d(-10vw, -6vh, 0) scale(0.92); }
 }
 @keyframes drift3 {
-  to {
-    transform: translate3d(-8vw, -10vh, 0) scale(1.08);
-  }
+  to { transform: translate3d(-8vw, -10vh, 0) scale(1.08); }
 }
 .bg-grain {
   position: absolute;
   inset: -50%;
-  opacity: 0.07;
+  opacity: 0.06;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
@@ -230,15 +196,6 @@ body {
   100% { transform: translate(0, 0); }
 }
 
-/* Soft pulse for high risk only. */
-@keyframes risk-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 var(--risk-high-glow), 0 0 14px -2px var(--risk-high-glow); }
-  50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0), 0 0 22px 0 var(--risk-high-glow); }
-}
-.risk-pulse {
-  animation: risk-pulse 2.6s ease-in-out infinite;
-}
-
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -248,7 +205,7 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Form controls on dark glass */
+/* Form controls */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.75);
   cursor: pointer;
@@ -258,17 +215,16 @@ select option {
   color: var(--fg);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bg-glow,
-  .bg-grain,
-  .risk-pulse {
+  .bg-grain {
     animation: none !important;
-  }
-  .glass-hover,
-  .glass-hover::after {
-    transition: none !important;
-  }
-  .glass-hover:hover {
-    transform: none;
   }
 }
