@@ -1,23 +1,30 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Background } from "@/components/fx/background";
+import { SmoothScroll } from "@/components/fx/smooth-scroll";
 import { Providers } from "@/components/providers";
 import { TopBar } from "@/components/top-bar";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin", "cyrillic"] });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin", "cyrillic"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "cyrillic"] });
 
 export const metadata: Metadata = {
   title: "Tracer — ИИ-ассистент антикартельного следователя",
   description: "Поиск признаков сговора в госзакупках по четырём слоям улик",
 };
 
+export const viewport: Viewport = { themeColor: "#060B16" };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <body className={`${inter.variable} font-sans antialiased tabular-nums`}>
+      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
+        <Background />
+        <SmoothScroll />
         <Providers>
           <TopBar />
-          <main className="mx-auto w-full max-w-7xl px-6 py-6">{children}</main>
+          <main>{children}</main>
         </Providers>
       </body>
     </html>

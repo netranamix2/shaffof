@@ -1,109 +1,101 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useMemo } from "react";
+import { CountUp } from "@/components/fx/count-up";
 import { useSettings } from "@/components/providers";
 import { api } from "@/lib/api";
 import { fmtPct } from "@/lib/format";
 import type { Tender } from "@/lib/types";
+import type { GLink, GNode } from "./force-group-canvas";
 
-const W = 260;
-const H = 170;
+const ForceGroupCanvas = dynamic(() => import("./force-group-canvas"), {
+  ssr: false,
+  loading: () => <div className="h-[230px] animate-pulse rounded-xl bg-white/[0.03]" />,
+});
 
-/** Small circular sketch of the co-bidding group; full graph lives on /groups/[id]. */
+/** Co-bidding group around the winner; the full graph lives on /groups/[id]. */
 export function MiniGroup({ group, winnerKey }: { group: NonNullable<Tender["group"]>; winnerKey?: string }) {
   const { mask } = useSettings();
+  const reduce = useReducedMotion();
   const q = useQuery({ queryKey: ["group", group.id, mask], queryFn: () => api.group(group.id) });
-
   const g = q.data;
-  const ids = new Set<string>();
-  const names = new Map<string, string>();
-  const wins = new Map<string, number>();
-  g?.members.forEach((m) => {
-    ids.add(m.key);
-    names.set(m.key, m.name);
-    wins.set(m.key, m.wins);
-  });
-  g?.edges.forEach((e) => {
-    ids.add(e.source);
-    ids.add(e.target);
-  });
-  const nodes = [...ids];
-  const maxWins = Math.max(1, ...wins.values());
-  const r = Math.min(W, H) / 2 - 28;
-  const pos = new Map(
-    nodes.map((id, i) => {
-      const a = (2 * Math.PI * i) / Math.max(nodes.length, 1) - Math.PI / 2;
-      return [id, { x: W / 2 + r * Math.cos(a), y: H / 2 + r * Math.sin(a) }];
-    }),
-  );
-  const losers = new Set(g?.perennial_losers ?? []);
+
+  const { nodes, links } = useMemo(() => {
+    if (!g) return { nodes: [] as GNode[], links: [] as GLink[] };
+    const losers = new Set(g.perennial_losers);
+    const map = new Map<string, GNode>();
+    g.members.forEach((m) =>
+      map.set(m.key, { id: m.key, name: m.name, wins: m.wins, loser: losers.has(m.key), isWinner: m.key === winnerKey }),
+    );
+    g.edges.forEach((e) =>
+      [e.source, e.target].forEach((id) => {
+        if (!map.has(id))
+          map.set(id, {
+            id,
+            name: id.replace(/^name:|^inn:/, ""),
+            wins: 0,
+            loser: losers.has(id),
+            isWinner: id === winnerKey,
+          });
+      }),
+    );
+    return {
+      nodes: [...map.values()],
+      links: g.edges.map((e) => ({ source: e.source, target: e.target, shared: e.shared_tenders })),
+    };
+  }, [g, winnerKey]);
 
   return (
-    <div className="space-y-3">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-44 w-full rounded-md bg-muted/50">
-        {g?.edges.map((e) => {
-          const a = pos.get(e.source)!;
-          const b = pos.get(e.target)!;
-          return (
-            <line
-              key={`${e.source}-${e.target}`}
-              x1={a.x}
-              y1={a.y}
-              x2={b.x}
-              y2={b.y}
-              stroke="#0B1F3A"
-              strokeOpacity={0.35}
-              strokeWidth={1 + Math.min(e.shared_tenders, 40) / 10}
-            >
-              <title>{`Совместных торгов: ${e.shared_tenders}`}</title>
-            </line>
-          );
-        })}
-        {nodes.map((id) => {
-          const p = pos.get(id)!;
-          const w = wins.get(id) ?? 0;
-          const isWinner = id === winnerKey;
-          return (
-            <g key={id}>
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r={8 + (w / maxWins) * 6}
-                fill={losers.has(id) ? "#8A98AD" : "#0B1F3A"}
-                fillOpacity={losers.has(id) ? 1 : 0.4 + 0.6 * (w / maxWins)}
-                stroke={isWinner ? "#F59E0B" : "#fff"}
-                strokeWidth={isWinner ? 3 : 1.5}
-              />
-              <text x={p.x} y={p.y + 26} textAnchor="middle" fontSize="10" fill="#0B1F3A">
-                {names.get(id) ?? id.replace(/^name:|^inn:/, "")}
-              </text>
-            </g>
-          );
-        })}
-        {!g && (
-          <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="#5B6B82">
+    <div className="space-y-4">
+      <div className="relative overflow-hidden rounded-xl border border-white/[0.06] bg-[radial-gradient(circle_at_50%_40%,rgba(45,212,191,0.06),transparent_70%)]">
+        {g ? (
+          <ForceGroupCanvas nodes={nodes} links={links} reduce={!!reduce} />
+        ) : (
+          <div className="flex h-[230px] items-center justify-center text-[12px] text-fg-faint">
             {q.isLoading ? "Загрузка…" : "Нет данных группы"}
-          </text>
+          </div>
         )}
-      </svg>
-      <dl className="num grid grid-cols-3 gap-2 text-center text-xs">
-        <div>
-          <dt className="text-muted-foreground">участников</dt>
-          <dd className="text-base font-semibold">{group.size}</dd>
+        <div className="pointer-events-none absolute bottom-2 left-3 flex gap-3 text-[10px] text-fg-faint">
+          <span className="flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber" /> победитель
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-500" /> вечный проигравший
+          </span>
         </div>
-        <div>
-          <dt className="text-muted-foreground">ротация</dt>
-          <dd className="text-base font-semibold">{fmtPct(group.rotation, 0)}</dd>
-        </div>
-        <div>
-          <dt className="text-muted-foreground">побед внутри</dt>
-          <dd className="text-base font-semibold">{fmtPct(group.wins_inside, 0)}</dd>
-        </div>
+      </div>
+      <dl className="num grid grid-cols-3 gap-2 text-center">
+        <Stat label="участников" value={<CountUp value={group.size} />} />
+        <Stat label="ротация" value={<CountUp value={group.rotation} format={(n) => fmtPct(n, 0)} />} hot={group.rotation >= 0.7} />
+        <Stat
+          label="побед внутри"
+          value={<CountUp value={group.wins_inside} format={(n) => fmtPct(n, 0)} />}
+          hot={group.wins_inside >= 0.7}
+        />
       </dl>
-      <Link href={`/groups/${group.id}`} className="block text-sm font-medium text-navy underline-offset-4 hover:underline">
-        Открыть группу {group.id} →
+      <Link
+        href={`/groups/${group.id}`}
+        className="group/link flex items-center justify-between rounded-xl border border-white/[0.07] px-3 py-2.5 text-sm text-fg-muted transition-colors hover:border-amber/40 hover:text-fg"
+      >
+        <span>
+          Открыть группу <span className="num text-fg">{group.id}</span>
+        </span>
+        <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform group-hover/link:translate-x-1" />
       </Link>
+    </div>
+  );
+}
+
+function Stat({ label, value, hot }: { label: string; value: React.ReactNode; hot?: boolean }) {
+  return (
+    <div>
+      <dd className={hot ? "text-xl font-semibold text-amber text-glow" : "text-xl font-semibold"}>{value}</dd>
+      <dt className="mt-0.5 font-sans text-[10px] uppercase tracking-[0.12em] text-fg-faint">{label}</dt>
     </div>
   );
 }

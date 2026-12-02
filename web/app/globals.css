@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Tracer design tokens — the single source for colors, surfaces and type.
+   "Night HQ of an investigator": deep navy, glass, amber = evidence.
+   ========================================================================== */
 :root {
-  --navy: #0b1f3a;
+  /* Base */
+  --bg-0: #060b16;
+  --bg-1: #0b1f3a;
+  --glow-teal: rgba(13, 148, 136, 0.1);
+  --glow-amber: rgba(245, 158, 11, 0.065);
+  --glow-blue: rgba(37, 99, 235, 0.07);
+
+  /* Glass surfaces */
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(255, 255, 255, 0.07);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%);
+  --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.7), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --blur: 20px;
+  --radius: 14px;
+
+  /* Text */
+  --fg: #e8eef7;
+  --fg-muted: #8d9bb3;
+  --fg-faint: #56657f;
+
+  /* Evidence */
   --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --amber-glow: rgba(245, 158, 11, 0.35);
+  --teal: #2dd4bf;
 
-  --background: #f4f6f9;
-  --foreground: #0b1f3a;
-  --card: #ffffff;
-  --card-foreground: #0b1f3a;
-  --muted: #eef1f5;
-  --muted-foreground: #5b6b82;
-  --border: #dde3ea;
-  --ring: #f59e0b;
-  --primary: #0b1f3a;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
-  --accent-foreground: #0b1f3a;
+  /* Risk levels — used only for levels */
+  --risk-high: #ef4444;
+  --risk-high-from: #f59e0b;
+  --risk-high-glow: rgba(239, 68, 68, 0.45);
+  --risk-medium: #b4862f;
+  --risk-low: #64748b;
 
-  /* Risk colors: used ONLY for risk levels. */
-  --risk-high: #dc2626;
-  --risk-medium: #f59e0b;
-  --risk-low: #94a3b8;
+  /* shadcn-compatible aliases */
+  --background: var(--bg-0);
+  --foreground: var(--fg);
+  --card: var(--glass);
+  --card-foreground: var(--fg);
+  --muted: rgba(255, 255, 255, 0.04);
+  --muted-foreground: var(--fg-muted);
+  --border: var(--line);
+  --ring: var(--amber);
+  --primary: #e8eef7;
+  --primary-foreground: #060b16;
+  --accent: var(--amber);
+  --accent-foreground: #1a1205;
+  --navy: var(--bg-1);
 }
 
 @theme inline {
@@ -38,19 +72,203 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-navy: var(--navy);
   --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
   --color-risk-high: var(--risk-high);
   --color-risk-medium: var(--risk-medium);
   --color-risk-low: var(--risk-low);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --radius-card: var(--radius);
+}
+
+html {
+  background: var(--bg-0);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-feature-settings: "tnum" 1, "cv11" 1;
+  color: var(--fg);
+  min-height: 100dvh;
 }
 
-/* Numbers line up everywhere. */
+::selection {
+  background: var(--amber-soft);
+  color: #fff;
+}
+
+/* Numbers, IDs, prices: mono + tabular. */
 .num {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Glass
+   -------------------------------------------------------------------------- */
+.glass {
+  position: relative;
+  background: var(--highlight), var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(var(--blur)) saturate(130%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Lift + light sheen sweep on hover. */
+.glass-hover {
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.35s,
+    border-color 0.35s;
+}
+.glass-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.07) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.glass-hover:hover {
+  transform: translateY(-2px);
+  background: var(--glass-hover);
+  border-color: var(--line-strong);
+}
+.glass-hover:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.9s ease;
+}
+
+/* Amber "evidence" glow. */
+.glow-amber {
+  box-shadow:
+    0 0 0 1px rgba(245, 158, 11, 0.45),
+    0 0 24px -4px var(--amber-glow),
+    inset 0 0 18px -8px var(--amber-glow);
+}
+.text-glow {
+  text-shadow: 0 0 24px var(--amber-glow);
+}
+
+/* --------------------------------------------------------------------------
+   Background: gradient + drifting glows + grain
+   -------------------------------------------------------------------------- */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--bg-1) 0%, #081428 45%, var(--bg-0) 100%);
+}
+.bg-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  will-change: transform;
+}
+.bg-glow.g1 {
+  width: 60vw;
+  height: 60vw;
+  left: -15vw;
+  top: -20vw;
+  background: radial-gradient(circle, var(--glow-teal), transparent 65%);
+  animation: drift1 38s ease-in-out infinite alternate;
+}
+.bg-glow.g2 {
+  width: 50vw;
+  height: 50vw;
+  right: -15vw;
+  top: 25vh;
+  background: radial-gradient(circle, var(--glow-amber), transparent 65%);
+  animation: drift2 46s ease-in-out infinite alternate;
+}
+.bg-glow.g3 {
+  width: 55vw;
+  height: 55vw;
+  left: 20vw;
+  bottom: -30vw;
+  background: radial-gradient(circle, var(--glow-blue), transparent 65%);
+  animation: drift3 52s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+  to {
+    transform: translate3d(12vw, 8vh, 0) scale(1.1);
+  }
+}
+@keyframes drift2 {
+  to {
+    transform: translate3d(-10vw, -6vh, 0) scale(0.92);
+  }
+}
+@keyframes drift3 {
+  to {
+    transform: translate3d(-8vw, -10vh, 0) scale(1.08);
+  }
+}
+.bg-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Soft pulse for high risk only. */
+@keyframes risk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--risk-high-glow), 0 0 14px -2px var(--risk-high-glow); }
+  50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0), 0 0 22px 0 var(--risk-high-glow); }
+}
+.risk-pulse {
+  animation: risk-pulse 2.6s ease-in-out infinite;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Form controls on dark glass */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.75);
+  cursor: pointer;
+}
+select option {
+  background: #0b1628;
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow,
+  .bg-grain,
+  .risk-pulse {
+    animation: none !important;
+  }
+  .glass-hover,
+  .glass-hover::after {
+    transition: none !important;
+  }
+  .glass-hover:hover {
+    transform: none;
+  }
 }
