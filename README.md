@@ -23,16 +23,61 @@ Everything runs locally, with no external AI services. The real data comes from 
 
 ## How to run
 
-_Placeholder: only `make data` is wired up so far._
+Everything runs locally on one machine; no internet is needed once the data is in place.
+
+### 1. Setup
 
 ```bash
-make data      # download etender deals + protocol sample, parse bids   (ingest/)
-make features  # bid screens, behavior features, category norms        (features/)
-make train     # bid classifier, anomaly model, graph                    (ml/, detectors/)
-make score     # risk 0-100, alerts, overpayment                         (scoring/)
-make metrics   # validation/metrics.json                                (validation/)
-make dev       # API on :8000, frontend on :3000
+python -m venv .venv && source .venv/bin/activate   # Python 3.11+
+pip install -r requirements.txt
+cd web && npm install && cd ..
 ```
+
+### 2. Data
+
+Data and trained models are gitignored. Either download fresh data with `make data` (slow, 1 req/s) or put the shared files here:
+
+| File | Folder |
+| --- | --- |
+| `deals.parquet`, `bids.parquet`, `companies.parquet`, `category_groups.parquet`, `lots.parquet` (if available) | `data/processed/` |
+| `labeled_tenders.parquet`, `labeled_coalitions.parquet` | `data/external/` |
+
+### 3. Models and scores (about 30 seconds)
+
+```bash
+make train     # bid classifier on Mendeley (Swiss + Japan) -> models/
+make score     # features, signals A/B/C, risk 0-100, overpay -> data/processed/scored/
+```
+
+Re-run `make score` whenever new data arrives (for example `lots.parquet`).
+
+### 4. Run
+
+```bash
+make api                   # API on :8000, Swagger at http://localhost:8000/docs
+make api API_PORT=8010     # if port 8000 is busy
+```
+
+Frontend against the real API: create `web/.env.local`:
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+NEXT_PUBLIC_USE_MOCKS=false
+```
+
+then `cd web && npm run dev` (http://localhost:3000). `make dev` starts both at once.
+
+The API is a local server: the machine running it must stay on. For the demo, run the API and the frontend on the presenting laptop.
+
+### Other commands
+
+```bash
+make metrics             # gen_a synthetic cartels + validation/metrics.json (uses data/synth/gen_b/ when present)
+python -m ml.retrain     # retrain on investigator feedback and rescore (also POST /api/v1/admin/retrain)
+make data                # download etender deals + protocol sample, parse bids (ingest/)
+```
+
+Optional: a local Ollama (`OLLAMA_URL`, `OLLAMA_MODEL`, default `qwen2.5:7b`) rewrites dossier wording with `use_llm=true`; every paragraph still goes through the fact validator, and the dossier works without it.
 
 Data collection is polite: at most 1 request per second per process, everything is cached, and interrupted runs resume. xarid.uzex.uz only accepts browsers, so we don't scrape it.
 
