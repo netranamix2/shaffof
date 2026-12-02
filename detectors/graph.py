@@ -139,8 +139,10 @@ def detect(deals_win: pd.DataFrame, bids: pd.DataFrame, groups: pd.DataFrame, me
             losers = set(g["perennial_losers"]) & lot_parts.get(lot, set())
             if losers:
                 out.append(signal(lot, "graph", "perennial_loser", min(1.0, 0.6 + 0.2 * len(losers)),
-                                  f"В лоте участвует {len(losers)} «вечный проигравший» группы {gid}: подаёт заявки "
-                                  f"вместе с группой, но ни разу не выигрывал у своих",
+                                  (f"В лоте участвует «вечный проигравший» группы {gid}: подаёт заявки вместе с группой, "
+                                   f"но ни разу не выигрывал у своих" if len(losers) == 1 else
+                                   f"В лоте участвуют {len(losers)} «вечных проигравших» группы {gid}: подают заявки "
+                                   f"вместе с группой, но ни разу не выигрывали у своих"),
                                   {"perennial_losers": len(losers), "group_size": g["size"]}, refs))
         # customer_lock: the winner's group holds this customer
         wg = member_group.get(r.winner_key)

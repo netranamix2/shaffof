@@ -53,7 +53,7 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     # ---- detectors
     sc = screens.merge(W[["lot_id", "category_group"]], on="lot_id", how="inner")
     sigs = det_bids.detect(sc, norms) + det_behavior.detect(W, norms)
-    groups, members, edges, lot_group, _ = det_graph.find_groups(bids, deals)
+    groups, members, edges, lot_group, G = det_graph.find_groups(bids, deals)
     locks = det_graph.customer_lock(deals, members)
     sigs += det_graph.detect(W, bids, groups, members, lot_group, locks)
     S = pd.DataFrame(sigs)
@@ -98,6 +98,8 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     g2.to_parquet(out / "groups.parquet", index=False)
     members.to_parquet(out / "group_members.parquet", index=False)
     edges.to_parquet(out / "group_edges.parquet", index=False)
+    pd.DataFrame([(a, c, w["weight"]) for a, c, w in G.edges(data=True)],
+                 columns=["source", "target", "shared_tenders"]).to_parquet(out / "graph_edges.parquet", index=False)
 
     lv = L["level"].value_counts().to_dict()
     summary = {"window_from": str(start.date()), "window_to": str(deals["deal_date"].max().date()),

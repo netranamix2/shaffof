@@ -86,5 +86,8 @@ CATEGORY_RU = {
     "other": "Прочее",
 }
 
+# Public lot page on etender (pattern not verified against the site yet; protocol id = lot id)
+LOT_URL = "https://etender.uzex.uz/lot/{lot_id}"
+
 LEGAL_REF = "ЗРУ-850 «О конкуренции», ст. 19"
 PRODUCT = "Shaffof"
