@@ -10,6 +10,8 @@ Columns (docs/00_API_contract.md section 5):
 - disqualified: the bidder did not pass ("O'ta olmagan" / "Nomuvofiq"); no price, no score
 - compare prices WITHOUT VAT (price_without_vat)
 - lots whose parse reported a problem are kept and listed in parse_failures.csv (lot_id, reason)
+- names are cleaned of glued protocol cells; rows of one lot with the same normalized name are merged;
+  rows that end up with no company_key (no name, no INN) are dropped and counted
 
 Usage (from repo root): python -X utf8 -m ingest.build_bids [text_dir=data/raw/etender/protocols/text]
 """
@@ -20,7 +22,7 @@ import pandas as pd
 
 from ingest import companies
 from ingest.individuals import is_individual
-from ingest.parse_protocols import parse_text
+from ingest.parse_protocols import clean_name, parse_text
 
 REPO = Path(__file__).resolve().parents[1]
 PROC = REPO / "data" / "processed"
@@ -40,7 +42,17 @@ def main(text_dir):
         if problem:
             fails.append({"lot_id": lot_id, "reason": problem})
     b = pd.DataFrame(rows)
+    b["participant_name"] = b.participant_name.map(clean_name)
     b["participant_inn"] = b.participant_inn.where(b.participant_inn.astype(str).str.strip() != "", None)
+    # one row per (lot, bidder): rows whose names normalize the same are merged (first non-null per field)
+    b["_nn"] = b.participant_name.map(companies.name_norm)
+    n0 = len(b)
+    has_nn = b._nn != ""
+    agg = {c: "first" for c in b.columns if c not in ("lot_id", "_nn")}
+    agg.update({"is_winner": "max", "is_reserve": "max", "disqualified": "min"})
+    b = pd.concat([b[has_nn].groupby(["lot_id", "_nn"], as_index=False, sort=False).agg(agg), b[~has_nn]],
+                  ignore_index=True)
+    merged = n0 - len(b)
     b["is_individual"] = [is_individual(n, i) for n, i in zip(b.participant_name, b.participant_inn)]
     b["submitted_at"] = pd.to_datetime(b.submitted_at, format="%d.%m.%Y %H:%M", errors="coerce")
     for c in ("is_winner", "is_reserve", "disqualified"):
@@ -51,14 +63,18 @@ def main(text_dir):
     bid_recs = [(n, i, "bid") for n, i in zip(b.participant_name, b.participant_inn)]
     keys = companies.main(deal_recs + bid_recs)
     b["company_key"] = keys[len(deal_recs):]
+    dropped = int(b.company_key.isna().sum())  # no usable name and no INN: nothing to key the bidder on
+    b = b[b.company_key.notna()]
 
-    b = b[COLS]
+    b = b[COLS].sort_values(["lot_id", "price_without_vat"], na_position="last").reset_index(drop=True)
     b.to_parquet(PROC / "bids.parquet", index=False)
     pd.DataFrame(fails, columns=["lot_id", "reason"]).to_csv(PROC / "parse_failures.csv", index=False,
                                                              encoding="utf-8-sig")
     ok = b[~b.disqualified]
     print(f"{len(files)} protocols -> {len(b)} bid rows, {b.lot_id.nunique()} lots -> {PROC / 'bids.parquet'}")
     print(f"  parse problems: {len(fails)} lots ({len(fails) / len(files):.1%}) -> parse_failures.csv")
+    print(f"  merged duplicate rows (same lot, same normalized name): {merged}; dropped rows without company_key: "
+          f"{dropped}")
     print(f"  disqualified rows: {int(b.disqualified.sum())}; valid bids without price: "
           f"{int(ok.price_without_vat.isna().sum())}; individuals: {int(b.is_individual.sum())}")
     print(f"  with INN: {int(b.participant_inn.notna().sum())}; company_key inn: "

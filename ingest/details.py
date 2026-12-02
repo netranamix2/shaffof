@@ -15,7 +15,8 @@ build: whatever is cached -> lots.parquet. Can run any time, also while fetch is
        - description: addon_description, else the first product description
 
 Usage (from repo root):
-  python -X utf8 -m ingest.details fetch [--days 365] [--seed DIR]
+  python -X utf8 -m ingest.details fetch [--days 365] [--seed DIR] [--part i --parts n]
+     (lots that have parsed bids go first; n processes with --part 0..n-1 share the cache, 1 req/s each)
   python -X utf8 -m ingest.details build
 """
 import argparse
@@ -49,12 +50,18 @@ def _valid(p):
 
 
 def lot_ids(days):
+    """Lots with parsed bids first (any date), then the deals of the last `days` days, newest first."""
     d = pd.read_parquet(PROC / "deals.parquet", columns=["lot_id", "deal_date"])
     d = d[d.deal_date > d.deal_date.max() - pd.Timedelta(days=days)].sort_values("deal_date", ascending=False)
-    return list(dict.fromkeys(int(x) for x in d.lot_id))
+    first = []
+    if (PROC / "bids.parquet").exists():
+        first = [int(x) for x in pd.read_parquet(PROC / "bids.parquet", columns=["lot_id"]).lot_id.unique()]
+    return list(dict.fromkeys(first + [int(x) for x in d.lot_id]))
 
 
-def fetch(days, seed):
+def fetch(days, seed, part=0, parts=1):
+    """parts > 1: this process takes every parts-th lot of the remaining list (starting at `part`), so several
+    processes can share the cache; each keeps its own 1 req/s limit and its own request log."""
     OUT.mkdir(parents=True, exist_ok=True)
     ids = lot_ids(days)
     if seed:
@@ -65,11 +72,16 @@ def fetch(days, seed):
                 shutil.copy2(src, dst)
                 n += 1
         progress(f"seeded {n} files from {seed}")
-    todo = [t for t in ids if not (OUT / f"trade_{t}.json").exists()]
-    progress(f"start: {len(ids)} lots in the last {days} days, {len(ids) - len(todo)} cached, {len(todo)} to fetch")
-    http = Polite(OUT / "_requests.jsonl", min_interval=1.0, timeout=120)
+    remaining = [t for t in ids if not (OUT / f"trade_{t}.json").exists()]
+    todo = remaining[part::parts]
+    tag = f"[part {part + 1}/{parts}] " if parts > 1 else ""
+    progress(f"{tag}start: {len(ids)} lots, {len(ids) - len(remaining)} cached, {len(remaining)} remaining, "
+             f"{len(todo)} for this process")
+    http = Polite(OUT / (f"_requests_{part}.jsonl" if parts > 1 else "_requests.jsonl"), min_interval=1.0, timeout=120)
     failed, t0 = [], time.time()
     for i, tid in enumerate(todo, 1):
+        if (OUT / f"trade_{tid}.json").exists():  # another process got it
+            continue
         status, data = http.request("GET", f"{API}/common/GetTrade/{tid}/0")
         ok = False
         if status == 200:
@@ -83,10 +95,11 @@ def fetch(days, seed):
             failed.append(f"{tid}\t{status}")
         if i % 100 == 0 or i == len(todo):
             rate = (time.time() - t0) / i
-            progress(f"{i}/{len(todo)} fetched, failed={len(failed)}, requests={http.n_requests}, "
+            progress(f"{tag}{i}/{len(todo)} fetched, failed={len(failed)}, requests={http.n_requests}, "
                      f"~{rate:.2f}s/lot, ETA~{rate * (len(todo) - i) / 60:.0f} min")
-    (OUT / "_failed.txt").write_text("\n".join(failed) + ("\n" if failed else ""), encoding="utf-8")
-    progress(f"DONE. failed: {len(failed)} (see _failed.txt; re-run fetch to retry)")
+    ff = OUT / (f"_failed_{part}.txt" if parts > 1 else "_failed.txt")
+    ff.write_text("\n".join(failed) + ("\n" if failed else ""), encoding="utf-8")
+    progress(f"{tag}DONE. failed: {len(failed)} (see {ff.name}; re-run fetch to retry)")
 
 
 def _row(t):
@@ -138,5 +151,7 @@ if __name__ == "__main__":
     ap.add_argument("step", choices=["fetch", "build"])
     ap.add_argument("--days", type=int, default=365)
     ap.add_argument("--seed")
+    ap.add_argument("--part", type=int, default=0, help="0-based index of this process")
+    ap.add_argument("--parts", type=int, default=1, help="number of processes sharing the cache")
     a = ap.parse_args()
-    fetch(a.days, a.seed) if a.step == "fetch" else build()
+    fetch(a.days, a.seed, a.part, a.parts) if a.step == "fetch" else build()
