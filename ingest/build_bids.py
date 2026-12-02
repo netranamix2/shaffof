@@ -1,0 +1,71 @@
+"""Protocol texts -> data/processed/bids.parquet + parse_failures.csv, then companies.parquet (deals + bids).
+
+Re-parses every protocol text (pypdf output, protocol_<lot>.txt or <lot>.txt) with ingest.parse_protocols,
+so the result does not depend on an older bids.csv.
+Columns (docs/00_API_contract.md section 5):
+  lot_id, participant_name, participant_inn, company_key, is_individual, price_with_vat, price_without_vat,
+  score, submitted_at, is_winner, is_reserve, disqualified
+- INN is in the protocol only for the winner and the reserve; everyone else gets company_key from the name
+  (inn:<INN> when the normalized name maps to exactly one known INN, else name:<normalized name>)
+- disqualified: the bidder did not pass ("O'ta olmagan" / "Nomuvofiq"); no price, no score
+- compare prices WITHOUT VAT (price_without_vat)
+- lots whose parse reported a problem are kept and listed in parse_failures.csv (lot_id, reason)
+
+Usage (from repo root): python -X utf8 -m ingest.build_bids [text_dir=data/raw/etender/protocols/text]
+"""
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+from ingest import companies
+from ingest.individuals import is_individual
+from ingest.parse_protocols import parse_text
+
+REPO = Path(__file__).resolve().parents[1]
+PROC = REPO / "data" / "processed"
+COLS = ["lot_id", "participant_name", "participant_inn", "company_key", "is_individual", "price_with_vat",
+        "price_without_vat", "score", "submitted_at", "is_winner", "is_reserve", "disqualified"]
+
+
+def main(text_dir):
+    files = sorted(Path(text_dir).glob("*.txt"))
+    if not files:
+        sys.exit(f"no protocol texts in {text_dir}")
+    rows, fails = [], []
+    for f in files:
+        lot_id = int(f.stem.replace("protocol_", ""))
+        r, problem = parse_text(lot_id, f.read_text(encoding="utf-8"))
+        rows += r
+        if problem:
+            fails.append({"lot_id": lot_id, "reason": problem})
+    b = pd.DataFrame(rows)
+    b["participant_inn"] = b.participant_inn.where(b.participant_inn.astype(str).str.strip() != "", None)
+    b["is_individual"] = [is_individual(n, i) for n, i in zip(b.participant_name, b.participant_inn)]
+    b["submitted_at"] = pd.to_datetime(b.submitted_at, format="%d.%m.%Y %H:%M", errors="coerce")
+    for c in ("is_winner", "is_reserve", "disqualified"):
+        b[c] = b[c].astype(bool)
+
+    d = pd.read_parquet(PROC / "deals.parquet", columns=["winner_name", "winner_inn"])
+    deal_recs = [(n, i, "deal") for n, i in zip(d.winner_name, d.winner_inn) if n or i]
+    bid_recs = [(n, i, "bid") for n, i in zip(b.participant_name, b.participant_inn)]
+    keys = companies.main(deal_recs + bid_recs)
+    b["company_key"] = keys[len(deal_recs):]
+
+    b = b[COLS]
+    b.to_parquet(PROC / "bids.parquet", index=False)
+    pd.DataFrame(fails, columns=["lot_id", "reason"]).to_csv(PROC / "parse_failures.csv", index=False,
+                                                             encoding="utf-8-sig")
+    ok = b[~b.disqualified]
+    print(f"{len(files)} protocols -> {len(b)} bid rows, {b.lot_id.nunique()} lots -> {PROC / 'bids.parquet'}")
+    print(f"  parse problems: {len(fails)} lots ({len(fails) / len(files):.1%}) -> parse_failures.csv")
+    print(f"  disqualified rows: {int(b.disqualified.sum())}; valid bids without price: "
+          f"{int(ok.price_without_vat.isna().sum())}; individuals: {int(b.is_individual.sum())}")
+    print(f"  with INN: {int(b.participant_inn.notna().sum())}; company_key inn: "
+          f"{int(b.company_key.str.startswith('inn:').sum())}, name: {int(b.company_key.str.startswith('name:').sum())}")
+    n = ok.groupby("lot_id").price_without_vat.count()
+    print(f"  lots with 2+ priced bids (usable for bid screens): {int((n >= 2).sum())}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else REPO / "data" / "raw" / "etender" / "protocols" / "text")

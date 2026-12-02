@@ -70,7 +70,7 @@ def parse_text(lot_id, text):
             "lot_id": lot_id, "participant_name": p[0] or s[0],
             "participant_inn": (w.group(2) if is_w else r.group(2) if is_r else ""),
             "price_with_vat": p[3], "price_without_vat": p[1], "score": s[2], "submitted_at": s[3],
-            "is_winner": is_w, "is_reserve": is_r,
+            "is_winner": is_w, "is_reserve": is_r, "disqualified": int(s[1] == "disqualified"),
         })
 
     problems = []

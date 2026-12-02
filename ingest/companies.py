@@ -27,7 +27,7 @@ import pandas as pd
 from ingest.individuals import is_individual
 
 REPO = Path(__file__).resolve().parents[1]
-PROC = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "data" / "processed"
+PROC = REPO / "data" / "processed"  # set from argv only when run as a script
 
 _CYR = {
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "j", "з": "z", "и": "i",
@@ -114,7 +114,7 @@ def build(recs):
         if inn and nn:
             inns_by_name[nn].add(inn)
     agg = defaultdict(lambda: {"inn": None, "names": Counter(), "norms": Counter()})
-    resolved_by_name = 0
+    resolved_by_name, keys = 0, []
     for raw, inn, nn in norm:
         if inn:
             key = f"inn:{inn}"
@@ -124,7 +124,9 @@ def build(recs):
         elif nn:
             key = f"name:{nn}"
         else:
+            keys.append(None)
             continue
+        keys.append(key)
         a = agg[key]
         a["inn"] = key[4:] if key.startswith("inn:") else None
         if raw:
@@ -142,12 +144,13 @@ def build(recs):
             "aliases": sorted(a["names"]),
         })
     ambiguous = sum(len(v) > 1 for v in inns_by_name.values())
-    return pd.DataFrame(rows), resolved_by_name, ambiguous
+    return pd.DataFrame(rows), resolved_by_name, ambiguous, keys  # keys[i] = company_key of recs[i]
 
 
-def main():
-    recs = load_sources()
-    df, by_name, ambiguous = build(recs)
+def main(recs=None):
+    """Writes companies.parquet and returns the company_key of every record (aligned with recs)."""
+    recs = load_sources() if recs is None else recs
+    df, by_name, ambiguous, keys = build(recs)
     out = PROC / "companies.parquet"
     df.to_parquet(out, index=False)
     print(f"{len(recs)} name/INN records -> {len(df)} companies -> {out}")
@@ -155,7 +158,10 @@ def main():
           f"{int(df.company_key.str.startswith('name:').sum())}, individuals: {int(df.is_individual.sum())}")
     print(f"  records without INN resolved to an INN via unique name: {by_name}; "
           f"names shared by 2+ INNs (left as separate companies): {ambiguous}")
+    return keys
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        PROC = Path(sys.argv[1])
     main()
