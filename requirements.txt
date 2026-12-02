@@ -1,0 +1,9 @@
+# Python dependencies (data pipeline, demo docs, validation). Install: pip install -r requirements.txt
+requests>=2.32
+pandas>=2.2
+pyarrow>=16
+numpy>=1.26
+pypdf>=4.0
+cryptography>=42
+python-docx>=1.1
+reportlab>=4.0

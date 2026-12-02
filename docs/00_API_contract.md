@@ -147,6 +147,7 @@
 - **`data/external/labeled_coalitions.parquet`**: `source, tender_id, coalition` (id трёх фирм, напр. `(1,11,46)`), `n_tenders`, 36 скринов `{min3,max3,mean3,median3} × {cvbid, skew1, D, RD1, RDnorm, RDalter, Diffperc, Spread, Kolmo_stat}` как в файлах (cvbid и Diffperc в процентах), `collusion` (= `cartelperiod`). Для обучения так, как в статье.
 
 Синтетика для проверки (`data/synth/gen_a|gen_b/`): те же схемы `deals`, `bids` + `labels.csv` (`lot_id, injected, cartel_id, pattern`). Картели подмешиваются в копию реальных лотов.
+**Только для валидации:** там реальные заказчики и даты с выдуманными картелями. API, досье и UI никогда не читают `data/synth/`, только `data/processed/`. Цифры оттуда попадают только в `validation/metrics.json`. Синтетические фирмы называются `SYN …`, у них фальшивый ИНН на 9; в parquet есть метаданные схемы `tracer_synthetic=gen_b`.
 
 ## 6. `validation/metrics.json`
 
