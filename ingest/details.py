@@ -60,7 +60,7 @@ def lot_ids(days):
 
 
 def fetch(days, seed, part=0, parts=1):
-    """parts > 1: this process takes every parts-th lot of the remaining list (starting at `part`), so several
+    """parts > 1: this process takes the remaining lots with lot_id % parts == part (order kept), so several
     processes can share the cache; each keeps its own 1 req/s limit and its own request log."""
     OUT.mkdir(parents=True, exist_ok=True)
     ids = lot_ids(days)
@@ -73,7 +73,7 @@ def fetch(days, seed, part=0, parts=1):
                 n += 1
         progress(f"seeded {n} files from {seed}")
     remaining = [t for t in ids if not (OUT / f"trade_{t}.json").exists()]
-    todo = remaining[part::parts]
+    todo = [t for t in remaining if t % parts == part]  # by lot id, so the split never depends on cache timing
     tag = f"[part {part + 1}/{parts}] " if parts > 1 else ""
     progress(f"{tag}start: {len(ids)} lots, {len(ids) - len(remaining)} cached, {len(remaining)} remaining, "
              f"{len(todo)} for this process")
