@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
-import { Background } from "@/components/fx/background";
-import { SmoothScroll } from "@/components/fx/smooth-scroll";
 import { Providers } from "@/components/providers";
-import { TopBar } from "@/components/top-bar";
+import { AppShell } from "@/components/shell/app-shell";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin", "cyrillic"] });
@@ -22,11 +20,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <body className={`${geist.variable} ${geistMono.variable} ${display.variable} font-sans antialiased`}>
-        <Background />
-        <SmoothScroll />
         <Providers>
-          <TopBar />
-          <main>{children}</main>
+          <AppShell>{children}</AppShell>
         </Providers>
       </body>
     </html>

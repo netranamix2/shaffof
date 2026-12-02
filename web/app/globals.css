@@ -30,6 +30,13 @@
   --fg-faint: #8d9bb3;
   --decor: #3a4a63; /* non-text marks only: ticks, inactive dots */
 
+  /* Workstation surfaces (app shell) */
+  --app-bg: #070d19;
+  --surface: #0c1527;
+  --surface-2: #101b30;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.13);
+
   /* Evidence */
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.12);
@@ -76,6 +83,11 @@
   --color-decor: var(--decor);
   --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-app: var(--app-bg);
   --color-risk-high: var(--risk-high);
   --color-risk-medium: var(--risk-medium);
   --color-risk-low: var(--risk-low);
@@ -128,6 +140,23 @@ body {
   backdrop-filter: blur(var(--blur)) saturate(130%);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
   box-shadow: var(--glass-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Workstation panels: solid surface, 1px border, 10px radius.
+   -------------------------------------------------------------------------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+/* KPI cells: inner dividers only (outer edges are clipped by the panel). */
+.kpi-cell {
+  box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line);
+}
+.app-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
 }
 
 /* --------------------------------------------------------------------------

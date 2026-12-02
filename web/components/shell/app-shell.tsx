@@ -1,0 +1,356 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import {
+  BarChart3,
+  ChevronRight,
+  FileSearch,
+  FileSignature,
+  Inbox,
+  Menu,
+  Network,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ShieldCheck,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
+import { Background } from "@/components/fx/background";
+import { SmoothScroll } from "@/components/fx/smooth-scroll";
+import { LogoMark } from "@/components/logo";
+import { PERIODS, useSettings, type Period } from "@/components/providers";
+import { GlobalSearch } from "@/components/shell/search";
+import { TopBar } from "@/components/top-bar";
+import { Switch } from "@/components/ui/switch";
+import { api, USE_MOCKS } from "@/lib/api";
+import { caseNumber, useCases } from "@/lib/cases";
+import { fmtDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+/** Landing and the dossier document keep the editorial layout; everything else is the workstation. */
+const isEditorial = (p: string) => p === "/" || /^\/dossiers\/.+/.test(p);
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  if (isEditorial(pathname)) {
+    return (
+      <>
+        <Background />
+        <SmoothScroll />
+        <TopBar />
+        <main>{children}</main>
+      </>
+    );
+  }
+  return <Workstation>{children}</Workstation>;
+}
+
+/* ───────────────────────── layout ───────────────────────── */
+
+const ShellCtx = createContext<{ drawer: boolean; setDrawer: (v: boolean) => void }>({ drawer: false, setDrawer: () => {} });
+const LS_COLLAPSED = "tracer.sidebar.collapsed";
+
+function Workstation({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+
+  useEffect(() => setCollapsed(localStorage.getItem(LS_COLLAPSED) === "1"), []);
+  useEffect(() => setDrawer(false), [pathname]);
+
+  const toggle = () =>
+    setCollapsed((c) => {
+      localStorage.setItem(LS_COLLAPSED, c ? "0" : "1");
+      return !c;
+    });
+
+  return (
+    <ShellCtx.Provider value={{ drawer, setDrawer }}>
+      <div className="min-h-dvh bg-app lg:flex">
+        {/* desktop sidebar */}
+        {/* the column stretches with the page (continuous background); only its content is sticky */}
+        <aside
+          className={cn(
+            "no-print hidden shrink-0 border-r border-line bg-[#09111f] transition-[width] duration-200 lg:block",
+            collapsed ? "w-[60px]" : "w-[236px]",
+          )}
+        >
+          <div className="sticky top-0 h-dvh">
+            <Sidebar collapsed={collapsed} onToggle={toggle} />
+          </div>
+        </aside>
+        {/* mobile drawer */}
+        <AnimatePresence>
+          {drawer && (
+            <>
+              <motion.div
+                className="fixed inset-0 z-50 bg-[#030712]/70 backdrop-blur-sm lg:hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setDrawer(false)}
+              />
+              <motion.aside
+                className="fixed inset-y-0 left-0 z-50 w-[272px] border-r border-line bg-[#09111f] lg:hidden"
+                initial={{ x: -280 }}
+                animate={{ x: 0 }}
+                exit={{ x: -280 }}
+                transition={{ type: "spring", stiffness: 420, damping: 40 }}
+              >
+                <Sidebar collapsed={false} mobile onClose={() => setDrawer(false)} />
+              </motion.aside>
+            </>
+          )}
+        </AnimatePresence>
+
+        <div className="min-w-0 flex-1">
+          <Toolbar />
+          <main className="px-3 pb-10 pt-3 sm:px-5 lg:px-6">
+            <Breadcrumbs />
+            {children}
+          </main>
+        </div>
+      </div>
+    </ShellCtx.Provider>
+  );
+}
+
+/* ───────────────────────── sidebar ───────────────────────── */
+
+const NAV: { href: string; label: string; Icon: LucideIcon; match: string[]; badge?: boolean }[] = [
+  { href: "/alerts", label: "Лента", Icon: Inbox, match: ["/alerts", "/tenders"], badge: true },
+  { href: "/groups", label: "Группы", Icon: Network, match: ["/groups", "/companies"] },
+  { href: "/market", label: "Рынок", Icon: BarChart3, match: ["/market"] },
+  { href: "/documents", label: "Документы", Icon: FileSearch, match: ["/documents"] },
+  { href: "/dossiers", label: "Досье", Icon: FileSignature, match: ["/dossiers"] },
+  { href: "/validation", label: "Проверка модели", Icon: ShieldCheck, match: ["/validation"] },
+];
+
+function Sidebar({
+  collapsed,
+  onToggle,
+  mobile,
+  onClose,
+}: {
+  collapsed: boolean;
+  onToggle?: () => void;
+  mobile?: boolean;
+  onClose?: () => void;
+}) {
+  const pathname = usePathname();
+  const { mask } = useSettings();
+  const { get } = useCases();
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const health = useQuery({ queryKey: ["health"], queryFn: api.health });
+  const fresh = all.data?.items.filter((a) => get(a.tender_id, a)?.status === "new").length;
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className={cn("flex h-14 items-center border-b border-line", collapsed ? "justify-center" : "gap-2.5 px-4")}>
+        <Link href="/" aria-label="Tracer — на главную" className="flex items-center gap-2.5">
+          <LogoMark className="h-6 w-6" animate={false} />
+          {!collapsed && <span className="text-[15px] font-semibold tracking-[-0.01em]">Tracer</span>}
+        </Link>
+        {mobile && (
+          <button type="button" onClick={onClose} aria-label="Закрыть меню" className="ml-auto rounded-md p-1.5 text-fg-faint hover:text-fg">
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      <nav className="flex-1 space-y-0.5 overflow-y-auto p-2">
+        {!collapsed && <div className="px-2.5 pb-1.5 pt-2 text-[11.5px] text-fg-faint">Рабочее место</div>}
+        {NAV.map(({ href, label, Icon, match, badge }) => {
+          const active = match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+          return (
+            <Link
+              key={href}
+              href={href}
+              title={collapsed ? label : undefined}
+              className={cn(
+                "group relative flex h-9 items-center rounded-md text-[13.5px] transition-colors",
+                collapsed ? "justify-center" : "gap-2.5 px-2.5",
+                active ? "bg-white/[0.07] text-fg" : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
+              )}
+            >
+              {active && <span className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-amber" />}
+              <Icon className={cn("h-4 w-4 shrink-0 stroke-[1.75]", active ? "text-fg" : "text-fg-faint group-hover:text-fg-muted")} />
+              {!collapsed && <span className="truncate">{label}</span>}
+              {badge && fresh != null && fresh > 0 && (
+                <span
+                  title={`Новых дел: ${fresh}`}
+                  className={cn(
+                    "num rounded-full bg-amber/15 text-[11px] font-medium text-amber ring-1 ring-inset ring-amber/30",
+                    collapsed ? "absolute right-1 top-1 px-1" : "ml-auto px-1.5",
+                  )}
+                >
+                  {fresh}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {mobile && (
+        <div className="space-y-3 border-t border-line p-3">
+          <ShellControls stacked />
+        </div>
+      )}
+
+      <div className={cn("border-t border-line p-2", collapsed && "flex flex-col items-center")}>
+        <div className={cn("flex items-center rounded-md", collapsed ? "justify-center py-1.5" : "gap-2.5 px-2 py-2")}>
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[12px] font-medium text-fg ring-1 ring-line-strong" title="Следователь · демо">
+            С
+          </span>
+          {!collapsed && (
+            <div className="min-w-0">
+              <div className="truncate text-[13px] text-fg">Следователь · демо</div>
+              <div className="num truncate text-[11.5px] text-fg-faint">
+                {health.data ? `данные до ${fmtDate(health.data.data_until)}` : "…"}
+              </div>
+            </div>
+          )}
+        </div>
+        {!collapsed && <div className="px-2 pb-1 text-[11.5px] leading-snug text-fg-faint">Прототип для Комитета по конкуренции</div>}
+        {onToggle && (
+          <button
+            type="button"
+            onClick={onToggle}
+            className={cn(
+              "mt-1 flex h-8 items-center rounded-md text-[12.5px] text-fg-faint transition-colors hover:bg-white/[0.04] hover:text-fg",
+              collapsed ? "w-9 justify-center" : "w-full gap-2 px-2",
+            )}
+            aria-label={collapsed ? "Развернуть меню" : "Свернуть меню"}
+            title={collapsed ? "Развернуть меню" : "Свернуть меню"}
+          >
+            {collapsed ? <PanelLeftOpen className="h-4 w-4 stroke-[1.75]" /> : <PanelLeftClose className="h-4 w-4 stroke-[1.75]" />}
+            {!collapsed && "Свернуть"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── toolbar ───────────────────────── */
+
+function Toolbar() {
+  const { setDrawer } = useContext(ShellCtx);
+  return (
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-[rgba(9,15,28,0.72)] backdrop-blur-xl backdrop-saturate-150">
+      <div className="flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:px-6">
+        <button
+          type="button"
+          onClick={() => setDrawer(true)}
+          aria-label="Открыть меню"
+          className="-ml-1 rounded-md p-2 text-fg-muted hover:bg-white/[0.05] hover:text-fg lg:hidden"
+        >
+          <Menu className="h-[18px] w-[18px] stroke-[1.75]" />
+        </button>
+        <GlobalSearch className="min-w-0 flex-1 sm:max-w-[440px]" />
+        <div className="ml-auto hidden items-center gap-3 md:flex">
+          <ShellControls />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/** Period · mask · language. Inline in the toolbar; stacked in the mobile drawer. */
+function ShellControls({ stacked }: { stacked?: boolean }) {
+  const { t, lang, setLang, mask, setMask, period, setPeriod } = useSettings();
+  return (
+    <div className={cn("flex items-center gap-3", stacked && "flex-wrap")}>
+      <label className="relative flex items-center">
+        <span className="sr-only">Период</span>
+        <select
+          value={period}
+          onChange={(e) => setPeriod(e.target.value as Period)}
+          className="h-8 appearance-none rounded-md border border-line-strong bg-white/[0.03] pl-2.5 pr-7 text-[13px] text-fg transition-colors hover:border-white/25 focus:outline-none"
+        >
+          {PERIODS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.label}
+            </option>
+          ))}
+        </select>
+        <ChevronRight className="pointer-events-none absolute right-2 h-3.5 w-3.5 rotate-90 text-fg-faint" />
+      </label>
+      {USE_MOCKS && (
+        <span className="num rounded border border-line-strong px-1.5 py-0.5 text-[11.5px] text-fg-faint" title="NEXT_PUBLIC_USE_MOCKS: данные из web/mocks">
+          {t("demo.mocks")}
+        </span>
+      )}
+      <label className="flex cursor-pointer items-center gap-2 text-fg-faint" title={t("demo.maskHint")}>
+        <span className="text-[13px]">{t("demo.mask")}</span>
+        <Switch checked={mask} onCheckedChange={setMask} aria-label={t("demo.maskHint")} />
+      </label>
+      <div className="flex rounded-md border border-line-strong p-0.5 text-[12.5px]">
+        {(["ru", "uz"] as const).map((l) => (
+          <button
+            key={l}
+            type="button"
+            onClick={() => setLang(l)}
+            className={cn("num rounded px-2 py-0.5 transition-colors", lang === l ? "bg-white/[0.12] text-fg" : "text-fg-faint hover:text-fg")}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── breadcrumbs ───────────────────────── */
+
+function Breadcrumbs() {
+  const pathname = usePathname();
+  const { mask } = useSettings();
+  const seg = pathname.split("/").filter(Boolean).map(decodeURIComponent);
+  const tenderId = seg[0] === "tenders" ? seg[1] : undefined;
+  const companyKey = seg[0] === "companies" ? seg[1] : undefined;
+  const tender = useQuery({ queryKey: ["tender", tenderId, mask], queryFn: () => api.tender(tenderId!), enabled: !!tenderId });
+  const company = useQuery({ queryKey: ["company", companyKey, mask], queryFn: () => api.company(companyKey!), enabled: !!companyKey });
+
+  const crumbs: { label: string; href?: string }[] = [{ label: "Рабочее место" }];
+  const root: Record<string, string> = {
+    alerts: "Лента",
+    groups: "Группы",
+    market: "Рынок",
+    documents: "Документы",
+    dossiers: "Досье",
+    validation: "Проверка модели",
+  };
+  if (tenderId) {
+    crumbs.push({ label: "Лента", href: "/alerts" }, { label: `Дело ${caseNumber(tenderId, tender.data?.date)}` });
+  } else if (companyKey) {
+    const name = company.data ? (company.data.is_individual ? "Профиль скрыт" : company.data.name) : "Компания";
+    crumbs.push({ label: "Группы", href: "/groups" }, { label: name });
+  } else if (seg[0] === "groups" && seg[1]) {
+    crumbs.push({ label: "Группы", href: "/groups" }, { label: `Группа ${seg[1]}` });
+  } else if (seg[0] && root[seg[0]]) {
+    crumbs.push({ label: root[seg[0]] });
+  }
+
+  return (
+    <nav aria-label="Навигационная цепочка" className="no-print mb-3 flex min-w-0 items-center gap-1 text-[12.5px] text-fg-faint">
+      {crumbs.map((c, i) => (
+        <span key={i} className="flex min-w-0 items-center gap-1">
+          {i > 0 && <ChevronRight className="h-3 w-3 shrink-0 text-decor" />}
+          {c.href ? (
+            <Link href={c.href} className="truncate transition-colors hover:text-fg">
+              {c.label}
+            </Link>
+          ) : (
+            <span className={cn("truncate", i === crumbs.length - 1 && "text-fg-muted")}>{c.label}</span>
+          )}
+        </span>
+      ))}
+    </nav>
+  );
+}

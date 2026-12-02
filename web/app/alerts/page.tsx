@@ -1,247 +1,482 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Inbox, Keyboard, UserCheck } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { LayerBreakdown, LayerIcons, RiskCell, severityOf, StatusChip } from "@/components/case-ui";
+import { CountUp } from "@/components/fx/count-up";
 import { PageShell } from "@/components/page-shell";
-import { useSettings } from "@/components/providers";
-import { ErrorBox, Loading } from "@/components/query-state";
-import { LayerDots, LEVEL_BG, RiskNumber } from "@/components/risk";
+import { periodRange, useSettings } from "@/components/providers";
+import { ErrorBox } from "@/components/query-state";
+import { LEVEL_BG, LEVEL_TEXT } from "@/components/risk";
+import { BidLadder } from "@/components/tender/bid-ladder";
+import { DossierButton } from "@/components/tender/dossier-button";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { NativeSelect } from "@/components/ui/native-select";
+import { ChipSelect } from "@/components/ui/chip-select";
+import { EmptyState, Kpis, Panel, Skeleton, Sparkline, ViewHeader } from "@/components/ui/panel";
 import { api } from "@/lib/api";
-import { fmtDate, fmtInt, fmtMoney, fmtPct, plural } from "@/lib/format";
-import type { AlertItem, AlertsQuery, Level } from "@/lib/types";
+import { caseNumber, STATUS_LABEL, useCase, useCases, type CaseStatus } from "@/lib/cases";
+import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtPct, plural } from "@/lib/format";
+import { signalLabel } from "@/lib/labels";
+import type { AlertItem, Level } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const EMPTY: AlertsQuery = { level: "", category: "", region: "", from: "", to: "" };
-const EASE = [0.16, 1, 0.3, 1] as const;
-/** Desktop row grid: risk · lot · parties · layers · % of start · overpay · arrow. */
-const COLS = "md:grid-cols-[72px_minmax(0,1.3fr)_minmax(0,1fr)_64px_80px_112px_20px]";
+type View = "all" | "high" | "new" | "in_progress";
+type Sort = "risk" | "date" | "overpay" | "ofStart";
+
+const VIEWS: { id: View; label: string }[] = [
+  { id: "all", label: "Все дела" },
+  { id: "high", label: "Высокий риск" },
+  { id: "new", label: "Новые" },
+  { id: "in_progress", label: "В работе" },
+];
+const SORTS: { value: Sort; label: string }[] = [
+  { value: "risk", label: "по риску" },
+  { value: "date", label: "по дате" },
+  { value: "overpay", label: "по переплате" },
+  { value: "ofStart", label: "по % от стартовой" },
+];
+const LEVELS: { value: Level; label: string }[] = [
+  { value: "high", label: "Высокий" },
+  { value: "medium", label: "Средний" },
+  { value: "low", label: "Низкий" },
+];
+
+/** Split view only where both panes fit; below that a row opens the case. */
+function useWide() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 1280px)");
+    const on = () => setWide(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
 
 export default function AlertsPage() {
-  const { t, mask } = useSettings();
-  const [filters, setFilters] = useState<AlertsQuery>(EMPTY);
+  const { mask, period } = useSettings();
+  const { get } = useCases();
+  const router = useRouter();
+  const wide = useWide();
+
+  const [view, setView] = useState<View>("all");
+  const [level, setLevel] = useState("");
+  const [category, setCategory] = useState("");
+  const [region, setRegion] = useState("");
+  const [sort, setSort] = useState<Sort>("risk");
+  const [selected, setSelected] = useState<string | null>(null);
 
   const dashboard = useQuery({ queryKey: ["dashboard", mask], queryFn: api.dashboard });
-  const alerts = useQuery({ queryKey: ["alerts", filters, mask], queryFn: () => api.alerts(filters) });
-  // Unfiltered list feeds the category/region options.
-  const all = useQuery({ queryKey: ["alerts", EMPTY, mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const until = dashboard.data?.period.to ?? "";
+  const range = until ? periodRange(period, until) : { from: "", to: "" };
+  const q = { level: (view === "high" ? "high" : level) as Level | "", category, region, from: range.from, to: range.to, limit: 500 };
+  const alerts = useQuery({ queryKey: ["alerts", q, mask], queryFn: () => api.alerts(q) });
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
 
-  const categories = useMemo(() => {
-    const s = new Set<string>(dashboard.data?.top_categories.map((c) => c.category) ?? []);
-    all.data?.items.forEach((a) => s.add(a.category));
-    return [...s].sort((a, b) => a.localeCompare(b, "ru"));
-  }, [dashboard.data, all.data]);
-  const regions = useMemo(
-    () => [...new Set(all.data?.items.map((a) => a.region) ?? [])].sort((a, b) => a.localeCompare(b, "ru")),
+  const options = useMemo(() => {
+    const items = all.data?.items ?? [];
+    const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ru")).map((v) => ({ value: v, label: v }));
+    return { categories: uniq(items.map((a) => a.category)), regions: uniq(items.map((a) => a.region)) };
+  }, [all.data]);
+
+  const rows = useMemo(() => {
+    let items = alerts.data?.items ?? [];
+    if (view === "new" || view === "in_progress") items = items.filter((a) => get(a.tender_id, a)?.status === view);
+    const key: Record<Sort, (a: AlertItem) => number | string> = {
+      risk: (a) => a.risk,
+      date: (a) => a.date,
+      overpay: (a) => a.overpay_uzs,
+      ofStart: (a) => a.contract_price / a.start_price,
+    };
+    return [...items].sort((a, b) => {
+      const x = key[sort](a);
+      const y = key[sort](b);
+      return x < y ? 1 : x > y ? -1 : 0;
+    });
+  }, [alerts.data, view, sort, get]);
+
+  // Keep a valid selection: first row by default.
+  const current = rows.find((r) => r.tender_id === selected) ?? rows[0] ?? null;
+  const index = current ? rows.indexOf(current) : -1;
+
+  // j / k move, Enter opens.
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!rows.length) return;
+      if (e.key === "j" || e.key === "k") {
+        e.preventDefault();
+        const next = rows[Math.min(rows.length - 1, Math.max(0, index + (e.key === "j" ? 1 : -1)))];
+        setSelected(next.tender_id);
+        listRef.current?.querySelector(`[data-id="${next.tender_id}"]`)?.scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter" && current && el.tagName !== "A" && el.tagName !== "BUTTON") {
+        router.push(`/tenders/${current.tender_id}`);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [rows, index, current, router]);
+
+  const d = dashboard.data;
+  const counts = useMemo(() => {
+    const items = all.data?.items ?? [];
+    const by = (s: CaseStatus) => items.filter((a) => get(a.tender_id, a)?.status === s).length;
+    return { new: by("new"), in_progress: by("in_progress") };
+  }, [all.data, get]);
+  const overpaySeries = useMemo(
+    () => [...(all.data?.items ?? [])].sort((a, b) => a.date.localeCompare(b.date)).map((a) => a.overpay_uzs),
     [all.data],
   );
 
-  const set = (patch: Partial<AlertsQuery>) => setFilters((f) => ({ ...f, ...patch }));
-  const d = dashboard.data;
-  const filtersOn = Object.values(filters).some(Boolean);
+  const filtersOn = level || category || region;
 
   return (
     <PageShell>
-      {/* Headline sentence */}
-      <div className="max-w-[980px]">
-        {d ? (
-          <h1 className="serif text-[38px] sm:text-[56px]">
-            <span className="num font-sans text-[0.8em] font-medium tracking-[-0.04em]">{fmtInt(d.alerts.high)}</span>{" "}
-            {plural(d.alerts.high, ["тендер требует", "тендера требуют", "тендеров требуют"])} внимания
-            <span className="text-fg-faint"> · </span>
-            <span className="text-fg-muted">
-              ~<span className="num font-sans text-[0.8em] font-medium tracking-[-0.04em]">{fmtMoney(d.overpay_total_uzs, "")}</span>
-              сум возможной переплаты
+      <ViewHeader
+        title="Лента дел"
+        meta={
+          d ? (
+            <span className="num">
+              {fmtDate(d.period.from)} — {fmtDate(d.period.to)} · {fmtInt(d.deals)} сделок · {fmtInt(d.tenders_with_bids)} протоколов
             </span>
-          </h1>
-        ) : (
-          <h1 className="serif text-[38px] sm:text-[56px]">{t("alerts.title")}</h1>
-        )}
-      </div>
+          ) : (
+            "…"
+          )
+        }
+      />
 
-      {/* Three small stats */}
-      {d && (
-        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-[14px]">
-          <SmallStat value={fmtInt(d.alerts.medium)} label="со средним риском" />
-          <SmallStat value={fmtPct(d.share_near_start, 0)} label="сделок по цене ≥ 98% стартовой" />
-          <SmallStat value={fmtPct(d.share_1_2_bidders, 0)} label="торгов с 1–2 участниками" />
-          <div className="num text-[13px] text-fg-faint sm:ml-auto sm:self-end">
-            {fmtDate(d.period.from)} — {fmtDate(d.period.to)} · {fmtInt(d.deals)} сделок
+      <Kpis
+        className="mb-4"
+        items={[
+          {
+            label: "Высокий риск",
+            value: d ? <CountUp value={d.alerts.high} /> : "—",
+            note: d ? `${fmtInt(d.alerts.medium)} со средним` : undefined,
+          },
+          { label: "Новые дела", value: <CountUp value={counts.new} />, note: `${counts.in_progress} в работе` },
+          {
+            label: "Оценка переплаты",
+            value: d ? <CountUp value={d.overpay_total_uzs} format={(n) => fmtMoney(n, "")} /> : "—",
+            note: d ? `сум · ${fmtMoney(d.overpay_range_uzs[0], "")}–${fmtMoney(d.overpay_range_uzs[1])}` : undefined,
+            spark: overpaySeries.length > 2 ? <span title="переплата по делам ленты, по дате"><Sparkline values={overpaySeries} width={64} height={20} /></span> : undefined,
+          },
+          {
+            label: "Сделок ≥ 98% стартовой",
+            value: d ? <CountUp value={d.share_near_start} format={(n) => fmtPct(n, 0)} /> : "—",
+            note: d ? `${fmtPct(d.share_1_2_bidders, 0)} торгов с 1–2 участниками` : undefined,
+            hot: true,
+          },
+        ]}
+      />
+
+      <div className="grid grid-cols-12 gap-3 lg:gap-4">
+        {/* ───── case list ───── */}
+        <section className="panel col-span-12 flex min-w-0 flex-col xl:col-span-7 xl:h-[calc(100dvh-268px)] xl:min-h-[520px]">
+          <div className="border-b border-line px-3 pt-2">
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              {VIEWS.map((v) => {
+                const on = view === v.id;
+                const n = v.id === "new" ? counts.new : v.id === "in_progress" ? counts.in_progress : undefined;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setView(v.id)}
+                    className={cn(
+                      "relative flex shrink-0 items-center gap-1.5 px-2.5 pb-2.5 pt-1.5 text-[13px] transition-colors",
+                      on ? "text-fg" : "text-fg-faint hover:text-fg",
+                    )}
+                  >
+                    {v.label}
+                    {n != null && <span className="num rounded bg-white/[0.07] px-1.5 text-[11px] text-fg-muted">{n}</span>}
+                    {on && <motion.span layoutId="view-underline" className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-amber" />}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </dl>
-      )}
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
+            {view !== "high" && <ChipSelect label="Риск" value={level} onChange={setLevel} options={LEVELS} allLabel="любой" />}
+            <ChipSelect label="Категория" value={category} onChange={setCategory} options={options.categories} />
+            <ChipSelect label="Регион" value={region} onChange={setRegion} options={options.regions} />
+            {filtersOn && (
+              <button
+                type="button"
+                onClick={() => {
+                  setLevel("");
+                  setCategory("");
+                  setRegion("");
+                }}
+                className="px-1.5 text-[12.5px] text-fg-faint underline-offset-4 hover:text-fg hover:underline"
+              >
+                Сбросить
+              </button>
+            )}
+            <div className="ml-auto flex items-center gap-1.5">
+              <ChipSelect label="Сортировка" value={sort === "risk" ? "" : sort} onChange={(v) => setSort((v || "risk") as Sort)} options={SORTS.slice(1)} allLabel="по риску" align="right" />
+              <ExportButton rows={rows} get={get} />
+            </div>
+          </div>
 
-      {/* Inline filter bar */}
-      <div className="mt-10 grid grid-cols-2 gap-2 border-y border-hairline py-3 sm:flex sm:flex-wrap sm:items-center">
-        <NativeSelect
-          aria-label={t("alerts.filter.level")}
-          className="sm:w-40"
-          value={filters.level}
-          onChange={(e) => set({ level: e.target.value as Level | "" })}
-        >
-          <option value="">Любой риск</option>
-          <option value="high">{t("level.high")}</option>
-          <option value="medium">{t("level.medium")}</option>
-          <option value="low">{t("level.low")}</option>
-        </NativeSelect>
-        <NativeSelect
-          aria-label={t("alerts.filter.region")}
-          className="sm:w-44"
-          value={filters.region}
-          onChange={(e) => set({ region: e.target.value })}
-        >
-          <option value="">Все регионы</option>
-          {regions.map((r) => (
-            <option key={r}>{r}</option>
-          ))}
-        </NativeSelect>
-        <NativeSelect
-          aria-label={t("alerts.filter.category")}
-          className="col-span-2 sm:w-60"
-          value={filters.category}
-          onChange={(e) => set({ category: e.target.value })}
-        >
-          <option value="">Все категории</option>
-          {categories.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </NativeSelect>
-        <div className="col-span-2 flex items-center gap-2">
-          <Input
-            type="date"
-            aria-label="С даты"
-            className="min-w-0 flex-1 sm:w-[150px] sm:flex-none"
-            value={filters.from}
-            onChange={(e) => set({ from: e.target.value })}
-          />
-          <span className="text-fg-faint">—</span>
-          <Input
-            type="date"
-            aria-label="По дату"
-            className="min-w-0 flex-1 sm:w-[150px] sm:flex-none"
-            value={filters.to}
-            onChange={(e) => set({ to: e.target.value })}
-          />
+          <div className="hidden grid-cols-[60px_minmax(0,1fr)_112px] gap-3 border-b border-line px-3 py-1.5 text-[11.5px] text-fg-faint sm:grid">
+            <span>Риск</span>
+            <span>Дело · лот · статус · слои</span>
+            <span className="text-right">% старт. · переплата</span>
+          </div>
+
+          <div ref={listRef} className="app-scroll min-h-0 flex-1 overflow-y-auto">
+            {alerts.isLoading ? (
+              <div className="space-y-px p-2">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <Skeleton key={i} className="h-[62px]" />
+                ))}
+              </div>
+            ) : alerts.error ? (
+              <ErrorBox error={alerts.error} className="m-3" />
+            ) : rows.length === 0 ? (
+              <EmptyState icon={<Inbox />} title="Нет дел в этом представлении">
+                Измените фильтры, период или выберите другое сохранённое представление.
+              </EmptyState>
+            ) : (
+              <ul>
+                {rows.map((a, i) => (
+                  <CaseRow
+                    key={a.tender_id}
+                    a={a}
+                    i={i}
+                    active={wide && current?.tender_id === a.tender_id}
+                    onSelect={(e) => {
+                      if (!wide) return;
+                      e.preventDefault();
+                      setSelected(a.tender_id);
+                    }}
+                  />
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="num flex items-center justify-between gap-3 border-t border-line px-3 py-2 text-[12px] text-fg-faint">
+            <span>
+              {rows.length} {plural(rows.length, ["дело", "дела", "дел"])} в представлении
+              {alerts.data && alerts.data.total > rows.length && <> · всего по запросу {fmtInt(alerts.data.total)}</>}
+            </span>
+            <span className="hidden items-center gap-1.5 font-sans xl:flex">
+              <Keyboard className="h-3.5 w-3.5" />
+              <Kbd>j</Kbd>/<Kbd>k</Kbd> выбор · <Kbd>Enter</Kbd> открыть · <Kbd>/</Kbd> поиск
+            </span>
+          </div>
+        </section>
+
+        {/* ───── preview ───── */}
+        <div className="hidden xl:col-span-5 xl:block">
+          <div className="sticky top-[72px]">
+            {current ? <Preview key={current.tender_id} a={current} /> : <Panel title="Просмотр"><EmptyState title="Выберите дело слева" /></Panel>}
+          </div>
         </div>
-        {filtersOn && (
-          <Button variant="ghost" size="sm" onClick={() => setFilters(EMPTY)}>
-            <X /> {t("alerts.filter.reset")}
-          </Button>
-        )}
-      </div>
-
-      {/* Rows */}
-      <div className="mt-2">
-        {alerts.isLoading ? (
-          <Loading rows={5} />
-        ) : alerts.error ? (
-          <ErrorBox error={alerts.error} className="mt-4" />
-        ) : (
-          <Rows items={alerts.data!.items} total={alerts.data!.total} />
-        )}
       </div>
     </PageShell>
   );
 }
 
-function SmallStat({ value, label }: { value: string; label: string }) {
+function Kbd({ children }: { children: React.ReactNode }) {
+  return <kbd className="num rounded border border-line-strong px-1 text-[11px] text-fg-muted">{children}</kbd>;
+}
+
+function ExportButton({ rows, get }: { rows: AlertItem[]; get: ReturnType<typeof useCases>["get"] }) {
   return (
-    <div className="flex items-baseline gap-2">
-      <dd className="num text-[17px] text-fg">{value}</dd>
-      <dt className="text-fg-faint">{label}</dt>
-    </div>
+    <button
+      type="button"
+      onClick={async () => {
+        const { downloadCsv } = await import("@/lib/csv");
+        downloadCsv(
+          "tracer_cases",
+          rows.map((a) => {
+            const c = get(a.tender_id, a);
+            return {
+              case: caseNumber(a.tender_id, a.date),
+              status: c ? STATUS_LABEL[c.status] : "",
+              tender_id: a.tender_id,
+              date: a.date,
+              category: a.category,
+              region: a.region,
+              risk: a.risk,
+              level: a.level,
+              layers: a.layers.join(","),
+              start_price: a.start_price,
+              contract_price: a.contract_price,
+              of_start: (a.contract_price / a.start_price).toFixed(4),
+              overpay_uzs: a.overpay_uzs,
+              group_id: a.group_id ?? "",
+            };
+          }),
+        );
+      }}
+      className="inline-flex h-7 items-center gap-1 rounded-full border border-line-strong px-2.5 text-[12.5px] text-fg-muted transition-colors hover:border-white/25 hover:text-fg"
+    >
+      <ArrowUpRight className="h-3 w-3 rotate-90" /> CSV
+    </button>
   );
 }
 
-function Rows({ items, total }: { items: AlertItem[]; total: number }) {
-  const { t } = useSettings();
+function CaseRow({
+  a,
+  i,
+  active,
+  onSelect,
+}: {
+  a: AlertItem;
+  i: number;
+  active: boolean;
+  onSelect: (e: React.MouseEvent) => void;
+}) {
+  const { rec } = useCase(a);
   const reduce = useReducedMotion();
-  // Rows cascade in once; later filter changes swap them without replaying.
-  const played = useRef(false);
-  const cascade = !played.current && !reduce;
-  useEffect(() => {
-    played.current = true;
-  }, []);
+  const ofStart = a.contract_price / a.start_price;
+  return (
+    <motion.li
+      data-id={a.tender_id}
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3, delay: Math.min(i, 12) * 0.03 }}
+    >
+      <Link
+        href={`/tenders/${a.tender_id}`}
+        onClick={onSelect}
+        aria-current={active || undefined}
+        className={cn(
+          "relative grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 border-b border-line px-3 py-2.5 transition-colors sm:grid-cols-[60px_minmax(0,1fr)_112px]",
+          active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]",
+        )}
+      >
+        {active && <span className="absolute inset-y-0 left-0 w-[2px] bg-amber" />}
+        <RiskCell risk={a.risk} level={a.level} />
+        <div className="min-w-0">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <span className="num shrink-0 text-[12.5px] text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
+            <span className="truncate text-[13.5px] text-fg">{a.category}</span>
+          </div>
+          <div className="mt-1 flex min-w-0 items-center gap-2">
+            {rec && <StatusChip status={rec.status} className="h-5 text-[11.5px]" />}
+            <LayerIcons layers={a.layers} className="hidden sm:inline-flex" />
+            <span className="num truncate text-[12px] text-fg-faint">
+              № {a.tender_id} · <span className="font-sans">{a.region}</span> · {fmtDate(a.date)}
+            </span>
+          </div>
+        </div>
+        <div className="text-right">
+          <div className={cn("num text-[13.5px]", ofStart >= 0.98 ? "text-amber" : "text-fg")}>{fmtPct(ofStart)}</div>
+          <div className="num text-[12px] text-fg-faint">{a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}</div>
+        </div>
+      </Link>
+    </motion.li>
+  );
+}
+
+/* ───────────────────────── preview ───────────────────────── */
+
+function Preview({ a }: { a: AlertItem }) {
+  const { mask } = useSettings();
+  const t = useQuery({ queryKey: ["tender", a.tender_id, mask], queryFn: () => api.tender(a.tender_id) });
+  const { rec, updated_at, actions } = useCase(a);
+  const d = t.data;
+  const top = d ? [...d.signals].sort((x, y) => y.points - x.points).slice(0, 3) : [];
+  const ofStart = a.contract_price / a.start_price;
+  const mine = rec?.status === "in_progress";
 
   return (
-    <>
-      <div className={cn("hidden gap-4 py-2 text-[13px] text-fg-faint md:grid", COLS)}>
-        <span className="pl-4">{t("col.risk")}</span>
-        <span>Лот</span>
-        <span>
-          {t("col.winner")} · {t("col.customer").toLowerCase()}
-        </span>
-        <span>{t("col.layers")}</span>
-        <span className="text-right">{t("col.ofStart")}</span>
-        <span className="text-right">{t("col.overpay")}</span>
-        <span />
-      </div>
-      <ul>
-        {items.map((a, i) => (
-          <motion.li
-            key={a.tender_id}
-            initial={cascade ? { opacity: 0, y: 8 } : false}
-            animate={{ opacity: 1, y: 0, transitionEnd: { transform: "none" } }}
-            transition={{ duration: 0.5, delay: 0.1 + i * 0.05, ease: EASE }}
+    <section className="panel flex max-h-[calc(100dvh-88px)] flex-col overflow-hidden">
+      <div className="border-b border-line px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span className="num text-[15px] font-medium text-fg">{caseNumber(a.tender_id, a.date)}</span>
+          {rec && <StatusChip status={rec.status} />}
+          <Link
+            href={`/tenders/${a.tender_id}`}
+            className="ml-auto inline-flex items-center gap-1 text-[12.5px] text-fg-muted transition-colors hover:text-fg"
           >
-            <Link
-              href={`/tenders/${a.tender_id}`}
-              className={cn(
-                "group relative grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-hairline py-4 transition-colors hover:bg-white/[0.025] md:gap-4",
-                COLS,
-              )}
-            >
-              <span className={cn("absolute inset-y-4 left-0 w-[2px] rounded-full", LEVEL_BG[a.level])} aria-hidden />
-              <RiskNumber level={a.level} risk={a.risk} className="pl-4 text-[22px] leading-none" />
-
-              <div className="min-w-0">
-                <div className="truncate text-[15px] text-fg">{a.category}</div>
-                <div className="num truncate text-[13px] text-fg-faint">
-                  № {a.tender_id} · {fmtDate(a.date)} · <span className="font-sans">{a.region}</span>
-                </div>
-                {/* mobile: parties + layers under the title */}
-                <div className="mt-1 flex items-center gap-3 md:hidden">
-                  <LayerDots layers={a.layers} />
-                  <span className="truncate text-[13px] text-fg-muted">{a.winner.name}</span>
-                </div>
-              </div>
-
-              <div className="hidden min-w-0 md:block">
-                <div className="truncate text-[14px] text-fg">{a.winner.name}</div>
-                <div className="truncate text-[13px] text-fg-faint">{a.customer.name}</div>
-              </div>
-
-              <span className="hidden md:block">
-                <LayerDots layers={a.layers} />
-              </span>
-
-              <div className="text-right">
-                <span className="num text-[15px] text-fg">{fmtPct(a.contract_price / a.start_price)}</span>
-                <div className="num text-[13px] text-fg-faint md:hidden">
-                  {a.overpay_uzs ? fmtMoney(a.overpay_uzs) : `${a.n_bidders} уч.`}
-                </div>
-              </div>
-
-              <span className="num hidden whitespace-nowrap text-right text-[14px] text-fg-muted md:block">
-                {a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}
-              </span>
-              <ArrowRight className="hidden h-4 w-4 stroke-[1.5] text-fg-faint transition-all group-hover:translate-x-0.5 group-hover:text-fg md:block" />
-            </Link>
-          </motion.li>
-        ))}
-      </ul>
-      {items.length === 0 && <div className="border-t border-hairline py-14 text-center text-fg-muted">{t("alerts.empty")}</div>}
-      <div className="num flex items-center justify-between border-t border-hairline pt-3 text-[13px] text-fg-faint">
-        <span>
-          Показано {items.length} из {fmtInt(total)}
-        </span>
-        <span className="hidden sm:inline">по убыванию риска</span>
+            Открыть дело <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="mt-1 truncate text-[16px] font-medium text-fg">{a.category}</div>
+        <div className="num mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-fg-faint">
+          <span>лот № {a.tender_id}</span>
+          <span className="font-sans">{a.region}</span>
+          <span>{rec?.assignee ? <span className="font-sans">исп.: {rec.assignee}</span> : <span className="font-sans">не назначено</span>}</span>
+          {updated_at && <span>обновлено {fmtDateTime(updated_at)}</span>}
+        </div>
       </div>
-    </>
+
+      <div className="app-scroll min-h-0 flex-1 overflow-y-auto">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 border-b border-line px-4 py-4">
+          <div>
+            <div className={cn("num text-[40px] font-semibold leading-none tracking-[-0.03em]", LEVEL_TEXT[a.level])}>{a.risk}</div>
+            <div className="mt-1 text-[12px] text-fg-faint">риск из 100</div>
+          </div>
+          {d ? <LayerBreakdown signals={d.signals} layers={d.layers} /> : <Skeleton className="h-20" />}
+        </div>
+
+        <dl className="grid grid-cols-3 border-b border-line">
+          <Mini label="Победитель" value={<span className="font-sans">{a.winner.name}</span>} />
+          <Mini label="От стартовой" value={fmtPct(ofStart)} hot={ofStart >= 0.98} note={d ? `норма ${fmtPct(d.category_norms.median_winner_to_start, 0)}` : undefined} />
+          <Mini label="Переплата" value={a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"} />
+        </dl>
+
+        <div className="border-b border-line px-4 py-3">
+          <div className="mb-2 text-[12px] font-medium text-fg-faint">Главные улики</div>
+          {!d ? (
+            <div className="space-y-2">
+              <Skeleton className="h-12" />
+              <Skeleton className="h-12" />
+            </div>
+          ) : (
+            <ol className="space-y-2">
+              {top.map((s) => (
+                <li key={s.code} className="relative overflow-hidden rounded-md border border-line bg-surface-2 py-2 pl-3.5 pr-3">
+                  <span className={cn("absolute inset-y-0 left-0 w-[3px]", LEVEL_BG[severityOf(s.points)])} />
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate text-[12.5px] font-medium text-fg">{signalLabel(s.code)}</span>
+                    <span className="num shrink-0 text-[12px] text-fg-muted">+{s.points}</span>
+                  </div>
+                  <div className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-fg-muted">{s.reason}</div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+
+        {d && d.bids.length > 0 && (
+          <div className="border-b border-line px-4 py-3">
+            <div className="mb-1 text-[12px] font-medium text-fg-faint">Ставки</div>
+            <BidLadder bids={d.bids} startPrice={d.start_price} />
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
+        <Button size="sm" variant="outline" onClick={() => actions?.take()} disabled={!actions || mine}>
+          <UserCheck /> {mine ? "В работе" : "Взять в работу"}
+        </Button>
+        {d && <DossierButton tender={d} size="sm" className="" onCreated={(id) => actions?.dossier(id)} />}
+        <Button size="sm" variant="ghost" asChild className="ml-auto">
+          <Link href={`/tenders/${a.tender_id}`}>Все улики</Link>
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+function Mini({ label, value, note, hot }: { label: string; value: React.ReactNode; note?: string; hot?: boolean }) {
+  return (
+    <div className="kpi-cell min-w-0 px-4 py-2.5">
+      <dt className="text-[11.5px] text-fg-faint">{label}</dt>
+      <dd className={cn("num mt-0.5 truncate text-[14px]", hot ? "text-amber" : "text-fg")}>{value}</dd>
+      {note && <div className="num truncate text-[11.5px] text-fg-faint">{note}</div>}
+    </div>
   );
 }

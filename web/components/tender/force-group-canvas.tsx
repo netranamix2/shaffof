@@ -77,14 +77,16 @@ export default function ForceGroupCanvas({
   // Larger graphs (group page) need more room between nodes so labels don't collide.
   useEffect(() => {
     const g = fg.current;
-    if (!g || !sizeByWins) return;
-    (g.d3Force("charge") as unknown as { strength: (v: number) => void } | undefined)?.strength(-320);
-    (g.d3Force("link") as unknown as { distance: (v: number) => void } | undefined)?.distance(110);
+    if (!g) return;
+    // Default d3 spacing is too tight for labelled nodes: spread them, then refit.
+    (g.d3Force("charge") as unknown as { strength: (v: number) => void } | undefined)?.strength(sizeByWins ? -320 : -140);
+    (g.d3Force("link") as unknown as { distance: (v: number) => void } | undefined)?.distance(sizeByWins ? 110 : 55);
     g.d3ReheatSimulation();
-    // The reheated layout no longer matches the first fit: refit once it has settled.
+    // Refit once the layout has settled (onEngineStop alone is not reliable when frames are throttled).
+    const cap = sizeByWins ? 1.6 : 2.2;
     const t = window.setTimeout(() => {
-      g.zoomToFit(reduce ? 0 : 500, 80);
-      window.setTimeout(() => g.zoom() > 1.6 && g.zoom(1.6, 0), reduce ? 0 : 520);
+      g.zoomToFit(reduce ? 0 : 500, sizeByWins ? 80 : 28);
+      window.setTimeout(() => g.zoom() > cap && g.zoom(cap, 0), reduce ? 0 : 520);
     }, reduce ? 50 : 1400);
     return () => window.clearTimeout(t);
   }, [sizeByWins, width, data, reduce]);
@@ -109,7 +111,7 @@ export default function ForceGroupCanvas({
           onEngineStop={() => {
             const g = fg.current;
             if (!g) return;
-            g.zoomToFit(0, sizeByWins ? 80 : 60);
+            g.zoomToFit(0, sizeByWins ? 80 : 28);
             const cap = sizeByWins ? 1.6 : 2.2;
             if (g.zoom() > cap) g.zoom(cap, 0);
           }}

@@ -46,6 +46,10 @@ export const EVIDENCE_LABELS: Record<string, string> = {
   winner_gap: "Отрыв победителя",
   category_median_gap: "Медианный отрыв в категории",
   skew: "Асимметрия",
+  rotation: "Ротация побед в группе",
+  wins_inside: "Доля побед внутри группы",
+  group_size: "Компаний в группе",
+  minutes_apart: "Минут между заявками",
   category_median_skew: "Медианная асимметрия",
 };
 

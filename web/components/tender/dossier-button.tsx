@@ -19,7 +19,18 @@ const STEP_MS = 320;
  * "Сформировать досье": while the backend builds the dossier, the overlay ticks off
  * the evidence it is assembled from (the tender's own signals + fact check), then navigates.
  */
-export function DossierButton({ tender: d }: { tender: Tender }) {
+export function DossierButton({
+  tender: d,
+  size = "lg",
+  className = "w-full",
+  onCreated,
+}: {
+  tender: Tender;
+  size?: "sm" | "default" | "lg";
+  className?: string;
+  /** Called with the dossier id right before navigating (e.g. to write the audit log). */
+  onCreated?: (id: string) => void;
+}) {
   const { t, lang } = useSettings();
   const router = useRouter();
   const reduce = useReducedMotion();
@@ -44,10 +55,14 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
       return () => clearTimeout(id);
     }
     if (dossier.isSuccess) {
-      const id = setTimeout(() => router.push(`/dossiers/${dossier.data.id}`), reduce ? 0 : 350);
+      const id = setTimeout(() => {
+        onCreated?.(dossier.data.id);
+        router.push(`/dossiers/${dossier.data.id}`);
+      }, reduce ? 0 : 350);
       return () => clearTimeout(id);
     }
     if (dossier.isError) setOpen(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, step, steps.length, dossier.isSuccess, dossier.isError, dossier.data, router, reduce]);
 
   const start = () => {
@@ -58,7 +73,7 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
 
   return (
     <>
-      <Button variant="accent" size="lg" className="w-full" onClick={start} disabled={open}>
+      <Button variant="accent" size={size} className={className} onClick={start} disabled={open}>
         <FileSignature /> {t("action.dossier")}
       </Button>
       {dossier.error && <ErrorBox error={dossier.error} />}
@@ -74,7 +89,7 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="glass w-full max-w-md p-6"
+              className="glass w-full max-w-md !rounded-[10px] p-6"
               initial={{ y: 16, scale: 0.97, opacity: 0 }}
               animate={{ y: 0, scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
@@ -82,7 +97,7 @@ export function DossierButton({ tender: d }: { tender: Tender }) {
               <div className="mb-1 text-[13px] text-fg-faint">
                 Досье · лот <span className="num">{d.tender_id}</span>
               </div>
-              <div className="serif mb-5 text-[32px]">Собираем улики</div>
+              <div className="mb-5 text-[20px] font-semibold">Собираем улики</div>
               <ul className="space-y-2.5">
                 {steps.map((s, i) => {
                   const done = i < step;

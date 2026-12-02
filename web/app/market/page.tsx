@@ -7,11 +7,10 @@ import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YA
 
 const MONO = { fontFamily: "\"Geist Mono\", \"Geist Mono Fallback\", ui-monospace, monospace" };
 import { CountUp } from "@/components/fx/count-up";
-import { Reveal } from "@/components/fx/reveal";
-import { Block, Figures, PageHead, Pending } from "@/components/page-head";
+import { EmptyState, Kpis, Panel, ViewHeader, ViewSkeleton } from "@/components/ui/panel";
 import { PageShell } from "@/components/page-shell";
 import { useSettings } from "@/components/providers";
-import { ErrorBox, Loading } from "@/components/query-state";
+import { ErrorBox } from "@/components/query-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "@/lib/api";
 import { fmtDate, fmtInt, fmtNum, fmtPct } from "@/lib/format";
@@ -39,10 +38,11 @@ export default function MarketPage() {
 
   return (
     <PageShell>
-      <PageHead
-        label={
+      <ViewHeader
+        title="Рынок"
+        meta={
           <>
-            Рынок · etender.uzex.uz
+            Нормы категорий, с которыми Tracer сравнивает каждый лот · etender.uzex.uz
             {period && (
               <span className="num">
                 {" "}
@@ -51,12 +51,8 @@ export default function MarketPage() {
             )}
           </>
         }
-        title="Как обычно идут торги"
-        meta="Норма каждой категории — это то, с чем Tracer сравнивает каждый лот. Где цена почти не падает от стартовой и участников мало, конкуренции меньше."
       />
-      <div className="mt-12">
-        {q.isLoading ? <Loading rows={6} /> : q.error ? <ErrorBox error={q.error} /> : <MarketView m={q.data!} />}
-      </div>
+      {q.isLoading ? <ViewSkeleton /> : q.error ? <ErrorBox error={q.error} /> : <MarketView m={q.data!} />}
     </PageShell>
   );
 }
@@ -67,56 +63,86 @@ function MarketView({ m }: { m: MarketOverview }) {
   const scored = m.categories.some((c) => c.alerts_high != null);
 
   return (
-    <div className="space-y-16">
-      <Reveal>
-        <Figures
-          items={[
-            { label: "сделок в обзоре", value: <CountUp value={total} /> },
-            { label: "категорий", value: <CountUp value={m.categories.length} /> },
-            {
-              label: "сделок по цене ≥ 98% стартовой",
-              value: near == null ? "—" : <CountUp value={near} format={(n) => fmtPct(n, 0)} />,
-              hot: true,
-            },
-            { label: "устойчивых пар в топе", value: <CountUp value={m.top_pairs.length} /> },
-          ]}
-        />
-      </Reveal>
+    <div className="space-y-3 lg:space-y-4">
+      <Kpis
+        items={[
+          { label: "Сделок в обзоре", value: <CountUp value={total} /> },
+          { label: "Категорий", value: <CountUp value={m.categories.length} /> },
+          {
+            label: "Сделок по цене ≥ 98% стартовой",
+            value: near == null ? "—" : <CountUp value={near} format={(n) => fmtPct(n, 0)} />,
+            hot: true,
+          },
+          { label: "Устойчивых пар в топе", value: <CountUp value={m.top_pairs.length} /> },
+        ]}
+      />
 
-      <Block title="Насколько падает цена" note="доля сделок по отношению итоговой цены к стартовой">
-        <Histogram data={m.near_start_hist} />
-      </Block>
+      <div className="grid grid-cols-12 gap-3 lg:gap-4">
+        <Panel
+          className="col-span-12 xl:col-span-7"
+          title="Насколько падает цена"
+          info="Доля сделок по отношению итоговой цены к стартовой. Янтарный столбец — сделки, где цена почти не упала (≥ 98% стартовой)."
+          expandable
+          csv={() => ({ filename: "tracer_market_final_to_start", rows: m.near_start_hist.map((b) => ({ bucket: b.bucket, share: b.share })) })}
+        >
+          <Histogram data={m.near_start_hist} />
+        </Panel>
 
-      <Block title="Категории" note="нажмите на заголовок столбца, чтобы отсортировать">
-        <CategoryTable rows={m.categories} />
-      </Block>
-
-      <div className="grid gap-16 lg:grid-cols-2 lg:gap-14">
-        <Block title="Устойчивые пары" note="заказчик — поставщик, лотов вместе">
-          <ul className="border-t border-hairline">
+        <Panel
+          className="col-span-12 xl:col-span-5"
+          title="Устойчивые пары «заказчик — поставщик»"
+          info="Пары с наибольшим числом лотов вместе. Справа — средняя итоговая цена к стартовой."
+          csv={() => ({ filename: "tracer_market_top_pairs", rows: m.top_pairs.map((p) => ({ customer: p.customer, supplier: p.supplier, lots: p.lots, avg_winner_to_start: p.avg_winner_to_start })) })}
+          bodyClassName="px-4 pb-2 pt-1"
+        >
+          <div className="grid grid-cols-[minmax(0,1fr)_56px_64px] gap-3 border-b border-line py-2 text-[11.5px] text-fg-faint">
+            <span>Пара</span>
+            <span className="text-right">Лотов</span>
+            <span className="text-right">Итог/старт</span>
+          </div>
+          <ul>
             {m.top_pairs.map((p, i) => (
-              <li key={i} className="grid grid-cols-[minmax(0,1fr)_56px_72px] items-baseline gap-4 border-b border-hairline py-3 text-[15px]">
+              <li key={i} className="grid grid-cols-[minmax(0,1fr)_56px_64px] items-baseline gap-3 border-b border-line py-2 text-[13px] last:border-0">
                 <span className="truncate">
                   {p.customer} <span className="text-fg-faint">—</span> {p.supplier}
                 </span>
                 <span className="num text-right text-fg">{fmtInt(p.lots)}</span>
-                <span className="num text-right text-fg-muted" title="средняя итоговая цена к стартовой">
-                  {fmtPct(p.avg_winner_to_start)}
-                </span>
+                <span className={cn("num text-right", p.avg_winner_to_start >= 0.98 ? "text-amber" : "text-fg-muted")}>{fmtPct(p.avg_winner_to_start)}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-2 text-[13px] text-fg-faint">справа — средняя итоговая цена к стартовой</div>
-        </Block>
-        <Block title="Где больше всего алертов" note="высокий риск по категориям">
+        </Panel>
+
+        <Panel
+          className="col-span-12 xl:col-span-8"
+          title="Категории"
+          info="Нажмите на заголовок столбца, чтобы отсортировать. «Высокий риск» заполнится после запуска модели оценки риска."
+          csv={() => ({
+            filename: "tracer_market_categories",
+            rows: m.categories.map((c) => ({
+              category: c.category,
+              label: categoryLabel(c.category),
+              deals: c.deals,
+              median_winner_to_start: c.median_winner_to_start,
+              share_near_start: c.share_near_start,
+              median_bidders: c.median_bidders ?? "",
+              alerts_high: c.alerts_high ?? "",
+            })),
+          })}
+          bodyClassName="overflow-x-auto px-4 pb-2 pt-1"
+        >
+          <CategoryTable rows={m.categories} />
+        </Panel>
+
+        <Panel className="col-span-12 xl:col-span-4" title="Где больше всего алертов" info="Число лотов высокого риска по категориям.">
           {scored ? (
             <TopAlerts rows={m.categories} />
           ) : (
-            <div className="border-t border-hairline pt-4 text-[15px] text-fg-muted">
-              <Pending /> — число алертов по категориям появится после запуска модели оценки риска.
-            </div>
+            <EmptyState title="Ожидает расчёта" className="py-8">
+              Число алертов по категориям появится после запуска модели оценки риска на реальных данных.
+            </EmptyState>
           )}
-        </Block>
+        </Panel>
       </div>
     </div>
   );
@@ -129,8 +155,8 @@ function bucketLabel(b: string) {
 function Histogram({ data }: { data: MarketOverview["near_start_hist"] }) {
   const rows = data.map((d) => ({ ...d, label: bucketLabel(d.bucket), hot: d.bucket.startsWith("0.98") }));
   return (
-    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-    <div className="h-[280px] w-full min-w-[640px]" role="img" aria-label="Распределение отношения итоговой цены к стартовой">
+    <div className="overflow-x-auto">
+    <div className="h-[380px] w-full min-w-[560px]" role="img" aria-label="Распределение отношения итоговой цены к стартовой">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} margin={{ top: 24, right: 0, bottom: 0, left: 0 }} barCategoryGap={2}>
           <XAxis
@@ -192,7 +218,7 @@ function CategoryTable({ rows }: { rows: Cat[] }) {
   }, [rows, sort]);
 
   return (
-    <Table className="min-w-[720px]">
+    <Table className="min-w-[680px]">
       <TableHeader>
         <TableRow>
           {COLS.map((c, i) => (
@@ -220,7 +246,7 @@ function CategoryTable({ rows }: { rows: Cat[] }) {
             </TableCell>
             <TableCell className="num text-right">{c.median_bidders == null ? "—" : fmtNum(c.median_bidders, 1)}</TableCell>
             <TableCell className="num pr-0 text-right">
-              {c.alerts_high == null ? <span className="text-[13px] text-fg-faint">ожидает расчёта</span> : fmtInt(c.alerts_high)}
+              {c.alerts_high == null ? <span className="text-fg-faint">—</span> : fmtInt(c.alerts_high)}
             </TableCell>
           </TableRow>
         ))}
@@ -244,9 +270,9 @@ function TopAlerts({ rows }: { rows: Cat[] }) {
   const top = [...rows].filter((c) => c.alerts_high != null).sort((a, b) => b.alerts_high! - a.alerts_high!).slice(0, 6);
   const max = Math.max(1, ...top.map((c) => c.alerts_high!));
   return (
-    <ul className="border-t border-hairline">
+    <ul className="-my-1">
       {top.map((c) => (
-        <li key={c.category} className="grid grid-cols-[minmax(0,1fr)_120px_40px] items-center gap-4 border-b border-hairline py-3 text-[15px]">
+        <li key={c.category} className="grid grid-cols-[minmax(0,1fr)_120px_40px] items-center gap-4 border-b border-line py-2 text-[13px] last:border-0">
           <span className="truncate">{categoryLabel(c.category)}</span>
           <span className="h-1 overflow-hidden rounded-full bg-white/[0.07]">
             <span className="block h-full rounded-full bg-white/60" style={{ width: `${(c.alerts_high! / max) * 100}%` }} />

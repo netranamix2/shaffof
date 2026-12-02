@@ -65,7 +65,7 @@ export function MiniGroup({
       ) : nodes.length < 3 ? (
         <PairDiagram nodes={nodes} links={links} reduce={!!reduce} />
       ) : (
-        <ForceGroupCanvas nodes={nodes} links={links} reduce={!!reduce} height={190} />
+        <ForceGroupCanvas nodes={nodes} links={links} reduce={!!reduce} height={240} />
       )}
       <dl className="grid grid-cols-3 gap-2">
         <Stat label="в группе" value={String(group.size)} />

@@ -1,12 +1,12 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
+import { FileSearch, Upload } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Block, PageHead } from "@/components/page-head";
 import { PageShell } from "@/components/page-shell";
-import { ErrorBox, Loading } from "@/components/query-state";
+import { ErrorBox } from "@/components/query-state";
+import { EmptyState, Panel, Skeleton, ViewHeader } from "@/components/ui/panel";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api, DEMO_SETS, USE_MOCKS, type DemoSet } from "@/lib/api";
@@ -63,69 +63,75 @@ export default function DocumentsPage() {
 
   return (
     <PageShell>
-      <PageHead
-        label="Слой D · метаданные заявок"
-        title="Проверка документов"
-        meta="В каждом Word- и PDF-файле записано, кто и когда его создал и в какой программе. Если у «конкурентов» один автор, минуты разницы и одинаковые опечатки — это улика."
+      <ViewHeader
+        title="Проверка документов (демо)"
+        meta="Слой D · в каждом Word- и PDF-файле записано, кто и когда его создал и в какой программе. Один автор у «конкурентов», минуты разницы и одинаковые опечатки — улика."
+        actions={
+          <span className="inline-flex items-center gap-2 rounded-md bg-amber/10 px-2.5 py-1 text-[12.5px] text-amber ring-1 ring-inset ring-amber/30">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber" />
+            Демонстрационные файлы: компании, ИНН и лот DEMO-2026-0001 вымышлены
+          </span>
+        }
       />
-      <div className="mt-6 inline-flex items-center gap-2 rounded-md border border-hairline-strong px-3 py-1.5 text-[13px] text-fg-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-fg-muted" />
-        Демонстрационные файлы: компании, ИНН и лот DEMO-2026-0001 вымышлены
-      </div>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div>
-          <div className="text-[14px] text-fg-faint">Выберите демо-набор</div>
-          <div className="mt-3 border-t border-hairline">
-            {SETS.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => pick(s.id)}
-                className={cn(
-                  "group flex w-full flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-hairline py-4 text-left transition-colors",
-                  set === s.id ? "text-fg" : "text-fg-muted hover:text-fg",
-                )}
-              >
-                <span className="flex items-baseline gap-4">
-                  <span className={cn("h-2 w-2 shrink-0 translate-y-[-2px] rounded-full", set === s.id ? "bg-fg" : "border border-decor")} />
-                  <span className="serif text-[26px]">{s.title}</span>
-                </span>
-                <span className="text-[14px] text-fg-faint">
-                  <span className="num text-fg-muted">{s.id}</span> · {DEMO_SETS[s.id].length} файла · {s.note}
-                </span>
-              </button>
-            ))}
+      <div className="grid grid-cols-12 gap-3 lg:gap-4">
+        <Panel className="col-span-12 lg:col-span-8" title="Демо-наборы" info="Файлы лежат в data/demo_docs; метаданные извлечены из самих файлов." bodyClassName="p-0">
+          <div role="radiogroup" aria-label="Демо-набор">
+            {SETS.map((s) => {
+              const on = set === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => pick(s.id)}
+                  className={cn(
+                    "relative flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left transition-colors last:border-0",
+                    on ? "bg-white/[0.05]" : "hover:bg-white/[0.025]",
+                  )}
+                >
+                  {on && <span className="absolute inset-y-0 left-0 w-[2px] bg-amber" />}
+                  <span className={cn("flex h-4 w-4 shrink-0 items-center justify-center rounded-full border", on ? "border-fg" : "border-line-strong")}>
+                    {on && <span className="h-2 w-2 rounded-full bg-fg" />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[14px] font-medium text-fg">{s.title}</span>
+                    <span className="block truncate text-[12.5px] text-fg-faint">{s.note}</span>
+                  </span>
+                  <span className="num hidden shrink-0 text-[12px] text-fg-faint sm:block">
+                    {s.id} · {DEMO_SETS[s.id].length} {plural(DEMO_SETS[s.id].length, ["файл", "файла", "файлов"])}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        </div>
-        <div className="lg:pt-8">
-          <div className="text-[14px] text-fg-faint">Или загрузите свои файлы</div>
-          <input
-            ref={input}
-            type="file"
-            multiple
-            accept=".docx,.pdf"
-            className="hidden"
-            onChange={(e) => onFiles(e.target.files)}
-          />
-          <Button variant="outline" className="mt-3 w-full" disabled={USE_MOCKS} onClick={() => input.current?.click()}>
+        </Panel>
+        <Panel className="col-span-12 lg:col-span-4" title="Свои файлы">
+          <input ref={input} type="file" multiple accept=".docx,.pdf" className="hidden" onChange={(e) => onFiles(e.target.files)} />
+          <Button variant="outline" size="sm" className="w-full" disabled={USE_MOCKS} onClick={() => input.current?.click()}>
             <Upload /> Загрузить 2–10 файлов docx / pdf
           </Button>
-          <p className="mt-2 text-[13px] leading-relaxed text-fg-faint">
+          <p className="mt-2 text-[12.5px] leading-relaxed text-fg-faint">
             {USE_MOCKS
               ? "В режиме моков загрузка отключена: анализ файлов делает бэкенд. Демо-наборы показывают заранее извлечённые метаданные."
               : "Файлы отправляются только на ваш сервер Tracer, во внешние сервисы ничего не уходит."}
           </p>
-        </div>
+        </Panel>
       </div>
 
-      <div className="mt-14">
+      <div className="mt-3 lg:mt-4">
         {!set ? (
-          <div className="border-t border-hairline pt-6 text-[15px] text-fg-muted">
-            Выберите набор, чтобы увидеть метаданные и совпадения.
-          </div>
+          <Panel title="Результат">
+            <EmptyState icon={<FileSearch />} title="Выберите набор">
+              Метаданные файлов, совпадения по парам и итог проверки появятся здесь.
+            </EmptyState>
+          </Panel>
         ) : active.isPending ? (
-          <Loading rows={4} label="Читаем метаданные…" />
+          <div className="space-y-3" role="status" aria-label="Читаем метаданные">
+            <Skeleton className="h-24 rounded-[10px]" />
+            <Skeleton className="h-56 rounded-[10px]" />
+          </div>
         ) : active.error ? (
           <ErrorBox error={active.error} />
         ) : active.data ? (
@@ -142,93 +148,107 @@ function Result({ r }: { r: DocumentsCheck }) {
   const count = (field: "author" | "app" | "last_modified_by", value: string) =>
     value ? r.files.filter((f) => (f[field] ?? "") === value).length : 0;
   const matches = [...r.matches].sort((a, b) => score(b) - score(a));
-  const step = (i: number) => ({
-    initial: reduce ? false : ({ opacity: 0, y: 10 } as const),
-    animate: { opacity: 1, y: 0, transitionEnd: { transform: "none" } },
-    transition: { delay: reduce ? 0 : i * 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] as const },
-  });
 
   return (
-    <div className="space-y-14">
-      <motion.div {...step(0)} className="border-t border-hairline pt-6">
-        <div className="text-[14px] text-fg-faint">Итог проверки</div>
-        <div className={cn("serif mt-2 text-[44px] sm:text-[56px]", v.hot ? "text-amber" : "text-fg")}>{v.title}</div>
-        <p className="mt-2 max-w-3xl text-[16px] leading-relaxed text-fg-muted">{v.text}</p>
-      </motion.div>
+    <div className="grid grid-cols-12 gap-3 lg:gap-4">
+      <motion.section
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="panel relative col-span-12 overflow-hidden px-5 py-4"
+      >
+        <span className={cn("absolute inset-y-0 left-0 w-[3px]", v.hot ? "bg-amber" : r.verdict === "weak" ? "bg-risk-medium" : "bg-risk-low")} />
+        <div className="text-[12px] text-fg-faint">Итог проверки · {r.files.length} {plural(r.files.length, ["файл", "файла", "файлов"])}</div>
+        <div className={cn("mt-1 text-[22px] font-semibold", v.hot ? "text-amber" : "text-fg")}>{v.title}</div>
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-fg-muted">{v.text}</p>
+      </motion.section>
 
-      <motion.div {...step(1)}>
-        <Block title="Метаданные" note="повторяющиеся значения выделены">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="pl-0">Файл</TableHead>
-                <TableHead>Автор</TableHead>
-                <TableHead>Изменил</TableHead>
-                <TableHead>Программа</TableHead>
-                <TableHead>Создан</TableHead>
-                <TableHead className="pr-0">Изменён</TableHead>
+      <Panel
+        className="col-span-12"
+        title="Метаданные файлов"
+        info="Повторяющиеся значения отмечены точкой: один автор или одна программа у «разных» компаний."
+        csv={() => ({
+          filename: "tracer_documents_metadata",
+          rows: r.files.map((f) => ({ file: f.name, author: f.author, last_modified_by: f.last_modified_by ?? "", app: f.app, created: f.created, modified: f.modified })),
+        })}
+        bodyClassName="px-4 pb-2 pt-1"
+        delay={0.05}
+      >
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="pl-0">Файл</TableHead>
+              <TableHead>Автор</TableHead>
+              <TableHead>Изменил</TableHead>
+              <TableHead>Программа</TableHead>
+              <TableHead>Создан</TableHead>
+              <TableHead className="pr-0">Изменён</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {r.files.map((f) => (
+              <TableRow key={f.name}>
+                <TableCell className="num whitespace-nowrap pl-0 text-[12.5px]">{f.name}</TableCell>
+                <Meta value={f.author} repeated={count("author", f.author) > 1} />
+                <Meta value={f.last_modified_by ?? ""} repeated={count("last_modified_by", f.last_modified_by ?? "") > 1} />
+                <Meta value={f.app} repeated={count("app", f.app) > 1} />
+                <TableCell className="num whitespace-nowrap text-fg-muted">{fmtDateTime(f.created)}</TableCell>
+                <TableCell className="num whitespace-nowrap pr-0 text-fg-muted">{fmtDateTime(f.modified)}</TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {r.files.map((f) => (
-                <TableRow key={f.name}>
-                  <TableCell className="num whitespace-nowrap pl-0 text-[13px]">{f.name}</TableCell>
-                  <Meta value={f.author} repeated={count("author", f.author) > 1} />
-                  <Meta value={f.last_modified_by ?? ""} repeated={count("last_modified_by", f.last_modified_by ?? "") > 1} />
-                  <Meta value={f.app} repeated={count("app", f.app) > 1} />
-                  <TableCell className="num whitespace-nowrap text-fg-muted">{fmtDateTime(f.created)}</TableCell>
-                  <TableCell className="num whitespace-nowrap pr-0 text-fg-muted">{fmtDateTime(f.modified)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Block>
-      </motion.div>
+            ))}
+          </TableBody>
+        </Table>
+      </Panel>
 
-      <motion.div {...step(2)}>
-        <Block
-          title="Пары файлов"
-          note={`${matches.length} ${plural(matches.length, ["пара", "пары", "пар"])} · сначала самые подозрительные`}
-        >
-          <div className="grid gap-x-10 border-t border-hairline md:grid-cols-2">
-            {matches.map((m, i) => (
-              <motion.div key={m.a + m.b} {...step(3 + i)} className="border-b border-hairline py-5">
-                <div className="num flex flex-wrap items-baseline gap-x-2 text-[13px] text-fg-muted">
+      <Panel
+        className="col-span-12"
+        title={`Пары файлов · ${matches.length} ${plural(matches.length, ["пара", "пары", "пар"])}`}
+        info="Сначала самые подозрительные: один автор, создание с разницей до 30 минут, общие опечатки, сходство текста."
+        csv={() => ({
+          filename: "tracer_documents_pairs",
+          rows: matches.map((m) => ({ a: m.a, b: m.b, same_author: m.same_author, minutes_apart: m.minutes_apart, text_similarity: m.text_similarity, shared_typos: m.shared_typos.join(", ") })),
+        })}
+        delay={0.1}
+      >
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {matches.map((m) => {
+            const strong = m.same_author || m.shared_typos.length > 0;
+            return (
+              <article key={m.a + m.b} className="relative overflow-hidden rounded-lg border border-line bg-surface-2 py-3 pl-4 pr-3.5">
+                <span className={cn("absolute inset-y-0 left-0 w-[3px]", strong ? "bg-amber" : m.text_similarity > 0.9 ? "bg-risk-medium" : "bg-risk-low")} />
+                <div className="num flex flex-wrap items-baseline gap-x-2 text-[12.5px]">
                   <span className="text-fg">{short(m.a)}</span>
                   <span className="text-fg-faint">↔</span>
                   <span className="text-fg">{short(m.b)}</span>
                 </div>
-                <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 text-[14px]">
-                  <dt className="text-fg-muted">Один автор</dt>
+                <dl className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 text-[12.5px]">
+                  <dt className="text-fg-faint">Один автор</dt>
                   <dd className={cn("text-right", m.same_author ? "text-fg" : "text-fg-faint")}>{m.same_author ? "да" : "нет"}</dd>
-                  <dt className="text-fg-muted">Созданы с разницей</dt>
-                  <dd className={cn("num text-right", m.minutes_apart <= 30 ? "text-fg" : "text-fg-faint")}>
-                    {fmtInterval(m.minutes_apart)}
-                  </dd>
-                  <dt className="text-fg-muted">Сходство текста</dt>
+                  <dt className="text-fg-faint">Созданы с разницей</dt>
+                  <dd className={cn("num text-right", m.minutes_apart <= 30 ? "text-fg" : "text-fg-faint")}>{fmtInterval(m.minutes_apart)}</dd>
+                  <dt className="text-fg-faint">Сходство текста</dt>
                   <dd className="num text-right text-fg">{fmtPct(m.text_similarity, 0)}</dd>
                 </dl>
-                <div className="mt-2 h-px bg-hairline">
-                  <div className="h-px bg-white/60" style={{ width: `${m.text_similarity * 100}%` }} />
+                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+                  <div className="h-full rounded-full bg-white/55" style={{ width: `${m.text_similarity * 100}%` }} />
                 </div>
-                <div className="mt-3 text-[14px]">
-                  <span className="text-fg-muted">Общие опечатки: </span>
+                <div className="mt-2.5 text-[12.5px]">
+                  <span className="text-fg-faint">Общие опечатки: </span>
                   {m.shared_typos.length ? (
                     m.shared_typos.map((t, j) => (
                       <span key={t}>
                         {j > 0 && ", "}
-                        <mark className="rounded-sm bg-amber/15 px-1 text-amber decoration-amber/60">«{t}»</mark>
+                        <mark className="rounded-sm bg-amber/15 px-1 text-amber">«{t}»</mark>
                       </span>
                     ))
                   ) : (
                     <span className="text-fg-faint">нет</span>
                   )}
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </Block>
-      </motion.div>
+              </article>
+            );
+          })}
+        </div>
+      </Panel>
     </div>
   );
 }
