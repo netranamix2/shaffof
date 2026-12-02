@@ -1,0 +1,5 @@
+{"nodes": [
+  {"id": "inn:309876543", "name": "Компания 1", "group_id": "g_14", "wins": 14, "participations": 41, "is_flagged": true},
+  {"id": "name:komp2", "name": "Компания 2", "group_id": "g_14", "wins": 1, "participations": 36, "is_flagged": true}
+ ],
+ "edges": [{"source": "inn:309876543", "target": "name:komp2", "shared_tenders": 33}]}

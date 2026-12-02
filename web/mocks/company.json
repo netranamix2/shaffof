@@ -1,0 +1,5 @@
+{"key": "inn:309876543", "name": "Компания 1", "inn": "309876543", "is_individual": false,
+ "participations": 41, "wins": 14, "win_rate": 0.34, "groups": ["g_14"],
+ "top_customers": [{"key": "inn:301234567", "name": "Заказчик 1", "lots": 12}],
+ "co_bidders": [{"key": "name:komp2", "name": "Компания 2", "shared_tenders": 33}],
+ "tenders": [{"tender_id": "526279", "date": "2026-11-14", "is_winner": true, "risk": 87}]}

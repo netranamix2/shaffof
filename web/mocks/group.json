@@ -1,0 +1,5 @@
+{"id": "g_14", "members": [{"key": "inn:309876543", "name": "Компания 1", "participations": 41, "wins": 14}],
+ "edges": [{"source": "inn:309876543", "target": "name:komp2", "shared_tenders": 33}],
+ "shared_tenders": 40, "wins_inside": 0.88, "rotation": 0.92,
+ "perennial_losers": ["name:komp2"], "top_customers": [{"key": "inn:301234567", "name": "Заказчик 1", "lots": 12}],
+ "tenders": [{"tender_id": "526279", "winner_key": "inn:309876543", "risk": 87}], "overpay_uzs": 0}

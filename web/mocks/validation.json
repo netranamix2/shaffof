@@ -1,0 +1,7 @@
+{"generated_at": "…",
+ "labeled": {"source": ["swiss", "japan"], "test_size": 0, "precision": 0, "recall": 0, "roc_auc": 0},
+ "synthetic_in_real": {"generator": "gen_b", "n_lots": 0, "n_injected": 0,
+   "ours": {"precision_at_top100": 0, "recall_at_fpr5": 0, "pr_auc": 0},
+   "baselines": {"near_start_rule": {"recall_at_fpr5": 0, "pr_auc": 0}, "single_bidder_rule": {"recall_at_fpr5": 0, "pr_auc": 0}}},
+ "manual_review": {"reviewed": 0, "legit_explanation_found": 0, "notes": "…"},
+ "real_data": {"deals": 0, "protocols_parsed": 0, "parse_fail_rate": 0, "share_near_start": 0, "share_1_2_bidders": 0}}

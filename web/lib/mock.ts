@@ -1,0 +1,84 @@
+// Mock backend: serves web/mocks/*.json (examples from docs/00_API_contract.md).
+// Only used when NEXT_PUBLIC_USE_MOCKS !== "false".
+import alerts from "@/mocks/alerts.json";
+import company from "@/mocks/company.json";
+import dashboard from "@/mocks/dashboard.json";
+import documentsCheck from "@/mocks/documents_check.json";
+import dossier from "@/mocks/dossier.json";
+import feedback from "@/mocks/feedback.json";
+import graph from "@/mocks/graph.json";
+import group from "@/mocks/group.json";
+import health from "@/mocks/health.json";
+import market from "@/mocks/market.json";
+import tender from "@/mocks/tender.json";
+import tendersExtra from "@/mocks/tenders_extra.json";
+import validation from "@/mocks/validation.json";
+import type { AlertItem, AlertsResponse } from "./types";
+
+function notFound(path: string): never {
+  const err = new Error(`Mock: нет данных для ${path}`) as Error & { status: number; code: string };
+  err.status = 404;
+  err.code = "not_found";
+  throw err;
+}
+
+const tenders: Record<string, unknown> = { [tender.tender_id]: tender, ...tendersExtra };
+
+function filterAlerts(sp: URLSearchParams): AlertsResponse {
+  let items = (alerts.items as AlertItem[]).slice();
+  const level = sp.get("level");
+  const category = sp.get("category");
+  const region = sp.get("region");
+  const from = sp.get("from");
+  const to = sp.get("to");
+  if (level) items = items.filter((a) => a.level === level);
+  if (category) items = items.filter((a) => a.category === category);
+  if (region) items = items.filter((a) => a.region === region);
+  if (from) items = items.filter((a) => a.date >= from);
+  if (to) items = items.filter((a) => a.date <= to);
+
+  const sort = sp.get("sort") ?? "-risk";
+  const desc = sort.startsWith("-");
+  const field = sort.replace(/^-/, "") as keyof AlertItem;
+  items.sort((a, b) => {
+    const x = a[field] as number | string;
+    const y = b[field] as number | string;
+    return (x < y ? -1 : x > y ? 1 : 0) * (desc ? -1 : 1);
+  });
+
+  const total = items.length;
+  const offset = Number(sp.get("offset") ?? 0);
+  const limit = Number(sp.get("limit") ?? 50);
+  return { total, items: items.slice(offset, offset + limit) };
+}
+
+export async function mockRequest<T>(method: string, fullPath: string): Promise<T> {
+  await new Promise((r) => setTimeout(r, 120));
+  const [path, query = ""] = fullPath.split("?");
+  const sp = new URLSearchParams(query);
+  const seg = path.split("/").filter(Boolean).map(decodeURIComponent);
+
+  const out = ((): unknown => {
+    if (method === "GET") {
+      if (path === "/health") return health;
+      if (path === "/dashboard/summary") return dashboard;
+      if (path === "/alerts") return filterAlerts(sp);
+      if (path === "/graph") return graph;
+      if (path === "/market/overview") return market;
+      if (path === "/validation") return validation;
+      if (seg[0] === "tenders" && seg.length === 2) return tenders[seg[1]] ?? notFound(path);
+      if (seg[0] === "groups" && seg.length === 2) return { ...group, id: seg[1] };
+      if (seg[0] === "companies" && seg.length === 2) return company;
+      if (seg[0] === "dossiers" && seg.length === 2) return dossier;
+    }
+    if (method === "POST") {
+      if (seg[0] === "tenders" && seg[2] === "dossier") return { ...dossier, tender_id: seg[1] };
+      if (seg[0] === "tenders" && seg[2] === "feedback") return feedback;
+      if (path === "/documents/check") return documentsCheck;
+    }
+    return notFound(path);
+  })();
+
+  // Deep copy so callers can't mutate the imported module data.
+  return JSON.parse(JSON.stringify(out)) as T;
+}

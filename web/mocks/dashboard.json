@@ -1,0 +1,6 @@
+{"period": {"from": "2025-12-01", "to": "2026-12-02"},
+ "deals": 31200, "tenders_with_bids": 3000,
+ "alerts": {"high": 42, "medium": 310, "low": 0},
+ "overpay_total_uzs": 0, "overpay_range_uzs": [0, 0],
+ "share_near_start": 0.0, "share_1_2_bidders": 0.0,
+ "top_categories": [{"category": "Строительные материалы", "alerts_high": 9}]}

@@ -1,0 +1,27 @@
+{
+  "tender_id": "526279", "portal": "etender", "url": "https://etender.uzex.uz/...",
+  "date": "2026-11-14", "category": "Строительные материалы", "region": "Ташкент",
+  "method": "tender", "financing": "бюджет",
+  "customer": {"key": "inn:301234567", "name": "Заказчик 1"},
+  "start_price": 412000000, "contract_price": 410500000,
+  "bids": [
+    {"company": {"key": "inn:309876543", "name": "Компания 1"}, "price": 410500000, "price_no_vat": 366517857, "score": 98.0, "submitted_at": "2026-11-10T16:41:00+05:00", "is_winner": true, "is_reserve": false},
+    {"company": {"key": "name:komp2", "name": "Компания 2"}, "price": 411200000, "price_no_vat": 367142857, "score": 95.1, "submitted_at": "2026-11-10T16:48:00+05:00", "is_winner": false, "is_reserve": true}
+  ],
+  "risk": 87, "level": "high", "layers": ["bids", "behavior", "graph"],
+  "signals": [
+    {
+      "layer": "bids",
+      "code": "low_bid_spread",
+      "points": 28,
+      "reason": "Ставки участников отличаются на 0,4%, а в этой категории обычно на 6,1%",
+      "evidence": {"cv": 0.004, "category_median_cv": 0.061, "z": -3.2},
+      "refs": [{"type": "protocol", "id": "526279", "label": "Протокол лота 526279"}]
+    }
+  ],
+  "category_norms": {"median_winner_to_start": 0.91, "median_bidders": 4, "median_cv": 0.061},
+  "overpay": {"uzs": 38000000, "range": [21000000, 52000000], "explanation": "В конкурентных лотах категории цена падает в среднем до 91% стартовой; здесь — 99,6%."},
+  "group": {"id": "g_14", "size": 5, "rotation": 0.92, "wins_inside": 0.88},
+  "pair_history": {"lots": 7, "avg_winner_to_start": 0.993, "total_uzs": 2900000000},
+  "dossier_id": null, "feedback": null
+}

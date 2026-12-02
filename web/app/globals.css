@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0b1f3a;
+  --amber: #f59e0b;
+
+  --background: #f4f6f9;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --muted: #eef1f5;
+  --muted-foreground: #5b6b82;
+  --border: #dde3ea;
+  --ring: #f59e0b;
+  --primary: #0b1f3a;
+  --primary-foreground: #ffffff;
+  --accent: #f59e0b;
+  --accent-foreground: #0b1f3a;
+
+  /* Risk colors: used ONLY for risk levels. */
+  --risk-high: #dc2626;
+  --risk-medium: #f59e0b;
+  --risk-low: #94a3b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-navy: var(--navy);
+  --color-amber: var(--amber);
+  --color-risk-high: var(--risk-high);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-low: var(--risk-low);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+/* Numbers line up everywhere. */
+.num {
+  font-variant-numeric: tabular-nums;
+}

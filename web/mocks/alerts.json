@@ -1,0 +1,36 @@
+{"total": 42, "items": [{
+  "tender_id": "526279", "date": "2026-11-14", "category": "Строительные материалы", "region": "Ташкент",
+  "customer": {"key": "inn:301234567", "name": "Заказчик 1"},
+  "winner": {"key": "inn:309876543", "name": "Компания 1"},
+  "start_price": 412000000, "contract_price": 410500000, "n_bidders": 3,
+  "risk": 87, "level": "high", "layers": ["bids", "behavior", "graph"],
+  "top_signals": ["low_bid_spread", "near_start_price", "rotation_in_group"],
+  "overpay_uzs": 38000000, "group_id": "g_14", "feedback": null
+},
+{
+  "tender_id": "531044", "date": "2026-11-21", "category": "Медицинские изделия", "region": "Самарканд",
+  "customer": {"key": "inn:302345678", "name": "Заказчик 2"},
+  "winner": {"key": "inn:308765432", "name": "Компания 3"},
+  "start_price": 96400000, "contract_price": 95900000, "n_bidders": 2,
+  "risk": 71, "level": "high", "layers": ["behavior", "graph"],
+  "top_signals": ["customer_lock", "near_start_price", "few_bidders"],
+  "overpay_uzs": 11100000, "group_id": "g_21", "feedback": null
+},
+{
+  "tender_id": "528310", "date": "2026-11-18", "category": "Продукты питания", "region": "Фергана",
+  "customer": {"key": "inn:303456789", "name": "Заказчик 3"},
+  "winner": {"key": "inn:307654321", "name": "Компания 4"},
+  "start_price": 58000000, "contract_price": 56840000, "n_bidders": 3,
+  "risk": 54, "level": "medium", "layers": ["behavior"],
+  "top_signals": ["near_start_price", "pair_concentration"],
+  "overpay_uzs": 2900000, "group_id": null, "feedback": null
+},
+{
+  "tender_id": "524902", "date": "2026-11-09", "category": "Компьютерная техника", "region": "Ташкент",
+  "customer": {"key": "inn:304567890", "name": "Заказчик 4"},
+  "winner": {"key": "inn:306543210", "name": "Компания 5"},
+  "start_price": 230000000, "contract_price": 219650000, "n_bidders": 4,
+  "risk": 46, "level": "medium", "layers": ["bids"],
+  "top_signals": ["small_winner_gap", "bid_skew"],
+  "overpay_uzs": 12650000, "group_id": null, "feedback": {"verdict": "needs_more", "comment": ""}
+}]}

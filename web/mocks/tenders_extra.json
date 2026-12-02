@@ -1,0 +1,69 @@
+{
+"531044": {
+  "tender_id": "531044", "portal": "etender", "url": "https://etender.uzex.uz/...",
+  "date": "2026-11-21", "category": "Медицинские изделия", "region": "Самарканд",
+  "method": "tender", "financing": "бюджет",
+  "customer": {"key": "inn:302345678", "name": "Заказчик 2"},
+  "start_price": 96400000, "contract_price": 95900000,
+  "bids": [
+    {"company": {"key": "inn:308765432", "name": "Компания 3"}, "price": 95900000, "price_no_vat": 85625000, "score": 96.0, "submitted_at": "2026-11-19T10:02:00+05:00", "is_winner": true, "is_reserve": false},
+    {"company": {"key": "name:komp6", "name": "Компания 6"}, "price": 96300000, "price_no_vat": 85982143, "score": 91.5, "submitted_at": "2026-11-19T10:05:00+05:00", "is_winner": false, "is_reserve": true}
+  ],
+  "risk": 71, "level": "high", "layers": ["behavior", "graph"],
+  "signals": [
+    {"layer": "graph", "code": "customer_lock", "points": 25, "reason": "Компания 3 выиграла 9 из 11 лотов этого заказчика за год", "evidence": {"wins_with_customer": 9, "customer_lots": 11, "category_median_share": 0.21}, "refs": [{"type": "lot", "id": "531044", "label": "Лот 531044"}]},
+    {"layer": "behavior", "code": "near_start_price", "points": 22, "reason": "Победитель снизил цену всего на 0,5% от стартовой, а в категории цена обычно падает до 88%", "evidence": {"winner_to_start": 0.995, "category_median": 0.88}, "refs": [{"type": "protocol", "id": "531044", "label": "Протокол лота 531044"}]},
+    {"layer": "behavior", "code": "few_bidders", "points": 14, "reason": "2 участника при норме категории 5", "evidence": {"n_bidders": 2, "category_median": 5}, "refs": [{"type": "protocol", "id": "531044", "label": "Протокол лота 531044"}]}
+  ],
+  "category_norms": {"median_winner_to_start": 0.88, "median_bidders": 5, "median_cv": 0.07},
+  "overpay": {"uzs": 11100000, "range": [6000000, 15400000], "explanation": "В конкурентных лотах категории цена падает в среднем до 88% стартовой; здесь — 99,5%."},
+  "group": {"id": "g_21", "size": 3, "rotation": 0.4, "wins_inside": 0.7},
+  "pair_history": {"lots": 9, "avg_winner_to_start": 0.991, "total_uzs": 812000000},
+  "dossier_id": null, "feedback": null
+},
+"528310": {
+  "tender_id": "528310", "portal": "etender", "url": "https://etender.uzex.uz/...",
+  "date": "2026-11-18", "category": "Продукты питания", "region": "Фергана",
+  "method": "tender", "financing": "бюджет",
+  "customer": {"key": "inn:303456789", "name": "Заказчик 3"},
+  "start_price": 58000000, "contract_price": 56840000,
+  "bids": [
+    {"company": {"key": "inn:307654321", "name": "Компания 4"}, "price": 56840000, "price_no_vat": 50750000, "score": 94.0, "submitted_at": "2026-11-16T09:15:00+05:00", "is_winner": true, "is_reserve": false},
+    {"company": {"key": "name:komp7", "name": "Компания 7"}, "price": 57400000, "price_no_vat": 51250000, "score": 90.2, "submitted_at": "2026-11-16T14:40:00+05:00", "is_winner": false, "is_reserve": true},
+    {"company": {"key": "name:komp8", "name": "Компания 8"}, "price": 57950000, "price_no_vat": 51741071, "score": 86.7, "submitted_at": "2026-11-17T11:05:00+05:00", "is_winner": false, "is_reserve": false}
+  ],
+  "risk": 54, "level": "medium", "layers": ["behavior"],
+  "signals": [
+    {"layer": "behavior", "code": "near_start_price", "points": 20, "reason": "Итоговая цена — 98% стартовой, в категории обычно 93%", "evidence": {"winner_to_start": 0.98, "category_median": 0.93}, "refs": [{"type": "protocol", "id": "528310", "label": "Протокол лота 528310"}]},
+    {"layer": "behavior", "code": "pair_concentration", "points": 18, "reason": "6 из 8 лотов этого заказчика за год выиграла Компания 4", "evidence": {"pair_lots": 6, "customer_lots": 8}, "refs": [{"type": "lot", "id": "528310", "label": "Лот 528310"}]}
+  ],
+  "category_norms": {"median_winner_to_start": 0.93, "median_bidders": 4, "median_cv": 0.045},
+  "overpay": {"uzs": 2900000, "range": [1400000, 4300000], "explanation": "В конкурентных лотах категории цена падает в среднем до 93% стартовой; здесь — 98%."},
+  "group": null,
+  "pair_history": {"lots": 6, "avg_winner_to_start": 0.982, "total_uzs": 318000000},
+  "dossier_id": null, "feedback": null
+},
+"524902": {
+  "tender_id": "524902", "portal": "etender", "url": "https://etender.uzex.uz/...",
+  "date": "2026-11-09", "category": "Компьютерная техника", "region": "Ташкент",
+  "method": "tender", "financing": "бюджет",
+  "customer": {"key": "inn:304567890", "name": "Заказчик 4"},
+  "start_price": 230000000, "contract_price": 219650000,
+  "bids": [
+    {"company": {"key": "inn:306543210", "name": "Компания 5"}, "price": 219650000, "price_no_vat": 196116071, "score": 97.2, "submitted_at": "2026-11-05T11:20:00+05:00", "is_winner": true, "is_reserve": false},
+    {"company": {"key": "name:komp9", "name": "Компания 9"}, "price": 221900000, "price_no_vat": 198125000, "score": 95.0, "submitted_at": "2026-11-06T15:02:00+05:00", "is_winner": false, "is_reserve": true},
+    {"company": {"key": "name:komp10", "name": "Компания 10"}, "price": 228100000, "price_no_vat": 203660714, "score": 88.4, "submitted_at": "2026-11-07T10:30:00+05:00", "is_winner": false, "is_reserve": false},
+    {"company": {"key": "name:komp11", "name": "Компания 11"}, "price": 229400000, "price_no_vat": 204821429, "score": 87.1, "submitted_at": "2026-11-07T16:55:00+05:00", "is_winner": false, "is_reserve": false}
+  ],
+  "risk": 46, "level": "medium", "layers": ["bids"],
+  "signals": [
+    {"layer": "bids", "code": "small_winner_gap", "points": 16, "reason": "Разрыв между победителем и вторым участником 1,0%, в категории обычно 3,8%", "evidence": {"winner_gap": 0.01, "category_median_gap": 0.038}, "refs": [{"type": "protocol", "id": "524902", "label": "Протокол лота 524902"}]},
+    {"layer": "bids", "code": "bid_skew", "points": 12, "reason": "Проигравшие ставки сгрудились у стартовой цены: асимметрия 1,9 при норме 0,3", "evidence": {"skew": 1.9, "category_median_skew": 0.3}, "refs": [{"type": "protocol", "id": "524902", "label": "Протокол лота 524902"}]}
+  ],
+  "category_norms": {"median_winner_to_start": 0.9, "median_bidders": 5, "median_cv": 0.052},
+  "overpay": {"uzs": 12650000, "range": [5000000, 19000000], "explanation": "В конкурентных лотах категории цена падает в среднем до 90% стартовой; здесь — 95,5%."},
+  "group": null,
+  "pair_history": {"lots": 2, "avg_winner_to_start": 0.96, "total_uzs": 401000000},
+  "dossier_id": null, "feedback": {"verdict": "needs_more", "comment": ""}
+}
+}
