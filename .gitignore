@@ -38,10 +38,14 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-data/derived/*
-!data/derived/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/synth/*
+!data/synth/.gitkeep
+data/reports/
 data/app.db
 *.parquet
+# data/demo_docs/ IS committed (prepared demo application files)
 
 # --- Models ---
 models/*.joblib
