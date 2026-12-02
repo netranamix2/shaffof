@@ -228,3 +228,41 @@ select option {
     animation: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Print (dossier "Печать / PDF"): only the paper, black on white.
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  [data-paper] {
+    background: #fff !important;
+    color: #111 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  [data-paper] * {
+    color: #111 !important;
+    border-color: #ccc !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-paper] a {
+    text-decoration: none !important;
+  }
+  [data-print-shell] {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

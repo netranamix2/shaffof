@@ -48,3 +48,30 @@ export const EVIDENCE_LABELS: Record<string, string> = {
   skew: "Асимметрия",
   category_median_skew: "Медианная асимметрия",
 };
+
+// category_group codes from ingest/categories.py → Russian labels for the UI.
+export const CATEGORY_LABELS: Record<string, string> = {
+  other: "Прочее",
+  services_consulting: "Услуги и консалтинг",
+  roads: "Дороги",
+  food: "Продукты питания",
+  design_survey: "Проектирование и изыскания",
+  repair: "Ремонт",
+  construction: "Строительство",
+  utilities_energy: "Коммунальные услуги и энергия",
+  it_electronics: "ИТ и электроника",
+  building_materials: "Строительные материалы",
+  medical: "Медицина",
+  equipment: "Оборудование",
+  vehicles_parts: "Транспорт и запчасти",
+  transport_services: "Транспортные услуги",
+  security_cleaning: "Охрана и уборка",
+  office_print: "Канцтовары и печать",
+  fuel: "Топливо",
+  agriculture_greening: "Сельское хозяйство и озеленение",
+  household_chemicals: "Бытовая химия",
+  furniture: "Мебель",
+  clothing_textile: "Одежда и текстиль",
+  rental: "Аренда",
+};
+export const categoryLabel = (c: string) => CATEGORY_LABELS[c] ?? c;

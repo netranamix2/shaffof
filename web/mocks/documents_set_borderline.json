@@ -1,0 +1,55 @@
+{
+ "files": [
+  {
+   "name": "Kompaniya_1_forma2.pdf",
+   "author": "Bekzod T. (DEMO)",
+   "last_modified_by": "",
+   "created": "2026-11-17T18:03+05:00",
+   "modified": "2026-11-17T18:09+05:00",
+   "app": "Writer"
+  },
+  {
+   "name": "Kompaniya_8_forma2.docx",
+   "author": "Aziz K. (DEMO)",
+   "last_modified_by": "Aziz K. (DEMO)",
+   "created": "2026-11-12T11:20+05:00",
+   "modified": "2026-11-13T16:02+05:00",
+   "app": "Microsoft Office Word"
+  },
+  {
+   "name": "Kompaniya_9_forma2.docx",
+   "author": "Marina S. (DEMO)",
+   "last_modified_by": "Office (DEMO)",
+   "created": "2026-11-15T10:41+05:00",
+   "modified": "2026-11-15T14:18+05:00",
+   "app": "WPS Office"
+  }
+ ],
+ "matches": [
+  {
+   "a": "Kompaniya_1_forma2.pdf",
+   "b": "Kompaniya_8_forma2.docx",
+   "same_author": false,
+   "minutes_apart": 7603,
+   "text_similarity": 0.99,
+   "shared_typos": []
+  },
+  {
+   "a": "Kompaniya_1_forma2.pdf",
+   "b": "Kompaniya_9_forma2.docx",
+   "same_author": false,
+   "minutes_apart": 3322,
+   "text_similarity": 0.99,
+   "shared_typos": []
+  },
+  {
+   "a": "Kompaniya_8_forma2.docx",
+   "b": "Kompaniya_9_forma2.docx",
+   "same_author": false,
+   "minutes_apart": 4281,
+   "text_similarity": 0.99,
+   "shared_typos": []
+  }
+ ],
+ "verdict": "weak"
+}

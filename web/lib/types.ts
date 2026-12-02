@@ -128,7 +128,8 @@ export interface Group {
   rotation: number;
   perennial_losers: string[];
   top_customers: (Party & { lots: number })[];
-  tenders: { tender_id: string; winner_key: string; risk: number }[];
+  /** `date` is not in the contract example yet; used to order the rotation timeline when present. */
+  tenders: { tender_id: string; winner_key: string; risk: number; date?: string }[];
   overpay_uzs: number;
 }
 
@@ -167,7 +168,8 @@ export interface FeedbackResponse {
 }
 
 export interface DocumentsCheck {
-  files: { name: string; author: string; created: string; modified: string; app: string }[];
+  /** `last_modified_by` is optional (docx core property; not in the contract example). */
+  files: { name: string; author: string; created: string; modified: string; app: string; last_modified_by?: string }[];
   matches: {
     a: string;
     b: string;
@@ -176,6 +178,7 @@ export interface DocumentsCheck {
     text_similarity: number;
     shared_typos: string[];
   }[];
+  /** "strong" | "weak" | "none" */
   verdict: string;
 }
 
@@ -185,8 +188,9 @@ export interface MarketOverview {
     deals: number;
     median_winner_to_start: number;
     share_near_start: number;
-    median_bidders: number;
-    alerts_high: number;
+    median_bidders: number | null;
+    /** null until the scoring model has run */
+    alerts_high: number | null;
   }[];
   near_start_hist: { bucket: string; share: number }[];
   top_pairs: { customer: string; supplier: string; lots: number; avg_winner_to_start: number }[];

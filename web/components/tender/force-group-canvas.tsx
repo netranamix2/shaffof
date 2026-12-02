@@ -24,19 +24,25 @@ const idOf = (v: unknown) => (typeof v === "object" && v ? (v as N).id : (v as s
 
 /**
  * Co-bidding graph: companies are nodes, shared tenders are links (thicker = more shared).
- * Filled = this tender's winner, hollow = others; every node has the same size. Hover shows a company's ties.
+ * Filled = `isWinner` (this tender's winner, or on the group page: anyone who wins), hollow = others.
+ * Fixed node size by default; `sizeByWins` scales the radius with wins. Hover shows a company's ties.
  */
 export default function ForceGroupCanvas({
   nodes,
   links,
   height = 230,
   reduce = false,
+  sizeByWins = false,
+  onNodeClick,
 }: {
   nodes: GNode[];
   links: GLink[];
   height?: number;
   reduce?: boolean;
+  sizeByWins?: boolean;
+  onNodeClick?: (id: string) => void;
 }) {
+  const maxWins = Math.max(1, ...nodes.map((n) => n.wins));
   const wrap = useRef<HTMLDivElement>(null);
   const fg = useRef<ForceGraphMethods<N, L> | undefined>(undefined);
   const [width, setWidth] = useState(0);
@@ -68,6 +74,21 @@ export default function ForceGroupCanvas({
     return m;
   }, [links]);
 
+  // Larger graphs (group page) need more room between nodes so labels don't collide.
+  useEffect(() => {
+    const g = fg.current;
+    if (!g || !sizeByWins) return;
+    (g.d3Force("charge") as unknown as { strength: (v: number) => void } | undefined)?.strength(-320);
+    (g.d3Force("link") as unknown as { distance: (v: number) => void } | undefined)?.distance(110);
+    g.d3ReheatSimulation();
+    // The reheated layout no longer matches the first fit: refit once it has settled.
+    const t = window.setTimeout(() => {
+      g.zoomToFit(reduce ? 0 : 500, 80);
+      window.setTimeout(() => g.zoom() > 1.6 && g.zoom(1.6, 0), reduce ? 0 : 520);
+    }, reduce ? 50 : 1400);
+    return () => window.clearTimeout(t);
+  }, [sizeByWins, width, data, reduce]);
+
   const linkLit = (l: L) => hover != null && (idOf(l.source) === hover || idOf(l.target) === hover);
   const nodeDim = (id: string) => hover != null && id !== hover && !neighbours.get(hover)?.has(id);
 
@@ -88,10 +109,12 @@ export default function ForceGroupCanvas({
           onEngineStop={() => {
             const g = fg.current;
             if (!g) return;
-            g.zoomToFit(0, 60);
-            if (g.zoom() > 2.2) g.zoom(2.2, 0);
+            g.zoomToFit(0, sizeByWins ? 80 : 60);
+            const cap = sizeByWins ? 1.6 : 2.2;
+            if (g.zoom() > cap) g.zoom(cap, 0);
           }}
           onNodeHover={(n) => setHover(n ? String(n.id) : null)}
+          onNodeClick={onNodeClick ? (n) => onNodeClick(String(n.id)) : undefined}
           onNodeDragEnd={(n) => {
             n.fx = n.x;
             n.fy = n.y;
@@ -102,7 +125,7 @@ export default function ForceGroupCanvas({
           linkWidth={(l) => 0.6 + Math.min(l.shared, 40) / 16}
           nodeCanvasObject={(n, ctx, scale) => {
             zoomRef.current = scale;
-            const r = 6 / scale;
+            const r = (sizeByWins ? 5 + Math.sqrt(n.wins / maxWins) * 9 : 6) / scale;
             const dim = nodeDim(String(n.id));
             ctx.save();
             ctx.globalAlpha = dim ? 0.25 : 1;

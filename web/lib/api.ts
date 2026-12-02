@@ -14,7 +14,7 @@ import type {
   ValidationMetrics,
   Verdict,
 } from "./types";
-import { mockRequest } from "./mock";
+import { DEMO_DOC_RESULTS, mockRequest } from "./mock";
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1").replace(/\/$/, "");
 
@@ -80,6 +80,13 @@ function qs(params: Record<string, string | number | undefined | null>) {
   return s ? `?${s}` : "";
 }
 
+export const DEMO_SETS = {
+  set_collusion: ["Kompaniya_1_taklif.docx", "Kompaniya_2_taklif.pdf", "Kompaniya_3_taklif.docx", "Kompaniya_4_taklif.pdf"],
+  set_honest: ["Kompaniya_5_taklif.docx", "Kompaniya_6_kommercheskoe_predlozhenie.pdf", "Kompaniya_7_scan.pdf"],
+  set_borderline: ["Kompaniya_8_forma2.docx", "Kompaniya_9_forma2.docx", "Kompaniya_1_forma2.pdf"],
+} as const;
+export type DemoSet = keyof typeof DEMO_SETS;
+
 export const api = {
   health: () => request<Health>("GET", "/health"),
   dashboard: () => request<DashboardSummary>("GET", "/dashboard/summary"),
@@ -102,6 +109,20 @@ export const api = {
     const fd = new FormData();
     files.forEach((f) => fd.append("files", f));
     return request<DocumentsCheck>("POST", "/documents/check", fd);
+  },
+  /** Demo set check: mocks return the precomputed result; with a backend the public demo files are uploaded. */
+  checkDemoSet: async (set: DemoSet): Promise<DocumentsCheck> => {
+    if (USE_MOCKS) {
+      await new Promise((r) => setTimeout(r, 400));
+      return JSON.parse(JSON.stringify(DEMO_DOC_RESULTS[set])) as DocumentsCheck;
+    }
+    const files = await Promise.all(
+      DEMO_SETS[set].map(async (name) => {
+        const blob = await (await fetch(`/demo_docs/${set}/${name}`)).blob();
+        return new File([blob], name, { type: blob.type });
+      }),
+    );
+    return api.checkDocuments(files);
   },
   market: (category = "") => request<MarketOverview>("GET", `/market/overview${qs({ category })}`),
   validation: () => request<ValidationMetrics>("GET", "/validation"),

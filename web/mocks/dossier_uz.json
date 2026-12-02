@@ -1,0 +1,42 @@
+{"id": "d_9", "tender_id": "526279", "lang": "uz", "created_at": "2026-12-02T12:00:00+05:00", "llm_used": false,
+ "validation": {"passed": true, "replaced_paragraphs": 0},
+ "sections": [
+  {"title": "Mohiyat",
+   "text": "526279-sonli lot bo'yicha savdo ishtirokchilarining kelishilgan harakatlari belgilari aniqlandi. Takliflar 0,4% ga farq qiladi, toifa me'yori 6,1%. G'olib g_14 guruhiga kiradi, unda g'alabalar navbat bilan taqsimlanadi.",
+   "facts": [
+    {"text": "Takliflar 0,4% ga farq qiladi", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}},
+    {"text": "G'olib g_14 guruhiga kiradi", "ref": {"type": "group", "id": "g_14", "label": "g_14 guruhi"}}]},
+  {"title": "Lot va ishtirokchilar",
+   "text": "526279-lot «Qurilish materiallari», Toshkent, 14.11.2026. Buyurtmachi — Buyurtmachi 1. Boshlang'ich narx 412 000 000 so'm, yakuniy narx 410 500 000 so'm. 2 ta taklif berilgan: Kompaniya 1 (g'olib) va Kompaniya 2 (zaxira ishtirokchi).",
+   "facts": [
+    {"text": "Boshlang'ich narx 412 000 000 so'm, yakuniy narx 410 500 000 so'm", "ref": {"type": "lot", "id": "526279", "label": "526279-lot"}},
+    {"text": "2 ta taklif berilgan", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}}]},
+  {"title": "Belgilar",
+   "text": "To'rtta dalil qatlamidan uchtasi ishga tushdi. Takliflar variatsiya koeffitsienti 0,004, toifa medianasi 0,061. Yakuniy narx boshlang'ich narxning 99,6% ini tashkil etdi, toifada odatda 91%. Takliflar 7 daqiqa farq bilan berilgan.",
+   "facts": [
+    {"text": "Takliflar variatsiya koeffitsienti 0,004, toifa medianasi 0,061", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}},
+    {"text": "Yakuniy narx boshlang'ich narxning 99,6% ini tashkil etdi", "ref": {"type": "lot", "id": "526279", "label": "526279-lot"}},
+    {"text": "Takliflar 7 daqiqa farq bilan berilgan", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}}]},
+  {"title": "Aloqalar",
+   "text": "g_14 guruhi 5 ta kompaniyadan iborat. Kompaniya 1 va Kompaniya 2 birgalikda 33 ta savdoda qatnashgan. Guruh ichidagi g'alabalar rotatsiyasi — 92%, guruh ichidagi g'alabalar ulushi — 88%. Kompaniya 2 bir marta ham g'olib bo'lmagan.",
+   "facts": [
+    {"text": "Kompaniya 1 va Kompaniya 2 birgalikda 33 ta savdoda qatnashgan", "ref": {"type": "group", "id": "g_14", "label": "g_14 guruhi"}},
+    {"text": "Guruh ichidagi g'alabalar rotatsiyasi — 92%", "ref": {"type": "group", "id": "g_14", "label": "g_14 guruhi"}}]},
+  {"title": "Juftlik tarixi",
+   "text": "«Buyurtmachi 1 — Kompaniya 1» juftligi: 2,90 mlrd so'mlik 7 ta lot. O'rtacha yakuniy narx boshlang'ich narxning 99,3% i.",
+   "facts": [
+    {"text": "2,90 mlrd so'mlik 7 ta lot", "ref": {"type": "company", "id": "inn:309876543", "label": "Kompaniya 1 profili"}}]},
+  {"title": "Ortiqcha to'lov",
+   "text": "Ehtimoliy ortiqcha to'lov bahosi — 38 mln so'm (oraliq 21–52 mln so'm). Toifadagi raqobatli lotlarda narx o'rtacha boshlang'ich narxning 91% igacha tushadi; bu yerda — 99,6%.",
+   "facts": [
+    {"text": "Ehtimoliy ortiqcha to'lov bahosi — 38 mln so'm", "ref": {"type": "lot", "id": "526279", "label": "526279-lot"}}]},
+  {"title": "Huquqiy baho",
+   "text": "Aniqlangan holatlar O'zbekiston Respublikasining «Raqobat to'g'risida»gi Qonuni (O'RQ-850) 19-moddasida taqiqlangan savdo ishtirokchilari kelishuviga ishora qilishi mumkin. Baho dastlabki va tekshiruvni talab qiladi.",
+   "facts": []},
+  {"title": "Tavsiya",
+   "text": "Operatordan taklif fayllari va topshirish jurnallarini (IP-manzillar, vaqt) so'rash, Kompaniya 1 va Kompaniya 2 ning affillanganligini yuridik shaxslar reestri bo'yicha tekshirish, g_14 guruhining boshqa lotlarini o'rganish.",
+   "facts": []},
+  {"title": "Cheklovlar",
+   "text": "Xat etender.uzex.uz ochiq ma'lumotlari asosida avtomatik tayyorlangan. Takliflarning o'xshashligi o'z-o'zidan til biriktirishni isbotlamaydi; qonuniy izohlar bo'lishi mumkin. Ushbu lot uchun taklif hujjatlari (D qatlami) tekshirilmagan.",
+   "facts": []}
+ ]}

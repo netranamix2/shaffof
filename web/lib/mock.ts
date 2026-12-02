@@ -1,10 +1,14 @@
 // Mock backend: serves web/mocks/*.json (examples from docs/00_API_contract.md).
 // Only used when NEXT_PUBLIC_USE_MOCKS !== "false".
 import alerts from "@/mocks/alerts.json";
-import company from "@/mocks/company.json";
+import companies from "@/mocks/companies.json";
 import dashboard from "@/mocks/dashboard.json";
 import documentsCheck from "@/mocks/documents_check.json";
 import dossier from "@/mocks/dossier.json";
+import dossierUz from "@/mocks/dossier_uz.json";
+import docsBorderline from "@/mocks/documents_set_borderline.json";
+import docsCollusion from "@/mocks/documents_set_collusion.json";
+import docsHonest from "@/mocks/documents_set_honest.json";
 import feedback from "@/mocks/feedback.json";
 import graph from "@/mocks/graph.json";
 import group from "@/mocks/group.json";
@@ -52,6 +56,13 @@ function filterAlerts(sp: URLSearchParams): AlertsResponse {
   return { total, items: items.slice(offset, offset + limit) };
 }
 
+/** Mock results of POST /documents/check for the three demo sets (extracted from data/demo_docs). */
+export const DEMO_DOC_RESULTS = {
+  set_collusion: docsCollusion,
+  set_honest: docsHonest,
+  set_borderline: docsBorderline,
+};
+
 export async function mockRequest<T>(method: string, fullPath: string): Promise<T> {
   await new Promise((r) => setTimeout(r, 120));
   const [path, query = ""] = fullPath.split("?");
@@ -68,11 +79,13 @@ export async function mockRequest<T>(method: string, fullPath: string): Promise<
       if (path === "/validation") return validation;
       if (seg[0] === "tenders" && seg.length === 2) return tenders[seg[1]] ?? notFound(path);
       if (seg[0] === "groups" && seg.length === 2) return { ...group, id: seg[1] };
-      if (seg[0] === "companies" && seg.length === 2) return company;
+      if (seg[0] === "companies" && seg.length === 2)
+        return (companies as Record<string, unknown>)[seg[1]] ?? notFound(path);
       if (seg[0] === "dossiers" && seg.length === 2) return dossier;
     }
     if (method === "POST") {
-      if (seg[0] === "tenders" && seg[2] === "dossier") return { ...dossier, tender_id: seg[1] };
+      if (seg[0] === "tenders" && seg[2] === "dossier")
+        return { ...(sp.get("lang") === "uz" ? dossierUz : dossier), tender_id: seg[1] };
       if (seg[0] === "tenders" && seg[2] === "feedback") return feedback;
       if (path === "/documents/check") return documentsCheck;
     }

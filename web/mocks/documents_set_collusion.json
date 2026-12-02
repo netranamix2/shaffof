@@ -1,0 +1,93 @@
+{
+ "files": [
+  {
+   "name": "Kompaniya_1_taklif.docx",
+   "author": "user",
+   "last_modified_by": "Admin",
+   "created": "2026-11-18T10:02+05:00",
+   "modified": "2026-11-18T10:05+05:00",
+   "app": "Microsoft Office Word"
+  },
+  {
+   "name": "Kompaniya_2_taklif.pdf",
+   "author": "user",
+   "last_modified_by": "",
+   "created": "2026-11-18T10:07+05:00",
+   "modified": "2026-11-18T10:10+05:00",
+   "app": "Microsoft® Word 2016"
+  },
+  {
+   "name": "Kompaniya_3_taklif.docx",
+   "author": "user",
+   "last_modified_by": "Admin",
+   "created": "2026-11-18T10:16+05:00",
+   "modified": "2026-11-18T10:19+05:00",
+   "app": "Microsoft Office Word"
+  },
+  {
+   "name": "Kompaniya_4_taklif.pdf",
+   "author": "user",
+   "last_modified_by": "",
+   "created": "2026-11-18T10:28+05:00",
+   "modified": "2026-11-18T10:31+05:00",
+   "app": "Microsoft® Word 2016"
+  }
+ ],
+ "matches": [
+  {
+   "a": "Kompaniya_1_taklif.docx",
+   "b": "Kompaniya_2_taklif.pdf",
+   "same_author": true,
+   "minutes_apart": 5,
+   "text_similarity": 0.98,
+   "shared_typos": [
+    "соответсвии"
+   ]
+  },
+  {
+   "a": "Kompaniya_1_taklif.docx",
+   "b": "Kompaniya_3_taklif.docx",
+   "same_author": true,
+   "minutes_apart": 14,
+   "text_similarity": 0.98,
+   "shared_typos": [
+    "соответсвии"
+   ]
+  },
+  {
+   "a": "Kompaniya_1_taklif.docx",
+   "b": "Kompaniya_4_taklif.pdf",
+   "same_author": true,
+   "minutes_apart": 26,
+   "text_similarity": 0.98,
+   "shared_typos": []
+  },
+  {
+   "a": "Kompaniya_2_taklif.pdf",
+   "b": "Kompaniya_3_taklif.docx",
+   "same_author": true,
+   "minutes_apart": 9,
+   "text_similarity": 0.98,
+   "shared_typos": [
+    "соответсвии"
+   ]
+  },
+  {
+   "a": "Kompaniya_2_taklif.pdf",
+   "b": "Kompaniya_4_taklif.pdf",
+   "same_author": true,
+   "minutes_apart": 21,
+   "text_similarity": 0.99,
+   "shared_typos": []
+  },
+  {
+   "a": "Kompaniya_3_taklif.docx",
+   "b": "Kompaniya_4_taklif.pdf",
+   "same_author": true,
+   "minutes_apart": 12,
+   "text_similarity": 0.98,
+   "shared_typos": []
+  }
+ ],
+ "verdict": "strong"
+}

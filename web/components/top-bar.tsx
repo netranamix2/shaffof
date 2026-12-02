@@ -49,7 +49,7 @@ export function TopBar() {
   );
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="glass pointer-events-auto mx-auto max-w-[1320px] !rounded-xl px-3 sm:px-5">
         <div className="flex h-12 items-center gap-6 sm:h-14">
           <Link href="/" aria-label="Tracer" className="shrink-0">
