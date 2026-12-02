@@ -16,9 +16,16 @@ def load_deals() -> pd.DataFrame:
     d["deal_date"] = pd.to_datetime(d["deal_date"], errors="coerce")
     d = d.sort_values("deal_date").drop_duplicates("lot_id", keep="last")
 
-    cg = pd.read_parquet(config.PROC / "category_groups.parquet")
+    cg_path = config.PROC / "category_groups.parquet"
+    if not cg_path.exists():                     # synthetic dirs may ship deals/bids only
+        cg_path = config.REPO / "data" / "processed" / "category_groups.parquet"
+    cg = pd.read_parquet(cg_path)
     cg["lot_id"] = cg["lot_id"].astype(str)
     d = d.merge(cg.drop_duplicates("lot_id"), on="lot_id", how="left")
+    miss = d["category_group"].isna()
+    if miss.any():                               # lots unknown to the keyword file: same rule on the description
+        from ingest.categories import group_of
+        d.loc[miss, "category_group"] = d.loc[miss, "raw_category"].map(group_of)
 
     lots_path = config.PROC / "lots.parquet"
     if lots_path.exists():

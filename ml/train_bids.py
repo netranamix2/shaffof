@@ -46,13 +46,17 @@ def _scores(y, p):
 
 def train(extra: pd.DataFrame | None = None, seed: int = 0) -> dict:
     L = load_labeled(extra)
-    tr_all = L[L["source"].isin(TRAIN_SOURCES + ["feedback"])]
-    report = {"train_sources": TRAIN_SOURCES, "models": {}}
+    tr_all = L[L["source"].isin(TRAIN_SOURCES)]
+    fb = L[L["source"] == "feedback"]            # investigator verdicts: always in training, never in the test
+    report = {"train_sources": TRAIN_SOURCES, "feedback_rows": int(len(fb)), "models": {}}
     config.MODELS.mkdir(exist_ok=True)
     for name, feats in FEATS.items():
         D = tr_all.dropna(subset=feats)
         tr, te = train_test_split(D, test_size=0.25, stratify=D["source"] + D["collusion"].astype(str),
                                   random_state=seed)
+        F = fb.dropna(subset=feats)
+        tr = pd.concat([tr, F], ignore_index=True)
+        D = pd.concat([D, F], ignore_index=True)
         m = _model(seed).fit(tr[feats], tr["collusion"])
         p = m.predict_proba(te[feats])[:, 1]
         rep = {"features": feats, "train_size": len(tr), "test_size": len(te), "test": _scores(te["collusion"], p)}

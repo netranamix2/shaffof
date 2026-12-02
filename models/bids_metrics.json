@@ -3,6 +3,7 @@
     "swiss",
     "japan"
   ],
+  "feedback_rows": 0,
   "models": {
     "m2": {
       "features": [

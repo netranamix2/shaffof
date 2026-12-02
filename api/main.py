@@ -150,6 +150,16 @@ async def documents_check(files: list[UploadFile] = File(...)):
     return documents.check(blobs)
 
 
+# ---------------------------------------------------------------- demo admin (not in the contract yet)
+@r.post("/admin/retrain")
+def retrain():
+    """Feedback -> extra labeled rows -> retrain bid models -> rescore -> reload the store."""
+    from ml import retrain as rt
+    res = rt.main(rescore=True)
+    store.reload()
+    return res
+
+
 app.include_router(r)
 
 

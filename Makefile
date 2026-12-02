@@ -1,6 +1,7 @@
 PYTHON ?= python
+API_PORT ?= 8000
 
-.PHONY: data features train score metrics dev
+.PHONY: data features train score metrics dev api pipeline
 
 # Download all etender deals + the protocol sample, parse bids (ingest/). Resumable, 1 req/s.
 data:
@@ -9,20 +10,28 @@ data:
 
 # Bid screens, behavior features, category norms (features/)
 features:
-	@echo "TODO: make features"
+	$(PYTHON) -c "from features.common import load_deals, load_bids; from features import bid_screens; d=load_deals(); s=bid_screens.build(load_bids()); print(len(d), 'lots,', len(s), 'lots with bid screens')"
 
 # Bid classifier (Mendeley), anomaly model, co-bidding graph (ml/, detectors/)
 train:
-	@echo "TODO: make train"
+	$(PYTHON) -m ml.train_bids
 
 # Risk 0-100, two-layer rule, alerts, overpayment (scoring/)
 score:
-	@echo "TODO: make score"
+	$(PYTHON) -m scoring.build
 
 # validation/metrics.json (validation/)
 metrics:
-	@echo "TODO: make metrics"
+	$(PYTHON) -m validation.gen_a --seed 1
+	$(PYTHON) -m validation.run_metrics --gen gen_b
 
 # API on :8000 and frontend on :3000
 dev:
-	@echo "TODO: make dev"
+	$(PYTHON) -m uvicorn api.main:app --host 0.0.0.0 --port $(API_PORT) & cd web && npm run dev
+
+# API only (backend)
+api:
+	$(PYTHON) -m uvicorn api.main:app --host 0.0.0.0 --port $(API_PORT) --reload
+
+# features + models + scores in one go (no downloads)
+pipeline: train score

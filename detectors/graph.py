@@ -99,14 +99,16 @@ def find_groups(bids: pd.DataFrame, deals: pd.DataFrame, seed: int = 0):
 
 
 def customer_lock(deals: pd.DataFrame, members: pd.DataFrame) -> pd.DataFrame:
-    """Customers where one group's members won >= CUSTOMER_LOCK_SHARE of the customer's lots (last 24 months)."""
+    """(customer, category) where one group's members won >= CUSTOMER_LOCK_SHARE of the customer's lots in that
+    category over the last 24 months (min 4 lots). Per category: a cartel works one market of a big customer."""
     end = deals["deal_date"].max()
     h = deals[deals["deal_date"] >= end - pd.Timedelta(days=730)]
     m = members.set_index("company_key")["group_id"]
     h = h.assign(group_id=h["winner_key"].map(m))
-    tot = h.groupby("customer_key").size().rename("customer_lots")
-    g = h.dropna(subset=["group_id"]).groupby(["customer_key", "group_id"]).size().rename("group_lots").reset_index()
-    g = g.join(tot, on="customer_key")
+    keys = ["customer_key", "category_group"]
+    tot = h.groupby(keys).size().rename("customer_lots")
+    g = h.dropna(subset=["group_id"]).groupby(keys + ["group_id"]).size().rename("group_lots").reset_index()
+    g = g.join(tot, on=keys)
     g["share"] = g["group_lots"] / g["customer_lots"]
     return g[(g["customer_lots"] >= 4) & (g["share"] >= config.CUSTOMER_LOCK_SHARE)]
 
@@ -118,7 +120,7 @@ def detect(deals_win: pd.DataFrame, bids: pd.DataFrame, groups: pd.DataFrame, me
     gi = groups.set_index("group_id") if len(groups) else None
     member_group = members.set_index("company_key")["group_id"].to_dict()
     lot_parts = bids.drop_duplicates(["lot_id", "company_key"]).groupby("lot_id")["company_key"].apply(set).to_dict()
-    lock_idx = {(r.customer_key, r.group_id): r for r in locks.itertuples(index=False)}
+    lock_idx = {(r.customer_key, r.category_group, r.group_id): r for r in locks.itertuples(index=False)}
 
     for r in deals_win.itertuples(index=False):
         lot = r.lot_id
@@ -146,11 +148,11 @@ def detect(deals_win: pd.DataFrame, bids: pd.DataFrame, groups: pd.DataFrame, me
                                   {"perennial_losers": len(losers), "group_size": g["size"]}, refs))
         # customer_lock: the winner's group holds this customer
         wg = member_group.get(r.winner_key)
-        if wg is not None and (r.customer_key, wg) in lock_idx:
-            lk = lock_idx[(r.customer_key, wg)]
+        if wg is not None and (r.customer_key, r.category_group, wg) in lock_idx:
+            lk = lock_idx[(r.customer_key, r.category_group, wg)]
             out.append(signal(lot, "graph", "customer_lock", min(1.0, lk.share),
                               f"Компании группы {wg} выиграли {lk.group_lots} из {lk.customer_lots} лотов этого "
-                              f"заказчика за 2 года ({pct(lk.share, 0)})",
+                              f"заказчика в категории за 2 года ({pct(lk.share, 0)})",
                               {"group_lots": lk.group_lots, "customer_lots": lk.customer_lots, "share": lk.share},
                               [{"type": "lot", "id": str(lot), "label": f"Лот {lot}"},
                                {"type": "group", "id": wg, "label": f"Группа {wg}"}]))

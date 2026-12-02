@@ -57,7 +57,7 @@ GROUP_MIN_SIZE = 3
 GROUP_MAX_SIZE = 10            # bigger Louvain communities are a market, split further
 GROUP_MIN_DENSITY = 0.5        # at least half of member pairs co-bid 2+ times
 PERENNIAL_MIN_PART = 3         # participates 3+ times with the group, never wins
-CUSTOMER_LOCK_SHARE = 0.6      # group members won >= 60% of a customer's lots (min 4 lots)
+CUSTOMER_LOCK_SHARE = 0.5      # group members won >= 50% of a customer's lots in a category (min 4 lots)
 COMP_MIN_BIDDERS = 4           # "competitive" lots for overpay r_comp
 
 # Russian display names for category groups (ingest/categories.py codes).
