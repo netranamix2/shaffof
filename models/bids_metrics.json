@@ -1,0 +1,68 @@
+{
+  "train_sources": [
+    "swiss",
+    "japan"
+  ],
+  "models": {
+    "m2": {
+      "features": [
+        "cv",
+        "spd",
+        "diffp"
+      ],
+      "train_size": 2656,
+      "test_size": 886,
+      "test": {
+        "precision": 0.699,
+        "recall": 0.866,
+        "roc_auc": 0.905
+      },
+      "test_swiss": {
+        "precision": 0.87,
+        "recall": 0.893,
+        "roc_auc": 0.904
+      },
+      "test_japan": {
+        "precision": 0.348,
+        "recall": 0.75,
+        "roc_auc": 0.853
+      },
+      "out_of_domain_italy": {
+        "precision": 0.56,
+        "recall": 0.494,
+        "roc_auc": 0.866
+      }
+    },
+    "m3": {
+      "features": [
+        "cv",
+        "spd",
+        "diffp",
+        "rd",
+        "skew"
+      ],
+      "train_size": 2656,
+      "test_size": 886,
+      "test": {
+        "precision": 0.713,
+        "recall": 0.862,
+        "roc_auc": 0.92
+      },
+      "test_swiss": {
+        "precision": 0.866,
+        "recall": 0.897,
+        "roc_auc": 0.925
+      },
+      "test_japan": {
+        "precision": 0.363,
+        "recall": 0.712,
+        "roc_auc": 0.848
+      },
+      "out_of_domain_italy": {
+        "precision": 0.549,
+        "recall": 0.505,
+        "roc_auc": 0.834
+      }
+    }
+  }
+}

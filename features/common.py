@@ -1,0 +1,68 @@
+"""Shared loaders: deals joined with their category, bids for bid statistics."""
+from __future__ import annotations
+
+import pandas as pd
+
+import config
+
+
+def load_deals() -> pd.DataFrame:
+    """All deals, one row per lot (latest deal), with category_group/category/region attached.
+
+    Category: lots.parquet (GetTrade) wins over the keyword group in category_groups.parquet.
+    """
+    d = pd.read_parquet(config.PROC / "deals.parquet")
+    d["lot_id"] = d["lot_id"].astype(str)
+    d["deal_date"] = pd.to_datetime(d["deal_date"], errors="coerce")
+    d = d.sort_values("deal_date").drop_duplicates("lot_id", keep="last")
+
+    cg = pd.read_parquet(config.PROC / "category_groups.parquet")
+    cg["lot_id"] = cg["lot_id"].astype(str)
+    d = d.merge(cg.drop_duplicates("lot_id"), on="lot_id", how="left")
+
+    lots_path = config.PROC / "lots.parquet"
+    if lots_path.exists():
+        lots = pd.read_parquet(lots_path)
+        lots["lot_id"] = lots["lot_id"].astype(str)
+        keep = [c for c in ["lot_id", "category", "category_group", "region", "method", "financing"] if c in lots]
+        lots = lots[keep].drop_duplicates("lot_id").rename(
+            columns={c: f"{c}_lot" for c in keep if c != "lot_id"})
+        d = d.merge(lots, on="lot_id", how="left")
+        if "category_group_lot" in d:
+            d["category_group"] = d["category_group_lot"].fillna(d["category_group"])
+        if "region_lot" in d:
+            d["region"] = d["region_lot"].fillna(d.get("region"))
+        for c in ["category", "method", "financing"]:
+            if f"{c}_lot" in d:
+                d[c] = d[f"{c}_lot"]
+        d = d.drop(columns=[c for c in d.columns if c.endswith("_lot")])
+    for c in ["category", "method", "financing", "region"]:
+        if c not in d:
+            d[c] = None
+
+    d["category_group"] = d["category_group"].fillna("other")
+    d["category_ru"] = d["category_group"].map(config.CATEGORY_RU).fillna("Прочее")
+    d["ratio"] = d["contract_price"] / d["start_price"]
+    d.loc[(d["start_price"] <= 0) | ~d["ratio"].between(0.01, 1.5), "ratio"] = float("nan")
+    d["winner_is_individual"] = d["winner_is_individual"].fillna(0).astype(bool)
+    d["customer_key"] = "inn:" + d["customer_inn"].astype(str)
+    d["winner_key"] = d["winner_inn"].apply(lambda x: f"inn:{x}" if pd.notna(x) and str(x).strip() else None)
+    d["currency"] = d["currency"].fillna("UZS") if "currency" in d else "UZS"
+    return d.reset_index(drop=True)
+
+
+def window_start(d: pd.DataFrame, days: int = config.WINDOW_DAYS) -> pd.Timestamp:
+    return d["deal_date"].max() - pd.Timedelta(days=days)
+
+
+def load_bids() -> pd.DataFrame:
+    b = pd.read_parquet(config.PROC / "bids.parquet")
+    b = b[b["company_key"].notna()].copy()  # one unparseable row has no name at all
+    b["lot_id"] = b["lot_id"].astype(str)
+    for c in ["is_winner", "is_reserve", "disqualified", "is_individual"]:
+        if c in b:
+            b[c] = b[c].fillna(0).astype(bool)
+        else:
+            b[c] = False
+    b["submitted_at"] = pd.to_datetime(b["submitted_at"], errors="coerce")
+    return b
