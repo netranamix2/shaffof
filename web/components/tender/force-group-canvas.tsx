@@ -123,7 +123,7 @@ export default function ForceGroupCanvas({
           }}
           nodeLabel={(n) => `${n.name}: побед ${n.wins}`}
           linkLabel={(l) => `Совместных торгов: ${l.shared}`}
-          linkColor={(l) => (linkLit(l) ? "rgba(29,78,216,0.85)" : hover ? "rgba(15,23,42,0.08)" : "rgba(71,85,105,0.55)")}
+          linkColor={(l) => (linkLit(l) ? "rgba(59,91,253,0.85)" : hover ? "rgba(11,18,32,0.07)" : "rgba(131,145,167,0.5)")}
           linkWidth={(l) => 0.6 + Math.min(l.shared, 40) / 16}
           nodeCanvasObject={(n, ctx, scale) => {
             zoomRef.current = scale;
@@ -135,8 +135,21 @@ export default function ForceGroupCanvas({
             ctx.arc(n.x!, n.y!, r, 0, 2 * Math.PI);
             // Roles: winner = solid blue, perennial loser = white with a dashed slate ring, others = solid slate.
             if (n.isWinner) {
-              ctx.fillStyle = "#1D4ED8";
+              // accent gradient + soft accent shadow (same language as the landing illustrations)
+              // first frames can have no position / zero wins yet: fall back to the solid accent
+              const ok = [n.x, n.y, r].every((v) => typeof v === "number" && Number.isFinite(v));
+              let g: CanvasGradient | string = "#3B5BFD";
+              if (ok) {
+                g = ctx.createLinearGradient(n.x! - r, n.y! - r, n.x! + r, n.y! + r);
+                g.addColorStop(0, "#3B5BFD");
+                g.addColorStop(1, "#6D5BFF");
+              }
+              ctx.shadowColor = dim ? "transparent" : "rgba(59,91,253,0.35)";
+              ctx.shadowBlur = 10;
+              ctx.shadowOffsetY = 2;
+              ctx.fillStyle = g;
               ctx.fill();
+              ctx.shadowColor = "transparent";
               ctx.lineWidth = 2 / scale;
               ctx.strokeStyle = "#FFFFFF";
               ctx.stroke();
@@ -145,11 +158,11 @@ export default function ForceGroupCanvas({
               ctx.fill();
               ctx.lineWidth = 2.2 / scale;
               ctx.setLineDash([3 / scale, 2.5 / scale]);
-              ctx.strokeStyle = "#334155";
+              ctx.strokeStyle = "#8391A7";
               ctx.stroke();
               ctx.setLineDash([]);
             } else {
-              ctx.fillStyle = "#64748B";
+              ctx.fillStyle = "#B8C1D3";
               ctx.fill();
               ctx.lineWidth = 2 / scale;
               ctx.strokeStyle = "#FFFFFF";
@@ -159,7 +172,7 @@ export default function ForceGroupCanvas({
             ctx.font = `500 ${fs}px ${font}`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            ctx.fillStyle = dim ? "rgba(15,23,42,0.3)" : "#0F172A";
+            ctx.fillStyle = dim ? "rgba(11,18,32,0.3)" : "#0B1220";
             ctx.fillText(n.name, n.x!, n.y! + r + 4 / scale);
             ctx.restore();
           }}
@@ -171,18 +184,18 @@ export default function ForceGroupCanvas({
           }}
         />
       )}
-      <div className="pointer-events-none absolute bottom-3 left-4 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-fg-muted">
+      <div className="glass pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-x-4 gap-y-1 !rounded-full px-3.5 py-1.5 text-[12.5px] text-fg-muted">
         <span className="flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full bg-[#1D4ED8]" /> {sizeByWins ? "победитель лотов группы" : "победитель лота"}
+          <span className="bg-accent-grad h-3 w-3 rounded-full shadow-[0_2px_6px_-1px_rgba(59,91,253,0.5)]" /> {sizeByWins ? "победитель лотов группы" : "победитель лота"}
         </span>
         {nodes.some((n) => n.loser) && (
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full border-2 border-dashed border-[#334155] bg-white" /> вечный проигравший
+            <span className="h-3 w-3 rounded-full border-2 border-dashed border-[#8391A7] bg-paper" /> вечный проигравший
           </span>
         )}
         {nodes.some((n) => !n.loser && !n.isWinner) && (
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-[#64748B]" /> другие участники
+            <span className="h-3 w-3 rounded-full bg-[#B8C1D3]" /> другие участники
           </span>
         )}
       </div>

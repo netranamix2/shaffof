@@ -284,7 +284,7 @@ function Sidebar({
 function Toolbar() {
   const { setDrawer } = useContext(ShellCtx);
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-white/60 bg-paper/65 shadow-[0_1px_0_rgba(230,233,242,0.9),0_8px_24px_-16px_rgba(30,41,89,0.18)] backdrop-blur-[16px] backdrop-saturate-150">
+    <header className="no-print sticky top-0 z-40 border-b border-line/70 bg-paper/65 shadow-[0_1px_0_rgba(230,233,242,0.9),0_8px_24px_-16px_rgba(30,41,89,0.18)] backdrop-blur-[16px] backdrop-saturate-150">
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <button
           type="button"
@@ -380,7 +380,7 @@ function Breadcrumbs() {
     const name = company.data ? (company.data.is_individual ? "Профиль скрыт" : company.data.name) : "Компания";
     crumbs.push({ label: "Группы", href: "/groups" }, { label: name });
   } else if (seg[0] === "groups" && seg[1]) {
-    crumbs.push({ label: "Группы", href: "/groups" }, { label: `Группа ${seg[1]}` });
+    crumbs.push({ label: "Группы", href: "/groups" }, { label: `Группа ${seg[1].replace(/^g_?/i, "")}` });
   } else if (seg[0] && root[seg[0]]) {
     crumbs.push({ label: root[seg[0]] });
   }

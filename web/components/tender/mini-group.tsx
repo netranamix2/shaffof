@@ -77,7 +77,7 @@ export function MiniGroup({
         className="group/link flex items-center justify-between text-[15.5px] text-fg-muted transition-colors hover:text-fg"
       >
         <span>
-          Открыть группу <span className="num">{group.id}</span>
+          Открыть группу {group.id.replace(/^g_?/i, "")}
         </span>
         <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform group-hover/link:translate-x-0.5" />
       </Link>

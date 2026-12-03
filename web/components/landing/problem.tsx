@@ -42,7 +42,7 @@ export function RiggingScheme() {
               key={k}
               className={cn(
                 "num rounded-md px-2 py-0.5 text-[12.5px] transition-colors",
-                k === lot ? "bg-amber/15 text-amber" : "text-fg-faint",
+                k === lot ? "bg-amber/10 font-medium text-amber ring-1 ring-inset ring-amber/20" : "text-fg-faint",
               )}
             >
               Лот {k + 1}
@@ -58,15 +58,18 @@ export function RiggingScheme() {
           const win = r === 0;
           return (
             <div key={b} className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[110px_minmax(0,1fr)]">
-              <div className={cn("text-[14px] transition-colors", win ? "text-fg" : "text-fg-muted")}>{b}</div>
-              <div className="relative h-9 rounded-md bg-white/[0.035]">
+              <div className={cn("text-[14px] transition-colors", win ? "font-medium text-fg" : "text-fg-muted")}>{b}</div>
+              <div className="relative h-9 rounded-full bg-[#EEF1F7]">
                 <motion.div
-                  className={cn("absolute inset-y-0 left-0 rounded-md", win ? "bg-amber" : "bg-[#CBD5E1]")}
-                  initial={false}
-                  animate={{ width: `${((p - MIN) / (1 - MIN)) * 100}%` }}
-                  transition={{ type: "spring", stiffness: 90, damping: 18 }}
+                  className={cn(
+                    "absolute inset-y-0 left-0 rounded-full transition-[background-color,box-shadow] duration-500",
+                    win ? "bg-accent-grad shadow-[0_6px_16px_-6px_rgba(59,91,253,0.6)]" : "bg-[#DCE1EC]",
+                  )}
+                  initial={reduce ? false : { width: "6%" }}
+                  animate={inView || reduce ? { width: `${((p - MIN) / (1 - MIN)) * 100}%` } : undefined}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: inView && lot === 0 ? 0.1 + i * 0.12 : 0 }}
                 />
-                <div className="absolute inset-y-0 left-3 flex items-center gap-2 text-[13px]">
+                <div className="absolute inset-y-0 left-4 flex items-center gap-2 text-[13px]">
                   <span className={cn("num font-medium", win ? "text-on-accent" : "text-fg")}>
                     {(p * 100).toLocaleString("ru-RU", { minimumFractionDigits: 1 })}%
                   </span>
@@ -85,15 +88,19 @@ export function RiggingScheme() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center gap-4 border-t border-white/10 pt-5">
+      <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
         <span className="text-[13px] text-fg-faint">Кто выиграл:</span>
         <div className="flex gap-2">
           {[0, 1, 2].map((k) => (
             <span
               key={k}
               className={cn(
-                "grid h-8 w-8 place-items-center rounded-full border text-[12.5px] transition-all duration-500",
-                k <= lot ? "border-amber/60 bg-amber/10 text-amber" : "border-white/10 text-fg-faint",
+                "grid h-8 w-8 place-items-center rounded-full text-[12.5px] font-medium transition-all duration-500",
+                k === lot
+                  ? "bg-accent-grad text-on-accent shadow-[0_4px_12px_-4px_rgba(59,91,253,0.55)]"
+                  : k < lot
+                    ? "bg-amber/[0.08] text-amber ring-1 ring-inset ring-amber/20"
+                    : "text-fg-faint ring-1 ring-inset ring-line",
               )}
             >
               {"АБВ"[k]}
@@ -117,7 +124,7 @@ export function ProblemStats() {
     <div className="grid gap-4 sm:grid-cols-3">
       <Reveal className="glass-card p-6 sm:col-span-3 sm:p-7">
         <div className="flex items-start gap-5">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber/10 text-amber">
+          <span className="bg-accent-grad grid h-12 w-12 shrink-0 place-items-center rounded-xl text-on-accent shadow-[0_8px_20px_-8px_rgba(59,91,253,0.6)]">
             <Gavel className="h-6 w-6" />
           </span>
           <div>

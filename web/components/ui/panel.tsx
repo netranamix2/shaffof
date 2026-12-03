@@ -246,13 +246,9 @@ export function Kpis({
             <div className="line-clamp-2 min-w-0 text-[13.5px] font-medium leading-snug text-fg-muted sm:text-[14px]">{k.label}</div>
           </div>
 
-          <div className="mt-3 flex items-end justify-between gap-3">
-            <div className="num min-w-0 text-[26px] font-semibold leading-[1.05] tracking-[-0.035em] text-fg [overflow-wrap:anywhere] sm:text-[32px]">
-              {k.value}
-            </div>
-            {k.spark && <div className="hidden h-10 w-[96px] shrink-0 sm:block">{k.spark}</div>}
-          </div>
+          <div className="num mt-3 min-w-0 text-[26px] font-semibold leading-[1.05] tracking-[-0.035em] text-fg sm:text-[32px]">{k.value}</div>
           {k.note && <div className="num mt-1.5 text-[12.5px] leading-snug text-fg-faint sm:text-[13px]">{k.note}</div>}
+          {k.spark && <div className="mt-2 hidden h-8 w-full sm:block">{k.spark}</div>}
           {k.explain && (
             <div className="mt-auto pt-3">
               <div className="border-t border-line pt-2.5 text-[13px] leading-snug text-fg-muted">{k.explain}</div>

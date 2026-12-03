@@ -60,9 +60,9 @@ export function GlobalSearch({ className }: { className?: string }) {
         groups.set(a.group_id, {
           kind: "group",
           href: `/groups/${a.group_id}`,
-          title: `Группа ${a.group_id}`,
-          sub: "группа совместных торгов",
-          hay: `группа ${a.group_id}`.toLowerCase(),
+          title: `Группа ${a.group_id.replace(/^g_?/i, "")}`,
+          sub: `группа совместных торгов · ${a.group_id}`,
+          hay: `группа ${a.group_id} ${a.group_id.replace(/^g_?/i, "")}`.toLowerCase(),
         });
     }
     if (USE_MOCKS) {

@@ -7,17 +7,17 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/fx/count-up";
 import { Reveal } from "@/components/fx/reveal";
-import { Term } from "@/components/help";
 import { CartelSteps } from "@/components/landing/cartels";
 import { GapCompare } from "@/components/landing/gap";
 import { Hero } from "@/components/landing/hero";
 import { LayersDiagram } from "@/components/landing/layers";
 import { ProblemStats, RiggingScheme } from "@/components/landing/problem";
+import { PlainAnswers } from "@/components/validation/plain-answers";
 import { LogoMark } from "@/components/logo";
 import { useSettings } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { fmtDate, fmtNum, fmtPct } from "@/lib/format";
+import { fmtDate, fmtPct } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 // Content: docs/01_Tracer_idea.md. Committee figures are cited with their source;
@@ -90,16 +90,16 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-[1320px] scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16">
+    <section id={id} className="mx-auto max-w-[1320px] scroll-mt-24 px-5 py-14 sm:px-8 sm:py-20">
       <Reveal>
-        <div className="flex items-center gap-3 text-[13px] uppercase tracking-[0.1em] text-amber/90">
-          <span className="h-px w-8 bg-amber/60" />
+        <div className="inline-flex items-center gap-2 rounded-full bg-amber/[0.07] px-3 py-1 text-[12.5px] font-medium uppercase tracking-[0.1em] text-amber ring-1 ring-inset ring-amber/15">
+          <span className="bg-accent-grad h-1.5 w-1.5 rounded-full" />
           {label}
         </div>
-        <h2 className="serif mt-4 max-w-4xl text-[38px] sm:text-[56px]">{title}</h2>
-        {lead && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-fg-muted">{lead}</p>}
+        <h2 className="mt-4 max-w-4xl text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-fg sm:text-[52px]">{title}</h2>
+        {lead && <p className="prose-w mt-5 text-[17px] leading-relaxed text-fg-muted">{lead}</p>}
       </Reveal>
-      <div className="mt-10">{children}</div>
+      <div className="mt-10 sm:mt-12">{children}</div>
     </section>
   );
 }
@@ -109,9 +109,9 @@ function Section({
 function Bar({ share, hot }: { share: number; hot?: boolean }) {
   const reduce = useReducedMotion();
   return (
-    <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
+    <div className="h-2 overflow-hidden rounded-full bg-[#EEF1F7]">
       <motion.div
-        className={cn("h-full rounded-full", hot ? "bg-amber" : "bg-fg/70")}
+        className={cn("h-full rounded-full", hot ? "bg-accent-grad" : "bg-[#B8C1D3]")}
         initial={reduce ? false : { width: 0 }}
         whileInView={{ width: `${Math.min(1, share) * 100}%` }}
         viewport={{ once: true, amount: 0.6 }}
@@ -137,14 +137,14 @@ function DataCard({
   delay?: number;
 }) {
   return (
-    <Reveal delay={delay} className="glass-card flex flex-col p-5 sm:p-6">
+    <Reveal delay={delay} className="glass-card hoverable flex flex-col p-5 sm:p-6">
       <div className="flex items-center justify-between">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.06] text-fg-muted">
-          <Icon className="h-5 w-5" strokeWidth={1.6} />
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber/[0.08] text-amber">
+          <Icon className="h-5 w-5" strokeWidth={1.8} />
         </span>
         {note && <span className="num text-[12.5px] text-fg-faint">{note}</span>}
       </div>
-      <div className="num mt-5 text-[38px] leading-none tracking-[-0.03em] text-fg sm:text-[44px]">{value}</div>
+      <div className="num mt-5 text-[38px] font-semibold leading-none tracking-[-0.045em] text-fg sm:text-[44px]">{value}</div>
       <div className="mt-2 text-[15px] leading-snug text-fg-muted">{label}</div>
       <div className="mt-auto pt-5">{visual}</div>
     </Reveal>
@@ -229,125 +229,28 @@ function RealData() {
 
 /* -------------------------------------------------------------------------- */
 
-const ok = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 
 function Validation() {
   const v = useQuery({ queryKey: ["validation"], queryFn: api.validation }).data;
   const s = v?.synthetic_in_real;
-  const rules = s ? Object.values(s.baselines).map((b) => b.recall_at_fpr5) : [];
-  const ruleMax = rules.length ? Math.max(...rules) : undefined;
-  const computed = ok(v?.labeled.test_size) && v!.labeled.test_size > 0;
-  const nearStart = v?.real_data.share_near_start;
   return (
     <Section
       id="validation"
       label="Проверка модели"
       title="Как мы проверяем, что это работает"
-      lead="Четыре независимые проверки. Все числа — из validation/metrics.json: их считает скрипт, руками сюда ничего не вносится."
+      lead="Три вопроса, которые задаёт любой следователь. Все числа — из validation/metrics.json: их считает скрипт, руками сюда ничего не вносится."
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <VCard n="01" title="На реальных картелях" text="Отложенная выборка доказанных картелей Швейцарии и Японии.">
-          <Big value={computed ? fmtPct(v!.labeled.precision, 1) : "—"} label={<Term k="precision">точность</Term>} />
-          <div className="num mt-2 text-[14px] text-fg-muted">
-            <Term k="roc_auc">ROC-AUC</Term> {computed ? fmtNum(v!.labeled.roc_auc, 3) : "—"} · <Term k="recall">полнота</Term>{" "}
-            {computed ? fmtPct(v!.labeled.recall, 1) : "—"}
-          </div>
-        </VCard>
-        <VCard n="02" title="Синтетика в реальных лотах" text="В настоящие лоты подмешаны картели; полнота при 5% ложных тревог." delay={0.06}>
-          <Big value={s && s.n_lots > 0 ? fmtPct(s.ours.recall_at_fpr5, 1) : "—"} label="Shaffof" hot />
-          <div className="mt-3 space-y-2">
-            <MiniBar label="Shaffof" v={s?.ours.recall_at_fpr5} hot />
-            <MiniBar label="простые правила" v={ruleMax} />
-          </div>
-          {s && s.n_lots > 0 && (
-            <div className="num mt-3 text-[13px] text-fg-faint">
-              {s.generator === "gen_b" ? <Term k="independent">независимая проверка</Term> : "собственный генератор"} ·{" "}
-              {s.n_injected.toLocaleString("ru-RU")} картелей в{" "}
-              {s.n_lots.toLocaleString("ru-RU")} лотах
-            </div>
-          )}
-        </VCard>
-        <VCard n="03" title="Простые правила" text="«Цена ≥ 98% стартовой», «один участник» — на той же выборке." delay={0.12}>
-          <Big
-            value={s && s.n_lots > 0 && ok(ruleMax) ? fmtPct(ruleMax, 0) : "—"}
-            label={
-              <>
-                <Term k="recall">полнота</Term> при 5% ложных тревог
-              </>
-            }
-          />
-          {ok(nearStart) && (
-            <p className="mt-2 text-[13.5px] leading-snug text-fg-muted">
-              Правило «≥ 98%» срабатывает на {fmtPct(nearStart, 0)} всех сделок — при допуске 5% ложных тревог оно не ловит ничего.
-            </p>
-          )}
-        </VCard>
-        <VCard n="04" title="Ручная проверка" text="20 самых рискованных реальных тендеров: есть ли законное объяснение." delay={0.18}>
-          {v && v.manual_review.reviewed > 0 ? (
-            <Big value={String(v.manual_review.reviewed)} label="тендеров разобрано" />
-          ) : (
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1.5 text-[15px] text-amber">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />в процессе
-              </span>
-            </div>
-          )}
-        </VCard>
-      </div>
+      {v ? <PlainAnswers v={v} compact /> : <div className="h-[360px] animate-pulse rounded-2xl bg-[#EDF0F7]" />}
       {s?.generator && s.generator !== "gen_b" && (
         <p className="mt-4 text-[13px] text-fg-faint">
           Синтетика сейчас от собственного генератора; независимая проверка ещё подключается.
         </p>
       )}
-      <Link href="/validation" className="group mt-4 inline-flex items-center gap-2 text-[14px] text-fg-muted transition-colors hover:text-fg">
+      <Link href="/validation" className="group mt-6 inline-flex items-center gap-2 text-[14.5px] font-medium text-amber transition-colors hover:text-accent-2">
         Все метрики — на странице «Проверка модели»
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </Link>
     </Section>
-  );
-}
-
-function VCard({
-  n,
-  title,
-  text,
-  children,
-  delay = 0,
-}: {
-  n: string;
-  title: string;
-  text: string;
-  children: React.ReactNode;
-  delay?: number;
-}) {
-  return (
-    <Reveal delay={delay} className="glass-card flex flex-col p-5 sm:p-6">
-      <div className="num text-[13px] text-fg-faint">{n}</div>
-      <div className="mt-1 text-[18px] font-medium text-fg">{title}</div>
-      <div className="mt-5">{children}</div>
-      <p className="mt-auto pt-5 text-[13.5px] leading-relaxed text-fg-faint">{text}</p>
-    </Reveal>
-  );
-}
-
-function Big({ value, label, hot }: { value: string; label: React.ReactNode; hot?: boolean }) {
-  return (
-    <div>
-      <div className={cn("num text-[44px] leading-none tracking-[-0.03em]", hot ? "text-amber" : "text-fg")}>{value}</div>
-      <div className="mt-1.5 text-[13.5px] text-fg-muted">{label}</div>
-    </div>
-  );
-}
-
-function MiniBar({ label, v, hot }: { label: string; v?: number; hot?: boolean }) {
-  return (
-    <div>
-      <div className="flex justify-between text-[12.5px]">
-        <span className="text-fg-muted">{label}</span>
-        <span className="num text-fg">{ok(v) ? fmtPct(v, 1) : "—"}</span>
-      </div>
-      <div className="mt-1">{ok(v) ? <Bar share={v} hot={hot} /> : <div className="h-2 rounded-full bg-white/[0.07]" />}</div>
-    </div>
   );
 }
 
@@ -387,13 +290,13 @@ function Rollout() {
     <Section label="Внедрение" title="Три этапа">
       <div ref={ref} className="relative">
         {/* progress line: vertical on mobile, horizontal on desktop */}
-        <div className="absolute left-[19px] top-5 h-[calc(100%-40px)] w-px bg-white/10 lg:left-5 lg:right-5 lg:top-[19px] lg:h-px lg:w-auto" />
+        <div className="absolute left-[19px] top-5 h-[calc(100%-40px)] w-[2px] rounded-full bg-line lg:left-5 lg:right-5 lg:top-[19px] lg:h-[2px] lg:w-auto" />
         <motion.div
-          className="absolute left-[19px] top-5 hidden h-px origin-left bg-gradient-to-r from-amber to-amber/40 lg:right-5 lg:left-5 lg:top-[19px] lg:block"
+          className="bg-accent-grad absolute left-[19px] top-5 hidden h-[2px] origin-left rounded-full lg:right-5 lg:left-5 lg:top-[19px] lg:block"
           style={{ scaleX: reduce ? 1 : progress }}
         />
         <motion.div
-          className="absolute left-[19px] top-5 h-[calc(100%-40px)] w-px origin-top bg-gradient-to-b from-amber to-amber/40 lg:hidden"
+          className="absolute left-[19px] top-5 h-[calc(100%-40px)] w-[2px] origin-top rounded-full bg-gradient-to-b from-amber to-accent-2 lg:hidden"
           style={{ scaleY: reduce ? 1 : progress }}
         />
         <div className="grid gap-6 lg:grid-cols-3">
@@ -405,7 +308,7 @@ function Rollout() {
                   className={cn(
                     "absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border transition-all duration-500",
                     on
-                      ? "border-amber bg-amber text-on-accent"
+                      ? "bg-accent-grad border-transparent text-on-accent shadow-[0_6px_16px_-6px_rgba(59,91,253,0.6)]"
                       : "border-line-strong bg-paper text-fg-faint",
                   )}
                 >
@@ -418,11 +321,11 @@ function Rollout() {
                   className="glass-card p-5 sm:p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.06] text-fg-muted">
-                      <s.icon className="h-5 w-5" strokeWidth={1.6} />
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber/[0.08] text-amber">
+                      <s.icon className="h-5 w-5" strokeWidth={1.8} />
                     </span>
                     {i === 0 ? (
-                      <span className="rounded-full bg-amber/15 px-2.5 py-1 text-[12.5px] font-medium text-amber">сейчас</span>
+                      <span className="rounded-full bg-ok/10 px-2.5 py-1 text-[12.5px] font-medium text-[#0B7F7E] ring-1 ring-inset ring-ok/25">сейчас</span>
                     ) : (
                       <span className="num text-[13px] text-fg-faint">этап {i + 1}</span>
                     )}
@@ -451,7 +354,7 @@ function Team() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {people.map((p, i) => (
           <Reveal key={p.n} delay={i * 0.06} className="glass-card p-5">
-            <div className="grid h-11 w-11 place-items-center rounded-full bg-white/[0.07] text-[16px] font-medium text-fg">{p.n[0]}</div>
+            <div className="bg-accent-grad grid h-11 w-11 place-items-center rounded-full text-[16px] font-semibold text-on-accent shadow-[0_6px_16px_-6px_rgba(59,91,253,0.55)]">{p.n[0]}</div>
             <div className="mt-4 text-[20px] font-medium text-fg">{p.n}</div>
             <div className="mt-1 text-[14.5px] leading-snug text-fg-muted">{p.r}</div>
           </Reveal>
@@ -470,7 +373,7 @@ function Footer() {
             <LogoMark className="h-10 w-10" animate={false} />
             <span className="text-[22px] font-semibold tracking-[-0.02em]">Shaffof</span>
           </div>
-          <p className="serif text-[32px] sm:text-[44px]">
+          <p className="text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-fg sm:text-[44px]">
             Shaffof не выносит приговор. <span className="text-fg-muted">Он даёт обоснованный повод для проверки.</span>
           </p>
           <p className="mt-5 text-[14px] text-fg-muted">

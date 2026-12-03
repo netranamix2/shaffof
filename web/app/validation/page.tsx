@@ -1,13 +1,14 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, Database, FlaskConical, ShieldCheck, SlidersHorizontal, UserCheck } from "lucide-react";
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { useRef } from "react";
+import { BarChart3, ChevronDown, Database, FlaskConical, ShieldCheck, SlidersHorizontal, UserCheck } from "lucide-react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
 import { CountUp } from "@/components/fx/count-up";
 import { Term } from "@/components/help";
 import { PageShell } from "@/components/page-shell";
 import { ErrorBox } from "@/components/query-state";
+import { PlainAnswers } from "@/components/validation/plain-answers";
 import { EmptyState, Panel, ViewHeader, ViewSkeleton } from "@/components/ui/panel";
 import { api } from "@/lib/api";
 import { fmtDateTime, fmtInt, fmtNum, fmtPct } from "@/lib/format";
@@ -47,13 +48,66 @@ export default function ValidationPage() {
         title="Проверка модели"
         meta={
           <>
-            Четыре независимые проверки. Все числа — из validation/metrics.json, руками сюда ничего не вносится
+            Три коротких ответа — что модель умеет и почему ей можно доверять. Все числа — из validation/metrics.json, руками ничего не вносится
             {stamp && <span className="num"> · рассчитано {stamp}</span>}
           </>
         }
       />
-      {q.isLoading ? <ViewSkeleton /> : q.error ? <ErrorBox error={q.error} /> : computed(v!) ? <Checks v={v!} /> : <NotComputed />}
+      {q.isLoading ? (
+        <ViewSkeleton />
+      ) : q.error ? (
+        <ErrorBox error={q.error} />
+      ) : computed(v!) ? (
+        <>
+          <PlainAnswers v={v!} />
+          <Details>
+            <Checks v={v!} />
+          </Details>
+        </>
+      ) : (
+        <NotComputed />
+      )}
     </PageShell>
+  );
+}
+
+/** Everything technical, collapsed by default: per-dataset tables, PR-AUC, scenarios, importances. */
+function Details({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  return (
+    <section className="mt-8">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="panel lift group flex w-full items-center gap-3 px-5 py-4 text-left"
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-amber/[0.08] text-amber">
+          <BarChart3 className="h-[18px] w-[18px] stroke-[1.9]" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[16px] font-semibold tracking-[-0.015em] text-fg">Подробно — для аналитиков</span>
+          <span className="block text-[14px] text-fg-faint">
+            Таблицы по выборкам, PR-AUC, сценарии сговора, вклад всех признаков, подбор порогов
+          </span>
+        </span>
+        <ChevronDown className={cn("ml-auto h-5 w-5 shrink-0 text-fg-faint transition-transform duration-300", open && "rotate-180")} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="pt-5">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 }
 
@@ -297,7 +351,7 @@ function Explainability({ v }: { v: ValidationMetrics }) {
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
                       <div
-                        className="h-full rounded-full bg-amber"
+                        className="bg-accent-grad h-full rounded-full"
                         style={{ width: max > 0 ? `${(r.importance / max) * 100}%` : 0 }}
                       />
                     </div>
@@ -439,7 +493,7 @@ function Compare({
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
               {ok(r.value) && max > 0 && (
                 <motion.div
-                  className={cn("h-full rounded-full", r.ours ? "bg-fg" : "bg-white/35")}
+                  className={cn("h-full rounded-full", r.ours ? "bg-accent-grad" : "bg-[#C9D0DF]")}
                   initial={reduce ? false : { width: 0 }}
                   animate={inView || reduce ? { width: `${(r.value / max) * 100}%` } : {}}
                   transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}

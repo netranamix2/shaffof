@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { LAYER_ICON, LEVEL_BG, LEVEL_TEXT } from "@/components/risk";
+import { LAYER_ICON, LEVEL_BG } from "@/components/risk";
 import { useSettings } from "@/components/providers";
 import { STATUS_LABEL, type CaseStatus } from "@/lib/cases";
 import type { I18nKey } from "@/lib/i18n";

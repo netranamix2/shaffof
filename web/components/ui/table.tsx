@@ -16,7 +16,15 @@ export function TableBody({ className, ...props }: React.HTMLAttributes<HTMLTabl
   return <tbody className={cn(className)} {...props} />;
 }
 export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn("transition-colors hover:[&>td]:bg-white/[0.03] [&>td]:border-b [&>td]:border-line [tbody>&:last-child>td]:border-b-0", className)} {...props} />;
+  return (
+    <tr
+      className={cn(
+        "[&>td]:border-b [&>td]:border-line [&>td]:transition-colors [&>td]:duration-200 hover:[&>td]:bg-[#F5F7FD] [tbody>&:last-child>td]:border-b-0",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (

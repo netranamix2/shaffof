@@ -12,7 +12,8 @@ import { PageGuide, Term } from "@/components/help";
 import { PageShell } from "@/components/page-shell";
 import { useSettings } from "@/components/providers";
 import { ErrorBox } from "@/components/query-state";
-import { LAYER_ICON, LEVEL_BG, LEVEL_TEXT } from "@/components/risk";
+import { CountUp } from "@/components/fx/count-up";
+import { LAYER_ICON, LEVEL_BG, RiskChip } from "@/components/risk";
 import { BidLadder } from "@/components/tender/bid-ladder";
 import { DossierButton } from "@/components/tender/dossier-button";
 import type { GLink, GNode } from "@/components/tender/force-group-canvas";
@@ -27,6 +28,7 @@ import { caseNumber, CURRENT_USER, type LogEntry, useCase } from "@/lib/cases";
 import { downloadCsv } from "@/lib/csv";
 import { normFor, normRows, type NormRow } from "@/lib/evidence";
 import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtPct } from "@/lib/format";
+import { groupNumber } from "@/lib/groups";
 import type { I18nKey } from "@/lib/i18n";
 import { evidenceRows, LAYERS, signalLabel } from "@/lib/labels";
 import type { Signal, Tender, Verdict } from "@/lib/types";
@@ -146,7 +148,6 @@ function CaseHeader({
   updatedAt?: string;
   actions: CaseState["actions"];
 }) {
-  const { t } = useSettings();
   const winner = d.bids.find((b) => b.is_winner);
   const mine = rec?.status === "in_progress" && rec.assignee === CURRENT_USER;
 
@@ -155,13 +156,11 @@ function CaseHeader({
       <div className="flex flex-wrap items-start gap-x-6 gap-y-4 border-b border-line px-4 py-5 sm:px-6">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="num text-[26px] font-semibold tracking-[-0.02em] text-fg">{caseNumber(d.tender_id, d.date)}</h1>
+            <h1 className="num text-[26px] font-semibold tracking-[-0.03em] text-fg">{caseNumber(d.tender_id, d.date)}</h1>
             {rec && <StatusChip status={rec.status} />}
-            <span className={cn("inline-flex h-7 items-center rounded-full px-2.5 text-[13px] font-medium ring-1 ring-inset ring-white/10", LEVEL_TEXT[d.level])}>
-              {t(`level.${d.level}` as I18nKey)} риск
-            </span>
+            <RiskChip level={d.level} />
           </div>
-          <div className="mt-1.5 text-[19px] font-medium text-fg">{d.category}</div>
+          <div className="mt-1.5 text-[20px] font-semibold tracking-[-0.02em] text-fg">{d.category}</div>
           {d.description && (
             <p
               className="mt-1.5 line-clamp-2 max-w-3xl text-[15px] leading-relaxed text-fg-muted [overflow-wrap:anywhere]"
@@ -186,9 +185,10 @@ function CaseHeader({
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-5 border-b border-line px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px]">
-        <div id="tour-why" className="min-w-0 rounded-xl border-l-4 border-risk-high/70 bg-surface-2 px-5 py-4">
-          <h2 className="text-[15px] font-semibold uppercase tracking-[0.06em] text-fg-muted">Почему это подозрительно</h2>
-          <div className="mt-2 space-y-1.5 text-[17px] leading-relaxed text-fg">
+        <div id="tour-why" className="relative min-w-0 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,rgba(59,91,253,0.06),rgba(109,91,255,0.03))] px-5 py-4 ring-1 ring-inset ring-amber/15">
+          <span className="bg-accent-grad absolute inset-y-3 left-0 w-[3px] rounded-r-full" />
+          <h2 className="text-[13px] font-semibold uppercase tracking-[0.07em] text-amber">Почему это подозрительно</h2>
+          <div className="prose-w mt-2 space-y-1.5 text-[17px] leading-relaxed text-fg">
             {whySentences(d).map((s) => (
               <p key={s}>{s}</p>
             ))}
@@ -196,11 +196,13 @@ function CaseHeader({
         </div>
         <div className="flex min-w-0 items-center gap-4 border-t border-line pt-5 sm:gap-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <div>
-            <div className={cn("num text-[64px] font-semibold leading-none tracking-[-0.04em]", LEVEL_TEXT[d.level])}>{d.risk}</div>
-            <div className="mt-2 text-[14px] text-fg-faint">
+            <div className="num text-[60px] font-semibold leading-none tracking-[-0.05em] text-fg">
+              <CountUp value={d.risk} duration={1} />
+            </div>
+            <div className="mt-1.5 text-[14px] text-fg-faint">
               <Term k="risk">риск</Term> из 100
             </div>
-            <div className="mt-2 h-1.5 w-[88px] overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="mt-2 h-[3px] w-[88px] overflow-hidden rounded-full bg-line">
               <div className={cn("h-full rounded-full", LEVEL_BG[d.level])} style={{ width: `${d.risk}%` }} />
             </div>
           </div>
@@ -246,8 +248,8 @@ function CaseHeader({
           </Meta>
           <Meta label="Группа">
             {d.group ? (
-              <Link href={`/groups/${d.group.id}`} className="num underline decoration-white/20 underline-offset-4 hover:decoration-white/60">
-                {d.group.id}
+              <Link href={`/groups/${d.group.id}`} className="text-amber underline decoration-amber/30 underline-offset-4 hover:decoration-amber">
+                Группа {groupNumber(d.group.id)}
               </Link>
             ) : (
               <span className="text-fg-faint">не выявлена</span>
@@ -263,7 +265,7 @@ function Meta({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div className="min-w-0">
       <dt className="text-[13.5px] text-fg-faint">{label}</dt>
-      <dd className="mt-1 truncate text-fg">{children}</dd>
+      <dd className="mt-1 text-fg [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
@@ -603,7 +605,7 @@ function Links({ d }: { d: Tender }) {
     <div className="grid grid-cols-12 gap-4 lg:gap-6">
       <Panel
         className="col-span-12 lg:col-span-8"
-        icon={<Network />} title={d.group ? `Граф группы ${d.group.id}` : "Граф связей"}
+        icon={<Network />} title={d.group ? `Граф: группа ${groupNumber(d.group.id)}` : "Граф связей"}
         info="Компании — узлы, совместные торги — связи (толще — чаще). Залит победитель этого лота; полые — остальные. Наведите, чтобы увидеть связи компании; клик открывает профиль."
         expandable
         bodyClassName="p-0"
@@ -626,7 +628,7 @@ function Links({ d }: { d: Tender }) {
             </dl>
             <Link href={`/groups/${d.group.id}`} className="mt-4 flex items-center justify-between rounded-md border border-line px-3 py-2 text-[14.5px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg">
               <span>
-                Открыть группу <span className="num">{d.group.id}</span>
+                Открыть группу {groupNumber(d.group.id)}
               </span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
