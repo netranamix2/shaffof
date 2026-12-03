@@ -128,6 +128,40 @@
 
 `GET /validation` → содержимое `validation/metrics.json` (раздел 6).
 
+### Ежедневное обновление и модель (добавлено 2026-12-04)
+
+`/alerts`: у каждого элемента есть `"is_new": true|false` — алерт впервые появился в последнем успешном
+запуске конвейера, который принёс новые сделки (повторный запуск без новых данных «новизну» не сбрасывает).
+`/dashboard/summary`: поле `"new_since_last_run": 0` — число таких алертов (high + medium).
+
+`GET /pipeline/status` (без сетевых запросов; `history` — последние 7 запусков, новые сверху;
+`next_run_at` = null, если встроенный планировщик выключен; `last_run` = null, если запусков ещё не было)
+```json
+{"last_run": {"started_at": "2026-12-04T06:00:00+05:00", "finished_at": "2026-12-04T06:04:31+05:00", "status": "ok|partial|failed|running",
+              "new_deals": 0, "new_protocols": 0, "parse_failures": 0, "new_alerts": 0, "new_high_risk": 0},
+ "next_run_at": "2026-12-05T06:00:00+05:00",
+ "schedule": "Ежедневно в 06:00 (Ташкент)",
+ "sources": [
+   {"id": "etender", "name": "etender.uzex.uz", "status": "connected", "last_sync_at": "…", "deals_total": 0, "note": null},
+   {"id": "xarid", "name": "xarid.uzex.uz", "status": "needs_access", "last_sync_at": null, "deals_total": null, "note": "Нужен официальный доступ к данным площадки"},
+   {"id": "xt_xarid", "name": "xt-xarid.uz", "status": "needs_access", "last_sync_at": null, "deals_total": null, "note": "Нужен официальный доступ к данным площадки"}],
+ "history": [{"started_at": "…", "status": "ok", "new_deals": 0, "new_alerts": 0}]}
+```
+
+`GET /model/info` (`validation` читается из `validation/metrics.json`: `synthetic_in_real.ours.recall_at_fpr5` и
+`labeled.coalition_model.roc_auc`; `trained_at` — время изменения файлов моделей; `feedback` — из таблицы feedback;
+`since_last_training` — отметки после `trained_at`)
+```json
+{"version": "2026.12.03-1", "trained_at": "2026-12-03T11:02:12+05:00",
+ "training_data": "Imhof & Wallimann (Mendeley): обучение — Швейцария и Япония, проверка — Италия; нормы и пороги откалиброваны на данных etender.uzex.uz",
+ "thresholds": {"high": 55, "medium": 35, "min_layers_for_high": 2},
+ "validation": {"recall_at_fpr_5": 0.638, "roc_auc_coalition": 0.962, "source": "validation/metrics.json"},
+ "feedback": {"total": 0, "confirmed": 0, "false_alarm": 0, "since_last_training": 0},
+ "next_retrain": {"policy": "Раз в месяц или после 50 новых отметок инспекторов", "eta": "2027-01-01T06:00:00+05:00"},
+ "history": [{"version": "2026.12.03-1", "trained_at": "…", "note": "…"}]}
+```
+Как запускать конвейер и планировщик: `docs/PIPELINE.md`.
+
 ## 5. Файлы данных (`data/processed/`, делает Ходжи)
 
 - **`deals.parquet`**: `deal_id, lot_id, portal, deal_date, customer_inn, customer_name, winner_inn, winner_name, winner_is_individual, start_price, contract_price, n_bidders, region, raw_category, currency`
