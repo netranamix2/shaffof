@@ -343,7 +343,7 @@ function Result({ r, source }: { r: Check; source: "live" | "saved" }) {
             )}
           >
             <span className={cn("h-1.5 w-1.5 rounded-full", source === "live" ? "bg-risk-low" : "bg-fg-faint")} />
-            {source === "live" ? "живой анализ файлов на сервере" : "сервер недоступен: сохранённый результат"}
+            {source === "live" ? "живой анализ файлов на сервере" : "Сохранённый результат проверки"}
           </span>
         </div>
         <div className={cn("mt-1 text-[22px] font-semibold", v.hot ? "text-amber" : "text-fg")}>{v.title}</div>

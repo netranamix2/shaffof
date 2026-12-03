@@ -1,10 +1,12 @@
 """Save live API responses into web/mocks/ as the offline fallback (NEXT_PUBLIC_USE_MOCKS=true).
 
-Run with the backend up:  python scripts/snapshot_api.py [--api http://localhost:8000/api/v1]
+Run with the backend up:  python scripts/snapshot_api.py [--api http://localhost:8000/api/v1] [--out DIR]
+(or scripts/refresh_mocks.sh / .ps1, which snapshot into a temp dir and copy into web/mocks on success)
 
 Everything is fetched with X-Demo-Mask: 1, so the committed mocks carry masked company names.
 Writes:
   health.json, dashboard.json, market.json, validation.json
+  pipeline_status.json, model_info.json   (kept as is if the backend does not serve them yet)
   alerts.json            first 200 alerts by risk
   tender.json            the default demo case (497687)
   tenders_extra.json     {tender_id: tender} for the other demo cases and the top alerts
@@ -98,16 +100,23 @@ def mask_keys(x):
     return x
 
 
+OUT = MOCKS  # --out: scripts/refresh_mocks.* write to a temp dir first and copy only after success
+
+
 def save(name: str, data) -> None:
     data = mask_keys(data)
-    (MOCKS / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"  wrote web/mocks/{name}")
+    (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"  wrote {name}")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", default="http://localhost:8000/api/v1")
+    ap.add_argument("--out", type=Path, default=MOCKS, help="output directory (default: web/mocks)")
     args = ap.parse_args()
+    global OUT
+    OUT = args.out
+    OUT.mkdir(parents=True, exist_ok=True)
     api = Api(args.api)
 
     health = api.get("/health")
@@ -115,10 +124,19 @@ def main() -> int:
         print("Backend is not reachable; nothing written.", file=sys.stderr)
         return 1
     save("health.json", health)
-    for name, path in [("dashboard.json", "/dashboard/summary"), ("market.json", "/market/overview"), ("validation.json", "/validation")]:
+    for name, path in [
+        ("dashboard.json", "/dashboard/summary"),
+        ("market.json", "/market/overview"),
+        ("validation.json", "/validation"),
+        # Daily pipeline + model lifecycle; on HTTP 404 the committed placeholder file is kept.
+        ("pipeline_status.json", "/pipeline/status"),
+        ("model_info.json", "/model/info"),
+    ]:
         data = api.get(path)
         if data is not None:
             save(name, data)
+        else:
+            print(f"  skipped {name} (endpoint not available; the existing mock stays)")
 
     alerts = api.get("/alerts", sort="-risk", limit=200, offset=0)
     save("alerts.json", alerts)
