@@ -1,276 +1,316 @@
 {
- "categories": [
-  {
-   "category": "other",
-   "deals": 3267,
-   "median_winner_to_start": 0.97,
-   "share_near_start": 0.428,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "services_consulting",
-   "deals": 1879,
-   "median_winner_to_start": 0.888,
-   "share_near_start": 0.207,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "roads",
-   "deals": 1650,
-   "median_winner_to_start": 0.875,
-   "share_near_start": 0.232,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "food",
-   "deals": 1075,
-   "median_winner_to_start": 0.945,
-   "share_near_start": 0.322,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "design_survey",
-   "deals": 1061,
-   "median_winner_to_start": 0.943,
-   "share_near_start": 0.358,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "repair",
-   "deals": 1051,
-   "median_winner_to_start": 0.956,
-   "share_near_start": 0.346,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "construction",
-   "deals": 739,
-   "median_winner_to_start": 0.97,
-   "share_near_start": 0.376,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "utilities_energy",
-   "deals": 656,
-   "median_winner_to_start": 0.95,
-   "share_near_start": 0.325,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "it_electronics",
-   "deals": 641,
-   "median_winner_to_start": 0.947,
-   "share_near_start": 0.307,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "building_materials",
-   "deals": 630,
-   "median_winner_to_start": 0.98,
-   "share_near_start": 0.502,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "medical",
-   "deals": 515,
-   "median_winner_to_start": 0.953,
-   "share_near_start": 0.346,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "equipment",
-   "deals": 436,
-   "median_winner_to_start": 0.964,
-   "share_near_start": 0.383,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "vehicles_parts",
-   "deals": 376,
-   "median_winner_to_start": 0.962,
-   "share_near_start": 0.386,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "transport_services",
-   "deals": 319,
-   "median_winner_to_start": 0.98,
-   "share_near_start": 0.514,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "security_cleaning",
-   "deals": 217,
-   "median_winner_to_start": 0.924,
-   "share_near_start": 0.189,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "office_print",
-   "deals": 175,
-   "median_winner_to_start": 0.8,
-   "share_near_start": 0.143,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "fuel",
-   "deals": 148,
-   "median_winner_to_start": 0.96,
-   "share_near_start": 0.324,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "agriculture_greening",
-   "deals": 147,
-   "median_winner_to_start": 0.974,
-   "share_near_start": 0.442,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "household_chemicals",
-   "deals": 89,
-   "median_winner_to_start": 0.981,
-   "share_near_start": 0.506,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  },
-  {
-   "category": "furniture",
-   "deals": 78,
-   "median_winner_to_start": 0.944,
-   "share_near_start": 0.372,
-   "median_bidders": 4.0,
-   "alerts_high": null
-  },
-  {
-   "category": "clothing_textile",
-   "deals": 64,
-   "median_winner_to_start": 0.914,
-   "share_near_start": 0.297,
-   "median_bidders": 3.0,
-   "alerts_high": null
-  },
-  {
-   "category": "rental",
-   "deals": 52,
-   "median_winner_to_start": 0.968,
-   "share_near_start": 0.385,
-   "median_bidders": 2.0,
-   "alerts_high": null
-  }
- ],
- "near_start_hist": [
-  {
-   "bucket": "<0.50",
-   "share": 0.084
-  },
-  {
-   "bucket": "0.50-0.60",
-   "share": 0.032
-  },
-  {
-   "bucket": "0.60-0.70",
-   "share": 0.041
-  },
-  {
-   "bucket": "0.70-0.80",
-   "share": 0.075
-  },
-  {
-   "bucket": "0.80-0.90",
-   "share": 0.149
-  },
-  {
-   "bucket": "0.90-0.95",
-   "share": 0.114
-  },
-  {
-   "bucket": "0.95-0.98",
-   "share": 0.162
-  },
-  {
-   "bucket": "0.98-1.00",
-   "share": 0.341
-  }
- ],
- "top_pairs": [
-  {
-   "customer": "Заказчик 1",
-   "supplier": "Компания 1",
-   "lots": 126,
-   "avg_winner_to_start": 0.905
-  },
-  {
-   "customer": "Заказчик 1",
-   "supplier": "Компания 2",
-   "lots": 118,
-   "avg_winner_to_start": 0.985
-  },
-  {
-   "customer": "Заказчик 2",
-   "supplier": "Компания 2",
-   "lots": 114,
-   "avg_winner_to_start": 0.9
-  },
-  {
-   "customer": "Заказчик 3",
-   "supplier": "Компания 3",
-   "lots": 100,
-   "avg_winner_to_start": 0.987
-  },
-  {
-   "customer": "Заказчик 2",
-   "supplier": "Компания 4",
-   "lots": 89,
-   "avg_winner_to_start": 0.504
-  },
-  {
-   "customer": "Заказчик 4",
-   "supplier": "Компания 5",
-   "lots": 85,
-   "avg_winner_to_start": 0.986
-  },
-  {
-   "customer": "Заказчик 3",
-   "supplier": "Компания 6",
-   "lots": 78,
-   "avg_winner_to_start": 0.996
-  },
-  {
-   "customer": "Заказчик 5",
-   "supplier": "Компания 7",
-   "lots": 78,
-   "avg_winner_to_start": 0.955
-  },
-  {
-   "customer": "Заказчик 6",
-   "supplier": "Компания 8",
-   "lots": 64,
-   "avg_winner_to_start": 0.57
-  },
-  {
-   "customer": "Заказчик 7",
-   "supplier": "Компания 9",
-   "lots": 58,
-   "avg_winner_to_start": 0.994
-  }
- ]
+  "categories": [
+    {
+      "category": "Услуги и консалтинг",
+      "deals": 3121,
+      "median_winner_to_start": 0.8091,
+      "share_near_start": 0.1541,
+      "median_bidders": 3.0,
+      "alerts_high": 148,
+      "alerts_medium": 186
+    },
+    {
+      "category": "Проектирование и изыскания",
+      "deals": 1876,
+      "median_winner_to_start": 0.96,
+      "share_near_start": 0.3843,
+      "median_bidders": 2.0,
+      "alerts_high": 68,
+      "alerts_medium": 112
+    },
+    {
+      "category": "Продукты питания",
+      "deals": 1605,
+      "median_winner_to_start": 0.95,
+      "share_near_start": 0.3084,
+      "median_bidders": 3.0,
+      "alerts_high": 30,
+      "alerts_medium": 17
+    },
+    {
+      "category": "Строительство",
+      "deals": 1214,
+      "median_winner_to_start": 0.9541,
+      "share_near_start": 0.3641,
+      "median_bidders": 2.0,
+      "alerts_high": 11,
+      "alerts_medium": 28
+    },
+    {
+      "category": "Строительные материалы",
+      "deals": 1202,
+      "median_winner_to_start": 0.9833,
+      "share_near_start": 0.5416,
+      "median_bidders": 2.0,
+      "alerts_high": 14,
+      "alerts_medium": 15
+    },
+    {
+      "category": "Ремонт",
+      "deals": 1101,
+      "median_winner_to_start": 0.9615,
+      "share_near_start": 0.3797,
+      "median_bidders": 2.0,
+      "alerts_high": 14,
+      "alerts_medium": 38
+    },
+    {
+      "category": "ИТ и связь",
+      "deals": 1071,
+      "median_winner_to_start": 0.9412,
+      "share_near_start": 0.3343,
+      "median_bidders": 3.0,
+      "alerts_high": 36,
+      "alerts_medium": 30
+    },
+    {
+      "category": "Прочее",
+      "deals": 1055,
+      "median_winner_to_start": 0.9508,
+      "share_near_start": 0.3488,
+      "median_bidders": 2.0,
+      "alerts_high": 32,
+      "alerts_medium": 51
+    },
+    {
+      "category": "Оборудование",
+      "deals": 548,
+      "median_winner_to_start": 0.9297,
+      "share_near_start": 0.2628,
+      "median_bidders": 2.0,
+      "alerts_high": 4,
+      "alerts_medium": 7
+    },
+    {
+      "category": "Энергетика и коммунальные",
+      "deals": 492,
+      "median_winner_to_start": 0.97,
+      "share_near_start": 0.4126,
+      "median_bidders": 2.0,
+      "alerts_high": 16,
+      "alerts_medium": 6
+    },
+    {
+      "category": "Медицина",
+      "deals": 407,
+      "median_winner_to_start": 0.9483,
+      "share_near_start": 0.3047,
+      "median_bidders": 2.0,
+      "alerts_high": 3,
+      "alerts_medium": 0
+    },
+    {
+      "category": "Транспортные услуги",
+      "deals": 277,
+      "median_winner_to_start": 0.9571,
+      "share_near_start": 0.3899,
+      "median_bidders": 2.0,
+      "alerts_high": 3,
+      "alerts_medium": 1
+    },
+    {
+      "category": "Хозтовары и химия",
+      "deals": 275,
+      "median_winner_to_start": 0.9727,
+      "share_near_start": 0.4618,
+      "median_bidders": 2.0,
+      "alerts_high": 2,
+      "alerts_medium": 6
+    },
+    {
+      "category": "Аренда",
+      "deals": 218,
+      "median_winner_to_start": 0.971,
+      "share_near_start": 0.4358,
+      "median_bidders": 2.0,
+      "alerts_high": 3,
+      "alerts_medium": 5
+    },
+    {
+      "category": "Дороги и благоустройство улиц",
+      "deals": 178,
+      "median_winner_to_start": 0.9912,
+      "share_near_start": 0.6124,
+      "median_bidders": 2.0,
+      "alerts_high": 17,
+      "alerts_medium": 3
+    },
+    {
+      "category": "Мебель",
+      "deals": 136,
+      "median_winner_to_start": 0.9712,
+      "share_near_start": 0.4265,
+      "median_bidders": 4.0,
+      "alerts_high": 0,
+      "alerts_medium": 0
+    },
+    {
+      "category": "Одежда и текстиль",
+      "deals": 114,
+      "median_winner_to_start": 0.8915,
+      "share_near_start": 0.2368,
+      "median_bidders": 3.0,
+      "alerts_high": 1,
+      "alerts_medium": 0
+    },
+    {
+      "category": "Канцтовары и печать",
+      "deals": 101,
+      "median_winner_to_start": 0.899,
+      "share_near_start": 0.3267,
+      "median_bidders": 3.0,
+      "alerts_high": 0,
+      "alerts_medium": 1
+    },
+    {
+      "category": "Охрана и уборка",
+      "deals": 82,
+      "median_winner_to_start": 0.925,
+      "share_near_start": 0.2073,
+      "median_bidders": 3.0,
+      "alerts_high": 0,
+      "alerts_medium": 0
+    },
+    {
+      "category": "Сельское хозяйство и озеленение",
+      "deals": 39,
+      "median_winner_to_start": 0.9742,
+      "share_near_start": 0.4103,
+      "median_bidders": 2.0,
+      "alerts_high": 0,
+      "alerts_medium": 1
+    },
+    {
+      "category": "Топливо",
+      "deals": 19,
+      "median_winner_to_start": 0.8941,
+      "share_near_start": 0.2632,
+      "median_bidders": 3.0,
+      "alerts_high": 1,
+      "alerts_medium": 0
+    },
+    {
+      "category": "Транспорт и запчасти",
+      "deals": 10,
+      "median_winner_to_start": 0.972,
+      "share_near_start": 0.4,
+      "median_bidders": 2.0,
+      "alerts_high": 0,
+      "alerts_medium": 0
+    }
+  ],
+  "near_start_hist": [
+    {
+      "bucket": "<0.80",
+      "share": 0.2382
+    },
+    {
+      "bucket": "0.80-0.90",
+      "share": 0.1516
+    },
+    {
+      "bucket": "0.90-0.95",
+      "share": 0.1159
+    },
+    {
+      "bucket": "0.95-0.98",
+      "share": 0.1636
+    },
+    {
+      "bucket": "0.98-1.00",
+      "share": 0.3307
+    }
+  ],
+  "top_pairs": [
+    {
+      "customer": "Заказчик 1258",
+      "supplier": "Компания 13517",
+      "customer_key": "inn:200555539",
+      "supplier_key": "inn:307062908",
+      "category": "Услуги и консалтинг",
+      "lots": 161,
+      "avg_winner_to_start": 0.9839
+    },
+    {
+      "customer": "Заказчик 7061",
+      "supplier": "Компания 21320",
+      "customer_key": "inn:310700230",
+      "supplier_key": "inn:310643025",
+      "category": "Проектирование и изыскания",
+      "lots": 107,
+      "avg_winner_to_start": 0.9953
+    },
+    {
+      "customer": "Заказчик 7061",
+      "supplier": "Компания 11758",
+      "customer_key": "inn:310700230",
+      "supplier_key": "inn:306342471",
+      "category": "Проектирование и изыскания",
+      "lots": 104,
+      "avg_winner_to_start": 0.986
+    },
+    {
+      "customer": "Заказчик 4947",
+      "supplier": "Компания 16486",
+      "customer_key": "inn:207255036",
+      "supplier_key": "inn:308560904",
+      "category": "Проектирование и изыскания",
+      "lots": 70,
+      "avg_winner_to_start": 0.9943
+    },
+    {
+      "customer": "Заказчик 6073",
+      "supplier": "Компания 18994",
+      "customer_key": "inn:305666630",
+      "supplier_key": "inn:309670180",
+      "category": "Проектирование и изыскания",
+      "lots": 52,
+      "avg_winner_to_start": 0.9908
+    },
+    {
+      "customer": "Заказчик 5427",
+      "supplier": "Компания 23633",
+      "customer_key": "inn:207361174",
+      "supplier_key": "inn:313051515",
+      "category": "ИТ и связь",
+      "lots": 48,
+      "avg_winner_to_start": 0.9911
+    },
+    {
+      "customer": "Заказчик 7061",
+      "supplier": "Компания 10073",
+      "customer_key": "inn:310700230",
+      "supplier_key": "inn:305692118",
+      "category": "Проектирование и изыскания",
+      "lots": 45,
+      "avg_winner_to_start": 0.986
+    },
+    {
+      "customer": "Заказчик 1858",
+      "supplier": "Компания 4139",
+      "customer_key": "inn:200937552",
+      "supplier_key": "inn:301292412",
+      "category": "Ремонт",
+      "lots": 34,
+      "avg_winner_to_start": 0.9813
+    },
+    {
+      "customer": "Заказчик 1169",
+      "supplier": "Компания 14940",
+      "customer_key": "inn:200494662",
+      "supplier_key": "inn:307834024",
+      "category": "Продукты питания",
+      "lots": 33,
+      "avg_winner_to_start": 0.9858
+    },
+    {
+      "customer": "Заказчик 3942",
+      "supplier": "Компания 23553",
+      "customer_key": "inn:204808298",
+      "supplier_key": "inn:312741772",
+      "category": "Проектирование и изыскания",
+      "lots": 32,
+      "avg_winner_to_start": 0.9967
+    }
+  ]
 }

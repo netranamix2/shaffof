@@ -1,5 +1,7 @@
-// Types mirror docs/00_API_contract.md. Replace with generated api-types.ts once the backend is up:
-// npx openapi-typescript http://localhost:8000/openapi.json -o web/lib/api-types.ts
+// Types mirror docs/00_API_contract.md plus the additive fields listed in
+// docs/STATUS_REPORT_backend.md. The backend declares no response models, so the generated
+// lib/api-types.ts (npx openapi-typescript http://localhost:8000/openapi.json -o web/lib/api-types.ts)
+// only covers paths and parameters; response shapes are kept here, checked against the live API.
 
 export type Level = "high" | "medium" | "low";
 export type Layer = "bids" | "behavior" | "graph" | "documents";
@@ -106,6 +108,11 @@ export interface Tender {
   method: string;
   financing: string;
   customer: Party;
+  /** Additive (not in the contract): winner, lot description, currency and bidder count. */
+  winner?: Party | null;
+  description?: string | null;
+  currency?: string;
+  n_bidders?: number;
   start_price: number;
   contract_price: number;
   bids: Bid[];
@@ -131,7 +138,8 @@ export interface Group {
   perennial_losers: string[];
   top_customers: (Party & { lots: number })[];
   /** `date` is not in the contract example yet; used to order the rotation timeline when present. */
-  tenders: { tender_id: string; winner_key: string; risk: number; date?: string }[];
+  /** `level` comes from the backend (additive); never derive it from `risk` here. */
+  tenders: { tender_id: string; winner_key: string; risk: number; level?: Level; date?: string }[];
   overpay_uzs: number;
 }
 
@@ -151,7 +159,7 @@ export interface Company {
   groups: string[];
   top_customers: (Party & { lots: number })[];
   co_bidders: (Party & { shared_tenders: number })[];
-  tenders: { tender_id: string; date: string; is_winner: boolean; risk: number }[];
+  tenders: { tender_id: string; date: string; is_winner: boolean; risk: number; level?: Level }[];
 }
 
 export interface Dossier {
@@ -179,9 +187,15 @@ export interface DocumentsCheck {
     minutes_apart: number;
     text_similarity: number;
     shared_typos: string[];
+    /** Additive fields from the backend. */
+    same_app?: boolean;
+    same_editor?: boolean;
+    signals?: string[];
+    strength?: string;
   }[];
   /** "strong" | "weak" | "none" */
   verdict: string;
+  demo_only?: boolean;
 }
 
 export interface MarketOverview {
@@ -193,28 +207,86 @@ export interface MarketOverview {
     median_bidders: number | null;
     /** null until the scoring model has run */
     alerts_high: number | null;
+    alerts_medium?: number | null;
   }[];
   near_start_hist: { bucket: string; share: number }[];
-  top_pairs: { customer: string; supplier: string; lots: number; avg_winner_to_start: number }[];
+  top_pairs: {
+    customer: string;
+    supplier: string;
+    customer_key?: string;
+    supplier_key?: string;
+    category?: string;
+    lots: number;
+    avg_winner_to_start: number;
+  }[];
+}
+
+/** Quality numbers of one model on held-out labeled data. */
+export interface ModelScore {
+  test_size?: number;
+  precision: number;
+  recall: number;
+  roc_auc: number;
+}
+
+/** One simple-rule baseline; `rule_*` and `share_*` are additive. */
+export interface BaselineScore {
+  recall_at_fpr5: number;
+  pr_auc: number;
+  precision_at_top100?: number;
+  rule_precision?: number;
+  rule_recall?: number;
+  rule_fpr?: number;
+  share_lots_flagged?: number;
+  share_real_lots_flagged?: number;
+}
+
+export interface SyntheticRun {
+  generator: string;
+  n_lots: number;
+  n_injected: number;
+  ours: { precision_at_top100: number; recall_at_fpr5: number; pr_auc: number };
+  ours_levels?: { precision_high: number; recall_high: number; recall_medium_plus: number };
+  baselines: Record<string, BaselineScore>;
+  by_pattern?: Record<string, { lots: number; share_high: number; share_medium_plus: number }>;
+  note?: string;
 }
 
 export interface ValidationMetrics {
   generated_at: string;
-  labeled: { source: string[]; test_size: number; precision: number; recall: number; roc_auc: number; note?: string };
-  synthetic_in_real: {
-    generator: string;
-    n_lots: number;
-    n_injected: number;
-    ours: { precision_at_top100: number; recall_at_fpr5: number; pr_auc: number };
-    baselines: Record<string, { recall_at_fpr5: number; pr_auc: number }>;
+  labeled: ModelScore & {
+    source: string[];
+    test_size: number;
     note?: string;
+    per_source?: Record<string, ModelScore>;
+    out_of_domain_italy?: ModelScore;
+    model_3plus_bids?: ModelScore;
+    coalition_model?: ModelScore & {
+      per_source?: Record<string, ModelScore>;
+      out_of_domain_italy?: ModelScore;
+      applied_real?: { coalitions: number; flagged: number };
+    };
   };
+  /** Final check on the independent generator (gen_b). */
+  synthetic_in_real: SyntheticRun;
+  /** Our own generator, used for tuning thresholds (additive). */
+  tuning_gen_a?: SyntheticRun;
   manual_review: { reviewed: number; legit_explanation_found: number; notes: string };
   real_data: {
     deals: number;
+    deals_last_12m?: number;
     protocols_parsed: number;
     parse_fail_rate: number | null;
     share_near_start: number;
     share_1_2_bidders: number;
+    alerts?: Record<Level, number>;
   };
+}
+
+/** POST /admin/retrain (outside the contract; demo "Переобучить" button). */
+export interface RetrainResponse {
+  feedback_total: number;
+  used_in_training: number;
+  bid_model_test_roc_auc: number;
+  rescored: boolean;
 }

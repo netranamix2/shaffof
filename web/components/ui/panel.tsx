@@ -159,7 +159,7 @@ export function InfoTip({ children, className }: { children: React.ReactNode; cl
       </button>
       <span
         role="tooltip"
-        className="glass pointer-events-none !absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 !rounded-lg px-3.5 py-2.5 text-[13.5px] font-normal leading-relaxed text-fg-muted opacity-0 transition-opacity duration-150 group-focus-within/tip:opacity-100 group-hover/tip:opacity-100"
+        className="glass pointer-events-none !absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 !rounded-lg px-3.5 py-2.5 text-[13.5px] font-normal leading-relaxed text-fg-muted hidden group-focus-within/tip:block group-hover/tip:block"
       >
         {children}
       </span>

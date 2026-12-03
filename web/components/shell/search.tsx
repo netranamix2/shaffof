@@ -29,7 +29,7 @@ export function GlobalSearch({ className }: { className?: string }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(0);
-  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alertsAll() });
 
   const index = useMemo(() => {
     const hits: Hit[] = [];

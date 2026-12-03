@@ -14,7 +14,7 @@ import type { Signal, Tender } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /** The demo case shown in the hero. Every figure on its card comes from GET /tenders/{id}. */
-const DEMO_TENDER = "526279";
+const DEMO_TENDER = "497687";
 
 /** Seconds. */
 const T = { netIn: [0, 0.9], pull: [1.1, 2.7], ignite: [2.3, 3.2], ring: [2.9, 3.6], card: 3.0 } as const;
@@ -297,9 +297,17 @@ const LINE: Record<string, (s: Signal) => string | null> = {
     typeof s.evidence.rotation === "number" ? `ротация побед в группе ${fmtPct(s.evidence.rotation, 0)}` : null,
   near_start_price: (s) =>
     typeof s.evidence.winner_to_start === "number" ? `цена ${fmtPct(s.evidence.winner_to_start, 1)} от стартовой` : null,
-  fast_submissions: (s) => (typeof s.evidence.minutes_apart === "number" ? `заявки с разницей ${s.evidence.minutes_apart} мин` : null),
+  fast_submissions: (s) =>
+    typeof s.evidence.min_gap_minutes === "number" ? `заявки с разницей ${Math.round(s.evidence.min_gap_minutes)} мин` : null,
+  customer_lock: (s) =>
+    typeof s.evidence.group_lots === "number" && typeof s.evidence.customer_lots === "number"
+      ? `группа выиграла ${s.evidence.group_lots} из ${s.evidence.customer_lots} лотов заказчика`
+      : null,
+  equal_prices: (s) =>
+    typeof s.evidence.min_price_diff === "number" ? `цены совпадают до ${fmtPct(s.evidence.min_price_diff, 2)}` : null,
+  equal_scores: (s) => (s.evidence.same_price ? "одинаковые балл и цена" : "одинаковые баллы"),
 };
-const ORDER = ["low_bid_spread", "rotation_in_group", "near_start_price", "fast_submissions"];
+const ORDER = ["low_bid_spread", "customer_lock", "rotation_in_group", "near_start_price", "equal_scores", "equal_prices", "fast_submissions"];
 const LAYER_TAG: Record<string, string> = { bids: "A", behavior: "B", graph: "C", documents: "D" };
 
 function CaseCard({ t }: { t: Tender }) {

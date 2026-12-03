@@ -11,7 +11,9 @@ import docsCollusion from "@/mocks/documents_set_collusion.json";
 import docsHonest from "@/mocks/documents_set_honest.json";
 import feedback from "@/mocks/feedback.json";
 import graph from "@/mocks/graph.json";
+import dossiers from "@/mocks/dossiers.json";
 import group from "@/mocks/group.json";
+import groups from "@/mocks/groups.json";
 import health from "@/mocks/health.json";
 import market from "@/mocks/market.json";
 import tender from "@/mocks/tender.json";
@@ -27,6 +29,17 @@ function notFound(path: string): never {
 }
 
 const tenders: Record<string, unknown> = { [tender.tender_id]: tender, ...tendersExtra };
+const groupsById = groups as Record<string, unknown>;
+// Snapshot dossiers are keyed "<tender_id>:<lang>"; also index them by dossier id.
+const dossiersByKey = dossiers as Record<string, { id: string; tender_id: string }>;
+const dossiersById: Record<string, unknown> = Object.fromEntries(Object.values(dossiersByKey).map((d) => [d.id, d]));
+
+function dossierFor(tenderId: string, lang: string) {
+  const hit = dossiersByKey[`${tenderId}:${lang}`];
+  if (hit) return hit;
+  // No snapshot for this tender: return the default dossier, relabelled, rather than failing on stage.
+  return { ...(lang === "uz" ? dossierUz : dossier), tender_id: tenderId };
+}
 
 function filterAlerts(sp: URLSearchParams): AlertsResponse {
   let items = (alerts.items as AlertItem[]).slice();
@@ -78,14 +91,13 @@ export async function mockRequest<T>(method: string, fullPath: string): Promise<
       if (path === "/market/overview") return market;
       if (path === "/validation") return validation;
       if (seg[0] === "tenders" && seg.length === 2) return tenders[seg[1]] ?? notFound(path);
-      if (seg[0] === "groups" && seg.length === 2) return { ...group, id: seg[1] };
+      if (seg[0] === "groups" && seg.length === 2) return groupsById[seg[1]] ?? { ...group, id: seg[1] };
       if (seg[0] === "companies" && seg.length === 2)
         return (companies as Record<string, unknown>)[seg[1]] ?? notFound(path);
-      if (seg[0] === "dossiers" && seg.length === 2) return dossier;
+      if (seg[0] === "dossiers" && seg.length === 2) return dossiersById[seg[1]] ?? dossier;
     }
     if (method === "POST") {
-      if (seg[0] === "tenders" && seg[2] === "dossier")
-        return { ...(sp.get("lang") === "uz" ? dossierUz : dossier), tender_id: seg[1] };
+      if (seg[0] === "tenders" && seg[2] === "dossier") return dossierFor(seg[1], sp.get("lang") ?? "ru");
       if (seg[0] === "tenders" && seg[2] === "feedback") return feedback;
       if (path === "/documents/check") return documentsCheck;
     }

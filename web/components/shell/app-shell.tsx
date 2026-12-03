@@ -144,7 +144,7 @@ function Sidebar({
   const pathname = usePathname();
   const { mask } = useSettings();
   const { get } = useCases();
-  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alertsAll() });
   const health = useQuery({ queryKey: ["health"], queryFn: api.health });
   const fresh = all.data?.items.filter((a) => get(a.tender_id, a)?.status === "new").length;
 

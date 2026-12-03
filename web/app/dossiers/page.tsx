@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 export default function DossiersPage() {
   const { mask } = useSettings();
   const { get } = useCases();
-  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alertsAll() });
 
   const rows = useMemo(
     () =>

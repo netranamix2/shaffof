@@ -25,9 +25,9 @@ import { api } from "@/lib/api";
 import { caseNumber, CURRENT_USER, type LogEntry, useCase } from "@/lib/cases";
 import { downloadCsv } from "@/lib/csv";
 import { normFor, normRows, type NormRow } from "@/lib/evidence";
-import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtNum, fmtPct } from "@/lib/format";
+import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtPct } from "@/lib/format";
 import type { I18nKey } from "@/lib/i18n";
-import { EVIDENCE_LABELS, LAYERS, signalLabel } from "@/lib/labels";
+import { evidenceRows, LAYERS, signalLabel } from "@/lib/labels";
 import type { Signal, Tender, Verdict } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -157,6 +157,14 @@ function CaseHeader({
             </span>
           </div>
           <div className="mt-1.5 text-[19px] font-medium text-fg">{d.category}</div>
+          {d.description && (
+            <p
+              className="mt-1.5 line-clamp-2 max-w-3xl text-[15px] leading-relaxed text-fg-muted [overflow-wrap:anywhere]"
+              title={d.description}
+            >
+              {d.description}
+            </p>
+          )}
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <Button variant="outline" onClick={() => actions?.take()} disabled={!actions || mine}>
@@ -375,11 +383,11 @@ function Overview({ d, log, onTab }: { d: Tender; log: LogEntry[]; onTab: (t: Ta
 }
 
 function EvidenceCard({ s, norm, d, onTab }: { s: Signal; norm?: NormRow; d: Tender; onTab: (t: Tab) => void }) {
-  const { t } = useSettings();
+  const { t, lang } = useSettings();
   const layer = LAYERS.find((l) => l.id === s.layer);
   const Icon = LAYER_ICON[s.layer];
   const sev = severityOf(s.points);
-  const entries = Object.entries(s.evidence);
+  const entries = evidenceRows(s.evidence);
   return (
     <article className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-white/[0.025] py-5 pl-6 pr-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors hover:border-line-strong">
       <span className={cn("absolute inset-y-0 left-0 w-1", LEVEL_BG[sev])} title={`вклад в риск: ${s.points}`} />
@@ -390,14 +398,14 @@ function EvidenceCard({ s, norm, d, onTab }: { s: Signal; norm?: NormRow; d: Ten
         Слой {layer?.letter} · {t(`layer.${s.layer}` as I18nKey)}
         <span className="num ml-auto rounded-md bg-white/[0.07] px-2 py-0.5 text-[14px] font-medium text-fg">+{s.points}</span>
       </div>
-      <h3 className="mt-3 text-[17.5px] font-semibold tracking-[-0.01em] text-fg">{signalLabel(s.code)}</h3>
+      <h3 className="mt-3 text-[17.5px] font-semibold tracking-[-0.01em] text-fg">{signalLabel(s.code, lang)}</h3>
       <p className="mt-1.5 text-[15px] leading-relaxed text-fg-muted">{s.reason}</p>
       {(entries.length > 0 || norm) && (
         <dl className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 border-t border-line pt-3.5 text-[14.5px]">
-          {entries.map(([k, v]) => (
-            <div key={k} className="contents">
-              <dt className="truncate text-fg-faint">{EVIDENCE_LABELS[k] ?? k}</dt>
-              <dd className="num text-right text-fg">{typeof v === "number" ? fmtNum(v) : String(v)}</dd>
+          {entries.map((r) => (
+            <div key={r.key} className="contents">
+              <dt className="truncate text-fg-faint" title={r.label}>{r.label}</dt>
+              <dd className="num text-right text-fg">{r.value}</dd>
             </div>
           ))}
           {norm && (

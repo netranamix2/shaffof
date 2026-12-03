@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, ChartColumn, Database, Handshake, Percent, ShieldAlert, Tags } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -19,7 +20,7 @@ import type { MarketOverview } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type Cat = MarketOverview["categories"][number];
-type SortKey = "category" | "deals" | "median_winner_to_start" | "share_near_start" | "median_bidders" | "alerts_high";
+type SortKey = "category" | "deals" | "median_winner_to_start" | "share_near_start" | "median_bidders" | "alerts_high" | "alerts_medium";
 
 const COLS: { key: SortKey; label: string; num?: boolean }[] = [
   { key: "category", label: "Категория" },
@@ -28,6 +29,7 @@ const COLS: { key: SortKey; label: string; num?: boolean }[] = [
   { key: "share_near_start", label: "Доля ≥ 98% старта", num: true },
   { key: "median_bidders", label: "Участников, медиана", num: true },
   { key: "alerts_high", label: "Высокий риск", num: true },
+  { key: "alerts_medium", label: "Средний", num: true },
 ];
 
 export default function MarketPage() {
@@ -105,7 +107,18 @@ function MarketView({ m }: { m: MarketOverview }) {
             {m.top_pairs.map((p, i) => (
               <li key={i} className="grid grid-cols-[minmax(0,1fr)_56px_64px] items-baseline gap-3 border-b border-line py-2 text-[14.5px] last:border-0">
                 <span className="truncate">
-                  {p.customer} <span className="text-fg-faint">—</span> {p.supplier}
+                  {p.customer} <span className="text-fg-faint">—</span>{" "}
+                  {p.supplier_key ? (
+                    <Link
+                      href={`/companies/${encodeURIComponent(p.supplier_key)}`}
+                      className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white/60"
+                    >
+                      {p.supplier}
+                    </Link>
+                  ) : (
+                    p.supplier
+                  )}
+                  {p.category && <span className="block truncate text-[13px] text-fg-faint">{p.category}</span>}
                 </span>
                 <span className="num text-right text-fg">{fmtInt(p.lots)}</span>
                 <span className={cn("num text-right", p.avg_winner_to_start >= 0.98 ? "text-amber" : "text-fg-muted")}>{fmtPct(p.avg_winner_to_start)}</span>
@@ -128,6 +141,7 @@ function MarketView({ m }: { m: MarketOverview }) {
               share_near_start: c.share_near_start,
               median_bidders: c.median_bidders ?? "",
               alerts_high: c.alerts_high ?? "",
+              alerts_medium: c.alerts_medium ?? "",
             })),
           })}
           bodyClassName="overflow-x-auto px-4 pb-2 pt-1"
@@ -246,8 +260,11 @@ function CategoryTable({ rows }: { rows: Cat[] }) {
               <ShareBar v={c.share_near_start} />
             </TableCell>
             <TableCell className="num text-right">{c.median_bidders == null ? "—" : fmtNum(c.median_bidders, 1)}</TableCell>
-            <TableCell className="num pr-0 text-right">
+            <TableCell className="num text-right">
               {c.alerts_high == null ? <span className="text-fg-faint">—</span> : fmtInt(c.alerts_high)}
+            </TableCell>
+            <TableCell className="num pr-0 text-right text-fg-muted">
+              {c.alerts_medium == null ? <span className="text-fg-faint">—</span> : fmtInt(c.alerts_medium)}
             </TableCell>
           </TableRow>
         ))}

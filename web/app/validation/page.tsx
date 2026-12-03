@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Database, FlaskConical, ShieldCheck, UserCheck } from "lucide-react";
+import { Database, FlaskConical, ShieldCheck, SlidersHorizontal, UserCheck } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { CountUp } from "@/components/fx/count-up";
@@ -122,6 +122,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
             { label: "ROC-AUC", value: <Num x={v.labeled.roc_auc} fmt={dec} /> },
           ]}
         />
+        <ModelTable v={v} />
       </Panel>
 
       <Panel className="col-span-12 xl:col-span-6" icon={<FlaskConical />} title={<Title n="02" t="Синтетические картели в реальных лотах" />} info={CHECKS[1].text}>
@@ -150,6 +151,18 @@ function Checks({ v }: { v: ValidationMetrics }) {
             zeroIsReal={ok(s.n_lots)}
           />
         </div>
+        {s.ours_levels && (
+          <div className="mt-5">
+            <Stats
+              items={[
+                { label: "точность «высокого риска»", value: <Num x={s.ours_levels.precision_high} fmt={pct} /> },
+                { label: "полнота «высокого риска»", value: <Num x={s.ours_levels.recall_high} fmt={pct} /> },
+                { label: "полнота «средний и выше»", value: <Num x={s.ours_levels.recall_medium_plus} fmt={pct} /> },
+              ]}
+            />
+          </div>
+        )}
+        {s.by_pattern && <Patterns rows={s.by_pattern} />}
       </Panel>
 
       <Panel className="col-span-12 xl:col-span-6" icon={<UserCheck />} title={<Title n="03" t="Ручная проверка топ-20" />} info={CHECKS[2].text}>
@@ -171,6 +184,9 @@ function Checks({ v }: { v: ValidationMetrics }) {
         <Stats
           items={[
             { label: "сделок загружено", value: <Num x={v.real_data.deals} fmt={int} /> },
+            ...(v.real_data.deals_last_12m != null
+              ? [{ label: "из них за 12 месяцев", value: <Num x={v.real_data.deals_last_12m} fmt={int} /> }]
+              : []),
             { label: "протоколов разобрано", value: <Num x={parsed} fmt={int} /> },
             {
               label: "протоколов не разобралось",
@@ -178,9 +194,125 @@ function Checks({ v }: { v: ValidationMetrics }) {
             },
             { label: "сделок ≥ 98% стартовой", value: <Num x={v.real_data.share_near_start} fmt={pct} /> },
             { label: "торгов с 1–2 участниками", value: <Num x={v.real_data.share_1_2_bidders} fmt={pct} /> },
+            ...(v.real_data.alerts
+              ? [
+                  { label: "лотов высокого риска", value: <Num x={v.real_data.alerts.high} fmt={int} /> },
+                  { label: "лотов среднего риска", value: <Num x={v.real_data.alerts.medium} fmt={int} /> },
+                ]
+              : []),
           ]}
         />
       </Panel>
+
+      {v.tuning_gen_a && (
+        <Panel
+          className="col-span-12"
+          icon={<SlidersHorizontal />}
+          title="Подбор порогов на своём генераторе (gen_a)"
+          info="Пороги уровней (высокий ≥ 55, средний ≥ 35) и веса подбирались только здесь и на Mendeley. Итоговая проверка выше — на независимом gen_b, который запускался один раз."
+        >
+          <p className="mb-3 text-[14px] text-fg-faint">
+            <Num x={v.tuning_gen_a.n_lots} fmt={int} /> лотов · подмешано <Num x={v.tuning_gen_a.n_injected} fmt={int} /> · это не итоговая
+            оценка, а рабочая выборка для калибровки
+          </p>
+          <Stats
+            items={[
+              { label: "полнота при 5% ложных тревог", value: <Num x={v.tuning_gen_a.ours.recall_at_fpr5} fmt={pct} /> },
+              { label: "PR-AUC", value: <Num x={v.tuning_gen_a.ours.pr_auc} fmt={dec} /> },
+              { label: "точность в топ-100", value: <Num x={v.tuning_gen_a.ours.precision_at_top100} fmt={pct} /> },
+              ...(v.tuning_gen_a.ours_levels
+                ? [{ label: "полнота «высокого риска»", value: <Num x={v.tuning_gen_a.ours_levels.recall_high} fmt={pct} /> }]
+                : []),
+            ]}
+          />
+        </Panel>
+      )}
+    </div>
+  );
+}
+
+const PATTERNS: Record<string, string> = {
+  cover_bids: "Прикрывающие ставки",
+  cover: "Прикрывающие ставки",
+  partial: "Частичное участие",
+  rotation: "Ротация",
+  rotation_gaps: "Ротация с пропусками",
+  single_customer: "Один заказчик",
+  fast_submit: "Быстрая подача",
+  near_start: "Цена у стартовой",
+  mixed_honest: "Смешанные с честными",
+};
+
+/** Recall per injected scenario: high and medium+ as two stacked thin bars. */
+function Patterns({ rows }: { rows: Record<string, { lots: number; share_high: number; share_medium_plus: number }> }) {
+  return (
+    <div className="mt-5">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-[13.5px] text-fg-faint">
+        <span>Полнота по сценариям сговора</span>
+        <span className="flex items-center gap-4">
+          <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-risk-high" />высокий</span>
+          <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-white/35" />средний и выше</span>
+        </span>
+      </div>
+      <ul className="space-y-2.5">
+        {Object.entries(rows).map(([k, r]) => (
+          <li key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1">
+            <span className="truncate text-[14px] text-fg-muted">
+              {PATTERNS[k] ?? k.replace(/_/g, " ")} <span className="num text-fg-faint">· {r.lots} лотов</span>
+            </span>
+            <span className="num text-[14px] text-fg">
+              {pct(r.share_high)} <span className="text-fg-faint">/ {pct(r.share_medium_plus)}</span>
+            </span>
+            <div className="relative col-span-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+              <div className="absolute inset-y-0 left-0 rounded-full bg-white/35" style={{ width: `${r.share_medium_plus * 100}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded-full bg-risk-high" style={{ width: `${r.share_high * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Per-source and out-of-domain scores of both Mendeley models. */
+function ModelTable({ v }: { v: ValidationMetrics }) {
+  const l = v.labeled;
+  const c = l.coalition_model;
+  const rows: { label: string; m?: { precision: number; recall: number; roc_auc: number } }[] = [
+    ...Object.entries(l.per_source ?? {}).map(([k, m]) => ({ label: `По тендеру · ${SOURCES[k] ?? k}`, m })),
+    { label: "По тендеру · Италия (вне обучения)", m: l.out_of_domain_italy },
+    { label: "По тройкам фирм · тест", m: c },
+    { label: "По тройкам фирм · Италия (вне обучения)", m: c?.out_of_domain_italy },
+  ].filter((r) => r.m);
+  if (!rows.length) return null;
+  return (
+    <div className="mt-5 overflow-x-auto">
+      <table className="w-full min-w-[420px] text-[14px]">
+        <thead>
+          <tr className="text-left text-[12.5px] uppercase tracking-[0.06em] text-fg-faint">
+            <th className="py-2 pr-3 font-medium">Модель · выборка</th>
+            <th className="px-2 py-2 text-right font-medium">ROC-AUC</th>
+            <th className="px-2 py-2 text-right font-medium">Точн.</th>
+            <th className="py-2 pl-2 text-right font-medium">Полн.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.label} className="border-t border-line">
+              <td className="py-2 pr-3 text-fg-muted">{r.label}</td>
+              <td className="num px-2 py-2 text-right text-fg">{dec(r.m!.roc_auc)}</td>
+              <td className="num px-2 py-2 text-right text-fg">{pct(r.m!.precision)}</td>
+              <td className="num py-2 pl-2 text-right text-fg">{pct(r.m!.recall)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {c?.applied_real && (
+        <p className="mt-2 text-[13.5px] text-fg-faint">
+          На реальных данных модель троек отметила {c.applied_real.flagged} из {fmtInt(c.applied_real.coalitions)} троек: узбекские ставки
+          разбросаны сильнее швейцарских.
+        </p>
+      )}
     </div>
   );
 }

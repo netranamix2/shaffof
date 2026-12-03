@@ -74,9 +74,9 @@ export default function AlertsPage() {
   const dashboard = useQuery({ queryKey: ["dashboard", mask], queryFn: api.dashboard });
   const until = dashboard.data?.period.to ?? "";
   const range = until ? periodRange(period, until) : { from: "", to: "" };
-  const q = { level: (view === "high" ? "high" : level) as Level | "", category, region, from: range.from, to: range.to, limit: 500 };
-  const alerts = useQuery({ queryKey: ["alerts", q, mask], queryFn: () => api.alerts(q) });
-  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const q = { level: (view === "high" ? "high" : level) as Level | "", category, region, from: range.from, to: range.to };
+  const alerts = useQuery({ queryKey: ["alerts", q, mask], queryFn: () => api.alertsAll(q) });
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alertsAll() });
 
   const options = useMemo(() => {
     const items = all.data?.items ?? [];
@@ -390,7 +390,7 @@ function CaseRow({
 /* ───────────────────────── preview ───────────────────────── */
 
 function Preview({ a }: { a: AlertItem }) {
-  const { mask } = useSettings();
+  const { mask, lang } = useSettings();
   const t = useQuery({ queryKey: ["tender", a.tender_id, mask], queryFn: () => api.tender(a.tender_id) });
   const { rec, updated_at, actions } = useCase(a);
   const d = t.data;
@@ -456,7 +456,7 @@ function Preview({ a }: { a: AlertItem }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-3">
-                        <span className="truncate text-[15.5px] font-medium text-fg">{signalLabel(s.code)}</span>
+                        <span className="truncate text-[15.5px] font-medium text-fg">{signalLabel(s.code, lang)}</span>
                         <span className="num shrink-0 rounded-md bg-white/[0.06] px-1.5 text-[13.5px] text-fg">+{s.points}</span>
                       </div>
                       <div className="mt-1 line-clamp-2 text-[14.5px] leading-snug text-fg-muted">{s.reason}</div>

@@ -10,11 +10,15 @@ import type {
   Group,
   Health,
   MarketOverview,
+  RetrainResponse,
   Tender,
   ValidationMetrics,
   Verdict,
 } from "./types";
-import { DEMO_DOC_RESULTS, mockRequest } from "./mock";
+
+// The offline snapshot (web/mocks, written by scripts/snapshot_api.py) is loaded lazily,
+// so live mode does not ship it in the main bundle.
+const loadMock = () => import("./mock");
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1").replace(/\/$/, "");
 
@@ -44,7 +48,7 @@ export class ApiError extends Error {
 type Method = "GET" | "POST";
 
 async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
-  if (USE_MOCKS) return mockRequest<T>(method, path);
+  if (USE_MOCKS) return (await loadMock()).mockRequest<T>(method, path);
 
   const headers: Record<string, string> = { "X-Demo-Mask": demoMask ? "1" : "0" };
   let payload: BodyInit | undefined;
@@ -92,6 +96,18 @@ export const api = {
   dashboard: () => request<DashboardSummary>("GET", "/dashboard/summary"),
   alerts: (q: AlertsQuery = {}) =>
     request<AlertsResponse>("GET", `/alerts${qs({ sort: "-risk", limit: 50, offset: 0, ...q })}`),
+  /** Every alert matching the filters: the API caps `limit` at 500, so page through `total`. */
+  alertsAll: async (q: AlertsQuery = {}): Promise<AlertsResponse> => {
+    const page = 500;
+    const first = await api.alerts({ ...q, limit: page, offset: 0 });
+    const items = [...first.items];
+    while (items.length < first.total) {
+      const next = await api.alerts({ ...q, limit: page, offset: items.length });
+      if (!next.items.length) break;
+      items.push(...next.items);
+    }
+    return { total: first.total, items };
+  },
   tender: (id: string) => request<Tender>("GET", `/tenders/${encodeURIComponent(id)}`),
   group: (id: string) => request<Group>("GET", `/groups/${encodeURIComponent(id)}`),
   graph: (center: string, depth = 2, minShared = 2) =>
@@ -114,6 +130,7 @@ export const api = {
   checkDemoSet: async (set: DemoSet): Promise<DocumentsCheck> => {
     if (USE_MOCKS) {
       await new Promise((r) => setTimeout(r, 400));
+      const { DEMO_DOC_RESULTS } = await loadMock();
       return JSON.parse(JSON.stringify(DEMO_DOC_RESULTS[set])) as DocumentsCheck;
     }
     const files = await Promise.all(
@@ -126,4 +143,6 @@ export const api = {
   },
   market: (category = "") => request<MarketOverview>("GET", `/market/overview${qs({ category })}`),
   validation: () => request<ValidationMetrics>("GET", "/validation"),
+  /** Outside the contract: feedback → retrain bid models → rescore (demo button on /validation). */
+  retrain: () => request<RetrainResponse>("POST", "/admin/retrain"),
 };

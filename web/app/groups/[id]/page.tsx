@@ -18,15 +18,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { api } from "@/lib/api";
 import { caseNumber } from "@/lib/cases";
 import { fmtDate, fmtInt, fmtMoney, fmtPct, plural } from "@/lib/format";
-import type { Group, Level } from "@/lib/types";
+import type { Group } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const ForceGroupCanvas = dynamic(() => import("@/components/tender/force-group-canvas"), {
   ssr: false,
   loading: () => <div className="h-[480px]" />,
 });
-
-const levelOf = (risk: number): Level => (risk >= 70 ? "high" : risk >= 40 ? "medium" : "low");
 
 export default function GroupPage() {
   const { id } = useParams<{ id: string }>();
@@ -173,7 +171,7 @@ function GroupView({ g }: { g: Group }) {
                     </TableCell>
                     <TableCell className="num text-fg-muted">{t.date ? fmtDate(t.date) : "—"}</TableCell>
                     <TableCell>{names.get(t.winner_key) ?? "вне группы"}</TableCell>
-                    <TableCell className={cn("num pr-0 text-right font-medium", LEVEL_TEXT[levelOf(t.risk)])}>{t.risk}</TableCell>
+                    <TableCell className={cn("num pr-0 text-right font-medium", t.level && LEVEL_TEXT[t.level])}>{t.risk}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

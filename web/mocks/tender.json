@@ -1,146 +1,265 @@
 {
- "tender_id": "526279",
- "portal": "etender",
- "url": "https://etender.uzex.uz/...",
- "date": "2026-11-14",
- "category": "Строительные материалы",
- "region": "Ташкент",
- "method": "tender",
- "financing": "бюджет",
- "customer": {
-  "key": "inn:301234567",
-  "name": "Заказчик 1"
- },
- "start_price": 412000000,
- "contract_price": 410500000,
- "bids": [
-  {
-   "company": {
-    "key": "inn:309876543",
-    "name": "Компания 1"
-   },
-   "price": 410500000,
-   "price_no_vat": 366517857,
-   "score": 98,
-   "submitted_at": "2026-11-10T16:41:00+05:00",
-   "is_winner": true,
-   "is_reserve": false
+  "tender_id": "497687",
+  "portal": "etender",
+  "url": "https://etender.uzex.uz/lot/497687",
+  "date": "2026-06-30",
+  "category": "Продукты питания",
+  "region": "Сурхандарьинская область",
+  "method": "Eng yaxshi takliflarni tanlash",
+  "financing": "",
+  "customer": {
+    "key": "inn:200494662",
+    "name": "Заказчик 1169"
   },
-  {
-   "company": {
-    "key": "name:komp2",
-    "name": "Компания 2"
-   },
-   "price": 411200000,
-   "price_no_vat": 367142857,
-   "score": 95.1,
-   "submitted_at": "2026-11-10T16:48:00+05:00",
-   "is_winner": false,
-   "is_reserve": true
-  }
- ],
- "risk": 87,
- "level": "high",
- "layers": [
-  "bids",
-  "behavior",
-  "graph"
- ],
- "signals": [
-  {
-   "layer": "bids",
-   "code": "low_bid_spread",
-   "points": 28,
-   "reason": "Ставки участников отличаются на 0,4%, а в этой категории обычно на 6,1%",
-   "evidence": {
-    "cv": 0.004,
-    "category_median_cv": 0.061,
-    "z": -3.2
-   },
-   "refs": [
-    {
-     "type": "protocol",
-     "id": "526279",
-     "label": "Протокол лота 526279"
-    }
-   ]
+  "winner": {
+    "key": "inn:307834024",
+    "name": "Компания 14940"
   },
-  {
-   "layer": "behavior",
-   "code": "near_start_price",
-   "points": 25,
-   "reason": "Итоговая цена — 99,6% стартовой, а в категории цена обычно падает до 91%",
-   "evidence": {
-    "winner_to_start": 0.996,
-    "category_median": 0.91
-   },
-   "refs": [
+  "description": "Сариосиё туман тиббиёт бирлашмасида ётиб даволанаётга беморлани санпи коидаларига риоя қилган холда иссиқ овқат билан таминлаш",
+  "start_price": 178554270,
+  "contract_price": 178080000,
+  "currency": "UZS",
+  "n_bidders": 2,
+  "bids": [
     {
-     "type": "lot",
-     "id": "526279",
-     "label": "Лот 526279"
-    }
-   ]
-  },
-  {
-   "layer": "graph",
-   "code": "rotation_in_group",
-   "points": 22,
-   "reason": "Победитель входит в группу g_14: 5 компаний, победы распределяются по очереди (ротация 92%)",
-   "evidence": {
-    "rotation": 0.92,
-    "wins_inside": 0.88,
-    "group_size": 5
-   },
-   "refs": [
+      "company": {
+        "key": "inn:307834024",
+        "name": "Компания 14940"
+      },
+      "price": 178080000,
+      "price_no_vat": 159000000,
+      "score": 100.0,
+      "submitted_at": "2026-06-29T08:33:00+05:00",
+      "is_winner": true,
+      "is_reserve": false
+    },
     {
-     "type": "group",
-     "id": "g_14",
-     "label": "Группа g_14"
+      "company": {
+        "key": "inn:310078031",
+        "name": "Компания 20028"
+      },
+      "price": 178236800,
+      "price_no_vat": 159140000,
+      "score": 99.95601,
+      "submitted_at": "2026-06-29T10:21:00+05:00",
+      "is_winner": false,
+      "is_reserve": true
     }
-   ]
-  },
-  {
-   "layer": "behavior",
-   "code": "fast_submissions",
-   "points": 12,
-   "reason": "Заявки поданы с разницей 7 минут",
-   "evidence": {
-    "minutes_apart": 7
-   },
-   "refs": [
-    {
-     "type": "protocol",
-     "id": "526279",
-     "label": "Протокол лота 526279"
-    }
-   ]
-  }
- ],
- "category_norms": {
-  "median_winner_to_start": 0.91,
-  "median_bidders": 4,
-  "median_cv": 0.061
- },
- "overpay": {
-  "uzs": 38000000,
-  "range": [
-   21000000,
-   52000000
   ],
-  "explanation": "В конкурентных лотах категории цена падает в среднем до 91% стартовой; здесь — 99,6%."
- },
- "group": {
-  "id": "g_14",
-  "size": 5,
-  "rotation": 0.92,
-  "wins_inside": 0.88
- },
- "pair_history": {
-  "lots": 7,
-  "avg_winner_to_start": 0.993,
-  "total_uzs": 2900000000
- },
- "dossier_id": null,
- "feedback": null
+  "risk": 100,
+  "level": "high",
+  "layers": [
+    "bids",
+    "behavior",
+    "graph"
+  ],
+  "signals": [
+    {
+      "layer": "bids",
+      "code": "low_bid_spread",
+      "points": 22,
+      "reason": "Ставки участников отличаются на 0,1%, а в категории «Умумий овқатланиш хизматлари» обычно на 4,1%",
+      "evidence": {
+        "cv": 0.0006,
+        "category_median_cv": 0.0413,
+        "z": -0.243,
+        "n_bids": 2
+      },
+      "refs": [
+        {
+          "type": "protocol",
+          "id": "497687",
+          "label": "Протокол лота 497687"
+        }
+      ]
+    },
+    {
+      "layer": "behavior",
+      "code": "equal_prices",
+      "points": 20,
+      "reason": "Цены двух участников совпадают с точностью до 0,09%",
+      "evidence": {
+        "min_price_diff": 0.0009
+      },
+      "refs": [
+        {
+          "type": "protocol",
+          "id": "497687",
+          "label": "Протокол лота 497687"
+        }
+      ]
+    },
+    {
+      "layer": "graph",
+      "code": "customer_lock",
+      "points": 16,
+      "reason": "Компании группы g_39 выиграли 34 из 35 лотов этого заказчика в категории за 2 года (97%)",
+      "evidence": {
+        "group_lots": 34,
+        "customer_lots": 35,
+        "share": 0.9714
+      },
+      "refs": [
+        {
+          "type": "lot",
+          "id": "497687",
+          "label": "Лот 497687"
+        },
+        {
+          "type": "group",
+          "id": "g_39",
+          "label": "Группа g_39"
+        }
+      ]
+    },
+    {
+      "layer": "behavior",
+      "code": "near_start_price",
+      "points": 14,
+      "reason": "Победитель взял 99,7% от стартовой цены; в категории «Умумий овқатланиш хизматлари» обычно 95%",
+      "evidence": {
+        "winner_to_start": 0.9973,
+        "category_median": 0.95,
+        "category_share_near_start": 0.3015
+      },
+      "refs": [
+        {
+          "type": "lot",
+          "id": "497687",
+          "label": "Лот 497687"
+        }
+      ]
+    },
+    {
+      "layer": "graph",
+      "code": "group_wins_inside",
+      "points": 14,
+      "reason": "В 100% совместных лотов группы g_39 победа остаётся внутри группы",
+      "evidence": {
+        "wins_inside": 1.0,
+        "shared_tenders": 20
+      },
+      "refs": [
+        {
+          "type": "protocol",
+          "id": "497687",
+          "label": "Протокол лота 497687"
+        },
+        {
+          "type": "group",
+          "id": "g_39",
+          "label": "Группа g_39"
+        }
+      ]
+    },
+    {
+      "layer": "behavior",
+      "code": "pair_concentration",
+      "points": 13,
+      "reason": "Этот поставщик выиграл 33 из 35 лотов заказчика в категории за 2 года, в среднем 98,6% от стартовой; обычно у главного поставщика 67%. В этой категории признак встречается в 27% лотов (в среднем 10%), поэтому баллы снижены",
+      "evidence": {
+        "wins_with_customer": 33,
+        "customer_lots": 35,
+        "pair_share": 0.9429,
+        "category_median_share": 0.6667,
+        "pair_avg_winner_to_start": 0.9858,
+        "pair_total_uzs": 5986874092.0,
+        "category_signal_rate": 0.2677,
+        "overall_signal_rate": 0.1009,
+        "base_rate_factor": 0.614
+      },
+      "refs": [
+        {
+          "type": "lot",
+          "id": "497687",
+          "label": "Лот 497687"
+        }
+      ]
+    },
+    {
+      "layer": "bids",
+      "code": "small_winner_gap",
+      "points": 13,
+      "reason": "Второе место дороже победителя всего на 0,09%, в категории обычно на 4,6%",
+      "evidence": {
+        "winner_gap": 0.0009,
+        "category_median_gap": 0.0457
+      },
+      "refs": [
+        {
+          "type": "protocol",
+          "id": "497687",
+          "label": "Протокол лота 497687"
+        }
+      ]
+    },
+    {
+      "layer": "graph",
+      "code": "perennial_loser",
+      "points": 6,
+      "reason": "В лоте участвует «вечный проигравший» группы g_39: подаёт заявки вместе с группой, но ни разу не выигрывал у своих. В этой категории признак встречается в 27% лотов (в среднем 15%), поэтому баллы снижены",
+      "evidence": {
+        "perennial_losers": 1,
+        "group_size": 3,
+        "category_signal_rate": 0.2727,
+        "overall_signal_rate": 0.1459,
+        "base_rate_factor": 0.732
+      },
+      "refs": [
+        {
+          "type": "protocol",
+          "id": "497687",
+          "label": "Протокол лота 497687"
+        },
+        {
+          "type": "group",
+          "id": "g_39",
+          "label": "Группа g_39"
+        }
+      ]
+    },
+    {
+      "layer": "behavior",
+      "code": "few_bidders",
+      "points": 3,
+      "reason": "Участников: 2, а в категории обычно 3",
+      "evidence": {
+        "n_bidders": 2,
+        "category_median": 3.0
+      },
+      "refs": [
+        {
+          "type": "lot",
+          "id": "497687",
+          "label": "Лот 497687"
+        }
+      ]
+    }
+  ],
+  "category_norms": {
+    "median_winner_to_start": 0.95,
+    "median_bidders": 3.0,
+    "median_cv": 0.041301526324195204
+  },
+  "overpay": {
+    "uzs": 20128146,
+    "range": [
+      7207551,
+      38093452
+    ],
+    "explanation": "В конкурентных лотах категории (от 4 участников) цена падает в среднем до 88% стартовой; здесь — 99,7%."
+  },
+  "group": {
+    "id": "g_39",
+    "size": 3,
+    "rotation": 0.0,
+    "wins_inside": 1.0
+  },
+  "pair_history": {
+    "lots": 33,
+    "avg_winner_to_start": 0.9858,
+    "total_uzs": 5986874092
+  },
+  "dossier_id": "d_2",
+  "feedback": null
 }

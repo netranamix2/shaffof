@@ -1,1 +1,6 @@
-{"status": "ok", "data_until": "2026-12-02", "deals": 165139, "protocols_parsed": 3005, "lots_with_category": 15594}
+{
+  "status": "ok",
+  "data_until": "2026-12-02",
+  "deals": 165139,
+  "protocols_parsed": 3005
+}

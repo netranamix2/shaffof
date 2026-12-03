@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 export default function GroupsPage() {
   const { mask } = useSettings();
   const router = useRouter();
-  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alerts({ limit: 500 }) });
+  const all = useQuery({ queryKey: ["alerts-all", mask], queryFn: () => api.alertsAll() });
 
   const groups = useMemo(() => {
     const m = new Map<string, AlertItem[]>();

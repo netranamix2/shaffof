@@ -1,55 +1,68 @@
 {
- "files": [
-  {
-   "name": "Kompaniya_5_taklif.docx",
-   "author": "Dilnoza R. (DEMO)",
-   "last_modified_by": "Dilnoza R. (DEMO)",
-   "created": "2026-11-11T15:40+05:00",
-   "modified": "2026-11-12T09:05+05:00",
-   "app": "LibreOffice/7.6.4.1$Windows_X86_64"
-  },
-  {
-   "name": "Kompaniya_6_kommercheskoe_predlozhenie.pdf",
-   "author": "Buhgalteriya (DEMO)",
-   "last_modified_by": "",
-   "created": "2026-11-14T09:12+05:00",
-   "modified": "2026-11-14T11:47+05:00",
-   "app": "Microsoft® Word для Microsoft 365"
-  },
-  {
-   "name": "Kompaniya_7_scan.pdf",
-   "author": "",
-   "last_modified_by": "",
-   "created": "2026-11-16T17:55+05:00",
-   "modified": "2026-11-16T17:55+05:00",
-   "app": "Document Scanner (DEMO)"
-  }
- ],
- "matches": [
-  {
-   "a": "Kompaniya_5_taklif.docx",
-   "b": "Kompaniya_6_kommercheskoe_predlozhenie.pdf",
-   "same_author": false,
-   "minutes_apart": 3932,
-   "text_similarity": 0.2,
-   "shared_typos": []
-  },
-  {
-   "a": "Kompaniya_5_taklif.docx",
-   "b": "Kompaniya_7_scan.pdf",
-   "same_author": false,
-   "minutes_apart": 7335,
-   "text_similarity": 0.33,
-   "shared_typos": []
-  },
-  {
-   "a": "Kompaniya_6_kommercheskoe_predlozhenie.pdf",
-   "b": "Kompaniya_7_scan.pdf",
-   "same_author": false,
-   "minutes_apart": 3403,
-   "text_similarity": 0.32,
-   "shared_typos": []
-  }
- ],
- "verdict": "none"
+  "files": [
+    {
+      "name": "Kompaniya_5_taklif.docx",
+      "author": "Dilnoza R. (DEMO)",
+      "last_modified_by": "Dilnoza R. (DEMO)",
+      "created": "2026-11-11T15:40:00+05:00",
+      "modified": "2026-11-12T09:05:00+05:00",
+      "app": "LibreOffice/7.6.4.1$Windows_X86_64"
+    },
+    {
+      "name": "Kompaniya_6_kommercheskoe_predlozhenie.pdf",
+      "author": "Buhgalteriya (DEMO)",
+      "last_modified_by": "",
+      "created": "2026-11-14T09:12:00+05:00",
+      "modified": "2026-11-14T11:47:00+05:00",
+      "app": "Microsoft® Word для Microsoft 365"
+    },
+    {
+      "name": "Kompaniya_7_scan.pdf",
+      "author": "",
+      "last_modified_by": "",
+      "created": "2026-11-16T17:55:00+05:00",
+      "modified": "2026-11-16T17:55:00+05:00",
+      "app": "Document Scanner (DEMO)"
+    }
+  ],
+  "matches": [
+    {
+      "a": "Kompaniya_5_taklif.docx",
+      "b": "Kompaniya_6_kommercheskoe_predlozhenie.pdf",
+      "same_author": false,
+      "same_editor": false,
+      "same_app": false,
+      "minutes_apart": 3932,
+      "text_similarity": 0.233,
+      "shared_typos": [],
+      "signals": [],
+      "strength": "none"
+    },
+    {
+      "a": "Kompaniya_5_taklif.docx",
+      "b": "Kompaniya_7_scan.pdf",
+      "same_author": false,
+      "same_editor": false,
+      "same_app": false,
+      "minutes_apart": 7335,
+      "text_similarity": 0.449,
+      "shared_typos": [],
+      "signals": [],
+      "strength": "none"
+    },
+    {
+      "a": "Kompaniya_6_kommercheskoe_predlozhenie.pdf",
+      "b": "Kompaniya_7_scan.pdf",
+      "same_author": false,
+      "same_editor": false,
+      "same_app": false,
+      "minutes_apart": 3403,
+      "text_similarity": 0.733,
+      "shared_typos": [],
+      "signals": [],
+      "strength": "none"
+    }
+  ],
+  "verdict": "none",
+  "demo_only": true
 }

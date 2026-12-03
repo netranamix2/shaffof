@@ -1,42 +1,273 @@
-{"id": "d_9", "tender_id": "526279", "lang": "uz", "created_at": "2026-12-02T12:00:00+05:00", "llm_used": false,
- "validation": {"passed": true, "replaced_paragraphs": 0},
- "sections": [
-  {"title": "Mohiyat",
-   "text": "526279-sonli lot bo'yicha savdo ishtirokchilarining kelishilgan harakatlari belgilari aniqlandi. Takliflar 0,4% ga farq qiladi, toifa me'yori 6,1%. G'olib g_14 guruhiga kiradi, unda g'alabalar navbat bilan taqsimlanadi.",
-   "facts": [
-    {"text": "Takliflar 0,4% ga farq qiladi", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}},
-    {"text": "G'olib g_14 guruhiga kiradi", "ref": {"type": "group", "id": "g_14", "label": "g_14 guruhi"}}]},
-  {"title": "Lot va ishtirokchilar",
-   "text": "526279-lot «Qurilish materiallari», Toshkent, 14.11.2026. Buyurtmachi — Buyurtmachi 1. Boshlang'ich narx 412 000 000 so'm, yakuniy narx 410 500 000 so'm. 2 ta taklif berilgan: Kompaniya 1 (g'olib) va Kompaniya 2 (zaxira ishtirokchi).",
-   "facts": [
-    {"text": "Boshlang'ich narx 412 000 000 so'm, yakuniy narx 410 500 000 so'm", "ref": {"type": "lot", "id": "526279", "label": "526279-lot"}},
-    {"text": "2 ta taklif berilgan", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}}]},
-  {"title": "Belgilar",
-   "text": "To'rtta dalil qatlamidan uchtasi ishga tushdi. Takliflar variatsiya koeffitsienti 0,004, toifa medianasi 0,061. Yakuniy narx boshlang'ich narxning 99,6% ini tashkil etdi, toifada odatda 91%. Takliflar 7 daqiqa farq bilan berilgan.",
-   "facts": [
-    {"text": "Takliflar variatsiya koeffitsienti 0,004, toifa medianasi 0,061", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}},
-    {"text": "Yakuniy narx boshlang'ich narxning 99,6% ini tashkil etdi", "ref": {"type": "lot", "id": "526279", "label": "526279-lot"}},
-    {"text": "Takliflar 7 daqiqa farq bilan berilgan", "ref": {"type": "protocol", "id": "526279", "label": "526279-lot bayonnomasi"}}]},
-  {"title": "Aloqalar",
-   "text": "g_14 guruhi 5 ta kompaniyadan iborat. Kompaniya 1 va Kompaniya 2 birgalikda 33 ta savdoda qatnashgan. Guruh ichidagi g'alabalar rotatsiyasi — 92%, guruh ichidagi g'alabalar ulushi — 88%. Kompaniya 2 bir marta ham g'olib bo'lmagan.",
-   "facts": [
-    {"text": "Kompaniya 1 va Kompaniya 2 birgalikda 33 ta savdoda qatnashgan", "ref": {"type": "group", "id": "g_14", "label": "g_14 guruhi"}},
-    {"text": "Guruh ichidagi g'alabalar rotatsiyasi — 92%", "ref": {"type": "group", "id": "g_14", "label": "g_14 guruhi"}}]},
-  {"title": "Juftlik tarixi",
-   "text": "«Buyurtmachi 1 — Kompaniya 1» juftligi: 2,90 mlrd so'mlik 7 ta lot. O'rtacha yakuniy narx boshlang'ich narxning 99,3% i.",
-   "facts": [
-    {"text": "2,90 mlrd so'mlik 7 ta lot", "ref": {"type": "company", "id": "inn:309876543", "label": "Kompaniya 1 profili"}}]},
-  {"title": "Ortiqcha to'lov",
-   "text": "Ehtimoliy ortiqcha to'lov bahosi — 38 mln so'm (oraliq 21–52 mln so'm). Toifadagi raqobatli lotlarda narx o'rtacha boshlang'ich narxning 91% igacha tushadi; bu yerda — 99,6%.",
-   "facts": [
-    {"text": "Ehtimoliy ortiqcha to'lov bahosi — 38 mln so'm", "ref": {"type": "lot", "id": "526279", "label": "526279-lot"}}]},
-  {"title": "Huquqiy baho",
-   "text": "Aniqlangan holatlar O'zbekiston Respublikasining «Raqobat to'g'risida»gi Qonuni (O'RQ-850) 19-moddasida taqiqlangan savdo ishtirokchilari kelishuviga ishora qilishi mumkin. Baho dastlabki va tekshiruvni talab qiladi.",
-   "facts": []},
-  {"title": "Tavsiya",
-   "text": "Operatordan taklif fayllari va topshirish jurnallarini (IP-manzillar, vaqt) so'rash, Kompaniya 1 va Kompaniya 2 ning affillanganligini yuridik shaxslar reestri bo'yicha tekshirish, g_14 guruhining boshqa lotlarini o'rganish.",
-   "facts": []},
-  {"title": "Cheklovlar",
-   "text": "Xat etender.uzex.uz ochiq ma'lumotlari asosida avtomatik tayyorlangan. Takliflarning o'xshashligi o'z-o'zidan til biriktirishni isbotlamaydi; qonuniy izohlar bo'lishi mumkin. Ushbu lot uchun taklif hujjatlari (D qatlami) tekshirilmagan.",
-   "facts": []}
- ]}
+{
+  "id": "d_8",
+  "tender_id": "497687",
+  "lang": "uz",
+  "created_at": "2026-12-03T11:16:26+05:00",
+  "llm_used": false,
+  "validation": {
+    "passed": true,
+    "replaced_paragraphs": 0
+  },
+  "sections": [
+    {
+      "title": "Mohiyat",
+      "text": "30.06.2026 sanadagi 497687-lot bo'yicha tizim 100 dan 100 xavf bahosini berdi (daraja: yuqori). Til biriktirish belgilari qatlamlarda topildi: takliflar, xulq, aloqalar.",
+      "facts": [
+        {
+          "text": "Lot 497687, bitim sanasi 30.06.2026",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Xavf 100 dan 100, daraja: yuqori",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Ishga tushgan qatlamlar: takliflar, xulq, aloqalar",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lot va ishtirokchilar",
+      "text": "Toifa: Продукты питания. Buyurtmachi: Заказчик 1169. Boshlang'ich narx 178,6 млн сум, yakuniy 178,1 млн сум. Yakuniy narx boshlang'ichning 99,7% qismini tashkil etdi. Компания 14940 (g'olib): QQSsiz 159 000 000 сум. Компания 20028: QQSsiz 159 140 000 сум.",
+      "facts": [
+        {
+          "text": "Toifa: Продукты питания",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Buyurtmachi: Заказчик 1169",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Boshlang'ich narx 178,6 млн сум, yakuniy 178,1 млн сум",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Yakuniy narx boshlang'ichning 99,7% qismini tashkil etdi",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Компания 14940 (g'olib): QQSsiz 159 000 000 сум",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        },
+        {
+          "text": "Компания 20028: QQSsiz 159 140 000 сум",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ishga tushgan belgilar",
+      "text": "• Ставки участников отличаются на 0,1%, а в категории «Умумий овқатланиш хизматлари» обычно на 4,1% (+22). • Цены двух участников совпадают с точностью до 0,09% (+20). • Компании группы g_39 выиграли 34 из 35 лотов этого заказчика в категории за 2 года (97%) (+16). • Победитель взял 99,7% от стартовой цены; в категории «Умумий овқатланиш хизматлари» обычно 95% (+14). • В 100% совместных лотов группы g_39 победа остаётся внутри группы (+14). • Этот поставщик выиграл 33 из 35 лотов заказчика в категории за 2 года, в среднем 98,6% от стартовой; обычно у главного поставщика 67%. В этой категории признак встречается в 27% лотов (в среднем 10%), поэтому баллы снижены (+13). • Второе место дороже победителя всего на 0,09%, в категории обычно на 4,6% (+13). • В лоте участвует «вечный проигравший» группы g_39: подаёт заявки вместе с группой, но ни разу не выигрывал у своих. В этой категории признак встречается в 27% лотов (в среднем 15%), поэтому баллы снижены (+6). • Участников: 2, а в категории обычно 3 (+3).",
+      "facts": [
+        {
+          "text": "Ставки участников отличаются на 0,1%, а в категории «Умумий овқатланиш хизматлари» обычно на 4,1% (+22)",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        },
+        {
+          "text": "Цены двух участников совпадают с точностью до 0,09% (+20)",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        },
+        {
+          "text": "Компании группы g_39 выиграли 34 из 35 лотов этого заказчика в категории за 2 года (97%) (+16)",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Победитель взял 99,7% от стартовой цены; в категории «Умумий овқатланиш хизматлари» обычно 95% (+14)",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "В 100% совместных лотов группы g_39 победа остаётся внутри группы (+14)",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        },
+        {
+          "text": "Этот поставщик выиграл 33 из 35 лотов заказчика в категории за 2 года, в среднем 98,6% от стартовой; обычно у главного поставщика 67%. В этой категории признак встречается в 27% лотов (в среднем 10%), поэтому баллы снижены (+13)",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Второе место дороже победителя всего на 0,09%, в категории обычно на 4,6% (+13)",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        },
+        {
+          "text": "В лоте участвует «вечный проигравший» группы g_39: подаёт заявки вместе с группой, но ни разу не выигрывал у своих. В этой категории признак встречается в 27% лотов (в среднем 15%), поэтому баллы снижены (+6)",
+          "ref": {
+            "type": "protocol",
+            "id": "497687",
+            "label": "Lot 497687 bayonnomasi"
+          }
+        },
+        {
+          "text": "Участников: 2, а в категории обычно 3 (+3)",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Aloqalar (guruh)",
+      "text": "g_39 guruhi: 3 ta kompaniya. Birgalikdagi lotlarning 100% qismida g'alaba guruh ichida qoladi. G'alabalar rotatsiyasi 0%.",
+      "facts": [
+        {
+          "text": "g_39 guruhi: 3 ta kompaniya",
+          "ref": {
+            "type": "group",
+            "id": "g_39",
+            "label": "Guruh g_39"
+          }
+        },
+        {
+          "text": "Birgalikdagi lotlarning 100% qismida g'alaba guruh ichida qoladi",
+          "ref": {
+            "type": "group",
+            "id": "g_39",
+            "label": "Guruh g_39"
+          }
+        },
+        {
+          "text": "G'alabalar rotatsiyasi 0%",
+          "ref": {
+            "type": "group",
+            "id": "g_39",
+            "label": "Guruh g_39"
+          }
+        }
+      ]
+    },
+    {
+      "title": "«Buyurtmachi — yetkazib beruvchi» juftligi tarixi",
+      "text": "Buyurtmachi — g'olib juftligi: ushbu toifada 2 yilda 33 ta lot. O'rtacha yakuniy narx boshlang'ichning 98,6%. Juftlik shartnomalarining umumiy summasi 5,99 млрд сум.",
+      "facts": [
+        {
+          "text": "Buyurtmachi — g'olib juftligi: ushbu toifada 2 yilda 33 ta lot",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "O'rtacha yakuniy narx boshlang'ichning 98,6%",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        },
+        {
+          "text": "Juftlik shartnomalarining umumiy summasi 5,99 млрд сум",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ortiqcha to'lov bahosi",
+      "text": "Ortiqcha to'lov bahosi 20,1 млн сум, oraliq 7,2 млн сум — 38,1 млн сум.",
+      "facts": [
+        {
+          "text": "Ortiqcha to'lov bahosi 20,1 млн сум, oraliq 7,2 млн сум — 38,1 млн сум",
+          "ref": {
+            "type": "lot",
+            "id": "497687",
+            "label": "Lot 497687"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Huquqiy baho",
+      "text": "Belgilar O'zbekiston Respublikasining «Raqobat to'g'risida»gi Qonunining (O'RQ-850) 19-moddasida taqiqlangan holatga mos keladi: savdo ishtirokchilarining narxlarni oshirish, pasaytirish yoki ushlab turishga olib keladigan kelishuvlari. Javobgarlik — shu Qonunning 42-moddasiga muvofiq.",
+      "facts": [
+        {
+          "text": "Belgilar O'zbekiston Respublikasining «Raqobat to'g'risida»gi Qonunining (O'RQ-850) 19-moddasida taqiqlangan holatga mos keladi: savdo ishtirokchilarining narxlarni oshirish, pasaytirish yoki ushlab turishga olib keladigan kelishuvlari. Javobgarlik — shu Qonunning 42-moddasiga muvofiq.",
+          "ref": {
+            "type": "law",
+            "id": "ZRU-850:19",
+            "label": "ZRU-850:19"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tavsiya",
+      "text": "Tekshiruv o'tkazish tavsiya etiladi: operatordan ariza fayllari, IP-manzillar va ishtirokchilar ta'sischilari haqida ma'lumot so'rash, guruhning boshqa lotlari bilan solishtirish.",
+      "facts": []
+    },
+    {
+      "title": "Cheklovlar",
+      "text": "Bu til biriktirish isboti emas, balki tekshiruv uchun asosli sababdir. Ayrim belgilar qonuniy izohga ega bo'lishi mumkin (tor bozor, yagona yetkazib beruvchi). Takliflar modeli xorijiy kartellarda o'qitilgan (Shveytsariya, Yaponiya). Qarorni Qo'mita xodimi qabul qiladi.",
+      "facts": []
+    }
+  ]
+}

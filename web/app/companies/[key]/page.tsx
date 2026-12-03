@@ -14,10 +14,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { api } from "@/lib/api";
 import { caseNumber } from "@/lib/cases";
 import { fmtDate, fmtInt, fmtPct, plural } from "@/lib/format";
-import type { Company, Level } from "@/lib/types";
+import type { Company } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-const levelOf = (risk: number): Level => (risk >= 70 ? "high" : risk >= 40 ? "medium" : "low");
 
 export default function CompanyPage() {
   const { key } = useParams<{ key: string }>();
@@ -52,7 +50,14 @@ function CompanyView({ c }: { c: Company }) {
         title={c.name}
         meta={
           <>
-            Профиль участника · {c.inn ? <span className="num">ИНН {c.inn}</span> : "ИНН не указан в протоколах (проигравшие участники — только по названию)"}
+            Профиль участника ·{" "}
+            {c.inn ? (
+              <span className="num">ИНН {c.inn}</span>
+            ) : c.key.startsWith("inn:") ? (
+              "ИНН скрыт в демо-режиме"
+            ) : (
+              "ИНН не указан в протоколах (проигравшие участники — только по названию)"
+            )}
           </>
         }
       >
@@ -170,7 +175,7 @@ function CompanyView({ c }: { c: Company }) {
                         <span className="text-[14px] text-fg-faint">участие</span>
                       )}
                     </TableCell>
-                    <TableCell className={cn("num pr-0 text-right font-medium", LEVEL_TEXT[levelOf(t.risk)])}>{t.risk}</TableCell>
+                    <TableCell className={cn("num pr-0 text-right font-medium", t.level && LEVEL_TEXT[t.level])}>{t.risk}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

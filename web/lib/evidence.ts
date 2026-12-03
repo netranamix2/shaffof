@@ -3,7 +3,7 @@
 import { fmtInt, fmtPct } from "./format";
 import type { Bid, Signal, Tender } from "./types";
 
-const ALL = new Set(["low_bid_spread", "bid_model_high", "bid_skew", "equal_prices", "few_bidders", "category_anomaly", "same_author", "close_creation_time", "same_typos"]);
+const ALL = new Set(["low_bid_spread", "bid_model_high", "bid_skew", "equal_prices", "equal_scores", "few_bidders", "category_anomaly", "same_author", "close_creation_time", "same_typos"]);
 const WINNER = new Set(["near_start_price", "pair_concentration", "customer_lock", "rotation_in_group", "group_wins_inside"]);
 const LOSERS = new Set(["cover_bids", "perennial_loser"]);
 

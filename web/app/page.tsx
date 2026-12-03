@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Building2, CalendarRange, Database, FileStack, Landmark, ListChecks, Server, Tags, Users } from "lucide-react";
+import { ArrowRight, Building2, CalendarRange, Database, FileStack, Landmark, ListChecks, Server, ShieldAlert, Tags, Users } from "lucide-react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -214,6 +214,14 @@ function RealData() {
           visual={h?.lots_with_category ? <Bar share={h.protocols_parsed / h.lots_with_category} /> : null}
         />
         <DataCard
+          icon={ShieldAlert}
+          delay={0.21}
+          value={d ? <CountUp value={d.alerts.high} duration={1.6} /> : "—"}
+          label="лотов высокого риска за 12 месяцев — сигналы из двух и более слоёв"
+          note={d ? `+ ${d.alerts.medium.toLocaleString("ru-RU")} среднего` : undefined}
+          visual={d ? <Bar share={(d.alerts.high + d.alerts.medium) / d.deals} hot /> : null}
+        />
+        <DataCard
           icon={ListChecks}
           delay={0.24}
           value={d ? pct(d.share_near_start) : "—"}
@@ -266,6 +274,13 @@ function Validation() {
             <MiniBar label="Tracer" v={s?.ours.recall_at_fpr5} hot />
             <MiniBar label="простые правила" v={ruleMax} />
           </div>
+          {s && s.n_lots > 0 && (
+            <div className="num mt-3 text-[13px] text-fg-faint">
+              генератор {s.generator}
+              {s.generator === "gen_b" ? " (независимый)" : ""} · {s.n_injected.toLocaleString("ru-RU")} картелей в{" "}
+              {s.n_lots.toLocaleString("ru-RU")} лотах
+            </div>
+          )}
         </VCard>
         <VCard n="03" title="Простые правила" text="«Цена ≥ 98% стартовой», «один участник» — на той же выборке." delay={0.12}>
           <Big value={s && s.n_lots > 0 && ok(ruleMax) ? fmtPct(ruleMax, 0) : "—"} label="полнота при 5% ложных тревог" />

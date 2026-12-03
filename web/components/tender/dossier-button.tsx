@@ -41,7 +41,7 @@ export function DossierButton({
 
   const steps = [
     `Протокол лота ${d.tender_id}`,
-    ...d.signals.map((s) => signalLabel(s.code)),
+    ...d.signals.map((s) => signalLabel(s.code, lang)),
     ...(d.overpay ? ["Оценка переплаты"] : []),
     "Сверка фактов с базой",
   ];
