@@ -155,7 +155,7 @@ function Paper({ d, lang }: { d: Dossier; lang: Lang }) {
   return (
     <article
       data-paper
-      className="mx-auto max-w-[860px] rounded-lg border border-white/[0.09] bg-[#121d30] px-5 py-8 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:px-14 sm:py-14"
+      className="mx-auto max-w-[860px] rounded-lg border border-line bg-paper px-5 py-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_rgba(15,23,42,0.08)] sm:px-14 sm:py-14"
     >
       <motion.header {...step(0)} className="border-b border-hairline-strong pb-6">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-fg-faint">
@@ -168,7 +168,7 @@ function Paper({ d, lang }: { d: Dossier; lang: Lang }) {
             {t.created}: {fmtDateTime(d.created_at)}
           </span>
         </div>
-        <h1 className="serif mt-5 text-[40px] sm:text-[52px]">{t.kind}</h1>
+        <h1 className="doc-serif mt-5 text-[40px] sm:text-[52px]">{t.kind}</h1>
         <p className="mt-1 text-[17px] text-fg-muted">
           {t.about} · {t.lot}{" "}
           <Link href={`/tenders/${d.tender_id}`} className="num underline decoration-white/25 underline-offset-4">
@@ -211,7 +211,7 @@ function Paper({ d, lang }: { d: Dossier; lang: Lang }) {
 
       {d.sections.map((s, i) => (
         <motion.section key={s.title + i} {...step(i + 1)} className="border-b border-hairline py-7 last:border-b-0">
-          <h2 className="serif text-[26px] sm:text-[30px]">
+          <h2 className="doc-serif text-[26px] sm:text-[30px]">
             <span className="num mr-3 align-[0.15em] text-[15px] text-fg-faint">{i + 1}.</span>
             {s.title}
             {s.source === "llm" && (

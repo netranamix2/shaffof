@@ -36,7 +36,7 @@ export function LogoMark({ className, animate = true }: { className?: string; an
         <motion.path
           key={i}
           d={`M${NODES[a].x} ${NODES[a].y} L${NODES[b].x} ${NODES[b].y}`}
-          stroke="#F59E0B"
+          stroke="#1D4ED8"
           strokeWidth="1.5"
           strokeLinecap="round"
           initial={play ? { pathLength: 0, opacity: 0 } : false}
@@ -50,8 +50,8 @@ export function LogoMark({ className, animate = true }: { className?: string; an
           cx={n.x}
           cy={n.y}
           r={i === 2 ? 3.6 : 2.6}
-          fill={i === 2 ? "#F59E0B" : "currentColor"}
-          stroke="#08111f"
+          fill={i === 2 ? "#1D4ED8" : "currentColor"}
+          stroke="#ffffff"
           strokeWidth="1.4"
           initial={play ? { scale: 0 } : false}
           animate={{ scale: 1 }}

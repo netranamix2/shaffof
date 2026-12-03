@@ -61,16 +61,16 @@ export function RiggingScheme() {
               <div className={cn("text-[14px] transition-colors", win ? "text-fg" : "text-fg-muted")}>{b}</div>
               <div className="relative h-9 rounded-md bg-white/[0.035]">
                 <motion.div
-                  className={cn("absolute inset-y-0 left-0 rounded-md", win ? "bg-amber/85" : "bg-white/[0.16]")}
+                  className={cn("absolute inset-y-0 left-0 rounded-md", win ? "bg-amber" : "bg-[#CBD5E1]")}
                   initial={false}
                   animate={{ width: `${((p - MIN) / (1 - MIN)) * 100}%` }}
                   transition={{ type: "spring", stiffness: 90, damping: 18 }}
                 />
                 <div className="absolute inset-y-0 left-3 flex items-center gap-2 text-[13px]">
-                  <span className={cn("num font-medium", win ? "text-[#1a1205]" : "text-fg")}>
+                  <span className={cn("num font-medium", win ? "text-on-accent" : "text-fg")}>
                     {(p * 100).toLocaleString("ru-RU", { minimumFractionDigits: 1 })}%
                   </span>
-                  <span className={cn(win ? "text-[#1a1205]/80" : "text-fg-faint")}>{win ? "победитель" : "ставка «для вида»"}</span>
+                  <span className={cn(win ? "text-on-accent/85" : "text-fg-muted")}>{win ? "победитель" : "ставка «для вида»"}</span>
                 </div>
               </div>
             </div>
@@ -117,7 +117,7 @@ export function ProblemStats() {
     <div className="grid gap-4 sm:grid-cols-3">
       <Reveal className="glass-card p-6 sm:col-span-3 sm:p-7">
         <div className="flex items-start gap-5">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber/12 text-amber ring-1 ring-amber/25">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber/10 text-amber">
             <Gavel className="h-6 w-6" />
           </span>
           <div>

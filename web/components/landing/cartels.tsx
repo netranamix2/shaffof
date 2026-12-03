@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/fx/reveal";
+import { Term } from "@/components/help";
 import { api } from "@/lib/api";
 import { fmtNum, fmtPct } from "@/lib/format";
 
@@ -20,7 +21,19 @@ export function CartelSteps() {
         <Step n={1} title="Граф находит группы" text="Совместные торги складываются в граф. Компании, которые раз за разом участвуют вместе, выделяются в группу.">
           <GroupGraph />
         </Step>
-        <Step n={2} title="Внутри группы — ротация" text="Победы переходят по кругу, а часть участников не выигрывает никогда: «вечные проигравшие» нужны для вида.">
+        <Step
+          n={2}
+          title={
+            <>
+              Внутри группы — <Term k="rotation">ротация</Term>
+            </>
+          }
+          text={
+            <>
+              Победы переходят по кругу, а часть участников не выигрывает никогда: <Term k="loser">«вечные проигравшие»</Term> нужны для вида.
+            </>
+          }
+        >
           <Rotation />
         </Step>
         <Step
@@ -32,7 +45,7 @@ export function CartelSteps() {
         </Step>
       </div>
       <Reveal className="mt-6 flex flex-wrap items-center gap-3 text-[15px]">
-        <span className="rounded-full bg-amber px-3 py-1 text-[13px] font-medium text-[#1a1205]">AI-10</span>
+        <span className="rounded-full bg-amber px-3 py-1 text-[13px] font-medium text-on-accent">AI-10</span>
         <span className="text-fg">сговор на торгах — ядро</span>
         <ArrowRight className="h-4 w-4 text-fg-faint" />
         <span className="rounded-full border border-white/15 px-3 py-1 text-[13px] text-fg-muted">AI-11</span>
@@ -42,14 +55,14 @@ export function CartelSteps() {
   );
 }
 
-function Step({ n, title, text, children }: { n: number; title: string; text: string; children: React.ReactNode }) {
+function Step({ n, title, text, children }: { n: number; title: React.ReactNode; text: React.ReactNode; children: React.ReactNode }) {
   return (
     <Reveal delay={(n - 1) * 0.12} className="glass-card flex flex-col p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <span className="num grid h-8 w-8 place-items-center rounded-full border border-amber/50 text-[14px] text-amber">{n}</span>
         <h3 className="text-[19px] font-medium text-fg">{title}</h3>
       </div>
-      <div className="mt-5 h-[190px] rounded-xl border border-white/[0.06] bg-[#081120]/60 p-3">{children}</div>
+      <div className="mt-5 h-[190px] rounded-xl border border-line bg-surface-2 p-3">{children}</div>
       <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">{text}</p>
     </Reveal>
   );
@@ -75,8 +88,8 @@ function GroupGraph() {
         cy="92"
         rx="58"
         ry="68"
-        fill="rgba(245,158,11,0.05)"
-        stroke="rgba(245,158,11,0.5)"
+        fill="rgba(29,78,216,0.05)"
+        stroke="rgba(29,78,216,0.5)"
         strokeDasharray="4 5"
         initial={reduce ? false : { opacity: 0, scale: 0.6 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -93,7 +106,7 @@ function GroupGraph() {
             y1={NODES[a][1]}
             x2={NODES[b][0]}
             y2={NODES[b][1]}
-            stroke={hot ? "#f59e0b" : "rgba(255,255,255,0.16)"}
+            stroke={hot ? "#1D4ED8" : "#CBD5E1"}
             strokeWidth={hot ? 1.8 : 1}
             initial={reduce ? false : { pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
@@ -103,9 +116,9 @@ function GroupGraph() {
         );
       })}
       {NODES.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={g(i) ? 6 : 4.5} fill={g(i) ? "#f59e0b" : "#8d9bb3"} stroke="#0b1426" strokeWidth="2" />
+        <circle key={i} cx={x} cy={y} r={g(i) ? 6 : 4.5} fill={g(i) ? "#1D4ED8" : "#94A3B8"} stroke="#F8FAFC" strokeWidth="2" />
       ))}
-      <text x="230" y="174" fontSize="11" fill="#f59e0b" textAnchor="middle">
+      <text x="230" y="174" fontSize="11" fill="#1D4ED8" textAnchor="middle">
         группа
       </text>
     </svg>
@@ -129,7 +142,7 @@ function Rotation() {
                 <div key={ci} className="flex justify-center">
                   {w === ri ? (
                     <motion.span
-                      className="block h-3 w-3 rounded-full bg-amber shadow-[0_0_8px_rgba(245,158,11,0.6)]"
+                      className="block h-3 w-3 rounded-full bg-amber"
                       initial={reduce ? false : { scale: 0 }}
                       whileInView={{ scale: 1 }}
                       viewport={VIEW}
@@ -171,13 +184,15 @@ function ModelScore({ auc, prec }: { auc?: number; prec?: number }) {
       </div>
       <div>
         <div className="flex items-baseline justify-between">
-          <span className="text-[12.5px] text-fg-faint">ROC-AUC на отложенной выборке</span>
+          <span className="text-[12.5px] text-fg-faint">
+            <Term k="roc_auc">ROC-AUC</Term> на отложенной выборке
+          </span>
           <span className="num text-[28px] leading-none text-fg">{auc ? fmtNum(auc, 3) : "—"}</span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.07]">
           {auc ? (
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-amber/60 to-amber"
+              className="h-full rounded-full bg-amber"
               initial={reduce ? false : { width: 0 }}
               whileInView={{ width: `${auc * 100}%` }}
               viewport={VIEW}
@@ -186,7 +201,7 @@ function ModelScore({ auc, prec }: { auc?: number; prec?: number }) {
           ) : null}
         </div>
         <div className="mt-2 text-[12.5px] text-fg-faint">
-          точность {prec ? fmtPct(prec, 1) : "—"} · из validation/metrics.json
+          <Term k="precision">точность</Term> {prec ? fmtPct(prec, 1) : "—"} · из validation/metrics.json
         </div>
       </div>
     </div>

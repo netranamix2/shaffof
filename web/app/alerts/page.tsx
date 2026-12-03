@@ -181,7 +181,7 @@ export default function AlertsPage() {
 
       <div className="grid grid-cols-12 gap-4 lg:gap-6">
         {/* ───── case list ───── */}
-        <section className="panel col-span-12 flex min-w-0 flex-col xl:col-span-7 xl:h-[calc(100dvh-150px)] xl:min-h-[640px]">
+        <section id="tour-feed" className="panel col-span-12 flex min-w-0 flex-col xl:col-span-7 xl:h-[calc(100dvh-150px)] xl:min-h-[640px]">
           <div className="border-b border-line px-4 pt-1 sm:px-5">
             <div className="flex items-center gap-1">
               <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
@@ -363,7 +363,7 @@ function CaseRow({
           active ? "bg-gradient-to-r from-amber/[0.09] via-white/[0.035] to-white/[0.02]" : "hover:bg-white/[0.03]",
         )}
       >
-        {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-amber shadow-[0_0_12px_rgba(245,158,11,0.6)]" />}
+        {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-amber" />}
         <RiskCell risk={a.risk} level={a.level} />
         <div className="min-w-0">
           <div className="flex min-w-0 items-baseline gap-2.5">

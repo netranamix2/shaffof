@@ -6,6 +6,7 @@ import {
   ChevronRight,
   FileSearch,
   FileSignature,
+  GraduationCap,
   Inbox,
   Menu,
   Network,
@@ -23,6 +24,7 @@ import { Background } from "@/components/fx/background";
 import { SmoothScroll } from "@/components/fx/smooth-scroll";
 import { LogoMark } from "@/components/logo";
 import { PERIODS, useSettings, type Period } from "@/components/providers";
+import { openTour, Tour } from "@/components/help";
 import { GlobalSearch } from "@/components/shell/search";
 import { TopBar } from "@/components/top-bar";
 import { Switch } from "@/components/ui/switch";
@@ -75,7 +77,7 @@ function Workstation({ children }: { children: React.ReactNode }) {
         {/* the column stretches with the page (continuous background); only its content is sticky */}
         <aside
           className={cn(
-            "no-print hidden shrink-0 border-r border-line bg-[#09111f] transition-[width] duration-200 lg:block",
+            "no-print hidden shrink-0 border-r border-line bg-paper transition-[width] duration-200 lg:block",
             collapsed ? "w-[72px]" : "w-[264px]",
           )}
         >
@@ -88,14 +90,14 @@ function Workstation({ children }: { children: React.ReactNode }) {
           {drawer && (
             <>
               <motion.div
-                className="fixed inset-0 z-50 bg-[#030712]/70 backdrop-blur-sm lg:hidden"
+                className="fixed inset-0 z-50 bg-[#0f172a]/40 lg:hidden"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setDrawer(false)}
               />
               <motion.aside
-                className="fixed inset-y-0 left-0 z-50 w-[288px] border-r border-line bg-[#09111f] lg:hidden"
+                className="fixed inset-y-0 left-0 z-50 w-[288px] border-r border-line bg-paper lg:hidden"
                 initial={{ x: -300 }}
                 animate={{ x: 0 }}
                 exit={{ x: -300 }}
@@ -112,6 +114,7 @@ function Workstation({ children }: { children: React.ReactNode }) {
           <main className="px-3 pb-12 pt-4 sm:px-6 lg:px-8">
             <Breadcrumbs />
             {children}
+            <Tour />
           </main>
         </div>
       </div>
@@ -175,8 +178,8 @@ function Sidebar({
                 "group relative flex h-11 items-center rounded-lg text-[15px] transition-colors",
                 collapsed ? "justify-center" : "gap-3 px-3",
                 active
-                  ? "bg-gradient-to-r from-amber/[0.14] to-white/[0.03] font-medium text-fg ring-1 ring-inset ring-amber/20"
-                  : "text-fg-muted hover:bg-white/[0.05] hover:text-fg",
+                  ? "bg-amber/[0.08] font-semibold text-amber"
+                  : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
               )}
             >
               {active && <span className="absolute inset-y-2.5 -left-3 w-[3px] rounded-r-full bg-amber" />}
@@ -186,7 +189,7 @@ function Sidebar({
                 <span
                   aria-label={`Новые дела: ${fresh}`}
                   className={cn(
-                    "group/badge num rounded-full bg-amber text-[12px] font-semibold text-[#1a1205]",
+                    "group/badge num rounded-full bg-amber text-[12px] font-semibold text-on-accent",
                     collapsed ? "absolute right-2 top-1.5 min-w-[18px] px-1 text-center" : "relative ml-auto min-w-[22px] px-1.5 py-px text-center",
                   )}
                 >
@@ -199,6 +202,18 @@ function Sidebar({
             </Link>
           );
         })}
+        <button
+          type="button"
+          onClick={openTour}
+          title={collapsed ? "Обучение" : undefined}
+          className={cn(
+            "group flex h-11 w-full items-center rounded-lg text-[15px] text-fg-muted transition-colors hover:bg-white/[0.04] hover:text-fg",
+            collapsed ? "justify-center" : "gap-3 px-3",
+          )}
+        >
+          <GraduationCap className="h-[19px] w-[19px] shrink-0 stroke-[1.75] text-fg-faint group-hover:text-fg-muted" />
+          {!collapsed && <span className="truncate">Обучение</span>}
+        </button>
       </nav>
 
       {mobile && (
@@ -211,11 +226,11 @@ function Sidebar({
         <div
           className={cn(
             "flex items-center rounded-lg",
-            collapsed ? "justify-center py-1.5" : "gap-3 border border-line bg-white/[0.025] px-3 py-2.5",
+            collapsed ? "justify-center py-1.5" : "gap-3 border border-line bg-surface-2 px-3 py-2.5",
           )}
         >
           <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber/30 to-amber/5 text-[14px] font-semibold text-amber ring-1 ring-amber/30"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber/10 text-[14px] font-semibold text-amber"
             title="Следователь · демо"
           >
             С
@@ -255,7 +270,7 @@ function Sidebar({
 function Toolbar() {
   const { setDrawer } = useContext(ShellCtx);
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-[rgba(9,15,28,0.72)] backdrop-blur-xl backdrop-saturate-150">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <button
           type="button"
@@ -284,7 +299,7 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
         <select
           value={period}
           onChange={(e) => setPeriod(e.target.value as Period)}
-          className="h-10 appearance-none rounded-lg border border-line-strong bg-white/[0.03] pl-3 pr-8 text-[14px] text-fg transition-colors hover:border-white/25 focus:outline-none"
+          className="h-10 appearance-none rounded-lg border border-line-strong bg-paper pl-3 pr-8 text-[14px] text-fg transition-colors hover:border-white/25 focus:outline-none"
         >
           {PERIODS.map((p) => (
             <option key={p.id} value={p.id}>
@@ -309,7 +324,7 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
             key={l}
             type="button"
             onClick={() => setLang(l)}
-            className={cn("num rounded-md px-2.5 py-1 transition-colors", lang === l ? "bg-white/[0.12] text-fg" : "text-fg-faint hover:text-fg")}
+            className={cn("num rounded-md px-2.5 py-1 transition-colors", lang === l ? "bg-amber/10 font-medium text-amber" : "text-fg-faint hover:text-fg")}
           >
             {l}
           </button>

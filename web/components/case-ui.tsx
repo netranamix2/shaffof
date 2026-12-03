@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils";
 
 /** Status colours: workflow only (never reused for risk levels). */
 export const STATUS_STYLE: Record<CaseStatus, { dot: string; chip: string }> = {
-  new: { dot: "bg-[#6ea8fe]", chip: "text-[#a9cbff] bg-[#6ea8fe]/10 ring-[#6ea8fe]/25" },
-  in_progress: { dot: "bg-amber", chip: "text-amber bg-amber/10 ring-amber/30" },
-  confirmed: { dot: "bg-risk-high", chip: "text-[#ff8a7e] bg-risk-high/10 ring-risk-high/30" },
-  false_alarm: { dot: "bg-risk-low", chip: "text-fg-muted bg-white/[0.05] ring-white/15" },
-  needs_more: { dot: "bg-[#a78bfa]", chip: "text-[#c4b5fd] bg-[#a78bfa]/10 ring-[#a78bfa]/25" },
+  new: { dot: "bg-fg-faint", chip: "text-fg bg-paper ring-line-strong" },
+  in_progress: { dot: "bg-amber", chip: "text-amber bg-amber/[0.07] ring-amber/30" },
+  confirmed: { dot: "bg-ok", chip: "text-[#15803d] bg-ok/[0.08] ring-ok/30" },
+  false_alarm: { dot: "bg-risk-low", chip: "text-fg-muted bg-white/[0.04] ring-white/15" },
+  needs_more: { dot: "bg-fg-muted", chip: "text-fg-muted bg-white/[0.04] ring-white/20" },
 };
 
 /** Workflow status chip; the label cross-fades when the status changes. */
@@ -57,11 +57,11 @@ export function LayerIcons({ layers, className, size = "md" }: { layers: Layer[]
         return (
           <span
             key={id}
-            title={`${letter} · ${t(`layer.${id}` as I18nKey)}${on ? "" : ": не сработал"}`}
+            title={`${t(`layer.${id}` as I18nKey)} (${letter})${on ? "" : ": не сработал"}`}
             className={cn(
               "flex items-center justify-center rounded-lg",
               size === "sm" ? "h-6 w-6" : "h-7 w-7",
-              on ? "bg-white/[0.09] text-fg ring-1 ring-inset ring-white/10" : "text-decor",
+              on ? "bg-amber/[0.08] text-amber ring-1 ring-inset ring-amber/20" : "text-decor",
             )}
           >
             <Icon className={cn("stroke-[1.9]", size === "sm" ? "h-[13px] w-[13px]" : "h-[15px] w-[15px]")} />
@@ -105,12 +105,13 @@ export function LayerBreakdown({ signals, layers, className }: { signals: Signal
         return (
           <div key={id} className="grid grid-cols-[18px_auto_minmax(40px,1fr)_40px] items-center gap-2.5 text-[14.5px]">
             <Icon className={cn("h-[17px] w-[17px] stroke-[1.75]", on ? "text-amber" : "text-decor")} />
-            <span className={cn("whitespace-nowrap", on ? "text-fg-muted" : "text-fg-faint")}>
-              {letter} · {t(`layer.${id}` as I18nKey)}
+            <span className={cn("flex items-center gap-1.5 whitespace-nowrap", on ? "text-fg" : "text-fg-faint")}>
+              {t(`layer.${id}` as I18nKey)}
+              <LayerTag letter={letter} />
             </span>
             <span className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
               <motion.span
-                className="block h-full rounded-full bg-gradient-to-r from-amber/70 to-amber"
+                className="block h-full rounded-full bg-amber"
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min(100, p)}%` }}
                 transition={{ duration: 0.6, delay: 0.1 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
@@ -121,6 +122,15 @@ export function LayerBreakdown({ signals, layers, className }: { signals: Signal
         );
       })}
     </div>
+  );
+}
+
+/** The layer letter (A–D) as a small secondary tag next to its plain name. */
+export function LayerTag({ letter, className }: { letter: string; className?: string }) {
+  return (
+    <span className={cn("num rounded px-1 text-[11px] font-medium leading-[16px] text-fg-faint ring-1 ring-inset ring-line-strong", className)}>
+      {letter}
+    </span>
   );
 }
 

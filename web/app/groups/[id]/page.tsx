@@ -290,7 +290,7 @@ function RotationMatrix({
             <motion.polyline
               points={lots.map((t, i) => `${x(i)},${y(t.winner_key)}`).join(" ")}
               fill="none"
-              stroke="rgba(245,158,11,0.55)"
+              stroke="rgba(29,78,216,0.55)"
               strokeWidth={1.25}
               vectorEffect="non-scaling-stroke"
               initial={reduce ? false : { opacity: 0 }}

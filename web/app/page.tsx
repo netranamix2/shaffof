@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/fx/count-up";
 import { Reveal } from "@/components/fx/reveal";
+import { Term } from "@/components/help";
 import { CartelSteps } from "@/components/landing/cartels";
 import { GapCompare } from "@/components/landing/gap";
 import { Hero } from "@/components/landing/hero";
@@ -51,8 +52,8 @@ export default function Home() {
       <Section
         id="how"
         label="Как это работает"
-        title="Четыре слоя улик"
-        lead="Каждый слой ищет свой след сговора, и каждый признак сравнивается с нормой своей категории товара. Один признак ничего не доказывает — поэтому мы собираем несколько независимых."
+        title="Четыре группы улик"
+        lead="Ставки, поведение, связи и документы: каждая группа ищет свой след сговора, и каждый признак сравнивается с обычным значением для того же товара. Один признак ничего не доказывает — поэтому мы собираем несколько независимых."
       >
         <Reveal>
           <LayersDiagram />
@@ -120,24 +121,6 @@ function Bar({ share, hot }: { share: number; hot?: boolean }) {
   );
 }
 
-function DotCounter() {
-  const reduce = useReducedMotion();
-  return (
-    <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-1">
-      {Array.from({ length: 40 }, (_, i) => (
-        <motion.span
-          key={i}
-          className="aspect-square rounded-full bg-fg/60"
-          initial={reduce ? false : { opacity: 0.1 }}
-          whileInView={{ opacity: 0.75 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.025 }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function DataCard({
   icon: Icon,
   value,
@@ -185,7 +168,8 @@ function RealData() {
           icon={Database}
           value={h ? <CountUp value={h.deals} duration={1.8} /> : "—"}
           label="сделок etender.uzex.uz загружено"
-          visual={<DotCounter />}
+          visual={h ? <Bar share={1} /> : null}
+          note="все за период"
         />
         <DataCard
           icon={CalendarRange}
@@ -263,9 +247,10 @@ function Validation() {
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <VCard n="01" title="На реальных картелях" text="Отложенная выборка доказанных картелей Швейцарии и Японии.">
-          <Big value={computed ? fmtPct(v!.labeled.precision, 1) : "—"} label="точность" />
+          <Big value={computed ? fmtPct(v!.labeled.precision, 1) : "—"} label={<Term k="precision">точность</Term>} />
           <div className="num mt-2 text-[14px] text-fg-muted">
-            ROC-AUC {computed ? fmtNum(v!.labeled.roc_auc, 3) : "—"} · полнота {computed ? fmtPct(v!.labeled.recall, 1) : "—"}
+            <Term k="roc_auc">ROC-AUC</Term> {computed ? fmtNum(v!.labeled.roc_auc, 3) : "—"} · <Term k="recall">полнота</Term>{" "}
+            {computed ? fmtPct(v!.labeled.recall, 1) : "—"}
           </div>
         </VCard>
         <VCard n="02" title="Синтетика в реальных лотах" text="В настоящие лоты подмешаны картели; полнота при 5% ложных тревог." delay={0.06}>
@@ -276,14 +261,21 @@ function Validation() {
           </div>
           {s && s.n_lots > 0 && (
             <div className="num mt-3 text-[13px] text-fg-faint">
-              генератор {s.generator}
-              {s.generator === "gen_b" ? " (независимый)" : ""} · {s.n_injected.toLocaleString("ru-RU")} картелей в{" "}
+              {s.generator === "gen_b" ? <Term k="independent">независимая проверка</Term> : "собственный генератор"} ·{" "}
+              {s.n_injected.toLocaleString("ru-RU")} картелей в{" "}
               {s.n_lots.toLocaleString("ru-RU")} лотах
             </div>
           )}
         </VCard>
         <VCard n="03" title="Простые правила" text="«Цена ≥ 98% стартовой», «один участник» — на той же выборке." delay={0.12}>
-          <Big value={s && s.n_lots > 0 && ok(ruleMax) ? fmtPct(ruleMax, 0) : "—"} label="полнота при 5% ложных тревог" />
+          <Big
+            value={s && s.n_lots > 0 && ok(ruleMax) ? fmtPct(ruleMax, 0) : "—"}
+            label={
+              <>
+                <Term k="recall">полнота</Term> при 5% ложных тревог
+              </>
+            }
+          />
           {ok(nearStart) && (
             <p className="mt-2 text-[13.5px] leading-snug text-fg-muted">
               Правило «≥ 98%» срабатывает на {fmtPct(nearStart, 0)} всех сделок — при допуске 5% ложных тревог оно не ловит ничего.
@@ -304,7 +296,7 @@ function Validation() {
       </div>
       {s?.generator && s.generator !== "gen_b" && (
         <p className="mt-4 text-[13px] text-fg-faint">
-          Синтетика сейчас от генератора {s.generator}; независимый генератор gen_b ещё подключается.
+          Синтетика сейчас от собственного генератора; независимая проверка ещё подключается.
         </p>
       )}
       <Link href="/validation" className="group mt-4 inline-flex items-center gap-2 text-[14px] text-fg-muted transition-colors hover:text-fg">
@@ -338,7 +330,7 @@ function VCard({
   );
 }
 
-function Big({ value, label, hot }: { value: string; label: string; hot?: boolean }) {
+function Big({ value, label, hot }: { value: string; label: React.ReactNode; hot?: boolean }) {
   return (
     <div>
       <div className={cn("num text-[44px] leading-none tracking-[-0.03em]", hot ? "text-amber" : "text-fg")}>{value}</div>
@@ -413,8 +405,8 @@ function Rollout() {
                   className={cn(
                     "absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border transition-all duration-500",
                     on
-                      ? "border-amber bg-amber text-[#1a1205] shadow-[0_0_24px_rgba(245,158,11,0.5)]"
-                      : "border-white/15 bg-[#0b1426] text-fg-faint",
+                      ? "border-amber bg-amber text-on-accent"
+                      : "border-line-strong bg-paper text-fg-faint",
                   )}
                 >
                   <span className="num text-[15px] font-medium">{i + 1}</span>

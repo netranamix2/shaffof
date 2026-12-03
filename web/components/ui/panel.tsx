@@ -4,6 +4,7 @@ import { Download, Info, Maximize2, Minimize2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { PageGuide } from "@/components/help";
 import { downloadCsv, type CsvRow } from "@/lib/csv";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +99,7 @@ export function Panel({
           <AnimatePresence>
             {expanded && (
               <motion.div
-                className="fixed inset-0 z-[70] flex bg-[#030712]/70 p-3 backdrop-blur-sm sm:p-8"
+                className="fixed inset-0 z-[70] flex bg-[#0f172a]/40 p-3 sm:p-8"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -185,13 +186,16 @@ export function ViewHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-      <div className="min-w-0">
-        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[30px]">{title}</h1>
-        {meta && <div className="mt-1.5 text-[15px] text-fg-faint">{meta}</div>}
-        {children}
+    <div className="mb-6">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[30px]">{title}</h1>
+          <PageGuide />
+          {meta && <div className="mt-1 text-[14.5px] text-fg-faint">{meta}</div>}
+          {children}
+        </div>
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }
@@ -224,7 +228,6 @@ export function Kpis({
           )}
         >
           <div className="relative">
-          {k.hot && <span className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-amber/[0.08] blur-2xl" />}
           <div className="flex items-center gap-2.5">
             {k.icon && (
               <span
@@ -309,20 +312,20 @@ export function Sparkline({
     >
       <defs>
         <linearGradient id="spark-fill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="rgba(232,238,247,0.18)" />
-          <stop offset="100%" stopColor="rgba(232,238,247,0)" />
+          <stop offset="0%" stopColor="rgba(29,78,216,0.14)" />
+          <stop offset="100%" stopColor="rgba(29,78,216,0)" />
         </linearGradient>
       </defs>
       <polygon points={`${pts[0][0]},${height} ${pts.map((p) => p.join(",")).join(" ")} ${last[0]},${height}`} fill="url(#spark-fill)" />
       <polyline
         points={pts.map((p) => p.join(",")).join(" ")}
         fill="none"
-        stroke="rgba(232,238,247,0.7)"
+        stroke="#1D4ED8"
         strokeWidth={1.75}
         strokeLinejoin="round"
         vectorEffect={stretch ? "non-scaling-stroke" : undefined}
       />
-      {!stretch && <circle cx={last[0]} cy={last[1]} r={3} fill="#e8eef7" />}
+      {!stretch && <circle cx={last[0]} cy={last[1]} r={3} fill="#1D4ED8" />}
     </svg>
   );
 }

@@ -5,11 +5,13 @@ import { BarChart3, Database, FlaskConical, ShieldCheck, SlidersHorizontal, User
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { CountUp } from "@/components/fx/count-up";
+import { Term } from "@/components/help";
 import { PageShell } from "@/components/page-shell";
 import { ErrorBox } from "@/components/query-state";
 import { EmptyState, Panel, ViewHeader, ViewSkeleton } from "@/components/ui/panel";
 import { api } from "@/lib/api";
 import { fmtDateTime, fmtInt, fmtNum, fmtPct } from "@/lib/format";
+import type { TermKey } from "@/lib/glossary";
 import type { ValidationMetrics } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +31,7 @@ const int = (n: number) => fmtInt(Math.round(n));
 
 const CHECKS = [
   { n: "01", title: "Реальные картели", text: "Модель ставок на отложенной выборке доказанных картелей (Швейцария, Япония): точность, полнота, ROC-AUC." },
-  { n: "02", title: "Синтетические картели в реальных лотах", text: "В настоящие лоты подмешаны выдуманные картели (генератор gen_b пишет не автор модели); Shaffof против простых правил." },
+  { n: "02", title: "Синтетические картели в реальных лотах", text: "В настоящие лоты подмешаны выдуманные картели (независимая проверка: генератор пишет не автор модели); Shaffof против простых правил." },
   { n: "03", title: "Ручная проверка топ-20", text: "Команда разбирает самые рискованные реальные тендеры и ищет законные объяснения." },
   { n: "04", title: "Реальные данные", text: "Сколько сделок загружено и протоколов разобрано с etender.uzex.uz, доля неразобранных." },
 ];
@@ -94,13 +96,34 @@ function Num({ x, fmt }: { x: unknown; fmt: (n: number) => string }) {
   return ok(x) ? <CountUp value={x} format={fmt} /> : <span className="text-fg-faint" title="не рассчитано">—</span>;
 }
 
+/** Labels with a glossary entry get its tooltip. */
+const TERMS: [RegExp, TermKey][] = [
+  [/^PR-AUC/, "pr_auc"],
+  [/^ROC-AUC/, "roc_auc"],
+  [/^точность/, "precision"],
+  [/^полнота/, "recall"],
+];
+function Label({ text }: { text: string }) {
+  const hit = TERMS.find(([re]) => re.test(text));
+  if (!hit) return <>{text}</>;
+  const m = text.match(hit[0])![0];
+  return (
+    <>
+      <Term k={hit[1]}>{m}</Term>
+      {text.slice(m.length)}
+    </>
+  );
+}
+
 function Stats({ items }: { items: { label: string; value: React.ReactNode }[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+    <dl className="grid grid-cols-2 gap-px rounded-lg border border-line bg-line sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
       {items.map((it) => (
         <div key={it.label} className="bg-surface-2 px-3.5 py-3">
           <dd className="num text-[22px] font-medium leading-tight tracking-[-0.02em] text-fg">{it.value}</dd>
-          <dt className="mt-0.5 text-[13.5px] leading-snug text-fg-faint">{it.label}</dt>
+          <dt className="mt-0.5 text-[13.5px] leading-snug text-fg-faint">
+            <Label text={it.label} />
+          </dt>
         </div>
       ))}
     </dl>
@@ -127,7 +150,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
 
       <Panel className="col-span-12 xl:col-span-6" icon={<FlaskConical />} title={<Title n="02" t="Синтетические картели в реальных лотах" />} info={CHECKS[1].text}>
         <p className="mb-3 text-[14px] text-fg-faint">
-          Генератор <span className="num">{s.generator}</span> · <Num x={s.n_lots} fmt={int} /> лотов · подмешано <Num x={s.n_injected} fmt={int} /> · точность в топ-100{" "}
+          {s.generator === "gen_b" ? <Term k="independent">Независимая проверка</Term> : "Собственный генератор"} · <Num x={s.n_lots} fmt={int} /> лотов · подмешано <Num x={s.n_injected} fmt={int} /> · точность в топ-100{" "}
           <Num x={s.ours.precision_at_top100} fmt={pct} />
         </p>
         {s.note && <p className="-mt-1.5 mb-3 text-[14px] text-amber">{s.note}</p>}
@@ -210,8 +233,8 @@ function Checks({ v }: { v: ValidationMetrics }) {
         <Panel
           className="col-span-12"
           icon={<SlidersHorizontal />}
-          title="Подбор порогов на своём генераторе (gen_a)"
-          info="Пороги уровней (высокий ≥ 55, средний ≥ 35) и веса подбирались только здесь и на Mendeley. Итоговая проверка выше — на независимом gen_b, который запускался один раз."
+          title="Подбор порогов на собственном генераторе"
+          info="Пороги уровней (высокий ≥ 55, средний ≥ 35) и веса подбирались только здесь и на Mendeley. Итоговая проверка выше — независимая, она запускалась один раз."
         >
           <p className="mb-3 text-[14px] text-fg-faint">
             <Num x={v.tuning_gen_a.n_lots} fmt={int} /> лотов · подмешано <Num x={v.tuning_gen_a.n_injected} fmt={int} /> · это не итоговая
@@ -403,7 +426,9 @@ function Compare({
   const max = Math.max(...rows.map((r) => (has(r.value) ? r.value : 0)), 0);
   return (
     <div ref={ref}>
-      <div className="mb-2 text-[13.5px] text-fg-faint">{title}</div>
+      <div className="mb-2 text-[13.5px] text-fg-faint">
+        <Label text={title} />
+      </div>
       <ul className="space-y-3">
         {rows.map((r, i) => (
           <li key={r.label}>

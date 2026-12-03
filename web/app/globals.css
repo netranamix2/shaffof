@@ -1,64 +1,66 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Shaffof design tokens — "case file".
-   Content sits on the dark page, separated by hairlines and space.
-   Glass is reserved for floating layers (top bar, verdict panel, overlays).
-   Amber = evidence: at most one accent per screen region.
+   Shaffof design tokens — light, institutional.
+   Page #F6F7F9, white surfaces with 1px borders and very soft shadows.
+   ONE accent: deep blue. Risk colours are used only for risk.
+   Legacy names are kept so components do not change: `amber` is now the
+   blue accent, and `white` (used as `white/[x]` overlays) is the ink colour,
+   so every overlay becomes a soft grey tint on light surfaces. Real white is
+   `paper`; text on the accent is `on-accent`.
    ========================================================================== */
 :root {
   /* Page */
-  --bg-0: #060b16;
-  --bg-1: #0b1f3a;
-  --glow-teal: rgba(13, 148, 136, 0.07);
-  --glow-amber: rgba(245, 158, 11, 0.045);
-  --glow-blue: rgba(37, 99, 235, 0.06);
+  --bg-0: #f6f7f9;
+  --bg-1: #eef1f5;
 
   /* Lines */
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --hairline: #e3e6eb;
+  --hairline-strong: #cdd3dc;
 
-  /* Floating glass (top bar, verdict panel, overlays only) */
-  --glass: rgba(13, 22, 40, 0.62);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
-  --blur: 20px;
+  /* Floating layers (menus, popovers, top bar) — solid, no blur */
+  --glass: #ffffff;
+  --glass-border: #e3e6eb;
+  --glass-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.18), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
 
-  /* Text — readable text never darker than --fg-faint (#8D9BB3) */
-  --fg: #e8eef7;
-  --fg-muted: #b3bed0;
-  --fg-faint: #8d9bb3;
-  --decor: #3a4a63; /* non-text marks only: ticks, inactive dots */
+  /* Text */
+  --ink: #0f172a;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --fg-faint: #64748b;
+  --decor: #cbd5e1; /* non-text marks only: ticks, inactive dots */
 
-  /* Workstation surfaces (app shell) */
-  --app-bg: #070d19;
-  --surface: #0c1527;
-  --surface-2: #101b30;
-  --line: rgba(255, 255, 255, 0.075);
-  --line-strong: rgba(255, 255, 255, 0.13);
+  /* Surfaces */
+  --app-bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --line: #e3e6eb;
+  --line-strong: #cdd3dc;
 
-  /* Evidence */
-  --amber: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.12);
+  /* The single accent (legacy name `amber`) */
+  --amber: #1d4ed8;
+  --amber-soft: rgba(29, 78, 216, 0.1);
+  --on-accent: #ffffff;
 
-  /* Risk levels — used only for levels */
-  --risk-high: #ef5a4c;
-  --risk-medium: #c89b46;
-  --risk-low: #7a879c;
+  /* Risk levels — used only for levels; ok = confirmed */
+  --risk-high: #dc2626;
+  --risk-medium: #d97706;
+  --risk-low: #64748b;
+  --ok: #16a34a;
 
   /* shadcn-compatible aliases */
   --background: var(--bg-0);
   --foreground: var(--fg);
-  --card: transparent;
+  --card: #ffffff;
   --card-foreground: var(--fg);
-  --muted: rgba(255, 255, 255, 0.04);
+  --muted: #f1f3f6;
   --muted-foreground: var(--fg-muted);
   --border: var(--hairline);
   --ring: var(--amber);
-  --primary: #e8eef7;
-  --primary-foreground: #060b16;
+  --primary: var(--amber);
+  --primary-foreground: #ffffff;
   --accent: var(--amber);
-  --accent-foreground: #1a1205;
+  --accent-foreground: #ffffff;
   --navy: var(--bg-1);
 }
 
@@ -91,6 +93,10 @@
   --color-risk-high: var(--risk-high);
   --color-risk-medium: var(--risk-medium);
   --color-risk-low: var(--risk-low);
+  --color-ok: var(--ok);
+  --color-white: var(--ink);
+  --color-paper: #ffffff;
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
   --font-serif: var(--font-display), "Times New Roman", serif;
@@ -98,18 +104,19 @@
 
 html {
   background: var(--bg-0);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   color: var(--fg);
   min-height: 100dvh;
   font-size: 16px;
+  line-height: 1.5;
 }
 
 ::selection {
-  background: var(--amber-soft);
-  color: #fff;
+  background: rgba(29, 78, 216, 0.18);
+  color: var(--ink);
 }
 
 /* Numbers, IDs, prices: mono + tabular. */
@@ -119,72 +126,57 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Editorial display serif — headlines, lot titles, key statements only. */
+/* Headings: sans everywhere. The serif lives only inside the dossier document (.doc-serif). */
 .serif {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+.doc-serif {
   font-family: var(--font-display), "Times New Roman", serif;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.02;
+  line-height: 1.08;
 }
 
 /* --------------------------------------------------------------------------
-   Floating glass — top bar, verdict panel, overlays. Nothing else.
+   Floating layers: menus, popovers, top bar. Solid white, no blur, no glow.
    -------------------------------------------------------------------------- */
 .glass {
   position: relative;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 30%),
-    var(--glass);
+  background: var(--glass);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  backdrop-filter: blur(var(--blur)) saturate(130%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  border-radius: 12px;
   box-shadow: var(--glass-shadow);
 }
 
 /* --------------------------------------------------------------------------
-   Workstation panels: solid surface, 1px border, 10px radius.
+   Panels and cards: white surface, 1px border, very soft shadow.
    -------------------------------------------------------------------------- */
 .panel {
-  /* gradient hairline border + soft inner highlight + slight elevation */
-  background:
-    linear-gradient(180deg, #0e192e, #0b1426) padding-box,
-    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.06)) border-box;
-  border: 1px solid transparent;
+  background: #ffffff;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
 }
 
-/* --------------------------------------------------------------------------
-   Landing glass cards (landing only; the app stays solid).
-   -------------------------------------------------------------------------- */
+/* Landing cards: same language as the app. */
 .glass-card {
   position: relative;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 45%, rgba(255, 255, 255, 0.03)) padding-box,
-    linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.1)) border-box;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 30px 60px -36px rgba(0, 0, 0, 0.85);
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .glass-card[data-on="true"],
 .glass-card.hoverable:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 1px rgba(245, 158, 11, 0.35),
-    0 30px 70px -30px rgba(245, 158, 11, 0.25);
+  border-color: rgba(29, 78, 216, 0.45);
+  box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.25), 0 8px 20px -10px rgba(15, 23, 42, 0.15);
 }
 .glass-card.muted {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)) padding-box,
-    linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)) border-box;
+  background: var(--surface-2);
 }
 /* KPI cells: inner dividers only (outer edges are clipped by the panel). */
 .kpi-cell {
@@ -192,73 +184,29 @@ body {
 }
 .app-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 /* --------------------------------------------------------------------------
-   Background: gradient + slow glows + grain
+   Background: plain page colour. No glows, no grain.
    -------------------------------------------------------------------------- */
 .bg-scene {
   position: fixed;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 0%, #0a1a33 0%, #071226 45%, var(--bg-0) 100%);
+  background: var(--bg-0);
 }
-.bg-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  will-change: transform;
-}
-.bg-glow.g1 {
-  width: 60vw;
-  height: 60vw;
-  left: -15vw;
-  top: -20vw;
-  background: radial-gradient(circle, var(--glow-teal), transparent 65%);
-  animation: drift1 38s ease-in-out infinite alternate;
-}
-.bg-glow.g2 {
-  width: 50vw;
-  height: 50vw;
-  right: -15vw;
-  top: 25vh;
-  background: radial-gradient(circle, var(--glow-amber), transparent 65%);
-  animation: drift2 46s ease-in-out infinite alternate;
-}
-.bg-glow.g3 {
-  width: 55vw;
-  height: 55vw;
-  left: 20vw;
-  bottom: -30vw;
-  background: radial-gradient(circle, var(--glow-blue), transparent 65%);
-  animation: drift3 52s ease-in-out infinite alternate;
-}
-@keyframes drift1 {
-  to { transform: translate3d(12vw, 8vh, 0) scale(1.1); }
-}
-@keyframes drift2 {
-  to { transform: translate3d(-10vw, -6vh, 0) scale(0.92); }
-}
-@keyframes drift3 {
-  to { transform: translate3d(-8vw, -10vh, 0) scale(1.08); }
-}
+.bg-glow,
 .bg-grain {
-  position: absolute;
-  inset: -50%;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
+  display: none;
 }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
+
+/* Element the guided tour is pointing at. */
+.tour-target {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+  border-radius: 12px;
+  transition: outline-color 0.2s;
 }
 
 /* Lenis */
@@ -272,11 +220,10 @@ html.lenis body {
 
 /* Form controls */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.75);
   cursor: pointer;
 }
 select option {
-  background: #0b1628;
+  background: #ffffff;
   color: var(--fg);
 }
 
@@ -285,13 +232,6 @@ select option {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-glow,
-  .bg-grain {
-    animation: none !important;
-  }
 }
 
 /* --------------------------------------------------------------------------

@@ -123,7 +123,7 @@ export default function ForceGroupCanvas({
           }}
           nodeLabel={(n) => `${n.name}: побед ${n.wins}`}
           linkLabel={(l) => `Совместных торгов: ${l.shared}`}
-          linkColor={(l) => (linkLit(l) ? "rgba(232,238,247,0.75)" : hover ? "rgba(255,255,255,0.06)" : "rgba(232,238,247,0.22)")}
+          linkColor={(l) => (linkLit(l) ? "rgba(29,78,216,0.75)" : hover ? "rgba(15,23,42,0.05)" : "rgba(100,116,139,0.35)")}
           linkWidth={(l) => 0.6 + Math.min(l.shared, 40) / 16}
           nodeCanvasObject={(n, ctx, scale) => {
             zoomRef.current = scale;
@@ -134,20 +134,20 @@ export default function ForceGroupCanvas({
             ctx.beginPath();
             ctx.arc(n.x!, n.y!, r, 0, 2 * Math.PI);
             if (n.isWinner) {
-              ctx.fillStyle = "#e8eef7";
+              ctx.fillStyle = "#1D4ED8";
               ctx.fill();
             } else {
-              ctx.fillStyle = "#0a1428";
+              ctx.fillStyle = "#FFFFFF";
               ctx.fill();
               ctx.lineWidth = 2 / scale;
-              ctx.strokeStyle = n.loser ? "#8d9bb3" : "#b3bed0";
+              ctx.strokeStyle = n.loser ? "#94A3B8" : "#475569";
               ctx.stroke();
             }
             const fs = 13 / scale;
             ctx.font = `500 ${fs}px ${font}`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            ctx.fillStyle = dim ? "rgba(232,238,247,0.3)" : "rgba(232,238,247,0.85)";
+            ctx.fillStyle = dim ? "rgba(15,23,42,0.3)" : "rgba(15,23,42,0.85)";
             ctx.fillText(n.name, n.x!, n.y! + r + 4 / scale);
             ctx.restore();
           }}

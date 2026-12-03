@@ -84,7 +84,7 @@ function MarketView({ m }: { m: MarketOverview }) {
         <Panel
           className="col-span-12 xl:col-span-7"
           icon={<ChartColumn />} title="Насколько падает цена"
-          info="Доля сделок по отношению итоговой цены к стартовой. Янтарный столбец — сделки, где цена почти не упала (≥ 98% стартовой)."
+          info="Доля сделок по отношению итоговой цены к стартовой. Синий столбец — сделки, где цена почти не упала (≥ 98% стартовой)."
           expandable
           csv={() => ({ filename: "shaffof_market_final_to_start", rows: m.near_start_hist.map((b) => ({ bucket: b.bucket, share: b.share })) })}
         >
@@ -177,14 +177,14 @@ function Histogram({ data }: { data: MarketOverview["near_start_hist"] }) {
           <XAxis
             dataKey="label"
             tickLine={false}
-            axisLine={{ stroke: "rgba(255,255,255,0.16)" }}
-            tick={{ fill: "#8d9bb3", fontSize: 13, style: MONO }}
+            axisLine={{ stroke: "#CDD3DC" }}
+            tick={{ fill: "#64748B", fontSize: 13, style: MONO }}
             interval={0}
             height={32}
           />
           <YAxis hide domain={[0, "dataMax"]} />
           <Tooltip
-            cursor={{ fill: "rgba(255,255,255,0.04)" }}
+            cursor={{ fill: "rgba(15,23,42,0.04)" }}
             content={({ active, payload }) =>
               active && payload?.[0] ? (
                 <div className="glass px-3 py-2 text-[14.5px]">
@@ -201,13 +201,13 @@ function Histogram({ data }: { data: MarketOverview["near_start_hist"] }) {
             animationDuration={900}
           >
             {rows.map((r) => (
-              <Cell key={r.bucket} fill={r.hot ? "#f59e0b" : "rgba(232,238,247,0.28)"} />
+              <Cell key={r.bucket} fill={r.hot ? "#1D4ED8" : "#CBD5E1"} />
             ))}
             <LabelList
               dataKey="share"
               position="top"
               offset={8}
-              fill="#b3bed0"
+              fill="#475569"
               fontSize={13}
               style={MONO}
               formatter={(v: unknown) => fmtPct(Number(v), 0)}

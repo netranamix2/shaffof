@@ -65,7 +65,7 @@ export default function DocumentsPage() {
     <PageShell>
       <ViewHeader
         title="Проверка документов (демо)"
-        meta="Слой D · в каждом Word- и PDF-файле записано, кто и когда его создал и в какой программе. Один автор у «конкурентов», минуты разницы и одинаковые опечатки — улика."
+        meta="Документы (слой D) · в каждом Word- и PDF-файле записано, кто и когда его создал и в какой программе. Один автор у «конкурентов», минуты разницы и одинаковые опечатки — улика."
         actions={
           <span className="inline-flex items-center gap-2 rounded-md bg-amber/10 px-2.5 py-1 text-[14px] text-amber ring-1 ring-inset ring-amber/30">
             <span className="h-1.5 w-1.5 rounded-full bg-amber" />

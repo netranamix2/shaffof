@@ -2,7 +2,8 @@
 
 import { Activity, FileText, Network, Rows3 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Term } from "@/components/help";
 import type { Layer } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -53,89 +54,18 @@ const LAYERS: {
   },
 ];
 
-type Line = { x1: number; y1: number; x2: number; y2: number };
-
-/** 2×2 glass cards around a glowing "Лот" node. Hover or tap a card: it expands and its line lights up. */
+/** 2×2 cards, one per layer. Hover or tap a card: it expands with a plain explanation. */
 export function LayersDiagram() {
   const [active, setActive] = useState<Layer>("bids");
-  const wrap = useRef<HTMLDivElement>(null);
-  const cards = useRef<Partial<Record<Layer, HTMLDivElement | null>>>({});
-  const [lines, setLines] = useState<Partial<Record<Layer, Line>>>({});
-  const [box, setBox] = useState({ w: 0, h: 0 });
-
-  useLayoutEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const measure = () => {
-      const r = el.getBoundingClientRect();
-      const cx = r.width / 2;
-      const cy = r.height / 2;
-      const next: Partial<Record<Layer, Line>> = {};
-      LAYERS.forEach((l, i) => {
-        const c = cards.current[l.id]?.getBoundingClientRect();
-        if (!c) return;
-        const left = i % 2 === 0;
-        // attach to the card's inner vertical edge, at the header height
-        const x = (left ? c.right : c.left) - r.left;
-        const y = c.top - r.top + 44;
-        next[l.id] = { x1: cx, y1: cy, x2: x, y2: y };
-      });
-      setLines(next);
-      setBox({ w: r.width, h: r.height });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [active]);
 
   return (
     <div>
-      <div ref={wrap} className="relative grid gap-4 lg:grid-cols-2 lg:gap-x-[150px] lg:gap-y-6">
-        {/* lines + centre (desktop only) */}
-        <svg className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" width={box.w} height={box.h} aria-hidden="true">
-          {LAYERS.map((l) => {
-            const ln = lines[l.id];
-            if (!ln) return null;
-            const on = active === l.id;
-            const mx = (ln.x1 + ln.x2) / 2;
-            const d = `M${ln.x1} ${ln.y1} C ${mx} ${ln.y1}, ${mx} ${ln.y2}, ${ln.x2} ${ln.y2}`;
-            return (
-              <g key={l.id}>
-                <path d={d} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.2" className="flow-dash" />
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#f59e0b"
-                  strokeWidth="2"
-                  initial={false}
-                  animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  style={{ filter: "drop-shadow(0 0 6px rgba(245,158,11,0.7))" }}
-                />
-                <circle cx={ln.x2} cy={ln.y2} r="4" fill={on ? "#f59e0b" : "#3a4a63"} style={{ transition: "fill .3s" }} />
-              </g>
-            );
-          })}
-        </svg>
-        <div className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
-          <div className="relative grid h-[92px] w-[92px] place-items-center">
-            <span className="absolute inset-0 animate-ping rounded-full bg-amber/10 [animation-duration:2.6s] motion-reduce:hidden" />
-            <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.35),rgba(245,158,11,0)_70%)]" />
-            <span className="relative grid h-16 w-16 place-items-center rounded-full border border-amber/50 bg-[#0b1426] text-[15px] font-medium text-fg shadow-[0_0_30px_rgba(245,158,11,0.35)]">
-              Лот
-            </span>
-          </div>
-        </div>
-
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
         {LAYERS.map((l) => {
           const on = active === l.id;
           return (
             <div
               key={l.id}
-              ref={(el) => {
-                cards.current[l.id] = el;
-              }}
               data-on={on}
               role="button"
               tabIndex={0}
@@ -149,20 +79,22 @@ export function LayersDiagram() {
                 <span
                   className={cn(
                     "grid h-10 w-10 place-items-center rounded-xl transition-colors",
-                    on ? "bg-amber text-[#1a1205]" : "bg-white/[0.06] text-fg-muted",
+                    on ? "bg-amber text-on-accent" : "bg-amber/10 text-amber",
                   )}
                 >
                   <l.icon className="h-5 w-5" strokeWidth={1.8} />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-[18px] font-medium text-fg">
-                    <span className="num mr-1.5 text-fg-faint">{l.letter}</span>
+                  <div className="flex items-center gap-2 text-[18px] font-medium text-fg">
                     {l.title}
+                    <span className="num rounded px-1 text-[11px] font-medium leading-[16px] text-fg-faint ring-1 ring-inset ring-line-strong">
+                      {l.letter}
+                    </span>
                   </div>
                   <div className="text-[13px] text-fg-faint">{l.source}</div>
                 </div>
               </div>
-              <div className="mt-4 h-[120px] rounded-xl border border-white/[0.06] bg-[#081120]/60 p-3">
+              <div className="mt-4 h-[120px] rounded-xl border border-line bg-surface-2 p-3">
                 <Illustration id={l.id} on={on} />
               </div>
               <AnimatePresence initial={false}>
@@ -190,9 +122,11 @@ export function LayersDiagram() {
         })}
       </div>
       <div className="mt-8 flex justify-center">
-        <div className="inline-flex items-center gap-3 rounded-full border border-amber/30 bg-amber/[0.07] px-5 py-2.5 text-[15px] text-fg">
-          <span className="h-2 w-2 rounded-full bg-amber shadow-[0_0_10px_2px_rgba(245,158,11,0.6)]" />
-          Высокий риск — только когда совпадают сигналы из двух и более слоёв
+        <div className="inline-flex items-center gap-3 rounded-full border border-amber/30 bg-amber/[0.06] px-5 py-2.5 text-[15px] text-fg">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-amber" />
+          <span>
+            Высокий <Term k="risk">риск</Term> — только когда совпадают сигналы из двух и более <Term k="layer">слоёв</Term>
+          </span>
         </div>
       </div>
     </div>
@@ -226,13 +160,13 @@ function BidLadder({ on }: { on: boolean }) {
           y={4 + i * 23}
           height="15"
           rx="4"
-          fill={i === 0 ? "#f59e0b" : "rgba(255,255,255,0.2)"}
+          fill={i === 0 ? "#1D4ED8" : "#CBD5E1"}
           initial={false}
           animate={{ width: f * 290 }}
           transition={{ ...spring, delay: i * 0.05 }}
         />
       ))}
-      <line x1="261" x2="261" y1="0" y2="96" stroke="rgba(255,255,255,0.3)" strokeDasharray="3 3" />
+      <line x1="261" x2="261" y1="0" y2="96" stroke="#64748B" strokeDasharray="3 3" />
     </svg>
   );
 }
@@ -251,7 +185,7 @@ function PriceHistogram({ on }: { on: boolean }) {
               x={i * 30 + 3}
               width="24"
               rx="3"
-              fill={last ? (on ? "#f59e0b" : "rgba(245,158,11,0.55)") : "rgba(255,255,255,0.16)"}
+              fill={last ? (on ? "#1D4ED8" : "rgba(29,78,216,0.55)") : "#CBD5E1"}
               initial={{ height: 0, y: 80 }}
               whileInView={{ height: v * 76, y: 80 - v * 76 }}
               viewport={{ once: true }}
@@ -290,13 +224,13 @@ function MiniGraph({ on }: { on: boolean }) {
             y1={GN[a][1]}
             x2={GN[b][0]}
             y2={GN[b][1]}
-            stroke={hot && on ? "#f59e0b" : "rgba(255,255,255,0.18)"}
+            stroke={hot && on ? "#1D4ED8" : "#CBD5E1"}
             strokeWidth={hot && on ? 2 : 1}
             style={{ transition: "stroke .4s" }}
           />
         );
       })}
-      {on && <circle cx="215" cy="54" r="30" fill="none" stroke="rgba(245,158,11,0.45)" strokeDasharray="3 5" className="flow-dash" />}
+      {on && <circle cx="215" cy="54" r="30" fill="none" stroke="rgba(29,78,216,0.45)" strokeDasharray="3 5" className="flow-dash" />}
       {GN.map(([x, y], i) => (
         <motion.circle
           key={i}
@@ -304,8 +238,8 @@ function MiniGraph({ on }: { on: boolean }) {
           cy={y}
           initial={false}
           animate={{ r: inC(i) && on ? 6 : 4.5 }}
-          fill={inC(i) && on ? "#f59e0b" : "#b3bed0"}
-          stroke="#0b1426"
+          fill={inC(i) && on ? "#1D4ED8" : "#94A3B8"}
+          stroke="#F8FAFC"
           strokeWidth="2"
         />
       ))}
@@ -323,7 +257,7 @@ function Files({ on }: { on: boolean }) {
           initial={false}
           animate={{ rotate: on ? (i - 1) * 4 : 0, y: on ? (i === 1 ? -4 : 0) : 0 }}
           transition={spring}
-          className="relative h-[88px] w-[72px] rounded-md border border-white/15 bg-[#0e1a30] p-2"
+          className="relative h-[88px] w-[72px] rounded-md border border-line-strong bg-paper p-2"
         >
           <div className="space-y-1.5">
             {[0.9, 0.7, 0.8, 0.5].map((w, k) => (

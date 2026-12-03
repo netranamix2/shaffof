@@ -47,10 +47,10 @@ export function LayerDots({ layers }: { layers: Layer[] }) {
         return (
           <span
             key={id}
-            title={`${letter} · ${t(`layer.${id}` as I18nKey)}${on ? "" : " — не сработал"}`}
+            title={`${t(`layer.${id}` as I18nKey)} (${letter})${on ? "" : " — не сработал"}`}
             className={cn(
               "h-2 w-2 rounded-full transition-colors",
-              on ? "bg-fg group-hover:bg-white" : "border border-decor",
+              on ? "bg-fg" : "border border-decor",
             )}
           />
         );
@@ -113,7 +113,7 @@ export function RiskScore({
           const on = layers.includes(id);
           const p = pts[id];
           return (
-            <div key={id} title={`${letter} · ${t(`layer.${id}` as I18nKey)}`}>
+            <div key={id} title={`${t(`layer.${id}` as I18nKey)} (${letter})`}>
               <div className={cn("relative h-1.5 overflow-hidden rounded-full", on ? "bg-amber/20" : "bg-white/[0.07]")}>
                 {on && (
                   <motion.div
@@ -125,7 +125,7 @@ export function RiskScore({
                 )}
               </div>
               <div className="mt-2 text-[13px] leading-tight">
-                <span className={on ? "text-fg" : "text-fg-faint"}>{letter}</span>
+                <span className={on ? "text-fg" : "text-fg-faint"}>{t(`layer.${id}` as I18nKey)}</span>
                 <span className={cn("num ml-1.5", on ? "text-fg-muted" : "text-fg-faint")}>
                   {on ? (p > 0 ? `+${p}` : "сработал") : "—"}
                 </span>

@@ -7,7 +7,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LayerBreakdown, severityOf, StatusChip } from "@/components/case-ui";
+import { LayerBreakdown, LayerTag, severityOf, StatusChip } from "@/components/case-ui";
+import { PageGuide, Term } from "@/components/help";
 import { PageShell } from "@/components/page-shell";
 import { useSettings } from "@/components/providers";
 import { ErrorBox } from "@/components/query-state";
@@ -29,6 +30,7 @@ import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtPct } from "@/lib/format";
 import type { I18nKey } from "@/lib/i18n";
 import { evidenceRows, LAYERS, signalLabel } from "@/lib/labels";
 import type { Signal, Tender, Verdict } from "@/lib/types";
+import { whySentences } from "@/lib/why";
 import { cn } from "@/lib/utils";
 
 const ForceGroupCanvas = dynamic(() => import("@/components/tender/force-group-canvas"), {
@@ -78,6 +80,9 @@ function Workspace({ d }: { d: Tender }) {
 
   return (
     <div className="space-y-6">
+      <div className="-mt-2">
+        <PageGuide />
+      </div>
       <CaseHeader d={d} rec={rec} updatedAt={updated_at} actions={actions} />
 
       <Kpis
@@ -170,7 +175,9 @@ function CaseHeader({
           <Button variant="outline" onClick={() => actions?.take()} disabled={!actions || mine}>
             <UserCheck /> {mine ? "В работе у вас" : "Взять в работу"}
           </Button>
-          <DossierButton tender={d} className="" onCreated={(id) => actions?.dossier(id)} />
+          <span id="tour-dossier" className="inline-flex">
+            <DossierButton tender={d} className="" onCreated={(id) => actions?.dossier(id)} />
+          </span>
           <MarkMenu tenderId={d.tender_id} onMarked={(v, total) => actions?.mark(v, total)} />
           <Button variant="ghost" onClick={() => exportCase(d)}>
             <Download /> Экспорт
@@ -178,8 +185,36 @@ function CaseHeader({
         </div>
       </div>
 
-      <div className="grid gap-x-8 gap-y-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px]">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-[15.5px] sm:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-5 border-b border-line px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <div id="tour-why" className="min-w-0 rounded-xl border-l-4 border-risk-high/70 bg-surface-2 px-5 py-4">
+          <h2 className="text-[15px] font-semibold uppercase tracking-[0.06em] text-fg-muted">Почему это подозрительно</h2>
+          <div className="mt-2 space-y-1.5 text-[17px] leading-relaxed text-fg">
+            {whySentences(d).map((s) => (
+              <p key={s}>{s}</p>
+            ))}
+          </div>
+        </div>
+        <div className="flex min-w-0 items-center gap-4 border-t border-line pt-5 sm:gap-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div>
+            <div className={cn("num text-[64px] font-semibold leading-none tracking-[-0.04em]", LEVEL_TEXT[d.level])}>{d.risk}</div>
+            <div className="mt-2 text-[14px] text-fg-faint">
+              <Term k="risk">риск</Term> из 100
+            </div>
+            <div className="mt-2 h-1.5 w-[88px] overflow-hidden rounded-full bg-white/[0.08]">
+              <div className={cn("h-full rounded-full", LEVEL_BG[d.level])} style={{ width: `${d.risk}%` }} />
+            </div>
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="mb-2 text-[13px] text-fg-faint">
+              Вклад <Term k="layer">слоёв улик</Term>
+            </div>
+            <LayerBreakdown signals={d.signals} layers={d.layers} />
+          </div>
+        </div>
+      </div>
+
+      <div className="px-4 py-5 sm:px-6">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-[15.5px] sm:grid-cols-3 lg:grid-cols-5">
           <Meta label="Лот">
             <span className="num">№ {d.tender_id}</span> ·{" "}
             <a href={d.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline decoration-white/20 underline-offset-4 hover:decoration-white/60">
@@ -219,16 +254,6 @@ function CaseHeader({
             )}
           </Meta>
         </dl>
-        <div className="flex items-center gap-6 border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div>
-            <div className={cn("num text-[64px] font-semibold leading-none tracking-[-0.04em]", LEVEL_TEXT[d.level])}>{d.risk}</div>
-            <div className="mt-2 text-[14px] text-fg-faint">риск из 100</div>
-            <div className="mt-2 h-1.5 w-[88px] overflow-hidden rounded-full bg-white/[0.08]">
-              <div className={cn("h-full rounded-full", LEVEL_BG[d.level])} style={{ width: `${d.risk}%` }} />
-            </div>
-          </div>
-          <LayerBreakdown signals={d.signals} layers={d.layers} className="min-w-0 flex-1" />
-        </div>
       </div>
     </section>
   );
@@ -333,6 +358,7 @@ function Overview({ d, log, onTab }: { d: Tender; log: LogEntry[]; onTab: (t: Ta
     <div className="grid grid-cols-12 gap-4 lg:gap-6">
       <div className="col-span-12 space-y-3 lg:col-span-8 lg:space-y-4">
         <Panel
+          id="tour-evidence"
           icon={<ScanSearch />} title="Улики"
           info="Каждый сигнал сравнивается с нормой своей категории. Цвет полосы — вклад в риск: красный ≥ 25 баллов, жёлтый ≥ 15, серый — меньше."
           csv={() => ({
@@ -350,12 +376,12 @@ function Overview({ d, log, onTab }: { d: Tender; log: LogEntry[]; onTab: (t: Ta
             <EmptyState title="Сигналов нет">По этому лоту ни один детектор не сработал.</EmptyState>
           )}
         </Panel>
-        <Panel icon={<Scale />} title="Норма категории" info="Медианы по сделкам той же категории за период данных.">
+        <Panel icon={<Scale />} title={<Term k="norm">Норма категории</Term>} info="Медианы по сделкам той же категории за период данных.">
           <NormsTable rows={norms} />
         </Panel>
       </div>
       <div className="col-span-12 space-y-3 lg:col-span-4 lg:space-y-4">
-        <Panel icon={<Coins />} title="Переплата" info={d.overpay?.explanation ?? "Оценка строится по конкурентным лотам той же категории."}>
+        <Panel icon={<Coins />} title={<Term k="overpay">Переплата</Term>} info={d.overpay?.explanation ?? "Оценка строится по конкурентным лотам той же категории."}>
           {d.overpay ? <Overpay overpay={d.overpay} /> : <EmptyState title="Нет оценки" className="py-4" />}
         </Panel>
         <Panel icon={<Network />} title="Группа победителя">
@@ -389,13 +415,14 @@ function EvidenceCard({ s, norm, d, onTab }: { s: Signal; norm?: NormRow; d: Ten
   const sev = severityOf(s.points);
   const entries = evidenceRows(s.evidence);
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-white/[0.025] py-5 pl-6 pr-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors hover:border-line-strong">
+    <article className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-paper py-5 pl-6 pr-5 transition-colors hover:border-line-strong">
       <span className={cn("absolute inset-y-0 left-0 w-1", LEVEL_BG[sev])} title={`вклад в риск: ${s.points}`} />
-      <div className="flex items-center gap-2.5 text-[13.5px] text-fg-faint">
+      <div className="flex items-center gap-2.5 text-[13.5px] text-fg-muted">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.06] text-fg-muted">
           <Icon className="h-4 w-4 stroke-[1.75]" />
         </span>
-        Слой {layer?.letter} · {t(`layer.${s.layer}` as I18nKey)}
+        {t(`layer.${s.layer}` as I18nKey)}
+        {layer && <LayerTag letter={layer.letter} />}
         <span className="num ml-auto rounded-md bg-white/[0.07] px-2 py-0.5 text-[14px] font-medium text-fg">+{s.points}</span>
       </div>
       <h3 className="mt-3 text-[17.5px] font-semibold tracking-[-0.01em] text-fg">{signalLabel(s.code, lang)}</h3>
@@ -462,7 +489,7 @@ function NormsTable({ rows }: { rows: NormRow[] }) {
         {rows.map((r) => (
           <TableRow key={r.key}>
             <TableCell className="pl-0 text-fg-muted">{r.label}</TableCell>
-            <TableCell className={cn("num text-right", r.off ? "text-amber" : "text-fg")}>{r.here}</TableCell>
+            <TableCell className={cn("num text-right", r.off ? "font-semibold text-risk-high" : "text-fg")}>{r.here}</TableCell>
             <TableCell className="num pr-0 text-right text-fg-muted">{r.norm}</TableCell>
           </TableRow>
         ))}
@@ -478,7 +505,7 @@ function Bids({ d }: { d: Tender }) {
     return (
       <Panel icon={<FileText />} title="Протокол">
         <EmptyState icon={<FileSearch />} title="Протокол со ставками не разобран">
-          Слой A (статистика ставок) для этого лота недоступен.
+          Улики по ставкам (слой A) для этого лота недоступны.
         </EmptyState>
       </Panel>
     );
@@ -489,7 +516,7 @@ function Bids({ d }: { d: Tender }) {
       <Panel
         className="col-span-12 lg:col-span-7"
         icon={<BarChartHorizontal />} title="Лестница ставок"
-        info="Ставки на шкале от минимальной до стартовой цены. Скобка — разрыв до соседней ставки; янтарная — меньше 2%."
+        info="Ставки на шкале от минимальной до стартовой цены. Скобка — разрыв до соседней ставки; выделенная — меньше 2%."
         expandable
       >
         <BidLadder bids={d.bids} startPrice={d.start_price} />
@@ -594,7 +621,7 @@ function Links({ d }: { d: Tender }) {
           <Panel icon={<Users />} title="Группа">
             <dl className="grid grid-cols-3 gap-3">
               <Stat label="компаний" value={fmtInt(d.group.size)} />
-              <Stat label="ротация побед" value={fmtPct(d.group.rotation, 0)} />
+              <Stat label={<Term k="rotation">ротация побед</Term>} value={fmtPct(d.group.rotation, 0)} />
               <Stat label="побед внутри" value={fmtPct(d.group.wins_inside, 0)} />
             </dl>
             <Link href={`/groups/${d.group.id}`} className="mt-4 flex items-center justify-between rounded-md border border-line px-3 py-2 text-[14.5px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg">
@@ -621,7 +648,7 @@ function Links({ d }: { d: Tender }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value }: { label: React.ReactNode; value: string }) {
   return (
     <div className="min-w-0">
       <dd className="num whitespace-nowrap text-[17px] text-fg">{value}</dd>
@@ -636,7 +663,7 @@ function Documents({ d }: { d: Tender }) {
   const fired = d.layers.includes("documents");
   return (
     <div className="grid grid-cols-12 gap-4 lg:gap-6">
-      <Panel className="col-span-12 lg:col-span-8" icon={<FileSearch />} title="Слой D · метаданные документов заявок">
+      <Panel className="col-span-12 lg:col-span-8" icon={<FileSearch />} title="Документы · метаданные файлов заявок">
         <EmptyState icon={<FileSearch />} title={fired ? "Документы проверены" : "Документы заявок по этому лоту не проверялись"}>
           Портал не публикует файлы заявок. Следователь может получить их у оператора и проверить автора, программу, время создания и общие
           опечатки.
