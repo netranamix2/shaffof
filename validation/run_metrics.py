@@ -3,7 +3,7 @@
   labeled            Mendeley holdout (models/bids_metrics.json, written by ml.train_bids)
   synthetic_in_real  pipeline on data/synth/<gen>/ (gen_b = final, independent; gen_a = our tuning set)
                      vs baselines: "contract >= 98% of start" and "single bidder"
-  manual_review      validation/manual_review.csv (tender_id, legit_explanation 0/1, note) filled by the team
+  manual_review      validation/top20_for_review.csv (tender_id, legit_explanation 0/1, note) filled by the team
   real_data          counts and shares on the real deals
 
 Usage: python -m validation.run_metrics [--gen gen_b]   (falls back to gen_a if gen_b is missing)
@@ -63,8 +63,31 @@ def evaluate(gen: str, verbose: bool = False) -> dict | None:
             "ours_levels": {"precision_high": round(float(y[flagged_high].mean()), 3) if flagged_high.any() else 0.0,
                             "recall_high": round(float(flagged_high[y == 1].mean()), 3) if y.sum() else 0.0,
                             "recall_medium_plus": round(float(L["level"].isin(["high", "medium"])[y == 1].mean()), 3)},
-            "baselines": {"near_start_rule": block(near), "single_bidder_rule": block(single)},
+            "baselines": {"near_start_rule": {**block(near), **rule(y, L["ratio"] >= config.NEAR_START_RATIO, "near")},
+                          "single_bidder_rule": {**block(single), **rule(y, L["n_bidders"] == 1, "single")}},
             "by_pattern": by_pattern}
+
+
+def rule(y, fired, name: str) -> dict:
+    """A binary rule as investigators would use it: what it flags, how precise, how complete. A rule that fires on
+    a third of all lots cannot keep the false-alarm rate under 5%, so its recall_at_fpr5 is 0 by construction."""
+    f = np.asarray(fired.fillna(False), dtype=bool)
+    y = np.asarray(y)
+    real = _real_rule_share(name)
+    return {"rule_precision": round(float(y[f].mean()), 3) if f.any() else 0.0,
+            "rule_recall": round(float(f[y == 1].mean()), 3) if y.sum() else 0.0,
+            "rule_fpr": round(float(f[y == 0].mean()), 3),
+            "share_lots_flagged": round(float(f.mean()), 4),
+            "share_real_lots_flagged": real}
+
+
+def _real_rule_share(name: str) -> float | None:
+    p = config.OUT / "lots.parquet"
+    if not p.exists():
+        return None
+    L = pd.read_parquet(p, columns=["ratio", "n_bidders"])
+    f = L["ratio"] >= config.NEAR_START_RATIO if name == "near" else L["n_bidders"] == 1
+    return round(float(f.mean()), 4)
 
 
 def labeled() -> dict:
@@ -98,14 +121,14 @@ def _coalition() -> dict | None:
 
 
 def manual() -> dict:
-    p = config.REPO / "validation" / "manual_review.csv"
+    p = config.REPO / "validation" / "top20_for_review.csv"
     if not p.exists():
         return {"reviewed": 0, "legit_explanation_found": 0, "notes": "ручная проверка топ-20 ещё не заполнена"}
     m = pd.read_csv(p)
     m = m[pd.to_numeric(m["legit_explanation"], errors="coerce").notna()]    # blank rows = not reviewed yet
     if m.empty:
         return {"reviewed": 0, "legit_explanation_found": 0,
-                "notes": "список топ-20 готов (validation/manual_review.csv), ответов ещё нет"}
+                "notes": "список топ-20 готов (validation/top20_for_review.csv), ответов ещё нет"}
     return {"reviewed": int(len(m)), "legit_explanation_found": int(m["legit_explanation"].astype(float).astype(int).sum()),
             "notes": "; ".join(str(x) for x in m.get("note", pd.Series(dtype=str)).dropna().head(5))}
 

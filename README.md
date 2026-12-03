@@ -76,7 +76,7 @@ The API is a local server: the machine running it must stay on. For the demo, ru
 ```bash
 make metrics             # gen_a synthetic cartels + validation/metrics.json (uses data/synth/gen_b/ when present)
 python -m ml.retrain     # retrain on investigator feedback and rescore (also POST /api/v1/admin/retrain)
-python -m validation.review_list   # top-20 real alerts -> validation/manual_review.csv for the manual review
+python -m validation.review_list   # top-20 real alerts -> validation/top20_for_review.csv for the manual review
 make data                # download etender deals + protocol sample, parse bids (ingest/)
 ```
 
