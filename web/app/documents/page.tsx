@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { FileSearch, Upload } from "lucide-react";
+import { Copy, FileSearch, FileText, FolderOpen, ScanSearch, Upload } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { PageShell } from "@/components/page-shell";
@@ -67,15 +67,15 @@ export default function DocumentsPage() {
         title="Проверка документов (демо)"
         meta="Слой D · в каждом Word- и PDF-файле записано, кто и когда его создал и в какой программе. Один автор у «конкурентов», минуты разницы и одинаковые опечатки — улика."
         actions={
-          <span className="inline-flex items-center gap-2 rounded-md bg-amber/10 px-2.5 py-1 text-[12.5px] text-amber ring-1 ring-inset ring-amber/30">
+          <span className="inline-flex items-center gap-2 rounded-md bg-amber/10 px-2.5 py-1 text-[14px] text-amber ring-1 ring-inset ring-amber/30">
             <span className="h-1.5 w-1.5 rounded-full bg-amber" />
             Демонстрационные файлы: компании, ИНН и лот DEMO-2026-0001 вымышлены
           </span>
         }
       />
 
-      <div className="grid grid-cols-12 gap-3 lg:gap-4">
-        <Panel className="col-span-12 lg:col-span-8" title="Демо-наборы" info="Файлы лежат в data/demo_docs; метаданные извлечены из самих файлов." bodyClassName="p-0">
+      <div className="grid grid-cols-12 gap-4 lg:gap-6">
+        <Panel className="col-span-12 lg:col-span-8" icon={<FolderOpen />} title="Демо-наборы" info="Файлы лежат в data/demo_docs; метаданные извлечены из самих файлов." bodyClassName="p-0">
           <div role="radiogroup" aria-label="Демо-набор">
             {SETS.map((s) => {
               const on = set === s.id;
@@ -96,10 +96,10 @@ export default function DocumentsPage() {
                     {on && <span className="h-2 w-2 rounded-full bg-fg" />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[14px] font-medium text-fg">{s.title}</span>
-                    <span className="block truncate text-[12.5px] text-fg-faint">{s.note}</span>
+                    <span className="block text-[15.5px] font-medium text-fg">{s.title}</span>
+                    <span className="block truncate text-[14px] text-fg-faint">{s.note}</span>
                   </span>
-                  <span className="num hidden shrink-0 text-[12px] text-fg-faint sm:block">
+                  <span className="num hidden shrink-0 text-[13.5px] text-fg-faint sm:block">
                     {s.id} · {DEMO_SETS[s.id].length} {plural(DEMO_SETS[s.id].length, ["файл", "файла", "файлов"])}
                   </span>
                 </button>
@@ -107,12 +107,12 @@ export default function DocumentsPage() {
             })}
           </div>
         </Panel>
-        <Panel className="col-span-12 lg:col-span-4" title="Свои файлы">
+        <Panel className="col-span-12 lg:col-span-4" icon={<Upload />} title="Свои файлы">
           <input ref={input} type="file" multiple accept=".docx,.pdf" className="hidden" onChange={(e) => onFiles(e.target.files)} />
           <Button variant="outline" size="sm" className="w-full" disabled={USE_MOCKS} onClick={() => input.current?.click()}>
             <Upload /> Загрузить 2–10 файлов docx / pdf
           </Button>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-fg-faint">
+          <p className="mt-2 text-[14px] leading-relaxed text-fg-faint">
             {USE_MOCKS
               ? "В режиме моков загрузка отключена: анализ файлов делает бэкенд. Демо-наборы показывают заранее извлечённые метаданные."
               : "Файлы отправляются только на ваш сервер Tracer, во внешние сервисы ничего не уходит."}
@@ -122,7 +122,7 @@ export default function DocumentsPage() {
 
       <div className="mt-3 lg:mt-4">
         {!set ? (
-          <Panel title="Результат">
+          <Panel icon={<ScanSearch />} title="Результат">
             <EmptyState icon={<FileSearch />} title="Выберите набор">
               Метаданные файлов, совпадения по парам и итог проверки появятся здесь.
             </EmptyState>
@@ -150,21 +150,21 @@ function Result({ r }: { r: DocumentsCheck }) {
   const matches = [...r.matches].sort((a, b) => score(b) - score(a));
 
   return (
-    <div className="grid grid-cols-12 gap-3 lg:gap-4">
+    <div className="grid grid-cols-12 gap-4 lg:gap-6">
       <motion.section
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         className="panel relative col-span-12 overflow-hidden px-5 py-4"
       >
         <span className={cn("absolute inset-y-0 left-0 w-[3px]", v.hot ? "bg-amber" : r.verdict === "weak" ? "bg-risk-medium" : "bg-risk-low")} />
-        <div className="text-[12px] text-fg-faint">Итог проверки · {r.files.length} {plural(r.files.length, ["файл", "файла", "файлов"])}</div>
+        <div className="text-[13.5px] text-fg-faint">Итог проверки · {r.files.length} {plural(r.files.length, ["файл", "файла", "файлов"])}</div>
         <div className={cn("mt-1 text-[22px] font-semibold", v.hot ? "text-amber" : "text-fg")}>{v.title}</div>
-        <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-fg-muted">{v.text}</p>
+        <p className="mt-1 max-w-3xl text-[15px] leading-relaxed text-fg-muted">{v.text}</p>
       </motion.section>
 
       <Panel
         className="col-span-12"
-        title="Метаданные файлов"
+        icon={<FileText />} title="Метаданные файлов"
         info="Повторяющиеся значения отмечены точкой: один автор или одна программа у «разных» компаний."
         csv={() => ({
           filename: "tracer_documents_metadata",
@@ -187,7 +187,7 @@ function Result({ r }: { r: DocumentsCheck }) {
           <TableBody>
             {r.files.map((f) => (
               <TableRow key={f.name}>
-                <TableCell className="num whitespace-nowrap pl-0 text-[12.5px]">{f.name}</TableCell>
+                <TableCell className="num whitespace-nowrap pl-0 text-[14px]">{f.name}</TableCell>
                 <Meta value={f.author} repeated={count("author", f.author) > 1} />
                 <Meta value={f.last_modified_by ?? ""} repeated={count("last_modified_by", f.last_modified_by ?? "") > 1} />
                 <Meta value={f.app} repeated={count("app", f.app) > 1} />
@@ -201,7 +201,7 @@ function Result({ r }: { r: DocumentsCheck }) {
 
       <Panel
         className="col-span-12"
-        title={`Пары файлов · ${matches.length} ${plural(matches.length, ["пара", "пары", "пар"])}`}
+        icon={<Copy />} title={`Пары файлов · ${matches.length} ${plural(matches.length, ["пара", "пары", "пар"])}`}
         info="Сначала самые подозрительные: один автор, создание с разницей до 30 минут, общие опечатки, сходство текста."
         csv={() => ({
           filename: "tracer_documents_pairs",
@@ -209,18 +209,18 @@ function Result({ r }: { r: DocumentsCheck }) {
         })}
         delay={0.1}
       >
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {matches.map((m) => {
             const strong = m.same_author || m.shared_typos.length > 0;
             return (
               <article key={m.a + m.b} className="relative overflow-hidden rounded-lg border border-line bg-surface-2 py-3 pl-4 pr-3.5">
                 <span className={cn("absolute inset-y-0 left-0 w-[3px]", strong ? "bg-amber" : m.text_similarity > 0.9 ? "bg-risk-medium" : "bg-risk-low")} />
-                <div className="num flex flex-wrap items-baseline gap-x-2 text-[12.5px]">
+                <div className="num flex flex-wrap items-baseline gap-x-2 text-[14px]">
                   <span className="text-fg">{short(m.a)}</span>
                   <span className="text-fg-faint">↔</span>
                   <span className="text-fg">{short(m.b)}</span>
                 </div>
-                <dl className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 text-[12.5px]">
+                <dl className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 text-[14px]">
                   <dt className="text-fg-faint">Один автор</dt>
                   <dd className={cn("text-right", m.same_author ? "text-fg" : "text-fg-faint")}>{m.same_author ? "да" : "нет"}</dd>
                   <dt className="text-fg-faint">Созданы с разницей</dt>
@@ -231,7 +231,7 @@ function Result({ r }: { r: DocumentsCheck }) {
                 <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
                   <div className="h-full rounded-full bg-white/55" style={{ width: `${m.text_similarity * 100}%` }} />
                 </div>
-                <div className="mt-2.5 text-[12.5px]">
+                <div className="mt-2.5 text-[14px]">
                   <span className="text-fg-faint">Общие опечатки: </span>
                   {m.shared_typos.length ? (
                     m.shared_typos.map((t, j) => (

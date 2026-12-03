@@ -45,7 +45,7 @@ export function ChipSelect({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={cn(
-          "inline-flex h-7 max-w-[240px] items-center gap-1 rounded-full border px-2.5 text-[12.5px] transition-colors",
+          "inline-flex h-9 max-w-[260px] items-center gap-1.5 rounded-full border px-3.5 text-[14.5px] transition-colors",
           on ? "border-white/25 bg-white/[0.08] text-fg" : "border-line-strong text-fg-muted hover:border-white/25 hover:text-fg",
         )}
       >
@@ -56,7 +56,7 @@ export function ChipSelect({
       {open && (
         <div
           className={cn(
-            "glass !absolute top-full z-50 mt-1.5 max-h-72 min-w-[200px] overflow-auto !rounded-lg p-1",
+            "glass !absolute top-full z-50 mt-1.5 max-h-72 min-w-[220px] overflow-auto !rounded-xl p-1.5",
             align === "right" ? "right-0" : "left-0",
           )}
         >
@@ -68,7 +68,7 @@ export function ChipSelect({
                 onChange(o.value);
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] text-fg-muted hover:bg-white/[0.06] hover:text-fg"
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-[15px] text-fg-muted hover:bg-white/[0.06] hover:text-fg"
             >
               <Check className={cn("h-3.5 w-3.5 shrink-0", o.value === value ? "text-fg" : "text-transparent")} />
               <span className="truncate">{o.label}</span>

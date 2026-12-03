@@ -54,8 +54,8 @@ export function BidLadder({
             className={cn("flex flex-col justify-center transition-opacity duration-300", dim(b.company.key) && "opacity-35")}
             style={{ height: LANE }}
           >
-            <div className={cn("truncate text-[14px]", b.is_winner ? "text-fg" : "text-fg-muted")}>{b.company.name}</div>
-            <div className="text-[13px] text-fg-faint">
+            <div className={cn("truncate text-[15.5px]", b.is_winner ? "text-fg" : "text-fg-muted")}>{b.company.name}</div>
+            <div className="text-[14.5px] text-fg-faint">
               {b.is_winner ? "победитель" : b.is_reserve ? "запасной" : "участник"}
             </div>
           </div>
@@ -68,7 +68,7 @@ export function BidLadder({
           className="absolute bottom-7 top-6 z-10 border-l border-dashed border-white/45"
           style={{ left: `${startX}%` }}
         >
-          <span className="num absolute -top-1 -translate-x-1/2 -translate-y-full whitespace-nowrap text-[13px] text-fg-muted">
+          <span className="num absolute -top-1 -translate-x-1/2 -translate-y-full whitespace-nowrap text-[14.5px] text-fg-muted">
             старт
           </span>
         </div>
@@ -104,7 +104,7 @@ export function BidLadder({
                   />
                   <div
                     className={cn(
-                      "num absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[13px]",
+                      "num absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[14.5px]",
                       tight ? "text-amber" : "text-fg-faint",
                     )}
                   >
@@ -131,7 +131,7 @@ export function BidLadder({
                     isLit && "ring-4 ring-white/15",
                   )}
                 />
-                <span className="num absolute left-1/2 top-full mt-1 hidden -translate-x-1/2 whitespace-nowrap text-[13px] text-fg-muted sm:block">
+                <span className="num absolute left-1/2 top-full mt-1 hidden -translate-x-1/2 whitespace-nowrap text-[14.5px] text-fg-muted sm:block">
                   {fmtPct(b.price / startPrice, 2)}
                 </span>
               </motion.div>
@@ -140,9 +140,9 @@ export function BidLadder({
         })}
 
         <div className="relative mt-2 flex h-6 justify-between border-t border-hairline pt-1.5">
-          <span className="num text-[13px] text-fg-faint">{fmtMoney(lo, "").trim()}</span>
-          <span className="num hidden text-[13px] text-fg-faint sm:inline">{fmtMoney((lo + hi) / 2, "").trim()}</span>
-          <span className="num text-[13px] text-fg-faint">{fmtMoney(hi, "").trim()}</span>
+          <span className="num text-[14.5px] text-fg-faint">{fmtMoney(lo, "").trim()}</span>
+          <span className="num hidden text-[14.5px] text-fg-faint sm:inline">{fmtMoney((lo + hi) / 2, "").trim()}</span>
+          <span className="num text-[14.5px] text-fg-faint">{fmtMoney(hi, "").trim()}</span>
         </div>
       </div>
     </div>

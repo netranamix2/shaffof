@@ -24,12 +24,12 @@ export function StatusChip({ status, className }: { status: CaseStatus; classNam
   return (
     <span
       className={cn(
-        "inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium ring-1 ring-inset transition-colors duration-300",
+        "inline-flex h-7 shrink-0 items-center gap-2 rounded-full px-2.5 text-[13px] font-medium ring-1 ring-inset transition-colors duration-300",
         s.chip,
         className,
       )}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full transition-colors duration-300", s.dot)} />
+      <span className={cn("h-2 w-2 rounded-full transition-colors duration-300", s.dot)} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={status}
@@ -47,10 +47,10 @@ export function StatusChip({ status, className }: { status: CaseStatus; classNam
 }
 
 /** Four layer icons A–D: lit when the layer fired. */
-export function LayerIcons({ layers, className }: { layers: Layer[]; className?: string }) {
+export function LayerIcons({ layers, className, size = "md" }: { layers: Layer[]; className?: string; size?: "sm" | "md" }) {
   const { t } = useSettings();
   return (
-    <span className={cn("inline-flex items-center gap-1", className)} aria-label="Слои улик">
+    <span className={cn("inline-flex items-center", size === "sm" ? "gap-1" : "gap-1.5", className)} aria-label="Слои улик">
       {LAYERS.map(({ id, letter }) => {
         const Icon = LAYER_ICON[id];
         const on = layers.includes(id);
@@ -59,11 +59,12 @@ export function LayerIcons({ layers, className }: { layers: Layer[]; className?:
             key={id}
             title={`${letter} · ${t(`layer.${id}` as I18nKey)}${on ? "" : ": не сработал"}`}
             className={cn(
-              "flex h-[18px] w-[18px] items-center justify-center rounded",
-              on ? "bg-white/[0.09] text-fg" : "text-decor",
+              "flex items-center justify-center rounded-lg",
+              size === "sm" ? "h-6 w-6" : "h-7 w-7",
+              on ? "bg-white/[0.09] text-fg ring-1 ring-inset ring-white/10" : "text-decor",
             )}
           >
-            <Icon className="h-3 w-3 stroke-[2]" />
+            <Icon className={cn("stroke-[1.9]", size === "sm" ? "h-[13px] w-[13px]" : "h-[15px] w-[15px]")} />
           </span>
         );
       })}
@@ -75,9 +76,9 @@ export function LayerIcons({ layers, className }: { layers: Layer[]; className?:
 export function RiskCell({ risk, level, className }: { risk: number; level: Level; className?: string }) {
   const { t } = useSettings();
   return (
-    <div className={cn("w-[52px]", className)} title={`${t(`level.${level}` as I18nKey)} риск`}>
-      <div className={cn("num text-[15px] font-semibold leading-none", LEVEL_TEXT[level])}>{risk}</div>
-      <div className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-white/[0.08]">
+    <div className={cn("w-[64px]", className)} title={`${t(`level.${level}` as I18nKey)} риск`}>
+      <div className={cn("num text-[30px] font-semibold leading-none tracking-[-0.03em]", LEVEL_TEXT[level])}>{risk}</div>
+      <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[0.08]">
         <div className={cn("h-full rounded-full", LEVEL_BG[level])} style={{ width: `${risk}%` }} />
       </div>
     </div>
@@ -96,26 +97,26 @@ export function LayerBreakdown({ signals, layers, className }: { signals: Signal
   const { t } = useSettings();
   const pts = layerPoints(signals);
   return (
-    <div className={cn("space-y-2", className)}>
+    <div className={cn("space-y-3", className)}>
       {LAYERS.map(({ id, letter }, i) => {
         const Icon = LAYER_ICON[id];
         const on = layers.includes(id);
         const p = pts[id];
         return (
-          <div key={id} className="grid grid-cols-[18px_minmax(0,1fr)_minmax(60px,1.2fr)_36px] items-center gap-2 text-[12.5px]">
-            <Icon className={cn("h-3.5 w-3.5 stroke-[1.75]", on ? "text-fg" : "text-decor")} />
-            <span className={cn("truncate", on ? "text-fg-muted" : "text-fg-faint")}>
+          <div key={id} className="grid grid-cols-[18px_auto_minmax(40px,1fr)_40px] items-center gap-2.5 text-[14.5px]">
+            <Icon className={cn("h-[17px] w-[17px] stroke-[1.75]", on ? "text-amber" : "text-decor")} />
+            <span className={cn("whitespace-nowrap", on ? "text-fg-muted" : "text-fg-faint")}>
               {letter} · {t(`layer.${id}` as I18nKey)}
             </span>
-            <span className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+            <span className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
               <motion.span
-                className="block h-full rounded-full bg-fg"
+                className="block h-full rounded-full bg-gradient-to-r from-amber/70 to-amber"
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min(100, p)}%` }}
                 transition={{ duration: 0.6, delay: 0.1 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               />
             </span>
-            <span className={cn("num text-right", on ? "text-fg" : "text-fg-faint")}>{on ? (p ? `+${p}` : "✓") : "—"}</span>
+            <span className={cn("num text-right font-medium", on ? "text-fg" : "text-fg-faint")}>{on ? (p ? `+${p}` : "✓") : "—"}</span>
           </div>
         );
       })}

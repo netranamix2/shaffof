@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
  */
 export function Panel({
   title,
+  icon,
   info,
   actions,
   csv,
@@ -24,6 +25,8 @@ export function Panel({
   delay = 0,
 }: {
   title?: React.ReactNode;
+  /** Small icon before the title. */
+  icon?: React.ReactNode;
   info?: React.ReactNode;
   actions?: React.ReactNode;
   csv?: () => { filename: string; rows: CsvRow[] };
@@ -46,8 +49,13 @@ export function Panel({
   }, [expanded]);
 
   const header = (title || actions || csv || expandable) && (
-    <div className="flex min-h-11 items-center gap-2 border-b border-line px-4 py-2">
-      <h2 className="truncate text-[13px] font-medium text-fg">{title}</h2>
+    <div className="flex min-h-[60px] items-center gap-2.5 border-b border-line px-4 py-3 sm:px-6">
+      {icon && (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-fg-muted ring-1 ring-inset ring-white/[0.06] [&_svg]:h-[17px] [&_svg]:w-[17px] [&_svg]:stroke-[1.75]">
+          {icon}
+        </span>
+      )}
+      <h2 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-fg">{title}</h2>
       {info && <InfoTip>{info}</InfoTip>}
       <div className="ml-auto flex shrink-0 items-center gap-1">
         {actions}
@@ -71,7 +79,7 @@ export function Panel({
     </div>
   );
 
-  const body = <div className={cn("min-w-0 p-4", expanded && "flex-1 overflow-auto", bodyClassName)}>{children}</div>;
+  const body = <div className={cn("min-w-0 p-4 sm:p-6", expanded && "flex-1 overflow-auto", bodyClassName)}>{children}</div>;
 
   return (
     <>
@@ -83,7 +91,7 @@ export function Panel({
         className={cn("panel min-w-0 scroll-mt-28", className)}
       >
         {header}
-        {expanded ? <div className="flex h-40 items-center justify-center text-[13px] text-fg-faint">Открыто во весь экран</div> : body}
+        {expanded ? <div className="flex h-40 items-center justify-center text-[14px] text-fg-faint">Открыто во весь экран</div> : body}
       </motion.section>
       {mounted &&
         createPortal(
@@ -133,7 +141,7 @@ export function IconButton({
       title={label}
       aria-label={label}
       className={cn(
-        "flex h-7 w-7 items-center justify-center rounded-md text-fg-faint transition-colors hover:bg-white/[0.06] hover:text-fg [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:stroke-[1.75]",
+        "flex h-9 w-9 items-center justify-center rounded-lg text-fg-faint transition-colors hover:bg-white/[0.07] hover:text-fg [&_svg]:h-[17px] [&_svg]:w-[17px] [&_svg]:stroke-[1.75]",
         active && "bg-white/[0.08] text-fg",
       )}
     >
@@ -147,11 +155,11 @@ export function InfoTip({ children, className }: { children: React.ReactNode; cl
   return (
     <span className={cn("group/tip relative inline-flex", className)}>
       <button type="button" aria-label="Пояснение" className="text-fg-faint transition-colors hover:text-fg focus:text-fg focus:outline-none">
-        <Info className="h-3.5 w-3.5 stroke-[1.75]" />
+        <Info className="h-4 w-4 stroke-[1.75]" />
       </button>
       <span
         role="tooltip"
-        className="glass pointer-events-none !absolute left-1/2 top-full z-50 mt-2 w-64 -translate-x-1/2 !rounded-lg px-3 py-2 text-[12.5px] font-normal leading-relaxed text-fg-muted opacity-0 transition-opacity duration-150 group-focus-within/tip:opacity-100 group-hover/tip:opacity-100"
+        className="glass pointer-events-none !absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 !rounded-lg px-3.5 py-2.5 text-[13.5px] font-normal leading-relaxed text-fg-muted opacity-0 transition-opacity duration-150 group-focus-within/tip:opacity-100 group-hover/tip:opacity-100"
       >
         {children}
       </span>
@@ -161,7 +169,7 @@ export function InfoTip({ children, className }: { children: React.ReactNode; cl
 
 /** 12-column grid for panels. */
 export function Grid({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("grid grid-cols-12 gap-3 lg:gap-4", className)}>{children}</div>;
+  return <div className={cn("grid grid-cols-12 gap-4 lg:gap-6", className)}>{children}</div>;
 }
 
 /** Compact page header inside the app shell (sans). */
@@ -177,10 +185,10 @@ export function ViewHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0">
-        <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-fg">{title}</h1>
-        {meta && <div className="mt-1 text-[13px] text-fg-faint">{meta}</div>}
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[30px]">{title}</h1>
+        {meta && <div className="mt-1.5 text-[15px] text-fg-faint">{meta}</div>}
         {children}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -193,38 +201,96 @@ export function Kpis({
   items,
   className,
 }: {
-  items: { label: React.ReactNode; value: React.ReactNode; note?: React.ReactNode; hot?: boolean; spark?: React.ReactNode }[];
+  items: {
+    label: React.ReactNode;
+    value: React.ReactNode;
+    note?: React.ReactNode;
+    hot?: boolean;
+    spark?: React.ReactNode;
+    icon?: React.ReactNode;
+  }[];
   className?: string;
 }) {
   return (
-    <div className={cn("panel grid grid-cols-2 overflow-hidden sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]", className)}>
+    <div className={cn("grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[repeat(auto-fit,minmax(190px,1fr))] lg:gap-6", className)}>
       {items.map((k, i) => (
-        <div key={i} className="kpi-cell min-w-0 px-4 py-3.5">
-          <div className="text-[12.5px] leading-snug text-fg-faint sm:truncate">{k.label}</div>
-          <div className="mt-1 flex items-end justify-between gap-3">
-            <div className={cn("num truncate text-[17px] font-medium leading-tight tracking-[-0.02em] sm:text-[22px]", k.hot ? "text-amber" : "text-fg")}>
+        <div
+          key={i}
+          className={cn(
+            "panel relative min-w-0 overflow-hidden px-4 py-4 sm:px-6 sm:py-5",
+            // an odd last tile fills the two-column mobile/tablet row
+            "[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1",
+            k.spark && "sm:pb-14",
+          )}
+        >
+          <div className="relative">
+          {k.hot && <span className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-amber/[0.08] blur-2xl" />}
+          <div className="flex items-center gap-2.5">
+            {k.icon && (
+              <span
+                className={cn(
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset [&_svg]:h-4 [&_svg]:w-4 [&_svg]:stroke-[1.75]",
+                  k.hot ? "bg-amber/12 text-amber ring-amber/25" : "bg-white/[0.05] text-fg-muted ring-white/[0.07]",
+                )}
+              >
+                {k.icon}
+              </span>
+            )}
+            <div className="line-clamp-2 min-w-0 text-[13.5px] leading-snug text-fg-muted sm:text-[14.5px]">{k.label}</div>
+          </div>
+
+          <div className="mt-3 flex items-end justify-between gap-3">
+            <div
+              className={cn(
+                "num min-w-0 text-[24px] font-medium leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-[34px]",
+                k.hot ? "text-amber" : "text-fg",
+              )}
+            >
               {k.value}
             </div>
-            {k.spark && <span className="hidden sm:block">{k.spark}</span>}
           </div>
-          {k.note && <div className="num mt-0.5 text-[12px] leading-snug text-fg-faint sm:truncate">{k.note}</div>}
+          {k.note && <div className="num mt-2 text-[12.5px] leading-snug text-fg-faint sm:truncate sm:text-[13.5px]">{k.note}</div>}
+          </div>
+          {/* trend as a micro-chart along the bottom edge */}
+          {k.spark && <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-11 opacity-80 sm:block">{k.spark}</div>}
         </div>
       ))}
     </div>
   );
 }
 
+/**
+ * A formatted amount ("412,0 млн сум") with the number large and the unit small,
+ * so money fits a KPI tile without truncation.
+ */
+export function Money({ text }: { text: string }) {
+  const i = text.indexOf(" ");
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      {/* the unit never splits: it stays on the line or moves below as a whole */}
+      <span className="ml-1.5 inline-block whitespace-nowrap font-sans text-[0.5em] font-normal tracking-normal text-fg-muted">
+        {text.slice(i + 1)}
+      </span>
+    </>
+  );
+}
+
 /** Tiny trend line; last point marked. */
 export function Sparkline({
   values,
-  width = 72,
-  height = 22,
+  width = 96,
+  height = 32,
   className,
+  stretch,
 }: {
   values: number[];
   width?: number;
   height?: number;
   className?: string;
+  /** Fill the parent box (non-uniform scale); used for background micro-charts. */
+  stretch?: boolean;
 }) {
   if (values.length < 2) return null;
   const lo = Math.min(...values);
@@ -233,9 +299,30 @@ export function Sparkline({
   const pts = values.map((v, i) => [(i / (values.length - 1)) * (width - 4) + 2, height - 3 - ((v - lo) / span) * (height - 6)]);
   const last = pts[pts.length - 1];
   return (
-    <svg width={width} height={height} className={cn("shrink-0 overflow-visible", className)} aria-hidden>
-      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="rgba(232,238,247,0.55)" strokeWidth={1.5} strokeLinejoin="round" />
-      <circle cx={last[0]} cy={last[1]} r={2.25} fill="#e8eef7" />
+    <svg
+      width={stretch ? "100%" : width}
+      height={stretch ? "100%" : height}
+      viewBox={stretch ? `0 0 ${width} ${height}` : undefined}
+      preserveAspectRatio={stretch ? "none" : undefined}
+      className={cn("shrink-0 overflow-visible", className)}
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="spark-fill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="rgba(232,238,247,0.18)" />
+          <stop offset="100%" stopColor="rgba(232,238,247,0)" />
+        </linearGradient>
+      </defs>
+      <polygon points={`${pts[0][0]},${height} ${pts.map((p) => p.join(",")).join(" ")} ${last[0]},${height}`} fill="url(#spark-fill)" />
+      <polyline
+        points={pts.map((p) => p.join(",")).join(" ")}
+        fill="none"
+        stroke="rgba(232,238,247,0.7)"
+        strokeWidth={1.75}
+        strokeLinejoin="round"
+        vectorEffect={stretch ? "non-scaling-stroke" : undefined}
+      />
+      {!stretch && <circle cx={last[0]} cy={last[1]} r={3} fill="#e8eef7" />}
     </svg>
   );
 }
@@ -252,10 +339,10 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center px-6 py-10 text-center", className)}>
-      {icon && <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg-faint [&_svg]:h-[18px] [&_svg]:w-[18px] [&_svg]:stroke-[1.5]">{icon}</div>}
-      <div className="text-[14px] font-medium text-fg">{title}</div>
-      {children && <div className="mt-1 max-w-md text-[13px] leading-relaxed text-fg-faint">{children}</div>}
+    <div className={cn("flex flex-col items-center justify-center px-6 py-12 text-center", className)}>
+      {icon && <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-fg-faint [&_svg]:h-[22px] [&_svg]:w-[22px] [&_svg]:stroke-[1.5]">{icon}</div>}
+      <div className="text-[16px] font-medium text-fg">{title}</div>
+      {children && <div className="mt-1.5 max-w-md text-[14.5px] leading-relaxed text-fg-faint">{children}</div>}
     </div>
   );
 }
@@ -268,11 +355,15 @@ export function Skeleton({ className }: { className?: string }) {
 export function ViewSkeleton() {
   return (
     <div role="status" aria-label="Загрузка" className="space-y-4">
-      <Skeleton className="h-7 w-72" />
-      <Skeleton className="h-[74px] w-full rounded-[10px]" />
-      <div className="grid grid-cols-12 gap-4">
-        <Skeleton className="col-span-12 h-72 rounded-[10px] lg:col-span-8" />
-        <Skeleton className="col-span-12 h-72 rounded-[10px] lg:col-span-4" />
+      <Skeleton className="h-9 w-80" />
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-[120px] rounded-[12px]" />
+        ))}
+      </div>
+      <div className="grid grid-cols-12 gap-4 lg:gap-6">
+        <Skeleton className="col-span-12 h-80 rounded-[12px] lg:col-span-8" />
+        <Skeleton className="col-span-12 h-80 rounded-[12px] lg:col-span-4" />
       </div>
     </div>
   );
@@ -291,7 +382,7 @@ export function Tabs<T extends string>({
   className?: string;
 }) {
   return (
-    <div role="tablist" className={cn("no-scrollbar flex gap-1 overflow-x-auto border-b border-line", className)}>
+    <div role="tablist" className={cn("no-scrollbar flex gap-1 overflow-x-auto border-b border-line-strong", className)}>
       {tabs.map((t) => {
         const on = t.id === value;
         return (
@@ -302,13 +393,15 @@ export function Tabs<T extends string>({
             aria-selected={on}
             onClick={() => onChange(t.id)}
             className={cn(
-              "relative flex shrink-0 items-center gap-1.5 px-3 pb-2.5 pt-2 text-[13.5px] transition-colors",
-              on ? "text-fg" : "text-fg-faint hover:text-fg",
+              "relative flex h-12 shrink-0 items-center gap-2 rounded-t-lg px-4 text-[15px] transition-colors",
+              on ? "font-medium text-fg" : "text-fg-faint hover:bg-white/[0.03] hover:text-fg",
             )}
           >
             {t.label}
-            {t.count != null && <span className="num rounded bg-white/[0.07] px-1.5 text-[11.5px] text-fg-muted">{t.count}</span>}
-            {on && <motion.span layoutId="tab-underline" className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-amber" />}
+            {t.count != null && (
+              <span className={cn("num rounded-md px-1.5 py-px text-[12.5px]", on ? "bg-amber/15 text-amber" : "bg-white/[0.07] text-fg-muted")}>{t.count}</span>
+            )}
+            {on && <motion.span layoutId="tab-underline" className="absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-amber" />}
           </button>
         );
       })}

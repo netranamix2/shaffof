@@ -1,77 +1,73 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-const TRAIL = "M3 27 C 8 24, 9 16, 15 15 S 22 10, 23 9";
+// Geometry of the mark (32×32): a magnifier whose lens is a network ring.
+// Three companies sit on the ring; the edges between them close into a cartel triangle,
+// one node (the winner) is amber.
+const C = { x: 13.5, y: 13.5, r: 9.5 };
+const NODES = [
+  { x: 13.5, y: 4 }, // top
+  { x: 5.3, y: 18.25 }, // lower left
+  { x: 23, y: 13.5 }, // right: the amber one
+];
+const EDGES = [
+  [0, 1],
+  [1, 2],
+  [2, 0],
+] as const;
 
 /**
- * Tracer mark: a dotted trail leading to a dot.
- * On load the trail is "walked" once and the dot lands — the trace finds its target.
+ * Tracer mark. On load the cartel triangle is drawn inside the lens and the amber node lands.
+ * `animate={false}` renders the final state (footer, favicon-like uses).
  */
 export function LogoMark({ className, animate = true }: { className?: string; animate?: boolean }) {
   const reduce = useReducedMotion();
   const play = animate && !reduce;
-  const uid = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 32 32" className={cn("h-7 w-7", className)} aria-hidden="true">
-      <defs>
-        <mask id={`trail-${uid}`}>
-          <motion.path
-            d={TRAIL}
-            fill="none"
-            stroke="#fff"
-            strokeWidth="5"
-            strokeLinecap="round"
-            initial={play ? { pathLength: 0 } : false}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
-          />
-        </mask>
-        <radialGradient id={`glow-${uid}`}>
-          <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <path
-        d={TRAIL}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeDasharray="0.1 4"
-        opacity="0.8"
-        mask={`url(#trail-${uid})`}
-      />
-      <motion.circle
-        cx="25.5"
-        cy="7"
-        r="9"
-        fill={`url(#glow-${uid})`}
-        initial={play ? { opacity: 0 } : false}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.15, duration: 0.6 }}
-      />
-      <motion.circle
-        cx="25.5"
-        cy="7"
-        r="4"
-        fill="#F59E0B"
-        initial={play ? { scale: 0 } : false}
-        animate={{ scale: 1 }}
-        style={{ transformOrigin: "25.5px 7px" }}
-        transition={{ delay: 1.05, type: "spring", stiffness: 420, damping: 16 }}
-      />
+    <svg viewBox="0 0 32 32" className={cn("h-7 w-7", className)} aria-hidden="true" fill="none">
+      {/* handle */}
+      <path d="M20.6 20.6 L28 28" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+      {/* lens ring */}
+      <circle cx={C.x} cy={C.y} r={C.r} stroke="currentColor" strokeWidth="2.2" opacity="0.9" />
+      {/* cartel triangle */}
+      {EDGES.map(([a, b], i) => (
+        <motion.path
+          key={i}
+          d={`M${NODES[a].x} ${NODES[a].y} L${NODES[b].x} ${NODES[b].y}`}
+          stroke="#F59E0B"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          initial={play ? { pathLength: 0, opacity: 0 } : false}
+          animate={{ pathLength: 1, opacity: 0.85 }}
+          transition={{ duration: 0.5, delay: 0.25 + i * 0.18, ease: [0.65, 0, 0.35, 1] }}
+        />
+      ))}
+      {NODES.map((n, i) => (
+        <motion.circle
+          key={i}
+          cx={n.x}
+          cy={n.y}
+          r={i === 2 ? 3.6 : 2.6}
+          fill={i === 2 ? "#F59E0B" : "currentColor"}
+          stroke="#08111f"
+          strokeWidth="1.4"
+          initial={play ? { scale: 0 } : false}
+          animate={{ scale: 1 }}
+          style={{ transformOrigin: `${n.x}px ${n.y}px` }}
+          transition={{ delay: i === 2 ? 0.95 : 0.1 + i * 0.1, type: "spring", stiffness: 420, damping: 16 }}
+        />
+      ))}
     </svg>
   );
 }
 
-export function Logo() {
+export function Logo({ className }: { className?: string }) {
   return (
-    <span className="flex items-center gap-2 text-fg">
+    <span className={cn("flex items-center gap-2.5 text-fg", className)}>
       <LogoMark />
-      <span className="text-[17px] font-semibold tracking-[-0.02em]">Tracer</span>
+      <span className="text-[18px] font-semibold tracking-[-0.02em]">Tracer</span>
     </span>
   );
 }

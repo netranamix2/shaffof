@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { FlaskConical } from "lucide-react";
+import { Database, FlaskConical, ShieldCheck, UserCheck } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { CountUp } from "@/components/fx/count-up";
@@ -71,7 +71,7 @@ function computed(v: ValidationMetrics) {
 
 function NotComputed() {
   return (
-    <Panel title="Метрики не рассчитаны">
+    <Panel icon={<FlaskConical />} title="Метрики не рассчитаны">
       <EmptyState icon={<FlaskConical />} title="Метрики будут рассчитаны скриптом validation/run_metrics.py">
         Скрипт пишет validation/metrics.json, API отдаёт его на эту страницу. Запуск: <code className="num whitespace-nowrap rounded bg-white/[0.06] px-1.5 py-0.5 text-fg-muted">make metrics</code>
       </EmptyState>
@@ -79,10 +79,10 @@ function NotComputed() {
         {CHECKS.map((c) => (
           <li key={c.n} className="bg-surface px-4 py-3">
             <div className="flex items-baseline gap-2">
-              <span className="num text-[12px] text-fg-faint">{c.n}</span>
-              <span className="text-[13.5px] font-medium text-fg">{c.title}</span>
+              <span className="num text-[13.5px] text-fg-faint">{c.n}</span>
+              <span className="text-[15px] font-medium text-fg">{c.title}</span>
             </div>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-fg-faint">{c.text}</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-fg-faint">{c.text}</p>
           </li>
         ))}
       </ol>
@@ -100,7 +100,7 @@ function Stats({ items }: { items: { label: string; value: React.ReactNode }[] }
       {items.map((it) => (
         <div key={it.label} className="bg-surface-2 px-3.5 py-3">
           <dd className="num text-[22px] font-medium leading-tight tracking-[-0.02em] text-fg">{it.value}</dd>
-          <dt className="mt-0.5 text-[12px] leading-snug text-fg-faint">{it.label}</dt>
+          <dt className="mt-0.5 text-[13.5px] leading-snug text-fg-faint">{it.label}</dt>
         </div>
       ))}
     </dl>
@@ -111,9 +111,9 @@ function Checks({ v }: { v: ValidationMetrics }) {
   const s = v.synthetic_in_real;
   const parsed = v.real_data.protocols_parsed;
   return (
-    <div className="grid grid-cols-12 gap-3 lg:gap-4">
-      <Panel className="col-span-12 xl:col-span-6" title={<Title n="01" t="Реальные картели" />} info={CHECKS[0].text}>
-        <p className="mb-3 text-[12.5px] text-fg-faint">Источник: {v.labeled.source.map((x) => SOURCES[x] ?? x).join(", ")} · отложенная выборка</p>
+    <div className="grid grid-cols-12 gap-4 lg:gap-6">
+      <Panel className="col-span-12 xl:col-span-6" icon={<ShieldCheck />} title={<Title n="01" t="Реальные картели" />} info={CHECKS[0].text}>
+        <p className="mb-3 text-[14px] text-fg-faint">Источник: {v.labeled.source.map((x) => SOURCES[x] ?? x).join(", ")} · отложенная выборка</p>
         <Stats
           items={[
             { label: "лотов в тесте", value: <Num x={v.labeled.test_size} fmt={int} /> },
@@ -124,12 +124,12 @@ function Checks({ v }: { v: ValidationMetrics }) {
         />
       </Panel>
 
-      <Panel className="col-span-12 xl:col-span-6" title={<Title n="02" t="Синтетические картели в реальных лотах" />} info={CHECKS[1].text}>
-        <p className="mb-3 text-[12.5px] text-fg-faint">
+      <Panel className="col-span-12 xl:col-span-6" icon={<FlaskConical />} title={<Title n="02" t="Синтетические картели в реальных лотах" />} info={CHECKS[1].text}>
+        <p className="mb-3 text-[14px] text-fg-faint">
           Генератор <span className="num">{s.generator}</span> · <Num x={s.n_lots} fmt={int} /> лотов · подмешано <Num x={s.n_injected} fmt={int} /> · точность в топ-100{" "}
           <Num x={s.ours.precision_at_top100} fmt={pct} />
         </p>
-        {s.note && <p className="-mt-1.5 mb-3 text-[12.5px] text-amber">{s.note}</p>}
+        {s.note && <p className="-mt-1.5 mb-3 text-[14px] text-amber">{s.note}</p>}
         <div className="grid gap-5 sm:grid-cols-2">
           <Compare
             title="Полнота при 5% ложных тревог"
@@ -152,7 +152,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
         </div>
       </Panel>
 
-      <Panel className="col-span-12 xl:col-span-6" title={<Title n="03" t="Ручная проверка топ-20" />} info={CHECKS[2].text}>
+      <Panel className="col-span-12 xl:col-span-6" icon={<UserCheck />} title={<Title n="03" t="Ручная проверка топ-20" />} info={CHECKS[2].text}>
         <Stats
           items={[
             { label: "тендеров разобрано", value: <Num x={v.manual_review.reviewed} fmt={int} /> },
@@ -163,11 +163,11 @@ function Checks({ v }: { v: ValidationMetrics }) {
           ]}
         />
         {v.manual_review.notes && v.manual_review.notes !== "…" && (
-          <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">{v.manual_review.notes}</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-fg-muted">{v.manual_review.notes}</p>
         )}
       </Panel>
 
-      <Panel className="col-span-12 xl:col-span-6" title={<Title n="04" t="Реальные данные" />} info={CHECKS[3].text}>
+      <Panel className="col-span-12 xl:col-span-6" icon={<Database />} title={<Title n="04" t="Реальные данные" />} info={CHECKS[3].text}>
         <Stats
           items={[
             { label: "сделок загружено", value: <Num x={v.real_data.deals} fmt={int} /> },
@@ -213,11 +213,11 @@ function Compare({
   const max = Math.max(...rows.map((r) => (has(r.value) ? r.value : 0)), 0);
   return (
     <div ref={ref}>
-      <div className="mb-2 text-[12px] text-fg-faint">{title}</div>
+      <div className="mb-2 text-[13.5px] text-fg-faint">{title}</div>
       <ul className="space-y-3">
         {rows.map((r, i) => (
           <li key={r.label}>
-            <div className="flex items-baseline justify-between gap-4 text-[12.5px]">
+            <div className="flex items-baseline justify-between gap-4 text-[14px]">
               <span className={r.ours ? "text-fg" : "text-fg-muted"}>{r.label}</span>
               <span className="num text-fg">{has(r.value) ? fmt(r.value) : <span className="text-fg-faint">—</span>}</span>
             </div>

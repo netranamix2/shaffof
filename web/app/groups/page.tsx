@@ -44,7 +44,7 @@ export default function GroupsPage() {
     <PageShell>
       <ViewHeader title="Группы компаний" meta="Группы совместных торгов, в которые входят победители дел из ленты." />
       <Panel
-        title="Группы в ленте"
+        icon={<Network />} title="Группы в ленте"
         info="Группа — сообщество в графе совместных участий: компании, которые регулярно встречаются в одних и тех же торгах."
         csv={() => ({
           filename: "tracer_groups",

@@ -38,12 +38,12 @@ export function Overpay({ overpay, compact }: { overpay: NonNullable<Tender["ove
             transition={{ left: { type: "spring", stiffness: 70, damping: 14, delay: 0.4 }, opacity: { delay: 0.4 } }}
           />
         </div>
-        <div className="num mt-1.5 flex justify-between text-[13px] text-fg-faint">
+        <div className="num mt-1.5 flex justify-between text-[14.5px] text-fg-faint">
           <span>{fmtMoney(lo)}</span>
           <span>{fmtMoney(hi)}</span>
         </div>
       </div>
-      {!compact && <p className="text-[14px] leading-relaxed text-fg-muted">{overpay.explanation}</p>}
+      {!compact && <p className="text-[15.5px] leading-relaxed text-fg-muted">{overpay.explanation}</p>}
     </div>
   );
 }

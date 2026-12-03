@@ -1,30 +1,28 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSettings } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { fmtInt } from "@/lib/format";
+import { caseNumber } from "@/lib/cases";
+import { fmtInt, fmtPct } from "@/lib/format";
+import type { Signal, Tender } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/** Seconds. Everything runs on wall-clock time (no lag smoothing) and ends before 5 s. */
-const T = {
-  gridIn: [0, 0.6],
-  beam: [0.35, 2.15],
-  gather: [2.2, 3.3],
-  threads: [2.5, 3.5],
-  text: 3.1,
-  end: 3.9,
-} as const;
-const GROUP = 7;
+/** The demo case shown in the hero. Every figure on its card comes from GET /tenders/{id}. */
+const DEMO_TENDER = "526279";
+
+/** Seconds. */
+const T = { netIn: [0, 0.9], pull: [1.1, 2.7], ignite: [2.3, 3.2], ring: [2.9, 3.6], card: 3.0 } as const;
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const span = (t: number, [a, b]: readonly [number, number]) => clamp01((t - a) / (b - a));
 
-/** Deterministic pseudo-random so the group looks the same on every load. */
 function rng(seed: number) {
   return () => {
     seed = (seed * 16807) % 2147483647;
@@ -32,29 +30,112 @@ function rng(seed: number) {
   };
 }
 
-/**
- * Hero: the market as a dense field of faint dots (one dot ≈ N real deals). A scanning beam
- * sweeps across; a handful of dots ignite amber as it passes, then threads pull them into
- * a group. Then the headline.
- */
+// Cluster centre in the visual, as a fraction of its box (the case card sits to its lower right).
+const CLUSTER = { x: 0.34, y: 0.34 };
+const CARTEL = [3, 11, 19];
+
 export function Hero() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [ready, setReady] = useState(false);
-  const [dots, setDots] = useState(0);
+  const { mask } = useSettings();
+  const reduce = useReducedMotion();
   const health = useQuery({ queryKey: ["health"], queryFn: api.health });
+  const tender = useQuery({ queryKey: ["tender", DEMO_TENDER, mask], queryFn: () => api.tender(DEMO_TENDER) });
+  const deals = health.data?.deals;
+  const dealsK = deals ? `${fmtInt(Math.floor(deals / 1000))} тыс.` : null;
+
+  return (
+    <section className="relative w-full overflow-hidden pt-28 sm:pt-32 lg:pt-28">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_78%_40%,rgba(245,158,11,0.07),transparent_70%),radial-gradient(50%_60%_at_10%_80%,rgba(37,99,235,0.08),transparent_70%)]" />
+      <div className="relative mx-auto grid max-w-[1320px] items-center gap-6 px-5 sm:px-8 lg:min-h-[min(calc(100svh-112px),780px)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,600px)] lg:gap-8">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-[680px]"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[13.5px] text-fg-muted backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber shadow-[0_0_10px_2px_rgba(245,158,11,0.6)]" />
+            ИИ для Комитета по конкуренции · сговор на госзакупках
+          </div>
+          <h1 className="serif mt-6 text-balance text-[44px] leading-[1.02] sm:text-[60px] xl:text-[68px]">
+            Tracer находит картели на&nbsp;госзакупках <span className="text-fg-muted">— и собирает улики</span>
+          </h1>
+          <p className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-fg-muted sm:text-[18px]">
+            Анализирует ставки, поведение и связи участников торгов{dealsK ? ` на ${dealsK} реальных сделок` : " на реальных сделках"} и
+            готовит для следователя досье: что подозрительно, почему и сколько переплатил бюджет.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button asChild variant="accent" size="lg">
+              <Link href="/alerts">
+                Открыть рабочее место <ArrowRight />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="bg-white/[0.03] backdrop-blur">
+              <a href="#how">Как это работает</a>
+            </Button>
+          </div>
+        </motion.div>
+
+        <div className="relative -mx-5 h-[540px] sm:mx-0 sm:h-[560px] lg:h-[620px]">
+          <Network />
+          {tender.data && <CaseCard t={tender.data} />}
+          {deals != null && (
+            <div className="num absolute bottom-2 left-0 hidden text-[12px] text-fg-faint sm:block">
+              точки — компании, линии — совместные торги · основа: {fmtInt(deals)} сделок
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
+function Network() {
+  const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = canvas.current!;
     const ctx = cv.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rand = rng(11);
+    const N = 34;
+    // Base positions in unit space, kept away from the card area (lower right).
+    const base: { x: number; y: number; r: number; ph: number }[] = [];
+    while (base.length < N) {
+      const x = 0.05 + rand() * 0.9;
+      const y = 0.05 + rand() * 0.88;
+      const inCard = x > 0.44 && y > 0.42 && y < 0.92;
+      if (inCard && rand() > 0.25) continue;
+      if (base.some((b) => Math.hypot(b.x - x, b.y - y) < 0.085)) continue;
+      base.push({ x, y, r: 2 + rand() * 1.8, ph: rand() * Math.PI * 2 });
+    }
+    // Cartel members start scattered, far from the cluster.
+    const starts = [
+      { x: 0.12, y: 0.12 },
+      { x: 0.7, y: 0.14 },
+      { x: 0.1, y: 0.68 },
+    ];
+    CARTEL.forEach((i, k) => Object.assign(base[i], starts[k], { r: 3 }));
+    const edges: [number, number][] = [];
+    const key = new Set<string>();
+    base.forEach((a, i) => {
+      base
+        .map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) }))
+        .filter((o) => o.j !== i)
+        .sort((p, q) => p.d - q.d)
+        .slice(0, 2)
+        .forEach(({ j }) => {
+          const k = i < j ? `${i}-${j}` : `${j}-${i}`;
+          if (!key.has(k)) {
+            key.add(k);
+            edges.push([i, j]);
+          }
+        });
+    });
+
     let w = 0;
     let h = 0;
-    let gx: number[] = [];
-    let gy: number[] = [];
-    let group: { i: number; x0: number; y0: number; x1: number; y1: number }[] = [];
-    let cx = 0;
-    let cy = 0;
-
     const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = cv.clientWidth;
@@ -62,196 +143,223 @@ export function Hero() {
       cv.width = w * dpr;
       cv.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const mobile = w < 768;
-      const step = mobile ? 11 : 13;
-      gx = [];
-      gy = [];
-      for (let y = step / 2; y < h; y += step) for (let x = step / 2; x < w; x += step) {
-        gx.push(x);
-        gy.push(y);
-      }
-      setDots(gx.length);
-      const cols = Math.ceil((w - step / 2) / step);
-      cx = w * (mobile ? 0.62 : 0.72);
-      cy = h * (mobile ? 0.26 : 0.46);
-      const spread = mobile ? Math.min(w, h) * 0.3 : Math.min(w, h) * 0.34;
-      const ringR = mobile ? 30 : 46;
-      const rand = rng(7);
-      const used = new Set<number>();
-      group = [];
-      for (let k = 0; k < GROUP; k++) {
-        const a = rand() * Math.PI * 2;
-        const r = spread * (0.45 + rand() * 0.55);
-        const px = Math.min(w - step, Math.max(step, cx + Math.cos(a) * r * 1.4));
-        const py = Math.min(h - step, Math.max(step, cy + Math.sin(a) * r));
-        let i = Math.round((py - step / 2) / step) * cols + Math.round((px - step / 2) / step);
-        while (used.has(i)) i++;
-        used.add(i);
-        const ang = (k / GROUP) * Math.PI * 2 - Math.PI / 2;
-        group.push({ i, x0: gx[i], y0: gy[i], x1: cx + Math.cos(ang) * ringR, y1: cy + Math.sin(ang) * ringR });
-      }
     };
 
-    const draw = (t: number) => {
+    const draw = (t: number, clock: number) => {
       ctx.clearRect(0, 0, w, h);
-      const gridA = ease(span(t, T.gridIn));
-      const beamP = span(t, T.beam);
-      const beamX = -80 + beamP * (w + 160);
-      const gather = ease(span(t, T.gather));
-      const threads = ease(span(t, T.threads));
-      const groupIdx = new Set(group.map((g) => g.i));
+      const netA = ease(span(t, T.netIn));
+      const pull = ease(span(t, T.pull));
+      const ignite = ease(span(t, T.ignite));
+      const ring = ease(span(t, T.ring));
+      const s = Math.min(w, h);
+      const cx = CLUSTER.x * w;
+      const cy = CLUSTER.y * h;
+      const triR = Math.max(26, s * 0.065);
 
-      // field
-      ctx.fillStyle = `rgba(141,155,179,${0.2 * gridA})`;
-      for (let i = 0; i < gx.length; i++) {
-        if (groupIdx.has(i)) continue;
-        const near = beamP > 0 && beamP < 1 ? Math.max(0, 1 - Math.abs(gx[i] - beamX) / 70) : 0;
-        if (near > 0) {
-          ctx.fillStyle = `rgba(200,212,230,${0.2 * gridA + 0.45 * near})`;
-          ctx.fillRect(gx[i] - 0.75, gy[i] - 0.75, 1.5, 1.5);
-          ctx.fillStyle = `rgba(141,155,179,${0.2 * gridA})`;
-        } else {
-          ctx.fillRect(gx[i] - 0.75, gy[i] - 0.75, 1.5, 1.5);
+      const pos = base.map((b, i) => {
+        const drift = reduce ? 0 : 1;
+        let x = b.x * w + Math.sin(clock * 0.5 + b.ph) * 5 * drift;
+        let y = b.y * h + Math.cos(clock * 0.42 + b.ph) * 5 * drift;
+        const k = CARTEL.indexOf(i);
+        if (k >= 0) {
+          const ang = -Math.PI / 2 + (k * 2 * Math.PI) / 3 + Math.sin(clock * 0.3) * 0.08 * drift;
+          const tx = cx + Math.cos(ang) * triR;
+          const ty = cy + Math.sin(ang) * triR;
+          x += (tx - x) * pull;
+          y += (ty - y) * pull;
         }
-      }
+        return { x, y };
+      });
 
-      // beam
-      if (beamP > 0 && beamP < 1) {
-        const g = ctx.createLinearGradient(beamX - 120, 0, beamX + 4, 0);
-        g.addColorStop(0, "rgba(232,238,247,0)");
-        g.addColorStop(1, "rgba(232,238,247,0.07)");
-        ctx.fillStyle = g;
-        ctx.fillRect(beamX - 120, 0, 124, h);
-        ctx.fillStyle = "rgba(232,238,247,0.35)";
-        ctx.fillRect(beamX, 0, 1, h);
-      }
-
-      // group: ignite when the beam passes, then gather
-      const pos = group.map((g) => ({
-        x: g.x0 + (g.x1 - g.x0) * gather,
-        y: g.y0 + (g.y1 - g.y0) * gather,
-        lit: t >= T.beam[1] || beamX >= g.x0 ? 1 : 0,
-      }));
-      if (threads > 0) {
-        ctx.strokeStyle = `rgba(245,158,11,${0.55 * threads})`;
-        ctx.lineWidth = 1;
+      // background edges
+      ctx.lineWidth = 1;
+      for (const [a, b] of edges) {
+        const cartelEdge = CARTEL.includes(a) || CARTEL.includes(b);
+        ctx.strokeStyle = `rgba(160,178,205,${(cartelEdge ? 0.1 + 0.08 * (1 - ignite) : 0.12) * netA})`;
         ctx.beginPath();
-        for (let k = 0; k < pos.length; k++) {
-          for (const d of [1, 3]) {
-            const a = pos[k];
-            const b = pos[(k + d) % pos.length];
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(a.x + (b.x - a.x) * threads, a.y + (b.y - a.y) * threads);
-          }
-        }
+        ctx.moveTo(pos[a].x, pos[a].y);
+        ctx.lineTo(pos[b].x, pos[b].y);
         ctx.stroke();
       }
-      for (const p of pos) {
-        if (p.lit) {
-          ctx.fillStyle = "rgba(245,158,11,0.16)";
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#f59e0b";
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillStyle = `rgba(141,155,179,${0.2 * gridA})`;
-          ctx.fillRect(p.x - 0.75, p.y - 0.75, 1.5, 1.5);
-        }
+
+      // detection ring around the cluster
+      if (ring > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(245,158,11,${0.45 * ring})`;
+        ctx.setLineDash([3, 7]);
+        ctx.lineDashOffset = -clock * 8;
+        ctx.beginPath();
+        ctx.arc(cx, cy, triR * 2 * (0.85 + 0.15 * ring), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        // connector to the case card
+        const card = { x: w * 0.47, y: h * 0.49 };
+        ctx.save();
+        ctx.strokeStyle = `rgba(245,158,11,${0.35 * ring})`;
+        ctx.setLineDash([2, 5]);
+        ctx.beginPath();
+        ctx.moveTo(cx + triR * 1.4, cy + triR * 1.4);
+        ctx.lineTo(cx + (card.x - cx) * ring, cy + (card.y - cy) * ring);
+        ctx.stroke();
+        ctx.restore();
       }
+
+      // cartel edges ignite
+      if (ignite > 0) {
+        const pulse = reduce ? 1 : 0.85 + 0.15 * Math.sin(clock * 2.2);
+        ctx.save();
+        ctx.shadowColor = "rgba(245,158,11,0.8)";
+        ctx.shadowBlur = 14 * ignite;
+        ctx.strokeStyle = `rgba(245,158,11,${0.9 * ignite * pulse})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = pos[CARTEL[k]];
+          const b = pos[CARTEL[(k + 1) % 3]];
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(a.x + (b.x - a.x) * ignite, a.y + (b.y - a.y) * ignite);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // nodes
+      base.forEach((b, i) => {
+        const p = pos[i];
+        const k = CARTEL.indexOf(i);
+        if (k >= 0) {
+          const heat = Math.max(pull * 0.5, ignite);
+          if (heat > 0) {
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 22);
+            g.addColorStop(0, `rgba(245,158,11,${0.35 * heat})`);
+            g.addColorStop(1, "rgba(245,158,11,0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 22, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = heat > 0.5 ? "#f59e0b" : `rgba(232,238,247,${0.85 * netA})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.5 + 2.5 * heat, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#060b16";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = `rgba(160,178,205,${0.55 * netA})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
     };
 
     layout();
     let raf = 0;
     let t0 = 0;
-    let done = reduce;
-    let textShown = false;
-    const showText = () => {
-      if (!textShown) {
-        textShown = true;
-        setReady(true);
-      }
+    let visible = true;
+    // One loop at most; it parks while the hero is off screen.
+    const frame = (now: number) => {
+      if (!t0) t0 = now;
+      const clock = (now - t0) / 1000;
+      draw(clock, clock);
+      raf = visible ? requestAnimationFrame(frame) : 0;
     };
-    if (reduce) {
-      draw(T.end);
-      showText();
-    } else {
-      const frame = (now: number) => {
-        if (!t0) t0 = now;
-        const t = (now - t0) / 1000;
-        draw(Math.min(t, T.end));
-        if (t >= T.text) showText();
-        if (t < T.end) raf = requestAnimationFrame(frame);
-        else done = true;
-      };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !reduce && !raf) raf = requestAnimationFrame(frame);
+    });
+    if (reduce) draw(10, 0);
+    else {
+      io.observe(cv);
       raf = requestAnimationFrame(frame);
     }
-    // A hidden tab never runs rAF: make sure the final state still appears on time.
-    const fallback = window.setTimeout(() => {
-      if (!done) {
-        cancelAnimationFrame(raf);
-        done = true;
-        draw(T.end);
-      }
-      showText();
-    }, (T.end + 0.6) * 1000);
-
     const onResize = () => {
       layout();
-      draw(done ? T.end : (performance.now() - t0) / 1000);
+      if (reduce) draw(10, 0);
     };
     window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(fallback);
+      io.disconnect();
       window.removeEventListener("resize", onResize);
     };
   }, []);
 
-  const deals = health.data?.deals;
-  const perDot = deals && dots ? Math.max(1, Math.round(deals / dots)) : null;
+  return <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />;
+}
 
+/* -------------------------------------------------------------------------- */
+
+const LINE: Record<string, (s: Signal) => string | null> = {
+  low_bid_spread: (s) => (typeof s.evidence.cv === "number" ? `ставки отличаются на ${fmtPct(s.evidence.cv, 1)}` : null),
+  rotation_in_group: (s) =>
+    typeof s.evidence.rotation === "number" ? `ротация побед в группе ${fmtPct(s.evidence.rotation, 0)}` : null,
+  near_start_price: (s) =>
+    typeof s.evidence.winner_to_start === "number" ? `цена ${fmtPct(s.evidence.winner_to_start, 1)} от стартовой` : null,
+  fast_submissions: (s) => (typeof s.evidence.minutes_apart === "number" ? `заявки с разницей ${s.evidence.minutes_apart} мин` : null),
+};
+const ORDER = ["low_bid_spread", "rotation_in_group", "near_start_price", "fast_submissions"];
+const LAYER_TAG: Record<string, string> = { bids: "A", behavior: "B", graph: "C", documents: "D" };
+
+function CaseCard({ t }: { t: Tender }) {
+  const reduce = useReducedMotion();
+  const lines = [...t.signals]
+    .sort((a, b) => ORDER.indexOf(a.code) - ORDER.indexOf(b.code))
+    .map((s) => ({ s, text: LINE[s.code]?.(s) }))
+    .filter((x): x is { s: Signal; text: string } => !!x.text)
+    .slice(0, 3);
+  const d = (k: number) => (reduce ? 0 : T.card + k);
   return (
-    <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
-      <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
-      {/* keep the headline readable over the field */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_15%_75%,rgba(6,11,22,0.85),transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#060B16]" />
-
-      {deals != null && (
-        <div className="num pointer-events-none absolute right-5 top-[124px] text-right text-[13px] text-fg-faint sm:right-8 sm:top-24">
-          <span className="text-fg-muted">{fmtInt(deals)} сделок</span>
-          {perDot && <span className="block">одна точка ≈ {fmtInt(perDot)}</span>}
-        </div>
-      )}
-
-      <div className="relative mx-auto flex h-full max-w-[1320px] flex-col justify-end px-5 pb-[12vh] sm:px-8">
-        <div
-          className={cn(
-            "max-w-[860px] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            ready ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-          )}
-        >
-          <p className="text-[15px] text-fg-muted">Tracer — ИИ-ассистент антикартельного следователя</p>
-          <h1 className="serif mt-4 text-[48px] sm:text-[80px] lg:text-[96px]">
-            Другие показывают подозрение.
-            <br />
-            <span className="text-fg-muted">Мы показываем улики.</span>
-          </h1>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild variant="accent" size="lg">
-              <Link href="/alerts">
-                Открыть ленту алертов <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" size="lg">
-              <a href="#how">Как это работает</a>
-            </Button>
-          </div>
-        </div>
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ delay: d(0), duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="glass !absolute bottom-4 right-4 w-[300px] sm:bottom-10 !rounded-2xl p-5 sm:right-0 sm:w-[330px] lg:left-[47%] lg:right-auto lg:top-[49%] lg:bottom-auto"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <div className="num text-[13px] text-fg-faint">Дело {caseNumber(t.tender_id, t.date)}</div>
+        <span className="num rounded-md bg-risk-high/15 px-2 py-0.5 text-[13px] font-medium text-risk-high">
+          риск {t.risk}
+        </span>
       </div>
-    </section>
+      <div className="mt-1.5 text-[16px] font-medium text-fg">{t.category}</div>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+        <motion.div
+          className="h-full rounded-full bg-gradient-to-r from-amber to-risk-high"
+          initial={reduce ? false : { width: 0 }}
+          animate={{ width: `${t.risk}%` }}
+          transition={{ delay: d(0.3), duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </div>
+      <ul className="mt-4 space-y-2.5">
+        {lines.map(({ s, text }, i) => (
+          <motion.li
+            key={s.code}
+            initial={reduce ? false : { opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: d(0.6 + i * 0.45), duration: 0.45 }}
+            className="flex items-center gap-2.5 text-[14px] text-fg"
+          >
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber/15 text-amber">
+              <Check className="h-3 w-3" strokeWidth={3} />
+            </span>
+            <span className="min-w-0 flex-1">{text}</span>
+            <span className="num text-[12px] text-fg-faint">
+              {LAYER_TAG[s.layer]} · +{s.points}
+            </span>
+          </motion.li>
+        ))}
+      </ul>
+      <Link
+        href={`/tenders/${t.tender_id}`}
+        className={cn(
+          "group mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[13.5px] text-fg-muted transition-colors hover:text-fg",
+        )}
+      >
+        Открыть дело и досье
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+      </Link>
+    </motion.div>
   );
 }

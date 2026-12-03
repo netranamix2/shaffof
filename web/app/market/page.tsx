@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, ChartColumn, Database, Handshake, Percent, ShieldAlert, Tags } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -63,24 +63,25 @@ function MarketView({ m }: { m: MarketOverview }) {
   const scored = m.categories.some((c) => c.alerts_high != null);
 
   return (
-    <div className="space-y-3 lg:space-y-4">
+    <div className="space-y-4 lg:space-y-6">
       <Kpis
         items={[
-          { label: "Сделок в обзоре", value: <CountUp value={total} /> },
-          { label: "Категорий", value: <CountUp value={m.categories.length} /> },
+          { icon: <Database />, label: "Сделок в обзоре", value: <CountUp value={total} /> },
+          { icon: <Tags />, label: "Категорий", value: <CountUp value={m.categories.length} /> },
           {
+            icon: <Percent />,
             label: "Сделок по цене ≥ 98% стартовой",
             value: near == null ? "—" : <CountUp value={near} format={(n) => fmtPct(n, 0)} />,
             hot: true,
           },
-          { label: "Устойчивых пар в топе", value: <CountUp value={m.top_pairs.length} /> },
+          { icon: <Handshake />, label: "Устойчивых пар в топе", value: <CountUp value={m.top_pairs.length} /> },
         ]}
       />
 
-      <div className="grid grid-cols-12 gap-3 lg:gap-4">
+      <div className="grid grid-cols-12 gap-4 lg:gap-6">
         <Panel
           className="col-span-12 xl:col-span-7"
-          title="Насколько падает цена"
+          icon={<ChartColumn />} title="Насколько падает цена"
           info="Доля сделок по отношению итоговой цены к стартовой. Янтарный столбец — сделки, где цена почти не упала (≥ 98% стартовой)."
           expandable
           csv={() => ({ filename: "tracer_market_final_to_start", rows: m.near_start_hist.map((b) => ({ bucket: b.bucket, share: b.share })) })}
@@ -90,19 +91,19 @@ function MarketView({ m }: { m: MarketOverview }) {
 
         <Panel
           className="col-span-12 xl:col-span-5"
-          title="Устойчивые пары «заказчик — поставщик»"
+          icon={<Handshake />} title="Устойчивые пары «заказчик — поставщик»"
           info="Пары с наибольшим числом лотов вместе. Справа — средняя итоговая цена к стартовой."
           csv={() => ({ filename: "tracer_market_top_pairs", rows: m.top_pairs.map((p) => ({ customer: p.customer, supplier: p.supplier, lots: p.lots, avg_winner_to_start: p.avg_winner_to_start })) })}
           bodyClassName="px-4 pb-2 pt-1"
         >
-          <div className="grid grid-cols-[minmax(0,1fr)_56px_64px] gap-3 border-b border-line py-2 text-[11.5px] text-fg-faint">
+          <div className="grid grid-cols-[minmax(0,1fr)_56px_64px] gap-3 border-b border-line py-2 text-[13px] text-fg-faint">
             <span>Пара</span>
             <span className="text-right">Лотов</span>
             <span className="text-right">Итог/старт</span>
           </div>
           <ul>
             {m.top_pairs.map((p, i) => (
-              <li key={i} className="grid grid-cols-[minmax(0,1fr)_56px_64px] items-baseline gap-3 border-b border-line py-2 text-[13px] last:border-0">
+              <li key={i} className="grid grid-cols-[minmax(0,1fr)_56px_64px] items-baseline gap-3 border-b border-line py-2 text-[14.5px] last:border-0">
                 <span className="truncate">
                   {p.customer} <span className="text-fg-faint">—</span> {p.supplier}
                 </span>
@@ -115,7 +116,7 @@ function MarketView({ m }: { m: MarketOverview }) {
 
         <Panel
           className="col-span-12 xl:col-span-8"
-          title="Категории"
+          icon={<Tags />} title="Категории"
           info="Нажмите на заголовок столбца, чтобы отсортировать. «Высокий риск» заполнится после запуска модели оценки риска."
           csv={() => ({
             filename: "tracer_market_categories",
@@ -134,7 +135,7 @@ function MarketView({ m }: { m: MarketOverview }) {
           <CategoryTable rows={m.categories} />
         </Panel>
 
-        <Panel className="col-span-12 xl:col-span-4" title="Где больше всего алертов" info="Число лотов высокого риска по категориям.">
+        <Panel className="col-span-12 xl:col-span-4" icon={<ShieldAlert />} title="Где больше всего алертов" info="Число лотов высокого риска по категориям.">
           {scored ? (
             <TopAlerts rows={m.categories} />
           ) : (
@@ -172,7 +173,7 @@ function Histogram({ data }: { data: MarketOverview["near_start_hist"] }) {
             cursor={{ fill: "rgba(255,255,255,0.04)" }}
             content={({ active, payload }) =>
               active && payload?.[0] ? (
-                <div className="glass px-3 py-2 text-[13px]">
+                <div className="glass px-3 py-2 text-[14.5px]">
                   <div className="text-fg-muted">итог / старт {payload[0].payload.label}</div>
                   <div className="num text-fg">{fmtPct(payload[0].payload.share, 1)} сделок</div>
                 </div>
@@ -272,7 +273,7 @@ function TopAlerts({ rows }: { rows: Cat[] }) {
   return (
     <ul className="-my-1">
       {top.map((c) => (
-        <li key={c.category} className="grid grid-cols-[minmax(0,1fr)_120px_40px] items-center gap-4 border-b border-line py-2 text-[13px] last:border-0">
+        <li key={c.category} className="grid grid-cols-[minmax(0,1fr)_120px_40px] items-center gap-4 border-b border-line py-2 text-[14.5px] last:border-0">
           <span className="truncate">{categoryLabel(c.category)}</span>
           <span className="h-1 overflow-hidden rounded-full bg-white/[0.07]">
             <span className="block h-full rounded-full bg-white/60" style={{ width: `${(c.alerts_high! / max) * 100}%` }} />

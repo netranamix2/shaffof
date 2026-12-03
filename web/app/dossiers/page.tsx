@@ -41,7 +41,7 @@ export default function DossiersPage() {
         title="Досье"
         meta="Служебные записки по делам: факты с источниками, проверка фактов, правовая квалификация (ЗРУ-850, ст. 19)."
       />
-      <Panel title={`Дела · досье сформировано: ${ready}`} info="Досье формируется на странице дела кнопкой «Сформировать досье». Текст собирается по шаблону; каждый факт сверяется с данными." bodyClassName="px-4 pb-2 pt-1">
+      <Panel icon={<FileSignature />} title={`Дела · досье сформировано: ${ready}`} info="Досье формируется на странице дела кнопкой «Сформировать досье». Текст собирается по шаблону; каждый факт сверяется с данными." bodyClassName="px-4 pb-2 pt-1">
         {all.isLoading ? (
           <div className="space-y-2 py-2">
             <Skeleton className="h-9" />
@@ -83,7 +83,7 @@ export default function DossiersPage() {
                   <TableCell className="pr-0 text-right">
                     <Link
                       href={c?.dossier_id ? `/dossiers/${c.dossier_id}` : `/tenders/${a.tender_id}`}
-                      className="inline-flex items-center gap-1 text-[13px] text-fg-muted transition-colors hover:text-fg"
+                      className="inline-flex items-center gap-1 text-[14.5px] text-fg-muted transition-colors hover:text-fg"
                     >
                       {c?.dossier_id ? "Открыть" : "К делу"} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>

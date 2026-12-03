@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { EyeOff } from "lucide-react";
+import { Building2, EyeOff, Gavel, Network, Percent, Rows3, ShieldAlert, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { CountUp } from "@/components/fx/count-up";
@@ -33,7 +33,7 @@ function CompanyView({ c }: { c: Company }) {
   // Privacy: individual entrepreneurs (YTT) are never displayed.
   if (c.is_individual) {
     return (
-      <Panel title="Профиль участника">
+      <Panel icon={<EyeOff />} title="Профиль участника">
         <EmptyState icon={<EyeOff />} title="Профиль скрыт">
           Это индивидуальный предприниматель. Данные физических лиц в Tracer не показываются.
         </EmptyState>
@@ -62,49 +62,50 @@ function CompanyView({ c }: { c: Company }) {
               <Link
                 key={g}
                 href={`/groups/${g}`}
-                className="num inline-flex h-6 items-center rounded-md bg-white/[0.06] px-2 text-[12px] text-fg ring-1 ring-inset ring-line-strong transition-colors hover:bg-white/[0.1]"
+                className="num inline-flex h-6 items-center rounded-md bg-white/[0.06] px-2 text-[13.5px] text-fg ring-1 ring-inset ring-line-strong transition-colors hover:bg-white/[0.1]"
               >
                 группа {g}
               </Link>
             ))
           ) : (
-            <span className="text-[12.5px] text-fg-faint">в выявленные группы не входит</span>
+            <span className="text-[14px] text-fg-faint">в выявленные группы не входит</span>
           )}
         </div>
       </ViewHeader>
 
-      <div className="space-y-3 lg:space-y-4">
+      <div className="space-y-4 lg:space-y-6">
         <Kpis
           items={[
-            { label: "Участий в торгах", value: <CountUp value={c.participations} /> },
-            { label: "Побед", value: <CountUp value={c.wins} /> },
-            { label: "Доля побед", value: <CountUp value={c.win_rate} format={(n) => fmtPct(n, 0)} /> },
+            { icon: <Gavel />, label: "Участий в торгах", value: <CountUp value={c.participations} /> },
+            { icon: <Trophy />, label: "Побед", value: <CountUp value={c.wins} /> },
+            { icon: <Percent />, label: "Доля побед", value: <CountUp value={c.win_rate} format={(n) => fmtPct(n, 0)} /> },
             {
+              icon: <ShieldAlert />,
               label: "Риск лотов",
               value: trend.length ? <CountUp value={Math.max(...trend)} /> : "—",
               note: "максимум по лотам ниже",
-              spark: <span title="риск лотов по дате"><Sparkline values={trend} /></span>,
+              spark: <span className="block h-full" title="риск лотов по дате"><Sparkline values={trend} width={200} height={48} stretch /></span>,
             },
-            { label: plural(c.groups.length, ["Группа", "Группы", "Групп"]), value: <CountUp value={c.groups.length} /> },
+            { icon: <Network />, label: plural(c.groups.length, ["Группа", "Группы", "Групп"]), value: <CountUp value={c.groups.length} /> },
           ]}
         />
 
-        <div className="grid grid-cols-12 gap-3 lg:gap-4">
+        <div className="grid grid-cols-12 gap-4 lg:gap-6">
           <Panel
             className="col-span-12 lg:col-span-6"
-            title="С кем ходит на торги"
+            icon={<Users />} title="С кем ходит на торги"
             info="Компании, с которыми эта компания чаще всего участвует в одних и тех же торгах."
             csv={() => ({ filename: `tracer_${c.key}_co_bidders`, rows: c.co_bidders.map((b) => ({ key: b.key, name: b.name, shared_tenders: b.shared_tenders })) })}
           >
             {c.co_bidders.length ? (
               <ul className="-my-1">
                 {c.co_bidders.map((b) => (
-                  <li key={b.key} className="border-b border-line py-2 text-[13.5px] last:border-0">
+                  <li key={b.key} className="border-b border-line py-2 text-[15px] last:border-0">
                     <div className="flex items-baseline justify-between gap-4">
                       <Link href={`/companies/${encodeURIComponent(b.key)}`} className="truncate underline decoration-white/20 underline-offset-4 hover:decoration-white/60">
                         {b.name}
                       </Link>
-                      <span className="num text-[12.5px] text-fg-muted">{fmtInt(b.shared_tenders)} общих торгов</span>
+                      <span className="num text-[14px] text-fg-muted">{fmtInt(b.shared_tenders)} общих торгов</span>
                     </div>
                     <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
                       <div className="h-full rounded-full bg-white/50" style={{ width: `${(b.shared_tenders / maxShared) * 100}%` }} />
@@ -116,14 +117,14 @@ function CompanyView({ c }: { c: Company }) {
               <EmptyState title="Нет данных" className="py-4" />
             )}
           </Panel>
-          <Panel className="col-span-12 lg:col-span-6" title="Заказчики" info="Заказчики, в чьих торгах компания участвовала чаще всего.">
+          <Panel className="col-span-12 lg:col-span-6" icon={<Building2 />} title="Заказчики" info="Заказчики, в чьих торгах компания участвовала чаще всего.">
             {c.top_customers.length ? (
               <ul className="-my-1">
                 {c.top_customers.map((x) => (
-                  <li key={x.key} className="border-b border-line py-2 text-[13.5px] last:border-0">
+                  <li key={x.key} className="border-b border-line py-2 text-[15px] last:border-0">
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="truncate">{x.name}</span>
-                      <span className="num text-[12.5px] text-fg-muted">{fmtInt(x.lots)} лотов</span>
+                      <span className="num text-[14px] text-fg-muted">{fmtInt(x.lots)} лотов</span>
                     </div>
                     <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
                       <div className="h-full rounded-full bg-white/50" style={{ width: `${(x.lots / maxLots) * 100}%` }} />
@@ -138,7 +139,7 @@ function CompanyView({ c }: { c: Company }) {
 
           <Panel
             className="col-span-12"
-            title={`Лоты · последние ${tenders.length}`}
+            icon={<Rows3 />} title={`Лоты · последние ${tenders.length}`}
             csv={() => ({ filename: `tracer_${c.key}_lots`, rows: tenders.map((t) => ({ tender_id: t.tender_id, date: t.date, result: t.is_winner ? "win" : "participation", risk: t.risk })) })}
             bodyClassName="px-4 pb-2 pt-1"
           >
@@ -164,9 +165,9 @@ function CompanyView({ c }: { c: Company }) {
                     <TableCell className="num text-fg-muted">{fmtDate(t.date)}</TableCell>
                     <TableCell>
                       {t.is_winner ? (
-                        <span className="rounded bg-white/[0.08] px-1.5 py-px text-[12px] text-fg">победа</span>
+                        <span className="rounded bg-white/[0.08] px-1.5 py-px text-[13.5px] text-fg">победа</span>
                       ) : (
-                        <span className="text-[12.5px] text-fg-faint">участие</span>
+                        <span className="text-[14px] text-fg-faint">участие</span>
                       )}
                     </TableCell>
                     <TableCell className={cn("num pr-0 text-right font-medium", LEVEL_TEXT[levelOf(t.risk)])}>{t.risk}</TableCell>

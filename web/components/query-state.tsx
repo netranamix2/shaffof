@@ -19,7 +19,7 @@ export function Loading({ label = "Загрузка…", rows = 4 }: { label?: s
 export function ErrorBox({ error, className }: { error: unknown; className?: string }) {
   const msg = error instanceof Error ? error.message : String(error);
   return (
-    <div className={cn("flex items-start gap-3 rounded-xl border border-hairline-strong p-4 text-[14px]", className)}>
+    <div className={cn("flex items-start gap-3 rounded-xl border border-hairline-strong p-4 text-[15.5px]", className)}>
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-fg-muted" />
       <div>
         <div className="font-medium">Не удалось загрузить данные</div>

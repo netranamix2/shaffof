@@ -94,7 +94,7 @@ export function DossierButton({
               animate={{ y: 0, scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
             >
-              <div className="mb-1 text-[13px] text-fg-faint">
+              <div className="mb-1 text-[14.5px] text-fg-faint">
                 Досье · лот <span className="num">{d.tender_id}</span>
               </div>
               <div className="mb-5 text-[20px] font-semibold">Собираем улики</div>
@@ -104,7 +104,7 @@ export function DossierButton({
                   return (
                     <motion.li
                       key={s + i}
-                      className="flex items-center gap-3 text-[14px]"
+                      className="flex items-center gap-3 text-[15.5px]"
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: i <= step ? 1 : 0.25, x: 0 }}
                       transition={{ delay: reduce ? 0 : i * 0.05 }}

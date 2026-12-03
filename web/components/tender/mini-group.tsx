@@ -59,7 +59,7 @@ export function MiniGroup({
   return (
     <div className="space-y-4">
       {!g ? (
-        <div className="flex h-[150px] items-center justify-center text-[13px] text-fg-faint">
+        <div className="flex h-[150px] items-center justify-center text-[14.5px] text-fg-faint">
           {q.isLoading ? "Загрузка…" : "Нет данных группы"}
         </div>
       ) : nodes.length < 3 ? (
@@ -74,7 +74,7 @@ export function MiniGroup({
       </dl>
       <Link
         href={`/groups/${group.id}`}
-        className="group/link flex items-center justify-between text-[14px] text-fg-muted transition-colors hover:text-fg"
+        className="group/link flex items-center justify-between text-[15.5px] text-fg-muted transition-colors hover:text-fg"
       >
         <span>
           Открыть группу <span className="num">{group.id}</span>
@@ -90,7 +90,7 @@ function PairDiagram({ nodes, links, reduce }: { nodes: GNode[]; links: GLink[];
   const [a, b] = nodes;
   const shared = links[0]?.shared;
   if (!b) {
-    return <div className="py-6 text-center text-[14px] text-fg-muted">{a?.name}</div>;
+    return <div className="py-6 text-center text-[15.5px] text-fg-muted">{a?.name}</div>;
   }
   return (
     <div className="flex items-start justify-between py-2">
@@ -104,7 +104,7 @@ function PairDiagram({ nodes, links, reduce }: { nodes: GNode[]; links: GLink[];
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         />
         {shared != null && (
-          <div className="mt-1.5 text-center text-[13px] leading-tight text-fg-muted">
+          <div className="mt-1.5 text-center text-[14.5px] leading-tight text-fg-muted">
             <span className="num text-fg">{shared}</span>
             <br />
             общих торгов
@@ -124,8 +124,8 @@ function Node({ n }: { n: GNode }) {
           n.isWinner ? "h-3.5 w-3.5 rounded-full bg-fg" : "h-3.5 w-3.5 rounded-full border-2 border-fg-muted"
         }
       />
-      <span className="text-[14px] leading-tight text-fg">{n.name}</span>
-      <span className="text-[13px] text-fg-faint">{n.isWinner ? "победитель" : n.loser ? "вечный проигравший" : `побед: ${n.wins}`}</span>
+      <span className="text-[15.5px] leading-tight text-fg">{n.name}</span>
+      <span className="text-[14.5px] text-fg-faint">{n.isWinner ? "победитель" : n.loser ? "вечный проигравший" : `побед: ${n.wins}`}</span>
     </div>
   );
 }
@@ -134,7 +134,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dd className="num text-[18px] text-fg">{value}</dd>
-      <dt className="text-[13px] text-fg-faint">{label}</dt>
+      <dt className="text-[14.5px] text-fg-faint">{label}</dt>
     </div>
   );
 }

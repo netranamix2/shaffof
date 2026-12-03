@@ -30,6 +30,8 @@ export interface Health {
   data_until: string;
   deals: number;
   protocols_parsed: number;
+  /** Optional: lots with a category from GetTrade (not in the contract yet). */
+  lots_with_category?: number;
 }
 
 export interface DashboardSummary {

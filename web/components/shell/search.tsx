@@ -131,15 +131,15 @@ export function GlobalSearch({ className }: { className?: string }) {
         }}
         placeholder="Лот, ИНН или компания"
         aria-label="Поиск: лот, ИНН или компания"
-        className="h-9 w-full rounded-lg border border-line-strong bg-white/[0.04] pl-8 pr-9 text-[13.5px] text-fg placeholder:text-fg-faint transition-colors focus:border-white/30 focus:bg-white/[0.06] focus:outline-none"
+        className="h-9 w-full rounded-lg border border-line-strong bg-white/[0.04] pl-8 pr-9 text-[15px] text-fg placeholder:text-fg-faint transition-colors focus:border-white/30 focus:bg-white/[0.06] focus:outline-none"
       />
-      <kbd className="num pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-line-strong px-1.5 text-[11px] text-fg-faint sm:block">
+      <kbd className="num pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-line-strong px-1.5 text-[12.5px] text-fg-faint sm:block">
         /
       </kbd>
       {open && q.trim() && (
         <div className="glass !absolute left-0 right-0 top-full z-50 mt-2 max-h-[60vh] overflow-auto !rounded-lg p-1.5 sm:min-w-[420px]">
           {results.length === 0 ? (
-            <div className="px-3 py-4 text-[13px] text-fg-faint">Ничего не найдено по «{q.trim()}»</div>
+            <div className="px-3 py-4 text-[14.5px] text-fg-faint">Ничего не найдено по «{q.trim()}»</div>
           ) : (
             (["case", "company", "group"] as const).map((kind) => {
               const part = results.filter((r) => r.kind === kind);
@@ -147,7 +147,7 @@ export function GlobalSearch({ className }: { className?: string }) {
               const { label, Icon } = KIND[kind];
               return (
                 <div key={kind} className="py-1">
-                  <div className="px-2.5 pb-1 text-[11.5px] text-fg-faint">{label}</div>
+                  <div className="px-2.5 pb-1 text-[13px] text-fg-faint">{label}</div>
                   {part.map((h) => {
                     const i = results.indexOf(h);
                     return (
@@ -164,8 +164,8 @@ export function GlobalSearch({ className }: { className?: string }) {
                       >
                         <Icon className="h-3.5 w-3.5 shrink-0 stroke-[1.75] text-fg-faint" />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-fg">{h.title}</span>
-                          <span className="block truncate text-[12px] text-fg-faint">{h.sub}</span>
+                          <span className="block truncate text-[14.5px] text-fg">{h.title}</span>
+                          <span className="block truncate text-[13.5px] text-fg-faint">{h.sub}</span>
                         </span>
                       </button>
                     );

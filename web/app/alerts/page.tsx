@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ArrowUpRight, Inbox, Keyboard, UserCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Coins, Eye, Inbox, Keyboard, Percent, ShieldAlert, UserCheck } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,7 +11,7 @@ import { CountUp } from "@/components/fx/count-up";
 import { PageShell } from "@/components/page-shell";
 import { periodRange, useSettings } from "@/components/providers";
 import { ErrorBox } from "@/components/query-state";
-import { LEVEL_BG, LEVEL_TEXT } from "@/components/risk";
+import { LAYER_ICON, LEVEL_BG, LEVEL_TEXT } from "@/components/risk";
 import { BidLadder } from "@/components/tender/bid-ladder";
 import { DossierButton } from "@/components/tender/dossier-button";
 import { Button } from "@/components/ui/button";
@@ -153,21 +153,24 @@ export default function AlertsPage() {
       />
 
       <Kpis
-        className="mb-4"
+        className="mb-6"
         items={[
           {
+            icon: <ShieldAlert />,
             label: "Высокий риск",
             value: d ? <CountUp value={d.alerts.high} /> : "—",
             note: d ? `${fmtInt(d.alerts.medium)} со средним` : undefined,
           },
-          { label: "Новые дела", value: <CountUp value={counts.new} />, note: `${counts.in_progress} в работе` },
+          { icon: <Inbox />, label: "Новые дела", value: <CountUp value={counts.new} />, note: `${counts.in_progress} в работе` },
           {
+            icon: <Coins />,
             label: "Оценка переплаты",
             value: d ? <CountUp value={d.overpay_total_uzs} format={(n) => fmtMoney(n, "")} /> : "—",
             note: d ? `сум · ${fmtMoney(d.overpay_range_uzs[0], "")}–${fmtMoney(d.overpay_range_uzs[1])}` : undefined,
-            spark: overpaySeries.length > 2 ? <span title="переплата по делам ленты, по дате"><Sparkline values={overpaySeries} width={64} height={20} /></span> : undefined,
+            spark: overpaySeries.length > 2 ? <span className="block h-full" title="переплата по делам ленты, по дате"><Sparkline values={overpaySeries} width={200} height={48} stretch /></span> : undefined,
           },
           {
+            icon: <Percent />,
             label: "Сделок ≥ 98% стартовой",
             value: d ? <CountUp value={d.share_near_start} format={(n) => fmtPct(n, 0)} /> : "—",
             note: d ? `${fmtPct(d.share_1_2_bidders, 0)} торгов с 1–2 участниками` : undefined,
@@ -176,11 +179,12 @@ export default function AlertsPage() {
         ]}
       />
 
-      <div className="grid grid-cols-12 gap-3 lg:gap-4">
+      <div className="grid grid-cols-12 gap-4 lg:gap-6">
         {/* ───── case list ───── */}
-        <section className="panel col-span-12 flex min-w-0 flex-col xl:col-span-7 xl:h-[calc(100dvh-268px)] xl:min-h-[520px]">
-          <div className="border-b border-line px-3 pt-2">
-            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <section className="panel col-span-12 flex min-w-0 flex-col xl:col-span-7 xl:h-[calc(100dvh-150px)] xl:min-h-[640px]">
+          <div className="border-b border-line px-4 pt-1 sm:px-5">
+            <div className="flex items-center gap-1">
+              <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
               {VIEWS.map((v) => {
                 const on = view === v.id;
                 const n = v.id === "new" ? counts.new : v.id === "in_progress" ? counts.in_progress : undefined;
@@ -190,19 +194,23 @@ export default function AlertsPage() {
                     type="button"
                     onClick={() => setView(v.id)}
                     className={cn(
-                      "relative flex shrink-0 items-center gap-1.5 px-2.5 pb-2.5 pt-1.5 text-[13px] transition-colors",
-                      on ? "text-fg" : "text-fg-faint hover:text-fg",
+                      "relative flex h-12 shrink-0 items-center gap-2 px-3 text-[15px] transition-colors",
+                      on ? "font-medium text-fg" : "text-fg-faint hover:text-fg",
                     )}
                   >
                     {v.label}
-                    {n != null && <span className="num rounded bg-white/[0.07] px-1.5 text-[11px] text-fg-muted">{n}</span>}
-                    {on && <motion.span layoutId="view-underline" className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-amber" />}
+                    {n != null && (
+                      <span className={cn("num rounded-md px-1.5 py-px text-[12.5px]", on ? "bg-amber/15 text-amber" : "bg-white/[0.07] text-fg-muted")}>{n}</span>
+                    )}
+                    {on && <motion.span layoutId="view-underline" className="absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-amber" />}
                   </button>
                 );
               })}
+              </div>
+
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">
             {view !== "high" && <ChipSelect label="Риск" value={level} onChange={setLevel} options={LEVELS} allLabel="любой" />}
             <ChipSelect label="Категория" value={category} onChange={setCategory} options={options.categories} />
             <ChipSelect label="Регион" value={region} onChange={setRegion} options={options.regions} />
@@ -214,28 +222,28 @@ export default function AlertsPage() {
                   setCategory("");
                   setRegion("");
                 }}
-                className="px-1.5 text-[12.5px] text-fg-faint underline-offset-4 hover:text-fg hover:underline"
+                className="px-1.5 text-[14px] text-fg-faint underline-offset-4 hover:text-fg hover:underline"
               >
                 Сбросить
               </button>
             )}
-            <div className="ml-auto flex items-center gap-1.5">
+            <div className="ml-auto flex items-center gap-2">
               <ChipSelect label="Сортировка" value={sort === "risk" ? "" : sort} onChange={(v) => setSort((v || "risk") as Sort)} options={SORTS.slice(1)} allLabel="по риску" align="right" />
               <ExportButton rows={rows} get={get} />
             </div>
           </div>
 
-          <div className="hidden grid-cols-[60px_minmax(0,1fr)_112px] gap-3 border-b border-line px-3 py-1.5 text-[11.5px] text-fg-faint sm:grid">
+          <div className="hidden grid-cols-[72px_minmax(0,1fr)_128px] gap-4 border-b border-line px-5 py-2.5 text-[12.5px] font-medium uppercase tracking-[0.05em] text-fg-faint sm:grid">
             <span>Риск</span>
-            <span>Дело · лот · статус · слои</span>
-            <span className="text-right">% старт. · переплата</span>
+            <span>Дело</span>
+            <span className="text-right">% старт. · сум</span>
           </div>
 
           <div ref={listRef} className="app-scroll min-h-0 flex-1 overflow-y-auto">
             {alerts.isLoading ? (
               <div className="space-y-px p-2">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <Skeleton key={i} className="h-[62px]" />
+                  <Skeleton key={i} className="h-[84px]" />
                 ))}
               </div>
             ) : alerts.error ? (
@@ -262,13 +270,13 @@ export default function AlertsPage() {
               </ul>
             )}
           </div>
-          <div className="num flex items-center justify-between gap-3 border-t border-line px-3 py-2 text-[12px] text-fg-faint">
+          <div className="num flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-[14px] text-fg-faint">
             <span>
               {rows.length} {plural(rows.length, ["дело", "дела", "дел"])} в представлении
               {alerts.data && alerts.data.total > rows.length && <> · всего по запросу {fmtInt(alerts.data.total)}</>}
             </span>
             <span className="hidden items-center gap-1.5 font-sans xl:flex">
-              <Keyboard className="h-3.5 w-3.5" />
+              <Keyboard className="h-4 w-4" />
               <Kbd>j</Kbd>/<Kbd>k</Kbd> выбор · <Kbd>Enter</Kbd> открыть · <Kbd>/</Kbd> поиск
             </span>
           </div>
@@ -276,8 +284,8 @@ export default function AlertsPage() {
 
         {/* ───── preview ───── */}
         <div className="hidden xl:col-span-5 xl:block">
-          <div className="sticky top-[72px]">
-            {current ? <Preview key={current.tender_id} a={current} /> : <Panel title="Просмотр"><EmptyState title="Выберите дело слева" /></Panel>}
+          <div className="sticky top-[84px]">
+            {current ? <Preview key={current.tender_id} a={current} /> : <Panel icon={<Eye />} title="Просмотр"><EmptyState title="Выберите дело слева" /></Panel>}
           </div>
         </div>
       </div>
@@ -286,7 +294,7 @@ export default function AlertsPage() {
 }
 
 function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="num rounded border border-line-strong px-1 text-[11px] text-fg-muted">{children}</kbd>;
+  return <kbd className="num rounded-md border border-line-strong px-1.5 py-px text-[12.5px] text-fg-muted">{children}</kbd>;
 }
 
 function ExportButton({ rows, get }: { rows: AlertItem[]; get: ReturnType<typeof useCases>["get"] }) {
@@ -318,9 +326,9 @@ function ExportButton({ rows, get }: { rows: AlertItem[]; get: ReturnType<typeof
           }),
         );
       }}
-      className="inline-flex h-7 items-center gap-1 rounded-full border border-line-strong px-2.5 text-[12.5px] text-fg-muted transition-colors hover:border-white/25 hover:text-fg"
+      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-3.5 text-[14.5px] text-fg-muted transition-colors hover:border-white/25 hover:text-fg"
     >
-      <ArrowUpRight className="h-3 w-3 rotate-90" /> CSV
+      <ArrowUpRight className="h-4 w-4 rotate-90" /> CSV
     </button>
   );
 }
@@ -351,28 +359,28 @@ function CaseRow({
         onClick={onSelect}
         aria-current={active || undefined}
         className={cn(
-          "relative grid grid-cols-[52px_minmax(0,1fr)_auto] items-center gap-3 border-b border-line px-3 py-2.5 transition-colors sm:grid-cols-[60px_minmax(0,1fr)_112px]",
-          active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]",
+          "relative grid min-h-[88px] grid-cols-[60px_minmax(0,1fr)_auto] items-center gap-4 border-b border-line px-4 py-4 transition-colors sm:grid-cols-[72px_minmax(0,1fr)_128px] sm:px-5",
+          active ? "bg-gradient-to-r from-amber/[0.09] via-white/[0.035] to-white/[0.02]" : "hover:bg-white/[0.03]",
         )}
       >
-        {active && <span className="absolute inset-y-0 left-0 w-[2px] bg-amber" />}
+        {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-amber shadow-[0_0_12px_rgba(245,158,11,0.6)]" />}
         <RiskCell risk={a.risk} level={a.level} />
         <div className="min-w-0">
-          <div className="flex min-w-0 items-baseline gap-2">
-            <span className="num shrink-0 text-[12.5px] text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
-            <span className="truncate text-[13.5px] text-fg">{a.category}</span>
+          <div className="flex min-w-0 items-baseline gap-2.5">
+            <span className="num shrink-0 text-[14.5px] text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
+            <span className={cn("truncate text-[16.5px] text-fg", active && "font-medium")}>{a.category}</span>
           </div>
-          <div className="mt-1 flex min-w-0 items-center gap-2">
-            {rec && <StatusChip status={rec.status} className="h-5 text-[11.5px]" />}
-            <LayerIcons layers={a.layers} className="hidden sm:inline-flex" />
-            <span className="num truncate text-[12px] text-fg-faint">
-              № {a.tender_id} · <span className="font-sans">{a.region}</span> · {fmtDate(a.date)}
+          <div className="mt-2 flex min-w-0 items-center gap-2.5">
+            {rec && <StatusChip status={rec.status} />}
+            <LayerIcons layers={a.layers} size="sm" className="hidden sm:inline-flex" />
+            <span className="truncate text-[14px] text-fg-faint">
+              {a.region} · <span className="num">{fmtDate(a.date)}</span>
             </span>
           </div>
         </div>
         <div className="text-right">
-          <div className={cn("num text-[13.5px]", ofStart >= 0.98 ? "text-amber" : "text-fg")}>{fmtPct(ofStart)}</div>
-          <div className="num text-[12px] text-fg-faint">{a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}</div>
+          <div className={cn("num text-[17px] font-medium", ofStart >= 0.98 ? "text-amber" : "text-fg")}>{fmtPct(ofStart)}</div>
+          <div className="num mt-1 text-[14px] text-fg-faint">{a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}</div>
         </div>
       </Link>
     </motion.li>
@@ -391,20 +399,19 @@ function Preview({ a }: { a: AlertItem }) {
   const mine = rec?.status === "in_progress";
 
   return (
-    <section className="panel flex max-h-[calc(100dvh-88px)] flex-col overflow-hidden">
-      <div className="border-b border-line px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="num text-[15px] font-medium text-fg">{caseNumber(a.tender_id, a.date)}</span>
+    <section className="panel flex max-h-[calc(100dvh-104px)] flex-col overflow-hidden">
+      <div className="border-b border-line px-6 py-5">
+        <div className="flex items-center gap-2.5">
+          <span className="num text-[17px] font-medium text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
           {rec && <StatusChip status={rec.status} />}
-          <Link
-            href={`/tenders/${a.tender_id}`}
-            className="ml-auto inline-flex items-center gap-1 text-[12.5px] text-fg-muted transition-colors hover:text-fg"
-          >
-            Открыть дело <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <Button asChild size="sm" className="ml-auto h-9 px-3.5 text-[14px]">
+            <Link href={`/tenders/${a.tender_id}`}>
+              Открыть дело <ArrowRight />
+            </Link>
+          </Button>
         </div>
-        <div className="mt-1 truncate text-[16px] font-medium text-fg">{a.category}</div>
-        <div className="num mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-fg-faint">
+        <div className="mt-2 truncate text-[22px] font-semibold tracking-[-0.01em] text-fg">{a.category}</div>
+        <div className="num mt-1 flex flex-wrap gap-x-3 text-[14px] text-fg-faint">
           <span>лот № {a.tender_id}</span>
           <span className="font-sans">{a.region}</span>
           <span>{rec?.assignee ? <span className="font-sans">исп.: {rec.assignee}</span> : <span className="font-sans">не назначено</span>}</span>
@@ -413,10 +420,13 @@ function Preview({ a }: { a: AlertItem }) {
       </div>
 
       <div className="app-scroll min-h-0 flex-1 overflow-y-auto">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 border-b border-line px-4 py-4">
-          <div>
-            <div className={cn("num text-[40px] font-semibold leading-none tracking-[-0.03em]", LEVEL_TEXT[a.level])}>{a.risk}</div>
-            <div className="mt-1 text-[12px] text-fg-faint">риск из 100</div>
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 border-b border-line px-6 py-6">
+          <div className="relative">
+            <div className={cn("num text-[60px] font-semibold leading-none tracking-[-0.04em]", LEVEL_TEXT[a.level])}>{a.risk}</div>
+            <div className="mt-2 text-[14px] text-fg-faint">риск из 100</div>
+            <div className="mt-2 h-1.5 w-[84px] overflow-hidden rounded-full bg-white/[0.08]">
+              <div className={cn("h-full rounded-full", LEVEL_BG[a.level])} style={{ width: `${a.risk}%` }} />
+            </div>
           </div>
           {d ? <LayerBreakdown signals={d.signals} layers={d.layers} /> : <Skeleton className="h-20" />}
         </div>
@@ -427,43 +437,51 @@ function Preview({ a }: { a: AlertItem }) {
           <Mini label="Переплата" value={a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"} />
         </dl>
 
-        <div className="border-b border-line px-4 py-3">
-          <div className="mb-2 text-[12px] font-medium text-fg-faint">Главные улики</div>
+        <div className="border-b border-line px-6 py-5">
+          <div className="mb-3 text-[13px] font-medium uppercase tracking-[0.05em] text-fg-faint">Главные улики</div>
           {!d ? (
             <div className="space-y-2">
               <Skeleton className="h-12" />
               <Skeleton className="h-12" />
             </div>
           ) : (
-            <ol className="space-y-2">
-              {top.map((s) => (
-                <li key={s.code} className="relative overflow-hidden rounded-md border border-line bg-surface-2 py-2 pl-3.5 pr-3">
-                  <span className={cn("absolute inset-y-0 left-0 w-[3px]", LEVEL_BG[severityOf(s.points)])} />
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="truncate text-[12.5px] font-medium text-fg">{signalLabel(s.code)}</span>
-                    <span className="num shrink-0 text-[12px] text-fg-muted">+{s.points}</span>
-                  </div>
-                  <div className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-fg-muted">{s.reason}</div>
-                </li>
-              ))}
+            <ol className="space-y-2.5">
+              {top.map((s) => {
+                const Icon = LAYER_ICON[s.layer];
+                return (
+                  <li key={s.code} className="relative flex gap-3 overflow-hidden rounded-xl border border-line bg-white/[0.025] py-3 pl-4 pr-4">
+                    <span className={cn("absolute inset-y-0 left-0 w-1", LEVEL_BG[severityOf(s.points)])} />
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-fg-muted">
+                      <Icon className="h-4 w-4 stroke-[1.75]" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="truncate text-[15.5px] font-medium text-fg">{signalLabel(s.code)}</span>
+                        <span className="num shrink-0 rounded-md bg-white/[0.06] px-1.5 text-[13.5px] text-fg">+{s.points}</span>
+                      </div>
+                      <div className="mt-1 line-clamp-2 text-[14.5px] leading-snug text-fg-muted">{s.reason}</div>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           )}
         </div>
 
         {d && d.bids.length > 0 && (
-          <div className="border-b border-line px-4 py-3">
-            <div className="mb-1 text-[12px] font-medium text-fg-faint">Ставки</div>
+          <div className="border-b border-line px-6 py-5">
+            <div className="mb-2 text-[13px] font-medium uppercase tracking-[0.05em] text-fg-faint">Ставки</div>
             <BidLadder bids={d.bids} startPrice={d.start_price} />
           </div>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
-        <Button size="sm" variant="outline" onClick={() => actions?.take()} disabled={!actions || mine}>
+      <div className="flex flex-wrap items-center gap-2 border-t border-line px-6 py-4">
+        <Button variant="outline" onClick={() => actions?.take()} disabled={!actions || mine}>
           <UserCheck /> {mine ? "В работе" : "Взять в работу"}
         </Button>
-        {d && <DossierButton tender={d} size="sm" className="" onCreated={(id) => actions?.dossier(id)} />}
-        <Button size="sm" variant="ghost" asChild className="ml-auto">
+        {d && <DossierButton tender={d} className="" onCreated={(id) => actions?.dossier(id)} />}
+        <Button variant="ghost" asChild className="ml-auto">
           <Link href={`/tenders/${a.tender_id}`}>Все улики</Link>
         </Button>
       </div>
@@ -473,10 +491,10 @@ function Preview({ a }: { a: AlertItem }) {
 
 function Mini({ label, value, note, hot }: { label: string; value: React.ReactNode; note?: string; hot?: boolean }) {
   return (
-    <div className="kpi-cell min-w-0 px-4 py-2.5">
-      <dt className="text-[11.5px] text-fg-faint">{label}</dt>
-      <dd className={cn("num mt-0.5 truncate text-[14px]", hot ? "text-amber" : "text-fg")}>{value}</dd>
-      {note && <div className="num truncate text-[11.5px] text-fg-faint">{note}</div>}
+    <div className="kpi-cell min-w-0 px-5 py-4">
+      <dt className="text-[13.5px] text-fg-faint">{label}</dt>
+      <dd className={cn("num mt-1 truncate text-[16.5px] font-medium", hot ? "text-amber" : "text-fg")}>{value}</dd>
+      {note && <div className="num truncate text-[13px] text-fg-faint">{note}</div>}
     </div>
   );
 }

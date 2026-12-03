@@ -1,10 +1,12 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { useSettings } from "@/components/providers";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { USE_MOCKS } from "@/lib/api";
 import type { I18nKey } from "@/lib/i18n";
@@ -17,8 +19,46 @@ const NAV: { href: string; key: I18nKey; match: string[] }[] = [
   { href: "/validation", key: "nav.validation", match: ["/validation"] },
 ];
 
+const LANDING_NAV = [
+  { href: "#problem", label: "Проблема" },
+  { href: "#how", label: "Как работает" },
+  { href: "#cartels", label: "Картели" },
+  { href: "#data", label: "Данные" },
+  { href: "#validation", label: "Проверка" },
+];
+
+/** Landing: section nav + one CTA, nothing else. */
+function LandingBar() {
+  return (
+    <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="glass pointer-events-auto mx-auto flex h-14 max-w-[1320px] items-center gap-6 !rounded-2xl pl-4 pr-2 sm:h-16 sm:pl-5">
+        <Link href="/" aria-label="Tracer" className="shrink-0">
+          <Logo />
+        </Link>
+        <nav className="hidden items-center lg:flex">
+          {LANDING_NAV.map((n) => (
+            <a key={n.href} href={n.href} className="rounded-md px-3 py-2 text-[14.5px] text-fg-muted transition-colors hover:text-fg">
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <Button asChild variant="accent" className="ml-auto h-10 px-4 sm:h-11 sm:px-5">
+          <Link href="/alerts">
+            Открыть рабочее место <ArrowRight />
+          </Link>
+        </Button>
+      </div>
+    </header>
+  );
+}
+
 export function TopBar() {
   const pathname = usePathname();
+  if (pathname === "/") return <LandingBar />;
+  return <DossierBar pathname={pathname} />;
+}
+
+function DossierBar({ pathname }: { pathname: string }) {
   const { t, lang, setLang, mask, setMask } = useSettings();
 
   const nav = (

@@ -60,7 +60,7 @@ export function SubmissionTimeline({
               >
                 <span
                   className={cn(
-                    "num absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px]",
+                    "num absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[14.5px]",
                     fast ? "text-amber" : "text-fg-faint",
                   )}
                 >
@@ -79,8 +79,8 @@ export function SubmissionTimeline({
               transition={{ delay: 0.25 + i * 0.18, duration: 0.3 }}
             />
             <div className="absolute top-10 w-28 -translate-x-1/2 text-center" style={{ left: `${pos(i)}%` }}>
-              <div className="truncate text-[14px] text-fg">{b.company.name}</div>
-              <div className="num text-[13px] text-fg-faint">{fmtDateTime(b.submitted_at)}</div>
+              <div className="truncate text-[15.5px] text-fg">{b.company.name}</div>
+              <div className="num text-[14.5px] text-fg-faint">{fmtDateTime(b.submitted_at)}</div>
             </div>
           </div>
         );

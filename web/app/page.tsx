@@ -1,38 +1,70 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Building2, CalendarRange, Database, FileStack, Landmark, ListChecks, Server, Tags, Users } from "lucide-react";
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/fx/count-up";
 import { Reveal } from "@/components/fx/reveal";
+import { CartelSteps } from "@/components/landing/cartels";
+import { GapCompare } from "@/components/landing/gap";
 import { Hero } from "@/components/landing/hero";
-import { LayersExplorer } from "@/components/landing/layers-explorer";
+import { LayersDiagram } from "@/components/landing/layers";
+import { ProblemStats, RiggingScheme } from "@/components/landing/problem";
 import { LogoMark } from "@/components/logo";
 import { useSettings } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, fmtNum, fmtPct } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 // Content: docs/01_Tracer_idea.md. Committee figures are cited with their source;
-// every figure about our own data comes from /health and /dashboard/summary.
+// every figure about our own data comes from /health, /dashboard/summary and /validation.
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Problem />
-      <Gap />
-      <Section id="how" label="Как это работает" title="Четыре слоя улик">
+      <Section id="problem" label="Проблема" title="Сговор выглядит как обычная конкуренция">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-8">
+          <Reveal>
+            <p className="mb-5 max-w-xl text-[17px] leading-relaxed text-fg-muted">
+              Несколько компаний заранее решают, кто выиграет лот. Остальные подают заявки «для вида», чуть дороже победителя.
+              В следующий раз выигрывает другой из той же группы. <span className="text-fg">Бюджет платит почти стартовую цену.</span>
+            </p>
+            <RiggingScheme />
+          </Reveal>
+          <ProblemStats />
+        </div>
+      </Section>
+      <Section
+        label="Пробел"
+        title={
+          <>
+            Цену заказчика проверяют. <span className="text-fg-muted">Участников — нет.</span>
+          </>
+        }
+      >
+        <GapCompare />
+      </Section>
+      <Section
+        id="how"
+        label="Как это работает"
+        title="Четыре слоя улик"
+        lead="Каждый слой ищет свой след сговора, и каждый признак сравнивается с нормой своей категории товара. Один признак ничего не доказывает — поэтому мы собираем несколько независимых."
+      >
         <Reveal>
-          <p className="mb-12 max-w-2xl text-[17px] leading-relaxed text-fg-muted">
-            Каждый слой ищет свой след сговора, и каждый признак сравнивается с нормой своей категории товара — так меньше
-            ложных тревог. Один признак ничего не доказывает, поэтому мы собираем несколько независимых.
-          </p>
+          <LayersDiagram />
         </Reveal>
-        <Reveal>
-          <LayersExplorer />
-        </Reveal>
+      </Section>
+      <Section
+        id="cartels"
+        label="Картели"
+        title="Как Tracer находит картели"
+        lead="Сговор — это не один подозрительный лот, а группа, которая годами делит рынок. Поэтому Tracer ищет группы."
+      >
+        <CartelSteps />
       </Section>
       <RealData />
       <Validation />
@@ -47,256 +79,353 @@ function Section({
   id,
   label,
   title,
+  lead,
   children,
 }: {
   id?: string;
   label: string;
   title: React.ReactNode;
+  lead?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-[1320px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-      <div className="border-t border-hairline pt-6">
-        <Reveal>
-          <div className="text-[14px] text-fg-faint">{label}</div>
-          <h2 className="serif mb-10 mt-3 max-w-4xl text-[44px] sm:text-[72px]">{title}</h2>
-        </Reveal>
-        {children}
-      </div>
+    <section id={id} className="mx-auto max-w-[1320px] scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16">
+      <Reveal>
+        <div className="flex items-center gap-3 text-[13px] uppercase tracking-[0.1em] text-amber/90">
+          <span className="h-px w-8 bg-amber/60" />
+          {label}
+        </div>
+        <h2 className="serif mt-4 max-w-4xl text-[38px] sm:text-[56px]">{title}</h2>
+        {lead && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-fg-muted">{lead}</p>}
+      </Reveal>
+      <div className="mt-10">{children}</div>
     </section>
   );
 }
 
-function Problem() {
-  return (
-    <Section label="Проблема" title="Сговор выглядит как обычная конкуренция">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-        <Reveal>
-          <p className="text-[18px] leading-relaxed text-fg-muted">
-            Несколько компаний заранее решают, кто выиграет лот. Остальные подают заявки «для вида», чуть дороже
-            победителя. В следующий раз выигрывает другой из той же группы.{" "}
-            <span className="text-fg">Бюджет платит почти стартовую цену.</span>
-          </p>
-          <p className="mt-6 text-[18px] leading-relaxed text-fg-muted">
-            Сейчас такое находят в основном по жалобам и ручной сверке таблиц.
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="num text-[88px] leading-none tracking-[-0.05em] text-fg sm:text-[120px]">
-            <CountUp value={1145} duration={2} />
-          </div>
-          <div className="mt-3 max-w-sm text-[18px] text-fg">случаев согласованных действий участников торгов в 2025 году</div>
-          <dl className="mt-8 grid grid-cols-3 divide-x divide-hairline border-y border-hairline">
-            <Fact value={<><CountUp value={23} /> тыс.</>} label="закупок проверено" />
-            <Fact
-              value={
-                <>
-                  <CountUp
-                    value={18.8}
-                    format={(n) => n.toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-                  />{" "}
-                  трлн
-                </>
-              }
-              label="сумов в этих закупках"
-            />
-            <Fact value={<CountUp value={685} />} label="случаев аффилированности" />
-          </dl>
-          <div className="mt-4 text-[13px] text-fg-faint">Источник: статистика Комитета за 2025 год (kun.uz)</div>
-        </Reveal>
-      </div>
-    </Section>
-  );
-}
+/* -------------------------------------------------------------------------- */
 
-function Fact({ value, label }: { value: React.ReactNode; label: string }) {
+function Bar({ share, hot }: { share: number; hot?: boolean }) {
+  const reduce = useReducedMotion();
   return (
-    <div className="px-3 py-4 first:pl-0 sm:px-5">
-      <dd className="num text-[20px] tracking-[-0.02em] sm:text-[26px]">{value}</dd>
-      <dt className="mt-1 text-[13px] leading-snug text-fg-faint">{label}</dt>
+    <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
+      <motion.div
+        className={cn("h-full rounded-full", hot ? "bg-amber" : "bg-fg/70")}
+        initial={reduce ? false : { width: 0 }}
+        whileInView={{ width: `${Math.min(1, share) * 100}%` }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+      />
     </div>
   );
 }
 
-function Gap() {
+function DotCounter() {
   const reduce = useReducedMotion();
   return (
-    <Section
-      label="Пробел"
-      title={
-        <>
-          Цену заказчика проверяют. <span className="text-fg-muted">Участников — нет.</span>
-        </>
-      }
-    >
-      <div className="grid lg:grid-cols-2 lg:divide-x lg:divide-hairline">
-        <Reveal className="pb-12 lg:pb-0 lg:pr-12">
-          <div className="text-[14px] text-fg-faint">ИИ-модуль на госзакупках, с 1 марта 2026</div>
-          <h3 className="serif mt-2 text-[34px]">Смотрит на стартовую цену</h3>
-          <p className="mt-3 max-w-md text-[16px] leading-relaxed text-fg-muted">
-            Сравнивает стартовую цену лота со средней по рынку и помечает лот, если цена выше на 10% или ниже на 20%.
-          </p>
-          <div className="mt-10 max-w-md">
-            <div className="relative h-14">
-              <div className="absolute inset-x-0 top-1/2 h-px bg-hairline-strong" />
-              <div className="absolute top-1/2 h-8 -translate-y-1/2 border-x border-white/30" style={{ left: "20%", width: "50%" }} />
-              <div className="absolute top-1/2 h-10 w-px -translate-y-1/2 bg-fg-muted" style={{ left: "53%" }} />
-              <motion.div
-                className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg"
-                initial={reduce ? false : { left: "5%" }}
-                whileInView={{ left: "60%" }}
-                viewport={{ once: true }}
-                transition={{ type: "spring", stiffness: 50, damping: 12, delay: 0.3 }}
-              />
-            </div>
-            <div className="num relative h-5 text-[13px] text-fg-faint">
-              <span className="absolute -translate-x-1/2" style={{ left: "20%" }}>−20%</span>
-              <span className="absolute -translate-x-1/2" style={{ left: "53%" }}>рынок</span>
-              <span className="absolute -translate-x-1/2" style={{ left: "70%" }}>+10%</span>
-            </div>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1} className="border-t border-hairline pt-12 lg:border-t-0 lg:pl-12 lg:pt-0">
-          <div className="text-[14px] text-fg-faint">Tracer</div>
-          <h3 className="serif mt-2 text-[34px]">Смотрит на поведение участников</h3>
-          <ul className="mt-6">
-            {[
-              "ставки «для вида» чуть выше победителя",
-              "одни и те же компании выигрывают по очереди",
-              "пары «заказчик — поставщик» раз за разом почти по стартовой цене",
-              "заявки, поданные с разницей в минуты",
-            ].map((s, i) => (
-              <motion.li
-                key={s}
-                className="flex items-baseline gap-4 border-b border-hairline py-3 text-[16px] text-fg"
-                initial={reduce ? false : { opacity: 0, x: -8 }}
-                whileInView={{ opacity: 1, x: 0, transitionEnd: { transform: "none" } }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
-              >
-                <span className="num text-[13px] text-fg-faint">0{i + 1}</span>
-                {s}
-              </motion.li>
-            ))}
-          </ul>
-        </Reveal>
+    <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-1">
+      {Array.from({ length: 40 }, (_, i) => (
+        <motion.span
+          key={i}
+          className="aspect-square rounded-full bg-fg/60"
+          initial={reduce ? false : { opacity: 0.1 }}
+          whileInView={{ opacity: 0.75 }}
+          viewport={{ once: true }}
+          transition={{ delay: i * 0.025 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function DataCard({
+  icon: Icon,
+  value,
+  label,
+  visual,
+  note,
+  delay = 0,
+}: {
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  value: React.ReactNode;
+  label: string;
+  visual: React.ReactNode;
+  note?: React.ReactNode;
+  delay?: number;
+}) {
+  return (
+    <Reveal delay={delay} className="glass-card flex flex-col p-5 sm:p-6">
+      <div className="flex items-center justify-between">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.06] text-fg-muted">
+          <Icon className="h-5 w-5" strokeWidth={1.6} />
+        </span>
+        {note && <span className="num text-[12.5px] text-fg-faint">{note}</span>}
       </div>
-    </Section>
+      <div className="num mt-5 text-[38px] leading-none tracking-[-0.03em] text-fg sm:text-[44px]">{value}</div>
+      <div className="mt-2 text-[15px] leading-snug text-fg-muted">{label}</div>
+      <div className="mt-auto pt-5">{visual}</div>
+    </Reveal>
   );
 }
 
 function RealData() {
   const { mask } = useSettings();
-  const health = useQuery({ queryKey: ["health"], queryFn: api.health });
-  const dash = useQuery({ queryKey: ["dashboard", mask], queryFn: api.dashboard });
-  const h = health.data;
-  const d = dash.data;
-  const items = [
-    { v: h?.deals, label: "сделок на etender.uzex.uz загружено" },
-    { v: h?.protocols_parsed, label: "протоколов итогов разобрано в ставки" },
-    { v: d?.deals, label: "сделок за последний год в анализе" },
-    { v: d?.alerts.high, label: "алертов высокого риска" },
-  ];
+  const h = useQuery({ queryKey: ["health"], queryFn: api.health }).data;
+  const d = useQuery({ queryKey: ["dashboard", mask], queryFn: api.dashboard }).data;
+  const pct = (x: number) => <CountUp value={x * 100} format={(n) => `${Math.round(n)}%`} />;
   return (
-    <Section label="Реальные данные" title="Открытый портал, реальные протоколы">
-      <Reveal>
-        <p className="mb-12 max-w-2xl text-[17px] leading-relaxed text-fg-muted">
-          У каждого лота есть протокол итогов: все участники, их цены, баллы и время подачи. Это та самая статистика
-          ставок, на которой держатся мировые антикартельные системы — на узбекских данных.
-        </p>
-      </Reveal>
-      <Reveal>
-        <dl className="grid grid-cols-2 border-y border-hairline lg:grid-cols-4 lg:divide-x lg:divide-hairline">
-          {items.map((it, i) => (
-            <div
-              key={it.label}
-              className={`py-6 lg:px-6 lg:first:pl-0 ${i % 2 ? "pl-4" : "pr-4"} ${i < 2 ? "border-b border-hairline lg:border-b-0" : ""}`}
-            >
-              <dd className="num text-[34px] leading-none tracking-[-0.03em] sm:text-[48px]">
-                {it.v != null ? <CountUp value={it.v} duration={1.8} /> : "—"}
-              </dd>
-              <dt className="mt-3 text-[14px] leading-snug text-fg-muted">{it.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
-      <div className="num mt-4 text-[13px] text-fg-faint">
-        {h ? `данные до ${fmtDate(h.data_until)} · ` : ""}источник: /health и /dashboard/summary
+    <Section
+      id="data"
+      label="Реальные данные"
+      title="Открытый портал, реальные протоколы"
+      lead="У каждого лота есть протокол итогов: все участники, их цены, баллы и время подачи. Это та самая статистика ставок, на которой держатся мировые антикартельные системы — на узбекских данных."
+    >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <DataCard
+          icon={Database}
+          value={h ? <CountUp value={h.deals} duration={1.8} /> : "—"}
+          label="сделок etender.uzex.uz загружено"
+          visual={<DotCounter />}
+        />
+        <DataCard
+          icon={CalendarRange}
+          delay={0.06}
+          value={d ? <CountUp value={d.deals} duration={1.8} /> : "—"}
+          label="сделок за последние 12 месяцев в анализе"
+          note={d && h ? `${fmtPct(d.deals / h.deals, 1)} всех` : undefined}
+          visual={d && h ? <Bar share={d.deals / h.deals} /> : null}
+        />
+        {h?.lots_with_category != null && (
+          <DataCard
+            icon={Tags}
+            delay={0.12}
+            value={<CountUp value={h.lots_with_category} duration={1.8} />}
+            label="лотов с категорией товара — для сравнения с нормой"
+            note={d ? `${fmtPct(h.lots_with_category / d.deals, 0)} сделок года` : undefined}
+            visual={d ? <Bar share={h.lots_with_category / d.deals} /> : null}
+          />
+        )}
+        <DataCard
+          icon={FileStack}
+          delay={0.18}
+          value={h ? <CountUp value={h.protocols_parsed} duration={1.8} /> : "—"}
+          label="протоколов итогов разобрано в ставки"
+          note={h?.lots_with_category ? `${fmtPct(h.protocols_parsed / h.lots_with_category, 0)} лотов` : undefined}
+          visual={h?.lots_with_category ? <Bar share={h.protocols_parsed / h.lots_with_category} /> : null}
+        />
+        <DataCard
+          icon={ListChecks}
+          delay={0.24}
+          value={d ? pct(d.share_near_start) : "—"}
+          label="сделок закрыты по цене ≥ 98% стартовой"
+          visual={d ? <Bar share={d.share_near_start} hot /> : null}
+        />
+        <DataCard
+          icon={Users}
+          delay={0.3}
+          value={d ? pct(d.share_1_2_bidders) : "—"}
+          label="торгов прошли с 1–2 участниками"
+          visual={d ? <Bar share={d.share_1_2_bidders} hot /> : null}
+        />
+      </div>
+      <div className="num mt-5 text-[13px] text-fg-faint">
+        {h ? `данные до ${fmtDate(h.data_until)} · ` : ""}источник: etender.uzex.uz, открытый API · /health и /dashboard/summary
       </div>
     </Section>
   );
 }
 
+/* -------------------------------------------------------------------------- */
+
+const ok = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
+
 function Validation() {
-  const steps = [
-    {
-      t: "На реальных картелях",
-      d: "Отложенная часть швейцарских и японских датасетов. Точность и полнота отдельно, а не одна «аккуратность».",
-    },
-    {
-      t: "На узбекских лотах",
-      d: "В реальные лоты подмешиваем синтетические картели. Генератор пишет не автор модели.",
-    },
-    {
-      t: "Против простых правил",
-      d: "«Цена не ниже 98% стартовой», «один участник». Если где-то мы не лучше — говорим.",
-    },
-    {
-      t: "Ручная проверка",
-      d: "20 самых рискованных реальных тендеров: где есть очевидное законное объяснение.",
-    },
-  ];
+  const v = useQuery({ queryKey: ["validation"], queryFn: api.validation }).data;
+  const s = v?.synthetic_in_real;
+  const rules = s ? Object.values(s.baselines).map((b) => b.recall_at_fpr5) : [];
+  const ruleMax = rules.length ? Math.max(...rules) : undefined;
+  const computed = ok(v?.labeled.test_size) && v!.labeled.test_size > 0;
+  const nearStart = v?.real_data.share_near_start;
   return (
-    <Section label="Проверка модели" title="Как мы проверяем, что это работает">
-      <ol className="border-t border-hairline">
-        {steps.map((s, i) => (
-          <li key={s.t} className="border-b border-hairline">
-            <Reveal className="grid gap-2 py-6 sm:grid-cols-[64px_minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-8">
-              <span className="num text-[15px] text-fg-faint">0{i + 1}</span>
-              <span className="serif text-[28px] sm:text-[32px]">{s.t}</span>
-              <p className="text-[16px] leading-relaxed text-fg-muted">{s.d}</p>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-      <Link
-        href="/validation"
-        className="group mt-6 inline-flex items-center gap-2 text-[14px] text-fg-muted transition-colors hover:text-fg"
-      >
-        Все метрики — на странице «Проверка модели», только из validation/metrics.json
-        <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform group-hover:translate-x-1" />
+    <Section
+      id="validation"
+      label="Проверка модели"
+      title="Как мы проверяем, что это работает"
+      lead="Четыре независимые проверки. Все числа — из validation/metrics.json: их считает скрипт, руками сюда ничего не вносится."
+    >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <VCard n="01" title="На реальных картелях" text="Отложенная выборка доказанных картелей Швейцарии и Японии.">
+          <Big value={computed ? fmtPct(v!.labeled.precision, 1) : "—"} label="точность" />
+          <div className="num mt-2 text-[14px] text-fg-muted">
+            ROC-AUC {computed ? fmtNum(v!.labeled.roc_auc, 3) : "—"} · полнота {computed ? fmtPct(v!.labeled.recall, 1) : "—"}
+          </div>
+        </VCard>
+        <VCard n="02" title="Синтетика в реальных лотах" text="В настоящие лоты подмешаны картели; полнота при 5% ложных тревог." delay={0.06}>
+          <Big value={s && s.n_lots > 0 ? fmtPct(s.ours.recall_at_fpr5, 1) : "—"} label="Tracer" hot />
+          <div className="mt-3 space-y-2">
+            <MiniBar label="Tracer" v={s?.ours.recall_at_fpr5} hot />
+            <MiniBar label="простые правила" v={ruleMax} />
+          </div>
+        </VCard>
+        <VCard n="03" title="Простые правила" text="«Цена ≥ 98% стартовой», «один участник» — на той же выборке." delay={0.12}>
+          <Big value={s && s.n_lots > 0 && ok(ruleMax) ? fmtPct(ruleMax, 0) : "—"} label="полнота при 5% ложных тревог" />
+          {ok(nearStart) && (
+            <p className="mt-2 text-[13.5px] leading-snug text-fg-muted">
+              Правило «≥ 98%» срабатывает на {fmtPct(nearStart, 0)} всех сделок — при допуске 5% ложных тревог оно не ловит ничего.
+            </p>
+          )}
+        </VCard>
+        <VCard n="04" title="Ручная проверка" text="20 самых рискованных реальных тендеров: есть ли законное объяснение." delay={0.18}>
+          {v && v.manual_review.reviewed > 0 ? (
+            <Big value={String(v.manual_review.reviewed)} label="тендеров разобрано" />
+          ) : (
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1.5 text-[15px] text-amber">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />в процессе
+              </span>
+            </div>
+          )}
+        </VCard>
+      </div>
+      {s?.generator && s.generator !== "gen_b" && (
+        <p className="mt-4 text-[13px] text-fg-faint">
+          Синтетика сейчас от генератора {s.generator}; независимый генератор gen_b ещё подключается.
+        </p>
+      )}
+      <Link href="/validation" className="group mt-4 inline-flex items-center gap-2 text-[14px] text-fg-muted transition-colors hover:text-fg">
+        Все метрики — на странице «Проверка модели»
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </Link>
     </Section>
   );
 }
 
+function VCard({
+  n,
+  title,
+  text,
+  children,
+  delay = 0,
+}: {
+  n: string;
+  title: string;
+  text: string;
+  children: React.ReactNode;
+  delay?: number;
+}) {
+  return (
+    <Reveal delay={delay} className="glass-card flex flex-col p-5 sm:p-6">
+      <div className="num text-[13px] text-fg-faint">{n}</div>
+      <div className="mt-1 text-[18px] font-medium text-fg">{title}</div>
+      <div className="mt-5">{children}</div>
+      <p className="mt-auto pt-5 text-[13.5px] leading-relaxed text-fg-faint">{text}</p>
+    </Reveal>
+  );
+}
+
+function Big({ value, label, hot }: { value: string; label: string; hot?: boolean }) {
+  return (
+    <div>
+      <div className={cn("num text-[44px] leading-none tracking-[-0.03em]", hot ? "text-amber" : "text-fg")}>{value}</div>
+      <div className="mt-1.5 text-[13.5px] text-fg-muted">{label}</div>
+    </div>
+  );
+}
+
+function MiniBar({ label, v, hot }: { label: string; v?: number; hot?: boolean }) {
+  return (
+    <div>
+      <div className="flex justify-between text-[12.5px]">
+        <span className="text-fg-muted">{label}</span>
+        <span className="num text-fg">{ok(v) ? fmtPct(v, 1) : "—"}</span>
+      </div>
+      <div className="mt-1">{ok(v) ? <Bar share={v} hot={hot} /> : <div className="h-2 rounded-full bg-white/[0.07]" />}</div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
+const STAGES = [
+  { icon: Server, t: "Пилот на открытых данных", d: "Все сделки etender, лента дел для одного отдела, отметки следователей." },
+  { icon: Building2, t: "Данные оператора", d: "Ставки по xarid, файлы заявок и время подачи — по соглашению с биржей." },
+  { icon: Landmark, t: "Реестры и рынки", d: "Учредители из реестра юрлиц для графа аффилированности, биржевые цены, ЭСФ." },
+];
+
 function Rollout() {
+  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const steps = [
-    { t: "Пилот на открытых данных", d: "Все сделки etender, ежедневная лента алертов для одного отдела, сбор отметок следователей." },
-    { t: "Данные оператора", d: "Ставки по xarid, файлы заявок, IP-адреса и время подачи — по соглашению с биржей." },
-    { t: "Реестры и рынки", d: "Учредители из реестра юрлиц для графа аффилированности, биржевые цены и ЭСФ." },
-  ];
+  // The line follows scroll; once the stages are on screen they also light up in turn on their own,
+  // so a tall screen that never scrolls still sees the sequence.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const progress = useSpring(0, { stiffness: 120, damping: 30 });
+  const [lit, setLit] = useState(reduce ? 3 : 0);
+  const litRef = useRef(lit);
+  litRef.current = lit;
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (reduce) return;
+    progress.set(Math.max(p, litRef.current / 3));
+    setLit((l) => Math.max(l, p > 0.92 ? 3 : p > 0.45 ? 2 : p > 0.02 ? 1 : 0));
+  });
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const ids = [1, 2, 3].map((k) => window.setTimeout(() => setLit((l) => Math.max(l, k)), 250 + (k - 1) * 650));
+    return () => ids.forEach(window.clearTimeout);
+  }, [inView, reduce]);
+  useEffect(() => {
+    if (!reduce) progress.set(Math.max(scrollYProgress.get(), lit / 3));
+  }, [lit, reduce, progress, scrollYProgress]);
   return (
     <Section label="Внедрение" title="Три этапа">
-      <div className="relative">
-        <div className="absolute left-[5px] top-0 h-full w-px bg-hairline lg:left-0 lg:top-[5px] lg:h-px lg:w-full" />
+      <div ref={ref} className="relative">
+        {/* progress line: vertical on mobile, horizontal on desktop */}
+        <div className="absolute left-[19px] top-5 h-[calc(100%-40px)] w-px bg-white/10 lg:left-5 lg:right-5 lg:top-[19px] lg:h-px lg:w-auto" />
         <motion.div
-          className="absolute left-[5px] top-0 h-full w-px origin-top bg-white/50 lg:left-0 lg:top-[5px] lg:h-px lg:w-full lg:origin-left"
-          initial={reduce ? false : { scaleY: 0, scaleX: 0 }}
-          whileInView={{ scaleY: 1, scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute left-[19px] top-5 hidden h-px origin-left bg-gradient-to-r from-amber to-amber/40 lg:right-5 lg:left-5 lg:top-[19px] lg:block"
+          style={{ scaleX: reduce ? 1 : progress }}
         />
-        <div className="grid gap-10 lg:grid-cols-3 lg:gap-10">
-          {steps.map((s, i) => (
-            <Reveal key={s.t} delay={0.15 + i * 0.2} className="relative pl-10 lg:pl-0 lg:pt-10">
-              <span className="absolute left-0 top-1 h-[11px] w-[11px] rounded-full border border-white/60 bg-[#08111f] lg:top-0" />
-              <div className="num text-[13px] text-fg-faint">Этап {i + 1}</div>
-              <div className="serif mt-1 text-[30px]">{s.t}</div>
-              <p className="mt-2 max-w-sm text-[16px] leading-relaxed text-fg-muted">{s.d}</p>
-            </Reveal>
-          ))}
+        <motion.div
+          className="absolute left-[19px] top-5 h-[calc(100%-40px)] w-px origin-top bg-gradient-to-b from-amber to-amber/40 lg:hidden"
+          style={{ scaleY: reduce ? 1 : progress }}
+        />
+        <div className="grid gap-6 lg:grid-cols-3">
+          {STAGES.map((s, i) => {
+            const on = lit > i;
+            return (
+              <div key={s.t} className="relative pl-14 lg:pl-0 lg:pt-16">
+                <span
+                  className={cn(
+                    "absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border transition-all duration-500",
+                    on
+                      ? "border-amber bg-amber text-[#1a1205] shadow-[0_0_24px_rgba(245,158,11,0.5)]"
+                      : "border-white/15 bg-[#0b1426] text-fg-faint",
+                  )}
+                >
+                  <span className="num text-[15px] font-medium">{i + 1}</span>
+                </span>
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={on || reduce ? { opacity: 1, y: 0 } : { opacity: 0.35, y: 24 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  className="glass-card p-5 sm:p-6"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.06] text-fg-muted">
+                      <s.icon className="h-5 w-5" strokeWidth={1.6} />
+                    </span>
+                    {i === 0 ? (
+                      <span className="rounded-full bg-amber/15 px-2.5 py-1 text-[12.5px] font-medium text-amber">сейчас</span>
+                    ) : (
+                      <span className="num text-[13px] text-fg-faint">этап {i + 1}</span>
+                    )}
+                  </div>
+                  <div className="mt-4 text-[20px] font-medium text-fg">{s.t}</div>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-fg-muted">{s.d}</p>
+                </motion.div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </Section>
@@ -312,13 +441,12 @@ function Team() {
   ];
   return (
     <Section label="Команда" title="Кто это делает">
-      <div className="border-t border-hairline">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {people.map((p, i) => (
-          <Reveal key={p.n} delay={i * 0.06}>
-            <div className="flex flex-col gap-1 border-b border-hairline py-5 sm:flex-row sm:items-baseline sm:justify-between">
-              <div className="serif text-[34px]">{p.n}</div>
-              <div className="text-[15px] text-fg-muted">{p.r}</div>
-            </div>
+          <Reveal key={p.n} delay={i * 0.06} className="glass-card p-5">
+            <div className="grid h-11 w-11 place-items-center rounded-full bg-white/[0.07] text-[16px] font-medium text-fg">{p.n[0]}</div>
+            <div className="mt-4 text-[20px] font-medium text-fg">{p.n}</div>
+            <div className="mt-1 text-[14.5px] leading-snug text-fg-muted">{p.r}</div>
           </Reveal>
         ))}
       </div>
@@ -328,21 +456,23 @@ function Team() {
 
 function Footer() {
   return (
-    <footer className="mx-auto max-w-[1320px] px-5 pb-16 sm:px-8">
-      <div className="flex flex-col items-start gap-10 border-t border-hairline pt-12 lg:flex-row lg:items-end lg:justify-between">
+    <footer className="mx-auto max-w-[1320px] px-5 pb-14 pt-6 sm:px-8">
+      <div className="glass-card flex flex-col items-start gap-8 p-7 sm:p-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <LogoMark className="mb-6 h-9 w-9 text-fg" animate={false} />
-          <p className="serif text-[36px] sm:text-[48px]">
+          <div className="mb-6 flex items-center gap-3 text-fg">
+            <LogoMark className="h-10 w-10" animate={false} />
+            <span className="text-[22px] font-semibold tracking-[-0.02em]">Tracer</span>
+          </div>
+          <p className="serif text-[32px] sm:text-[44px]">
             Tracer не выносит приговор. <span className="text-fg-muted">Он даёт обоснованный повод для проверки.</span>
           </p>
           <p className="mt-5 text-[14px] text-fg-muted">
-            ЗРУ-850 «О конкуренции», ст. 19. Всё работает локально, без внешних AI-сервисов — данные Комитета никуда не
-            уходят.
+            ЗРУ-850 «О конкуренции», ст. 19. Всё работает локально, без внешних AI-сервисов — данные Комитета никуда не уходят.
           </p>
         </div>
         <Button asChild variant="accent" size="lg">
           <Link href="/alerts">
-            Открыть ленту алертов <ArrowRight />
+            Открыть рабочее место <ArrowRight />
           </Link>
         </Button>
       </div>

@@ -104,7 +104,7 @@ html {
 body {
   color: var(--fg);
   min-height: 100dvh;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 ::selection {
@@ -146,9 +146,45 @@ body {
    Workstation panels: solid surface, 1px border, 10px radius.
    -------------------------------------------------------------------------- */
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  /* gradient hairline border + soft inner highlight + slight elevation */
+  background:
+    linear-gradient(180deg, #0e192e, #0b1426) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.06)) border-box;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 18px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   Landing glass cards (landing only; the app stays solid).
+   -------------------------------------------------------------------------- */
+.glass-card {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 45%, rgba(255, 255, 255, 0.03)) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.1)) border-box;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 60px -36px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.glass-card[data-on="true"],
+.glass-card.hoverable:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(245, 158, 11, 0.35),
+    0 30px 70px -30px rgba(245, 158, 11, 0.25);
+}
+.glass-card.muted {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)) border-box;
 }
 /* KPI cells: inner dividers only (outer edges are clipped by the panel). */
 .kpi-cell {
@@ -294,4 +330,16 @@ select option {
     padding: 0 !important;
     max-width: none !important;
   }
+}
+
+/* Animated dashed connector (landing diagrams). */
+.flow-dash {
+  stroke-dasharray: 4 6;
+  animation: flow-dash 1.4s linear infinite;
+}
+@keyframes flow-dash {
+  to { stroke-dashoffset: -20; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash { animation: none; }
 }

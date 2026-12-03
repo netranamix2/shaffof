@@ -76,7 +76,7 @@ function Workstation({ children }: { children: React.ReactNode }) {
         <aside
           className={cn(
             "no-print hidden shrink-0 border-r border-line bg-[#09111f] transition-[width] duration-200 lg:block",
-            collapsed ? "w-[60px]" : "w-[236px]",
+            collapsed ? "w-[72px]" : "w-[264px]",
           )}
         >
           <div className="sticky top-0 h-dvh">
@@ -95,10 +95,10 @@ function Workstation({ children }: { children: React.ReactNode }) {
                 onClick={() => setDrawer(false)}
               />
               <motion.aside
-                className="fixed inset-y-0 left-0 z-50 w-[272px] border-r border-line bg-[#09111f] lg:hidden"
-                initial={{ x: -280 }}
+                className="fixed inset-y-0 left-0 z-50 w-[288px] border-r border-line bg-[#09111f] lg:hidden"
+                initial={{ x: -300 }}
                 animate={{ x: 0 }}
-                exit={{ x: -280 }}
+                exit={{ x: -300 }}
                 transition={{ type: "spring", stiffness: 420, damping: 40 }}
               >
                 <Sidebar collapsed={false} mobile onClose={() => setDrawer(false)} />
@@ -109,7 +109,7 @@ function Workstation({ children }: { children: React.ReactNode }) {
 
         <div className="min-w-0 flex-1">
           <Toolbar />
-          <main className="px-3 pb-10 pt-3 sm:px-5 lg:px-6">
+          <main className="px-3 pb-12 pt-4 sm:px-6 lg:px-8">
             <Breadcrumbs />
             {children}
           </main>
@@ -150,10 +150,10 @@ function Sidebar({
 
   return (
     <div className="flex h-full flex-col">
-      <div className={cn("flex h-14 items-center border-b border-line", collapsed ? "justify-center" : "gap-2.5 px-4")}>
+      <div className={cn("flex h-16 items-center border-b border-line", collapsed ? "justify-center" : "gap-3 px-5")}>
         <Link href="/" aria-label="Tracer — на главную" className="flex items-center gap-2.5">
-          <LogoMark className="h-6 w-6" animate={false} />
-          {!collapsed && <span className="text-[15px] font-semibold tracking-[-0.01em]">Tracer</span>}
+          <LogoMark className="h-8 w-8" animate={false} />
+          {!collapsed && <span className="text-[18px] font-semibold tracking-[-0.02em]">Tracer</span>}
         </Link>
         {mobile && (
           <button type="button" onClick={onClose} aria-label="Закрыть меню" className="ml-auto rounded-md p-1.5 text-fg-faint hover:text-fg">
@@ -162,8 +162,8 @@ function Sidebar({
         )}
       </div>
 
-      <nav className="flex-1 space-y-0.5 overflow-y-auto p-2">
-        {!collapsed && <div className="px-2.5 pb-1.5 pt-2 text-[11.5px] text-fg-faint">Рабочее место</div>}
+      <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+        {!collapsed && <div className="px-3 pb-2 pt-2 text-[12px] font-medium uppercase tracking-[0.08em] text-fg-faint">Рабочее место</div>}
         {NAV.map(({ href, label, Icon, match, badge }) => {
           const active = match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
           return (
@@ -172,23 +172,28 @@ function Sidebar({
               href={href}
               title={collapsed ? label : undefined}
               className={cn(
-                "group relative flex h-9 items-center rounded-md text-[13.5px] transition-colors",
-                collapsed ? "justify-center" : "gap-2.5 px-2.5",
-                active ? "bg-white/[0.07] text-fg" : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
+                "group relative flex h-11 items-center rounded-lg text-[15px] transition-colors",
+                collapsed ? "justify-center" : "gap-3 px-3",
+                active
+                  ? "bg-gradient-to-r from-amber/[0.14] to-white/[0.03] font-medium text-fg ring-1 ring-inset ring-amber/20"
+                  : "text-fg-muted hover:bg-white/[0.05] hover:text-fg",
               )}
             >
-              {active && <span className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-amber" />}
-              <Icon className={cn("h-4 w-4 shrink-0 stroke-[1.75]", active ? "text-fg" : "text-fg-faint group-hover:text-fg-muted")} />
+              {active && <span className="absolute inset-y-2.5 -left-3 w-[3px] rounded-r-full bg-amber" />}
+              <Icon className={cn("h-[19px] w-[19px] shrink-0 stroke-[1.75]", active ? "text-amber" : "text-fg-faint group-hover:text-fg-muted")} />
               {!collapsed && <span className="truncate">{label}</span>}
               {badge && fresh != null && fresh > 0 && (
                 <span
-                  title={`Новых дел: ${fresh}`}
+                  aria-label={`Новые дела: ${fresh}`}
                   className={cn(
-                    "num rounded-full bg-amber/15 text-[11px] font-medium text-amber ring-1 ring-inset ring-amber/30",
-                    collapsed ? "absolute right-1 top-1 px-1" : "ml-auto px-1.5",
+                    "group/badge num rounded-full bg-amber text-[12px] font-semibold text-[#1a1205]",
+                    collapsed ? "absolute right-2 top-1.5 min-w-[18px] px-1 text-center" : "relative ml-auto min-w-[22px] px-1.5 py-px text-center",
                   )}
                 >
                   {fresh}
+                  <span className="glass pointer-events-none !absolute right-0 top-full z-50 mt-2 whitespace-nowrap !rounded-md px-2 py-1 text-[12px] font-normal text-fg-muted opacity-0 transition-opacity group-hover/badge:opacity-100">
+                    новые дела
+                  </span>
                 </span>
               )}
             </Link>
@@ -202,28 +207,36 @@ function Sidebar({
         </div>
       )}
 
-      <div className={cn("border-t border-line p-2", collapsed && "flex flex-col items-center")}>
-        <div className={cn("flex items-center rounded-md", collapsed ? "justify-center py-1.5" : "gap-2.5 px-2 py-2")}>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[12px] font-medium text-fg ring-1 ring-line-strong" title="Следователь · демо">
+      <div className={cn("border-t border-line p-3", collapsed && "flex flex-col items-center")}>
+        <div
+          className={cn(
+            "flex items-center rounded-lg",
+            collapsed ? "justify-center py-1.5" : "gap-3 border border-line bg-white/[0.025] px-3 py-2.5",
+          )}
+        >
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber/30 to-amber/5 text-[14px] font-semibold text-amber ring-1 ring-amber/30"
+            title="Следователь · демо"
+          >
             С
           </span>
           {!collapsed && (
             <div className="min-w-0">
-              <div className="truncate text-[13px] text-fg">Следователь · демо</div>
-              <div className="num truncate text-[11.5px] text-fg-faint">
+              <div className="truncate text-[14px] font-medium text-fg">Следователь · демо</div>
+              <div className="num truncate text-[12.5px] text-fg-faint">
                 {health.data ? `данные до ${fmtDate(health.data.data_until)}` : "…"}
               </div>
             </div>
           )}
         </div>
-        {!collapsed && <div className="px-2 pb-1 text-[11.5px] leading-snug text-fg-faint">Прототип для Комитета по конкуренции</div>}
+        {!collapsed && <div className="px-1 pt-3 text-[12px] leading-snug text-fg-faint">Прототип для Комитета по конкуренции</div>}
         {onToggle && (
           <button
             type="button"
             onClick={onToggle}
             className={cn(
-              "mt-1 flex h-8 items-center rounded-md text-[12.5px] text-fg-faint transition-colors hover:bg-white/[0.04] hover:text-fg",
-              collapsed ? "w-9 justify-center" : "w-full gap-2 px-2",
+              "mt-2 flex h-9 items-center rounded-md text-[13.5px] text-fg-faint transition-colors hover:bg-white/[0.04] hover:text-fg",
+              collapsed ? "w-10 justify-center" : "w-full gap-2 px-1",
             )}
             aria-label={collapsed ? "Развернуть меню" : "Свернуть меню"}
             title={collapsed ? "Развернуть меню" : "Свернуть меню"}
@@ -243,7 +256,7 @@ function Toolbar() {
   const { setDrawer } = useContext(ShellCtx);
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-[rgba(9,15,28,0.72)] backdrop-blur-xl backdrop-saturate-150">
-      <div className="flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:px-6">
+      <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <button
           type="button"
           onClick={() => setDrawer(true)}
@@ -252,7 +265,7 @@ function Toolbar() {
         >
           <Menu className="h-[18px] w-[18px] stroke-[1.75]" />
         </button>
-        <GlobalSearch className="min-w-0 flex-1 sm:max-w-[440px]" />
+        <GlobalSearch className="min-w-0 flex-1 sm:max-w-[520px]" />
         <div className="ml-auto hidden items-center gap-3 md:flex">
           <ShellControls />
         </div>
@@ -271,7 +284,7 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
         <select
           value={period}
           onChange={(e) => setPeriod(e.target.value as Period)}
-          className="h-8 appearance-none rounded-md border border-line-strong bg-white/[0.03] pl-2.5 pr-7 text-[13px] text-fg transition-colors hover:border-white/25 focus:outline-none"
+          className="h-10 appearance-none rounded-lg border border-line-strong bg-white/[0.03] pl-3 pr-8 text-[14px] text-fg transition-colors hover:border-white/25 focus:outline-none"
         >
           {PERIODS.map((p) => (
             <option key={p.id} value={p.id}>
@@ -279,24 +292,24 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
             </option>
           ))}
         </select>
-        <ChevronRight className="pointer-events-none absolute right-2 h-3.5 w-3.5 rotate-90 text-fg-faint" />
+        <ChevronRight className="pointer-events-none absolute right-2.5 h-4 w-4 rotate-90 text-fg-faint" />
       </label>
       {USE_MOCKS && (
-        <span className="num rounded border border-line-strong px-1.5 py-0.5 text-[11.5px] text-fg-faint" title="NEXT_PUBLIC_USE_MOCKS: данные из web/mocks">
+        <span className="num rounded-md border border-line-strong px-2 py-1 text-[12.5px] text-fg-faint" title="NEXT_PUBLIC_USE_MOCKS: данные из web/mocks">
           {t("demo.mocks")}
         </span>
       )}
       <label className="flex cursor-pointer items-center gap-2 text-fg-faint" title={t("demo.maskHint")}>
-        <span className="text-[13px]">{t("demo.mask")}</span>
+        <span className="text-[14px]">{t("demo.mask")}</span>
         <Switch checked={mask} onCheckedChange={setMask} aria-label={t("demo.maskHint")} />
       </label>
-      <div className="flex rounded-md border border-line-strong p-0.5 text-[12.5px]">
+      <div className="flex rounded-lg border border-line-strong p-0.5 text-[13.5px]">
         {(["ru", "uz"] as const).map((l) => (
           <button
             key={l}
             type="button"
             onClick={() => setLang(l)}
-            className={cn("num rounded px-2 py-0.5 transition-colors", lang === l ? "bg-white/[0.12] text-fg" : "text-fg-faint hover:text-fg")}
+            className={cn("num rounded-md px-2.5 py-1 transition-colors", lang === l ? "bg-white/[0.12] text-fg" : "text-fg-faint hover:text-fg")}
           >
             {l}
           </button>
@@ -338,10 +351,10 @@ function Breadcrumbs() {
   }
 
   return (
-    <nav aria-label="Навигационная цепочка" className="no-print mb-3 flex min-w-0 items-center gap-1 text-[12.5px] text-fg-faint">
+    <nav aria-label="Навигационная цепочка" className="no-print mb-4 flex min-w-0 items-center gap-1.5 text-[14px] text-fg-faint">
       {crumbs.map((c, i) => (
         <span key={i} className="flex min-w-0 items-center gap-1">
-          {i > 0 && <ChevronRight className="h-3 w-3 shrink-0 text-decor" />}
+          {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-decor" />}
           {c.href ? (
             <Link href={c.href} className="truncate transition-colors hover:text-fg">
               {c.label}
