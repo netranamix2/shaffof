@@ -259,7 +259,9 @@ def _window_deals(s: Store) -> pd.DataFrame:
 
 def health(s: Store) -> dict:
     return {"status": "ok", "data_until": _date(s.deals["deal_date"].max()), "deals": int(len(s.deals)),
-            "protocols_parsed": int(s.bids["lot_id"].nunique())}
+            "protocols_parsed": int(s.bids["lot_id"].nunique()),
+            # lots of the alert window with a real GetTrade category (lots.parquet or matched by description)
+            "lots_with_category": int(s.lots["category"].notna().sum()) if "category" in s.lots else 0}
 
 
 def dashboard(s: Store) -> dict:
