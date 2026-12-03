@@ -35,11 +35,20 @@ def _entropy_rotation(wins: Counter) -> float:
     return h / math.log(len(wins))
 
 
+def _sub(G: nx.Graph, nodes) -> nx.Graph:
+    """Subgraph with a fixed node/edge order: G.subgraph(set) iterates in string-hash order, which made
+    Louvain (and so groups, alerts and metrics) change from run to run."""
+    H = nx.Graph()
+    H.add_nodes_from(sorted(nodes))
+    H.add_weighted_edges_from(sorted((min(a, c), max(a, c), d["weight"]) for a, c, d in G.subgraph(nodes).edges(data=True)))
+    return H
+
+
 def _split(G: nx.Graph, nodes: set, seed: int, res: float = 1.0, depth: int = 0) -> list[set]:
     """Louvain, then split communities bigger than GROUP_MAX_SIZE at a higher resolution (a market != a cartel)."""
     if len(nodes) <= config.GROUP_MAX_SIZE or depth > 6:
         return [nodes]
-    parts = nx.community.louvain_communities(G.subgraph(nodes), weight="weight", seed=seed, resolution=res)
+    parts = nx.community.louvain_communities(_sub(G, nodes), weight="weight", seed=seed, resolution=res)
     if len(parts) == 1:
         return _split(G, nodes, seed, res * 1.6, depth + 1)
     out = []
@@ -59,9 +68,10 @@ def find_groups(bids: pd.DataFrame, deals: pd.DataFrame, seed: int = 0):
     G = build_graph(bids)
     comms = []
     if G.number_of_nodes():
-        for c in nx.community.louvain_communities(G, weight="weight", seed=seed):
+        for c in nx.community.louvain_communities(_sub(G, G.nodes), weight="weight", seed=seed):
             comms += _split(G, set(c), seed)
-    comms = sorted([c for c in comms if len(c) >= config.GROUP_MIN_SIZE and _cohesive(G, c)], key=len, reverse=True)
+    comms = sorted([c for c in comms if len(c) >= config.GROUP_MIN_SIZE and _cohesive(G, c)],
+                   key=lambda c: (-len(c), sorted(c)))
 
     b = bids[~bids["is_individual"]].drop_duplicates(["lot_id", "company_key"])
     by_lot = b.groupby("lot_id")
