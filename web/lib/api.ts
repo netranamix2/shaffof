@@ -131,6 +131,14 @@ export const api = {
    * True if {API_BASE}/health answers within 2 s.
    */
   pingLive: async (): Promise<boolean> => {
+    // A deployed page (e.g. Vercel) must not probe the visitor's own localhost: the browser
+    // blocks it or asks for local-network permission. Only local pages talk to a local backend.
+    const isLocal = (h: string) => h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h.endsWith(".localhost");
+    try {
+      if (isLocal(new URL(API_BASE).hostname) && !isLocal(window.location.hostname)) return false;
+    } catch {
+      return false;
+    }
     try {
       const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(2000) });
       return res.ok;

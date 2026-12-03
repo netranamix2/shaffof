@@ -71,14 +71,18 @@ function shiftIso(iso: string | null, by: number) {
   return iso ? new Date(Date.parse(iso) + by).toISOString() : iso;
 }
 
+/** last_run.started_at of the committed placeholder; a real snapshot (scripts/refresh_mocks) differs. */
+const PLACEHOLDER_RUN = "2026-12-04T06:00:00+05:00";
+
 /**
- * Placeholder pipeline status. The run counts and history in the JSON are illustrative only;
+ * Mock pipeline status. While web/mocks/pipeline_status.json is the illustrative placeholder, its
  * timestamps are shifted so the last run is always the latest 06:00 Tashkent (a demo on any day
- * reads "сегодня в 06:00", as the real daily job would).
+ * reads "сегодня в 06:00", as the real daily job would). A real snapshot is shown as recorded.
  */
 export async function mockPipelineStatus(): Promise<PipelineStatus> {
   const raw = (await import("@/mocks/pipeline_status.json")).default as PipelineStatus;
   const s = JSON.parse(JSON.stringify(raw)) as PipelineStatus;
+  if (s.last_run.started_at !== PLACEHOLDER_RUN) return s;
   const by = latestScheduledRun() - Date.parse(s.last_run.started_at);
   s.last_run.started_at = shiftIso(s.last_run.started_at, by)!;
   s.last_run.finished_at = shiftIso(s.last_run.finished_at, by);

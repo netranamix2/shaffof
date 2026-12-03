@@ -40,7 +40,7 @@ def _list(x) -> list:
 
 
 # ---------------------------------------------------------------- alerts
-def alert_item(s: Store, r, mask: bool, fb: dict) -> dict:
+def alert_item(s: Store, r, mask: bool, fb: dict, new_ids: set | None = None) -> dict:
     return {
         "tender_id": r.lot_id, "date": _date(r.deal_date), "category": r.category_ru, "region": _region(r.region),
         "customer": s.party(r.customer_key, mask, customer=True, name=r.customer_name),
@@ -50,6 +50,8 @@ def alert_item(s: Store, r, mask: bool, fb: dict) -> dict:
         "layers": _list(r.layers), "top_signals": _list(r.top_signals),
         "overpay_uzs": _int(r.overpay_uzs) if r.level != "low" else 0,
         "group_id": clean(r.group_id), "feedback": fb.get(r.lot_id),
+        # first seen in the latest pipeline run that brought new deals (api.db.new_alert_ids)
+        "is_new": r.lot_id in (new_ids or ()),
     }
 
 
@@ -74,8 +76,10 @@ def alerts(s: Store, mask: bool, level=None, category=None, region=None, date_fr
     asc = not (sort or "-risk").startswith("-")
     a = a.sort_values([col, "risk"], ascending=[asc, False], na_position="last")
     fb = db.latest_feedback()
+    new_ids = db.new_alert_ids()
     page = a.iloc[offset: offset + limit]
-    return {"total": int(len(a)), "items": [alert_item(s, r, mask, fb) for r in page.itertuples(index=False)]}
+    return {"total": int(len(a)),
+            "items": [alert_item(s, r, mask, fb, new_ids) for r in page.itertuples(index=False)]}
 
 
 # ---------------------------------------------------------------- tender card
@@ -284,6 +288,34 @@ def dashboard(s: Store) -> dict:
         "share_near_start": round(float((r >= config.NEAR_START_RATIO).mean()), 4),
         "share_1_2_bidders": round(float((w["n_bidders"] <= 2).mean()), 4),
         "top_categories": [{"category": c, "alerts_high": int(n)} for c, n in top.items()],
+        # high/medium alerts first seen in the latest pipeline run that brought new deals
+        "new_since_last_run": int(hm["lot_id"].isin(db.new_alert_ids()).sum()),
+    }
+
+
+def pipeline_status(s: Store) -> dict:
+    """GET /pipeline/status: last run, schedule, sources (no network calls), last 7 runs."""
+    from ingest.sources import all_sources
+    from pipeline import daily, lifecycle
+    runs = db.runs(7)
+    last = None
+    if runs:
+        r = runs[0]
+        last = {"started_at": r["started_at"], "finished_at": r["finished_at"], "status": r["status"],
+                **{f: int(r[f] or 0) for f in db.RUN_FIELDS}}
+    state = daily.load_state()
+    portals = s.deals["portal"].value_counts().to_dict() if "portal" in s.deals else {}
+    sources = []
+    for src in all_sources():
+        total = int(portals.get(src.id, 0)) if src.connected else None
+        sources.append(src.status(state.get(src.id), total).as_dict())
+    return {
+        "last_run": last,
+        "next_run_at": lifecycle.iso(lifecycle.next_run_at()) if lifecycle.scheduler_enabled() else None,
+        "schedule": lifecycle.SCHEDULE_TEXT,
+        "sources": sources,
+        "history": [{"started_at": r["started_at"], "status": r["status"], "new_deals": int(r["new_deals"] or 0),
+                     "new_alerts": int(r["new_alerts"] or 0)} for r in runs],
     }
 
 
