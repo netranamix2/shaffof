@@ -102,7 +102,7 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     c2.to_parquet(out / "coalitions.parquet", index=False)
     norms.to_parquet(out / "norms.parquet", index=False)
     g2 = groups.copy()
-    for c in ["perennial_losers", "top_customers", "lots"]:
+    for c in ["perennial_losers", "top_customers", "lots", "win_seq"]:
         if c in g2:
             g2[c] = g2[c].apply(lambda e: json.dumps(e, ensure_ascii=False))
     g2.to_parquet(out / "groups.parquet", index=False)

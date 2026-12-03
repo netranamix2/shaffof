@@ -44,6 +44,28 @@ def _sub(G: nx.Graph, nodes) -> nx.Graph:
     return H
 
 
+def _turn_taking(winners: list) -> tuple[float, float]:
+    """Order statistic of rotation: share of consecutive inside wins where the winner changes, and the share
+    expected if winners were drawn at random with the same win shares (1 - sum p^2). A cartel taking turns
+    changes winner more often than chance; an incumbent with occasional rivals changes less."""
+    if len(winners) < 3:
+        return float("nan"), float("nan")
+    changes = sum(a != b for a, b in zip(winners, winners[1:])) / (len(winners) - 1)
+    tot = Counter(winners)
+    expected = 1 - sum((v / len(winners)) ** 2 for v in tot.values())
+    return changes, expected
+
+
+def window_rotation(seq: list, date: str, days: int = config.ROTATION_WINDOW_DAYS) -> tuple[float, int, int, int]:
+    """Win-share entropy of members inside a +-days window around a lot (lots lost to outsiders are gaps, not
+    breaks). Returns (normalized entropy, member wins in window, distinct member winners, group lots in window)."""
+    t = pd.Timestamp(date)
+    lo, hi = t - pd.Timedelta(days=days), t + pd.Timedelta(days=days)
+    win = [w for d, _, w in seq if lo <= pd.Timestamp(d) <= hi]
+    inside = Counter(w for w in win if w is not None)
+    return _entropy_rotation(inside), sum(inside.values()), len(inside), len(win)
+
+
 def _split(G: nx.Graph, nodes: set, seed: int, res: float = 1.0, depth: int = 0) -> list[set]:
     """Louvain, then split communities bigger than GROUP_MAX_SIZE at a higher resolution (a market != a cartel)."""
     if len(nodes) <= config.GROUP_MAX_SIZE or depth > 6:
@@ -78,8 +100,10 @@ def find_groups(bids: pd.DataFrame, deals: pd.DataFrame, seed: int = 0):
     lot_parts = by_lot["company_key"].apply(set).to_dict()
     lot_winner = b[b["is_winner"]].set_index("lot_id")["company_key"].to_dict()
     lot_customer = deals.set_index("lot_id")["customer_key"].to_dict()
+    lot_date = deals.set_index("lot_id")["deal_date"].to_dict()
 
     groups, members, edges, lot_group = [], [], [], {}
+    lot_overlap = {}                     # lot -> members of its assigned group taking part
     for i, comm in enumerate(comms, 1):
         gid = f"g_{i}"
         glots = [lot for lot, parts in lot_parts.items() if len(parts & comm) >= 2]
@@ -90,10 +114,16 @@ def find_groups(bids: pd.DataFrame, deals: pd.DataFrame, seed: int = 0):
         part = Counter(k for lot in glots for k in lot_parts[lot] & comm)
         losers = [k for k in comm if part[k] >= config.PERENNIAL_MIN_PART and wins[k] == 0]
         cust = Counter(lot_customer.get(lot) for lot in glots if lot_customer.get(lot))
+        seq = sorted((lot_date[lot], lot, lot_winner.get(lot) if lot_winner.get(lot) in comm else None)
+                     for lot in glots if pd.notna(lot_date.get(lot)))
+        turn, expected = _turn_taking([w for _, _, w in seq if w is not None])
         groups.append({
             "group_id": gid, "size": len(comm), "shared_tenders": len(glots),
             "wins_inside": len(won_inside) / len(glots), "rotation": _entropy_rotation(wins),
             "n_winners": len(wins), "perennial_losers": losers,
+            "turn_rate": turn, "turn_expected": expected,
+            # date-ordered group lots: [date, lot, winner if a member won else None] for the rolling window
+            "win_seq": [[str(pd.Timestamp(d).date()), str(lot), w] for d, lot, w in seq],
             "top_customers": [{"key": k, "lots": v} for k, v in cust.most_common(5)],
             "lots": glots,
         })
@@ -103,7 +133,11 @@ def find_groups(bids: pd.DataFrame, deals: pd.DataFrame, seed: int = 0):
         for a, c, dat in G.subgraph(comm).edges(data=True):
             edges.append({"group_id": gid, "source": a, "target": c, "shared_tenders": dat["weight"]})
         for lot in glots:
-            lot_group[lot] = gid
+            # a lot co-bid by several groups belongs to the one with most members in it (ties: bigger group,
+            # which comes first); before, the last and smallest group silently took it over
+            k = len(lot_parts[lot] & comm)
+            if k > lot_overlap.get(lot, 0):
+                lot_group[lot], lot_overlap[lot] = gid, k
     return (pd.DataFrame(groups), pd.DataFrame(members, columns=["group_id", "company_key", "group_participations", "group_wins"]),
             pd.DataFrame(edges, columns=["group_id", "source", "target", "shared_tenders"]), lot_group, G)
 
@@ -121,6 +155,23 @@ def customer_lock(deals: pd.DataFrame, members: pd.DataFrame) -> pd.DataFrame:
     g = g.join(tot, on=keys)
     g["share"] = g["group_lots"] / g["customer_lots"]
     return g[(g["customer_lots"] >= 4) & (g["share"] >= config.CUSTOMER_LOCK_SHARE)]
+
+
+def _gap_rotation(g, lot):
+    """Rotation with gaps: members win in turns even though some group lots go to outsiders."""
+    if pd.isna(g.get("turn_rate")) or g["wins_inside"] < config.ROTATION_GAP_MIN_INSIDE:
+        return None
+    if g["turn_rate"] < max(config.ROTATION_MIN_TURN, g["turn_expected"]):
+        return None
+    seq = g["win_seq"]
+    date = next((d for d, l, _ in seq if l == str(lot)), None)
+    if date is None:
+        return None
+    ent, n_in, n_w, n_all = window_rotation(seq, date)
+    # turn_rate exists only with 3+ member wins overall; inside the window 2 different winners are enough
+    if n_in >= 2 and n_w >= 2 and ent >= config.ROTATION_MIN_WINDOW_ENTROPY:
+        return ent, n_in, n_w, n_all
+    return None
 
 
 def detect(deals_win: pd.DataFrame, bids: pd.DataFrame, groups: pd.DataFrame, members: pd.DataFrame,
@@ -144,6 +195,20 @@ def detect(deals_win: pd.DataFrame, bids: pd.DataFrame, groups: pd.DataFrame, me
                                   f"и выигрывают по очереди: {g['n_winners']} разных победителя, ротация {pct(g['rotation'], 0)}",
                                   {"group_size": g["size"], "shared_tenders": g["shared_tenders"],
                                    "rotation": g["rotation"], "wins_inside": g["wins_inside"]}, refs))
+            else:
+                gap = _gap_rotation(g, lot)
+                if gap is not None:
+                    ent, n_in, n_w, n_all = gap
+                    out.append(signal(lot, "graph", "rotation_in_group",
+                                      ent * min(1.0, g["turn_rate"]) * min(1.0, g["wins_inside"] + 0.4),
+                                      f"Компании группы {gid} ({g['size']} фирм) выигрывают по очереди с пропусками: "
+                                      f"за ±{config.ROTATION_WINDOW_DAYS} дней из {n_all} совместных лотов {n_in} выиграли "
+                                      f"{n_w} разных членов группы (ротация {pct(ent, 0)}); победитель меняется в "
+                                      f"{pct(g['turn_rate'], 0)} случаев, при случайном порядке было бы {pct(g['turn_expected'], 0)}",
+                                      {"group_size": g["size"], "window_days": config.ROTATION_WINDOW_DAYS,
+                                       "window_lots": n_all, "window_member_wins": n_in, "window_winners": n_w,
+                                       "window_rotation": ent, "turn_rate": g["turn_rate"],
+                                       "turn_expected": g["turn_expected"], "wins_inside": g["wins_inside"]}, refs))
             if g["shared_tenders"] >= 3 and g["wins_inside"] >= 0.7:
                 out.append(signal(lot, "graph", "group_wins_inside", g["wins_inside"],
                                   f"В {pct(g['wins_inside'], 0)} совместных лотов группы {gid} победа остаётся внутри группы",
