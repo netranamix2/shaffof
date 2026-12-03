@@ -186,30 +186,47 @@ def check(sections: list[dict], templates: list[str]) -> tuple[list[dict], int]:
     return out, replaced
 
 
-def render(secs: list[dict], lang: str, use_llm: bool) -> tuple[list[dict], bool, int, bool]:
+LLM_BUDGET_S = 120           # whole dossier; per paragraph at most 45 s, then the template is kept
+
+
+def render(secs: list[dict], lang: str, use_llm: bool) -> tuple[list[dict], bool, int, bool, dict]:
+    """Template text, optionally rewritten by the local LLM paragraph by paragraph; every paragraph then goes
+    through the fact validator and falls back to its template if a number/date/lot id is not in its facts."""
+    import time
     llm_ok = use_llm and llm.available()
-    used = False
-    drafts = []
+    deadline = time.monotonic() + LLM_BUDGET_S
+    drafts, rewritten = [], []
     for s in secs:
-        text = s["template"]
-        if llm_ok:
-            cand = llm.rewrite(text, lang)
+        text, by_llm = s["template"], False
+        left = deadline - time.monotonic()
+        if llm_ok and s["template"].strip() and left > 5:
+            cand = llm.rewrite(s["template"], lang, timeout=min(45.0, left))
             if cand:
-                text, used = cand, True
+                text, by_llm = cand, True
         drafts.append({"title": s["title"], "text": text, "facts": s["facts"]})
+        rewritten.append(by_llm)
     templates = [s["template"] for s in secs]
     out, replaced = check(drafts, templates)
+    kept = 0
+    for o, d, by_llm, tpl in zip(out, drafts, rewritten, templates):
+        ok_llm = by_llm and o["text"] == d["text"]
+        kept += ok_llm
+        o["source"] = "llm" if ok_llm else "template"   # additive: which text the investigator sees
     # templates themselves must pass (they are built only from facts)
     _, bad_tpl = check([{**d, "text": t} for d, t in zip(drafts, templates)], templates)
-    return out, used and replaced < len(out), replaced, bad_tpl == 0
+    info = {"requested": bool(use_llm), "available": bool(llm_ok), "model": llm.OLLAMA_MODEL if llm_ok else None,
+            "paragraphs_rewritten": int(sum(rewritten)), "paragraphs_kept": int(kept),
+            "paragraphs_rejected_by_validator": int(sum(rewritten) - kept)}
+    return out, kept > 0, replaced, bad_tpl == 0, info
 
 
 def create(store: Store, tender_id: str, lang: str = "ru", use_llm: bool = False, mask: bool = True) -> dict | None:
     t = views.tender(store, tender_id, mask)
     if t is None:
         return None
-    sections, used, replaced, ok = render(relabel(collect(t, lang), lang), lang, use_llm)
+    sections, used, replaced, ok, info = render(relabel(collect(t, lang), lang), lang, use_llm)
     d = {"id": db.next_dossier_id(), "tender_id": tender_id, "lang": lang, "created_at": db.now_iso(),
-         "llm_used": used, "validation": {"passed": ok, "replaced_paragraphs": replaced}, "sections": sections}
+         "llm_used": used, "validation": {"passed": ok, "replaced_paragraphs": replaced}, "sections": sections,
+         "llm": info}
     db.save_dossier(d)
     return d
