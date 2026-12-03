@@ -117,9 +117,9 @@ function Label({ text }: { text: string }) {
 
 function Stats({ items }: { items: { label: string; value: React.ReactNode }[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-px rounded-lg border border-line bg-line sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+    <dl className="grid grid-cols-2 rounded-lg border border-line bg-surface-2 sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
       {items.map((it) => (
-        <div key={it.label} className="bg-surface-2 px-3.5 py-3">
+        <div key={it.label} className="-mb-px -mr-px border-b border-r border-line px-3.5 py-3">
           <dd className="num text-[22px] font-medium leading-tight tracking-[-0.02em] text-fg">{it.value}</dd>
           <dt className="mt-0.5 text-[13.5px] leading-snug text-fg-faint">
             <Label text={it.label} />

@@ -82,7 +82,7 @@ function MarketView({ m }: { m: MarketOverview }) {
 
       <div className="grid grid-cols-12 gap-4 lg:gap-6">
         <Panel
-          className="col-span-12 xl:col-span-7"
+          className="col-span-12 self-start xl:col-span-7"
           icon={<ChartColumn />} title="Насколько падает цена"
           info="Доля сделок по отношению итоговой цены к стартовой. Синий столбец — сделки, где цена почти не упала (≥ 98% стартовой)."
           expandable

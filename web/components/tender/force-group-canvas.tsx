@@ -123,7 +123,7 @@ export default function ForceGroupCanvas({
           }}
           nodeLabel={(n) => `${n.name}: побед ${n.wins}`}
           linkLabel={(l) => `Совместных торгов: ${l.shared}`}
-          linkColor={(l) => (linkLit(l) ? "rgba(29,78,216,0.75)" : hover ? "rgba(15,23,42,0.05)" : "rgba(100,116,139,0.35)")}
+          linkColor={(l) => (linkLit(l) ? "rgba(29,78,216,0.85)" : hover ? "rgba(15,23,42,0.08)" : "rgba(71,85,105,0.55)")}
           linkWidth={(l) => 0.6 + Math.min(l.shared, 40) / 16}
           nodeCanvasObject={(n, ctx, scale) => {
             zoomRef.current = scale;
@@ -133,21 +133,33 @@ export default function ForceGroupCanvas({
             ctx.globalAlpha = dim ? 0.25 : 1;
             ctx.beginPath();
             ctx.arc(n.x!, n.y!, r, 0, 2 * Math.PI);
+            // Roles: winner = solid blue, perennial loser = white with a dashed slate ring, others = solid slate.
             if (n.isWinner) {
               ctx.fillStyle = "#1D4ED8";
               ctx.fill();
-            } else {
+              ctx.lineWidth = 2 / scale;
+              ctx.strokeStyle = "#FFFFFF";
+              ctx.stroke();
+            } else if (n.loser) {
               ctx.fillStyle = "#FFFFFF";
               ctx.fill();
+              ctx.lineWidth = 2.2 / scale;
+              ctx.setLineDash([3 / scale, 2.5 / scale]);
+              ctx.strokeStyle = "#334155";
+              ctx.stroke();
+              ctx.setLineDash([]);
+            } else {
+              ctx.fillStyle = "#64748B";
+              ctx.fill();
               ctx.lineWidth = 2 / scale;
-              ctx.strokeStyle = n.loser ? "#94A3B8" : "#475569";
+              ctx.strokeStyle = "#FFFFFF";
               ctx.stroke();
             }
             const fs = 13 / scale;
             ctx.font = `500 ${fs}px ${font}`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            ctx.fillStyle = dim ? "rgba(15,23,42,0.3)" : "rgba(15,23,42,0.85)";
+            ctx.fillStyle = dim ? "rgba(15,23,42,0.3)" : "#0F172A";
             ctx.fillText(n.name, n.x!, n.y! + r + 4 / scale);
             ctx.restore();
           }}
@@ -159,6 +171,21 @@ export default function ForceGroupCanvas({
           }}
         />
       )}
+      <div className="pointer-events-none absolute bottom-3 left-4 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-fg-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded-full bg-[#1D4ED8]" /> {sizeByWins ? "победитель лотов группы" : "победитель лота"}
+        </span>
+        {nodes.some((n) => n.loser) && (
+          <span className="flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full border-2 border-dashed border-[#334155] bg-white" /> вечный проигравший
+          </span>
+        )}
+        {nodes.some((n) => !n.loser && !n.isWinner) && (
+          <span className="flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-[#64748B]" /> другие участники
+          </span>
+        )}
+      </div>
     </div>
   );
 }
