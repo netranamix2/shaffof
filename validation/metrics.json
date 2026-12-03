@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T10:03:44+05:00",
+  "generated_at": "2026-12-03T10:43:12+05:00",
   "labeled": {
     "source": [
       "swiss",
@@ -66,14 +66,14 @@
     "n_lots": 6493,
     "n_injected": 260,
     "ours": {
-      "recall_at_fpr5": 0.665,
+      "recall_at_fpr5": 0.638,
       "pr_auc": 0.338,
-      "precision_at_top100": 0.39
+      "precision_at_top100": 0.41
     },
     "ours_levels": {
-      "precision_high": 0.385,
-      "recall_high": 0.142,
-      "recall_medium_plus": 0.715
+      "precision_high": 0.359,
+      "recall_high": 0.4,
+      "recall_medium_plus": 0.781
     },
     "baselines": {
       "near_start_rule": {
@@ -100,30 +100,30 @@
     "by_pattern": {
       "cover_bids": {
         "lots": 59,
-        "share_high": 0.186,
-        "share_medium_plus": 0.729
+        "share_high": 0.407,
+        "share_medium_plus": 0.831
       },
       "partial": {
         "lots": 73,
-        "share_high": 0.137,
-        "share_medium_plus": 0.932
+        "share_high": 0.534,
+        "share_medium_plus": 0.973
       },
       "rotation": {
         "lots": 54,
-        "share_high": 0.111,
-        "share_medium_plus": 0.407
+        "share_high": 0.204,
+        "share_medium_plus": 0.426
       },
       "single_customer": {
         "lots": 74,
-        "share_high": 0.135,
-        "share_medium_plus": 0.716
+        "share_high": 0.405,
+        "share_medium_plus": 0.811
       }
     }
   },
   "manual_review": {
     "reviewed": 0,
     "legit_explanation_found": 0,
-    "notes": "список топ-20 готов (validation/manual_review.csv), ответов ещё нет"
+    "notes": "список топ-20 готов (validation/top20_for_review.csv), ответов ещё нет"
   },
   "real_data": {
     "deals": 165139,
@@ -133,39 +133,39 @@
     "share_near_start": 0.3352,
     "share_1_2_bidders": 0.5443,
     "alerts": {
-      "high": 115,
-      "medium": 623,
-      "low": 14403
+      "high": 403,
+      "medium": 507,
+      "low": 14231
     }
   },
   "tuning_gen_a": {
     "generator": "gen_a",
-    "n_lots": 15380,
-    "n_injected": 239,
+    "n_lots": 15373,
+    "n_injected": 232,
     "ours": {
-      "recall_at_fpr5": 0.9,
-      "pr_auc": 0.266,
-      "precision_at_top100": 0.28
+      "recall_at_fpr5": 0.828,
+      "pr_auc": 0.233,
+      "precision_at_top100": 0.32
     },
     "ours_levels": {
-      "precision_high": 0.378,
-      "recall_high": 0.305,
-      "recall_medium_plus": 0.9
+      "precision_high": 0.248,
+      "recall_high": 0.578,
+      "recall_medium_plus": 0.845
     },
     "baselines": {
       "near_start_rule": {
         "recall_at_fpr5": 0.0,
-        "pr_auc": 0.022,
+        "pr_auc": 0.02,
         "precision_at_top100": 0.0,
-        "rule_precision": 0.029,
-        "rule_recall": 0.619,
+        "rule_precision": 0.026,
+        "rule_recall": 0.569,
         "rule_fpr": 0.33,
-        "share_lots_flagged": 0.335,
+        "share_lots_flagged": 0.3341,
         "share_real_lots_flagged": 0.3305
       },
       "single_bidder_rule": {
         "recall_at_fpr5": 0.0,
-        "pr_auc": 0.014,
+        "pr_auc": 0.013,
         "precision_at_top100": 0.0,
         "rule_precision": 0.0,
         "rule_recall": 0.0,
@@ -176,29 +176,34 @@
     },
     "by_pattern": {
       "cover": {
-        "lots": 44,
-        "share_high": 0.136,
-        "share_medium_plus": 0.75
+        "lots": 33,
+        "share_high": 0.394,
+        "share_medium_plus": 0.758
       },
       "fast_submit": {
-        "lots": 47,
-        "share_high": 0.511,
-        "share_medium_plus": 1.0
+        "lots": 38,
+        "share_high": 0.816,
+        "share_medium_plus": 0.947
       },
       "mixed_honest": {
-        "lots": 50,
-        "share_high": 0.28,
+        "lots": 44,
+        "share_high": 0.523,
         "share_medium_plus": 1.0
       },
       "near_start": {
-        "lots": 51,
-        "share_high": 0.255,
-        "share_medium_plus": 0.745
+        "lots": 46,
+        "share_high": 0.696,
+        "share_medium_plus": 0.957
       },
       "rotation": {
-        "lots": 47,
-        "share_high": 0.34,
+        "lots": 37,
+        "share_high": 0.838,
         "share_medium_plus": 1.0
+      },
+      "rotation_gaps": {
+        "lots": 34,
+        "share_high": 0.118,
+        "share_medium_plus": 0.294
       }
     }
   }
