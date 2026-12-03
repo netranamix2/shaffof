@@ -170,7 +170,8 @@ def group(s: Store, gid: str, mask: bool) -> dict | None:
         w = b[b["is_winner"].astype(bool)]["company_key"].iloc[0] if b is not None and b["is_winner"].any() else ""
         risk = int(s.lots_idx.loc[lot, "risk"]) if lot in s.lots_idx.index else 0
         date = _date(s.lots_idx.loc[lot, "deal_date"]) if lot in s.lots_idx.index else None
-        tenders.append({"tender_id": lot, "winner_key": w, "risk": risk, "date": date})
+        level = s.lots_idx.loc[lot, "level"] if lot in s.lots_idx.index else "low"
+        tenders.append({"tender_id": lot, "winner_key": w, "risk": risk, "level": level, "date": date})
     tenders.sort(key=lambda t: t["date"] or "", reverse=True)
     tc = [{**s.party(c["key"], mask, customer=True), "lots": c["lots"]} for c in g["top_customers"]]
     return {"id": gid, "members": members, "edges": edges, "shared_tenders": int(g["shared_tenders"]),
@@ -239,7 +240,9 @@ def company(s: Store, key: str, mask: bool) -> dict | None:
     tenders = []
     for lot in lots:
         risk = int(s.lots_idx.loc[lot, "risk"]) if lot in s.lots_idx.index else 0
-        tenders.append({"tender_id": lot, "date": _date(dd.get(lot)), "is_winner": lot in won_set, "risk": risk})
+        level = s.lots_idx.loc[lot, "level"] if lot in s.lots_idx.index else "low"
+        tenders.append({"tender_id": lot, "date": _date(dd.get(lot)), "is_winner": lot in won_set, "risk": risk,
+                        "level": level})
     tenders.sort(key=lambda t: t["date"] or "", reverse=True)
     name = s.party(key, mask)["name"]
     return {"key": key, "name": name, "inn": None if mask else inn, "is_individual": False,

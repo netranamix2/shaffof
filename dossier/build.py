@@ -60,6 +60,20 @@ REF_LABEL = {"protocol": "Протокол лота {id}", "lot": "Лот {id}",
              "company": "Компания {id}", "category": "Категория {id}"}
 
 
+REF_LABEL_UZ = {"protocol": "Lot {id} bayonnomasi", "lot": "Lot {id}", "deal": "Bitim {id}", "group": "Guruh {id}",
+                "company": "Kompaniya {id}", "category": "Toifa {id}"}
+
+
+def relabel(secs: list[dict], lang: str) -> list[dict]:
+    """Ref labels in the dossier language (facts are built with Russian labels)."""
+    table = REF_LABEL_UZ if lang == "uz" else REF_LABEL
+    for sec in secs:
+        for f in sec["facts"]:
+            r = f["ref"]
+            r["label"] = table.get(r["type"], "{id}").format(id=r["id"])
+    return secs
+
+
 def _fact(text: str, ref_type: str, ref_id: str) -> dict:
     label = REF_LABEL.get(ref_type, "{id}").format(id=ref_id)
     return {"text": text, "ref": {"type": ref_type, "id": str(ref_id), "label": label}}
@@ -194,7 +208,7 @@ def create(store: Store, tender_id: str, lang: str = "ru", use_llm: bool = False
     t = views.tender(store, tender_id, mask)
     if t is None:
         return None
-    sections, used, replaced, ok = render(collect(t, lang), lang, use_llm)
+    sections, used, replaced, ok = render(relabel(collect(t, lang), lang), lang, use_llm)
     d = {"id": db.next_dossier_id(), "tender_id": tender_id, "lang": lang, "created_at": db.now_iso(),
          "llm_used": used, "validation": {"passed": ok, "replaced_paragraphs": replaced}, "sections": sections}
     db.save_dossier(d)
