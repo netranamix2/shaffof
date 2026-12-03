@@ -129,6 +129,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
           Генератор <span className="num">{s.generator}</span> · <Num x={s.n_lots} fmt={int} /> лотов · подмешано <Num x={s.n_injected} fmt={int} /> · точность в топ-100{" "}
           <Num x={s.ours.precision_at_top100} fmt={pct} />
         </p>
+        {s.note && <p className="-mt-1.5 mb-3 text-[12.5px] text-amber">{s.note}</p>}
         <div className="grid gap-5 sm:grid-cols-2">
           <Compare
             title="Полнота при 5% ложных тревог"
@@ -137,6 +138,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
               ...Object.entries(s.baselines).map(([k, b]) => ({ label: BASELINES[k] ?? k, value: b.recall_at_fpr5 })),
             ]}
             fmt={pct}
+            zeroIsReal={ok(s.n_lots)}
           />
           <Compare
             title="PR-AUC"
@@ -145,6 +147,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
               ...Object.entries(s.baselines).map(([k, b]) => ({ label: BASELINES[k] ?? k, value: b.pr_auc })),
             ]}
             fmt={dec}
+            zeroIsReal={ok(s.n_lots)}
           />
         </div>
       </Panel>
@@ -171,7 +174,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
             { label: "протоколов разобрано", value: <Num x={parsed} fmt={int} /> },
             {
               label: "протоколов не разобралось",
-              value: ok(parsed) ? <CountUp value={v.real_data.parse_fail_rate} format={pct} /> : <span className="text-fg-faint">—</span>,
+              value: ok(parsed) && typeof v.real_data.parse_fail_rate === "number" ? <CountUp value={v.real_data.parse_fail_rate} format={pct} /> : <span className="text-fg-faint" title="не рассчитано">—</span>,
             },
             { label: "сделок ≥ 98% стартовой", value: <Num x={v.real_data.share_near_start} fmt={pct} /> },
             { label: "торгов с 1–2 участниками", value: <Num x={v.real_data.share_1_2_bidders} fmt={pct} /> },
@@ -192,11 +195,22 @@ function Title({ n, t }: { n: string; t: string }) {
 }
 
 /** Ours vs rules on one metric: thin bars, Tracer in full white. */
-function Compare({ title, rows, fmt }: { title: string; rows: { label: string; value: number; ours?: boolean }[]; fmt: (n: number) => string }) {
+function Compare({
+  title,
+  rows,
+  fmt,
+  zeroIsReal = false,
+}: {
+  title: string;
+  rows: { label: string; value: number; ours?: boolean }[];
+  fmt: (n: number) => string;
+  zeroIsReal?: boolean;
+}) {
+  const has = (x: unknown): x is number => (zeroIsReal ? typeof x === "number" && Number.isFinite(x) : ok(x));
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduce = useReducedMotion();
-  const max = Math.max(...rows.map((r) => (ok(r.value) ? r.value : 0)), 0);
+  const max = Math.max(...rows.map((r) => (has(r.value) ? r.value : 0)), 0);
   return (
     <div ref={ref}>
       <div className="mb-2 text-[12px] text-fg-faint">{title}</div>
@@ -205,7 +219,7 @@ function Compare({ title, rows, fmt }: { title: string; rows: { label: string; v
           <li key={r.label}>
             <div className="flex items-baseline justify-between gap-4 text-[12.5px]">
               <span className={r.ours ? "text-fg" : "text-fg-muted"}>{r.label}</span>
-              <span className="num text-fg">{ok(r.value) ? fmt(r.value) : <span className="text-fg-faint">—</span>}</span>
+              <span className="num text-fg">{has(r.value) ? fmt(r.value) : <span className="text-fg-faint">—</span>}</span>
             </div>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
               {ok(r.value) && max > 0 && (

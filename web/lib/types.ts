@@ -198,19 +198,20 @@ export interface MarketOverview {
 
 export interface ValidationMetrics {
   generated_at: string;
-  labeled: { source: string[]; test_size: number; precision: number; recall: number; roc_auc: number };
+  labeled: { source: string[]; test_size: number; precision: number; recall: number; roc_auc: number; note?: string };
   synthetic_in_real: {
     generator: string;
     n_lots: number;
     n_injected: number;
     ours: { precision_at_top100: number; recall_at_fpr5: number; pr_auc: number };
     baselines: Record<string, { recall_at_fpr5: number; pr_auc: number }>;
+    note?: string;
   };
   manual_review: { reviewed: number; legit_explanation_found: number; notes: string };
   real_data: {
     deals: number;
     protocols_parsed: number;
-    parse_fail_rate: number;
+    parse_fail_rate: number | null;
     share_near_start: number;
     share_1_2_bidders: number;
   };
