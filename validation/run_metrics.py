@@ -102,7 +102,11 @@ def manual() -> dict:
     if not p.exists():
         return {"reviewed": 0, "legit_explanation_found": 0, "notes": "ручная проверка топ-20 ещё не заполнена"}
     m = pd.read_csv(p)
-    return {"reviewed": int(len(m)), "legit_explanation_found": int(m["legit_explanation"].fillna(0).astype(int).sum()),
+    m = m[pd.to_numeric(m["legit_explanation"], errors="coerce").notna()]    # blank rows = not reviewed yet
+    if m.empty:
+        return {"reviewed": 0, "legit_explanation_found": 0,
+                "notes": "список топ-20 готов (validation/manual_review.csv), ответов ещё нет"}
+    return {"reviewed": int(len(m)), "legit_explanation_found": int(m["legit_explanation"].astype(float).astype(int).sum()),
             "notes": "; ".join(str(x) for x in m.get("note", pd.Series(dtype=str)).dropna().head(5))}
 
 
