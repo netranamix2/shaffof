@@ -33,7 +33,7 @@ function CompanyView({ c }: { c: Company }) {
     return (
       <Panel icon={<EyeOff />} title="Профиль участника">
         <EmptyState icon={<EyeOff />} title="Профиль скрыт">
-          Это индивидуальный предприниматель. Данные физических лиц в Tracer не показываются.
+          Это индивидуальный предприниматель. Данные физических лиц в Shaffof не показываются.
         </EmptyState>
       </Panel>
     );
@@ -100,7 +100,7 @@ function CompanyView({ c }: { c: Company }) {
             className="col-span-12 lg:col-span-6"
             icon={<Users />} title="С кем ходит на торги"
             info="Компании, с которыми эта компания чаще всего участвует в одних и тех же торгах."
-            csv={() => ({ filename: `tracer_${c.key}_co_bidders`, rows: c.co_bidders.map((b) => ({ key: b.key, name: b.name, shared_tenders: b.shared_tenders })) })}
+            csv={() => ({ filename: `shaffof_${c.key}_co_bidders`, rows: c.co_bidders.map((b) => ({ key: b.key, name: b.name, shared_tenders: b.shared_tenders })) })}
           >
             {c.co_bidders.length ? (
               <ul className="-my-1">
@@ -145,7 +145,7 @@ function CompanyView({ c }: { c: Company }) {
           <Panel
             className="col-span-12"
             icon={<Rows3 />} title={`Лоты · последние ${tenders.length}`}
-            csv={() => ({ filename: `tracer_${c.key}_lots`, rows: tenders.map((t) => ({ tender_id: t.tender_id, date: t.date, result: t.is_winner ? "win" : "participation", risk: t.risk })) })}
+            csv={() => ({ filename: `shaffof_${c.key}_lots`, rows: tenders.map((t) => ({ tender_id: t.tender_id, date: t.date, result: t.is_winner ? "win" : "participation", risk: t.risk })) })}
             bodyClassName="px-4 pb-2 pt-1"
           >
             <Table>

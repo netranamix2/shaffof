@@ -1,9 +1,9 @@
 {
   "497687:ru": {
-    "id": "d_7",
+    "id": "d_10",
     "tender_id": "497687",
     "lang": "ru",
-    "created_at": "2026-12-03T11:16:24+05:00",
+    "created_at": "2026-12-03T11:41:28+05:00",
     "llm_used": false,
     "validation": {
       "passed": true,
@@ -38,7 +38,8 @@
               "label": "Лот 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Лот и участники",
@@ -92,7 +93,8 @@
               "label": "Протокол лота 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Сработавшие признаки",
@@ -170,7 +172,8 @@
               "label": "Лот 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Связи (группа)",
@@ -200,7 +203,8 @@
               "label": "Группа g_39"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "История пары «заказчик — поставщик»",
@@ -230,7 +234,8 @@
               "label": "Лот 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Оценка переплаты",
@@ -252,7 +257,8 @@
               "label": "Лот 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Правовая квалификация",
@@ -266,25 +272,36 @@
               "label": "ZRU-850:19"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Рекомендация",
         "text": "Рекомендуется провести проверку: запросить у оператора файлы заявок, IP-адреса подачи и сведения об учредителях участников, сверить с другими лотами группы.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       },
       {
         "title": "Ограничения",
         "text": "Это не доказательство сговора, а обоснованный повод для проверки. Часть признаков может иметь законное объяснение (узкий рынок, единственный поставщик). Модель ставок обучена на зарубежных картелях (Швейцария, Япония). Решение принимает сотрудник Комитета.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       }
-    ]
+    ],
+    "llm": {
+      "requested": false,
+      "available": false,
+      "model": null,
+      "paragraphs_rewritten": 0,
+      "paragraphs_kept": 0,
+      "paragraphs_rejected_by_validator": 0
+    }
   },
   "497687:uz": {
-    "id": "d_8",
+    "id": "d_11",
     "tender_id": "497687",
     "lang": "uz",
-    "created_at": "2026-12-03T11:16:26+05:00",
+    "created_at": "2026-12-03T11:41:30+05:00",
     "llm_used": false,
     "validation": {
       "passed": true,
@@ -319,7 +336,8 @@
               "label": "Lot 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Lot va ishtirokchilar",
@@ -373,7 +391,8 @@
               "label": "Lot 497687 bayonnomasi"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Ishga tushgan belgilar",
@@ -451,7 +470,8 @@
               "label": "Lot 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Aloqalar (guruh)",
@@ -481,7 +501,8 @@
               "label": "Guruh g_39"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "«Buyurtmachi — yetkazib beruvchi» juftligi tarixi",
@@ -511,7 +532,8 @@
               "label": "Lot 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Ortiqcha to'lov bahosi",
@@ -525,7 +547,8 @@
               "label": "Lot 497687"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Huquqiy baho",
@@ -539,25 +562,36 @@
               "label": "ZRU-850:19"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Tavsiya",
         "text": "Tekshiruv o'tkazish tavsiya etiladi: operatordan ariza fayllari, IP-manzillar va ishtirokchilar ta'sischilari haqida ma'lumot so'rash, guruhning boshqa lotlari bilan solishtirish.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       },
       {
         "title": "Cheklovlar",
         "text": "Bu til biriktirish isboti emas, balki tekshiruv uchun asosli sababdir. Ayrim belgilar qonuniy izohga ega bo'lishi mumkin (tor bozor, yagona yetkazib beruvchi). Takliflar modeli xorijiy kartellarda o'qitilgan (Shveytsariya, Yaponiya). Qarorni Qo'mita xodimi qabul qiladi.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       }
-    ]
+    ],
+    "llm": {
+      "requested": false,
+      "available": false,
+      "model": null,
+      "paragraphs_rewritten": 0,
+      "paragraphs_kept": 0,
+      "paragraphs_rejected_by_validator": 0
+    }
   },
   "521509:ru": {
-    "id": "d_9",
+    "id": "d_12",
     "tender_id": "521509",
     "lang": "ru",
-    "created_at": "2026-12-03T11:16:29+05:00",
+    "created_at": "2026-12-03T11:41:32+05:00",
     "llm_used": false,
     "validation": {
       "passed": true,
@@ -592,7 +626,8 @@
               "label": "Лот 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Лот и участники",
@@ -646,7 +681,8 @@
               "label": "Протокол лота 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Сработавшие признаки",
@@ -716,7 +752,8 @@
               "label": "Лот 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Связи (группа)",
@@ -746,7 +783,8 @@
               "label": "Группа g_15"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "История пары «заказчик — поставщик»",
@@ -776,7 +814,8 @@
               "label": "Лот 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Оценка переплаты",
@@ -798,7 +837,8 @@
               "label": "Лот 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Правовая квалификация",
@@ -812,25 +852,36 @@
               "label": "ZRU-850:19"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Рекомендация",
         "text": "Рекомендуется провести проверку: запросить у оператора файлы заявок, IP-адреса подачи и сведения об учредителях участников, сверить с другими лотами группы.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       },
       {
         "title": "Ограничения",
         "text": "Это не доказательство сговора, а обоснованный повод для проверки. Часть признаков может иметь законное объяснение (узкий рынок, единственный поставщик). Модель ставок обучена на зарубежных картелях (Швейцария, Япония). Решение принимает сотрудник Комитета.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       }
-    ]
+    ],
+    "llm": {
+      "requested": false,
+      "available": false,
+      "model": null,
+      "paragraphs_rewritten": 0,
+      "paragraphs_kept": 0,
+      "paragraphs_rejected_by_validator": 0
+    }
   },
   "521509:uz": {
-    "id": "d_10",
+    "id": "d_13",
     "tender_id": "521509",
     "lang": "uz",
-    "created_at": "2026-12-03T11:16:31+05:00",
+    "created_at": "2026-12-03T11:41:34+05:00",
     "llm_used": false,
     "validation": {
       "passed": true,
@@ -865,7 +916,8 @@
               "label": "Lot 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Lot va ishtirokchilar",
@@ -919,7 +971,8 @@
               "label": "Lot 521509 bayonnomasi"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Ishga tushgan belgilar",
@@ -989,7 +1042,8 @@
               "label": "Lot 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Aloqalar (guruh)",
@@ -1019,7 +1073,8 @@
               "label": "Guruh g_15"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "«Buyurtmachi — yetkazib beruvchi» juftligi tarixi",
@@ -1049,7 +1104,8 @@
               "label": "Lot 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Ortiqcha to'lov bahosi",
@@ -1063,7 +1119,8 @@
               "label": "Lot 521509"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Huquqiy baho",
@@ -1077,25 +1134,36 @@
               "label": "ZRU-850:19"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Tavsiya",
         "text": "Tekshiruv o'tkazish tavsiya etiladi: operatordan ariza fayllari, IP-manzillar va ishtirokchilar ta'sischilari haqida ma'lumot so'rash, guruhning boshqa lotlari bilan solishtirish.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       },
       {
         "title": "Cheklovlar",
         "text": "Bu til biriktirish isboti emas, balki tekshiruv uchun asosli sababdir. Ayrim belgilar qonuniy izohga ega bo'lishi mumkin (tor bozor, yagona yetkazib beruvchi). Takliflar modeli xorijiy kartellarda o'qitilgan (Shveytsariya, Yaponiya). Qarorni Qo'mita xodimi qabul qiladi.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       }
-    ]
+    ],
+    "llm": {
+      "requested": false,
+      "available": false,
+      "model": null,
+      "paragraphs_rewritten": 0,
+      "paragraphs_kept": 0,
+      "paragraphs_rejected_by_validator": 0
+    }
   },
   "492525:ru": {
-    "id": "d_11",
+    "id": "d_14",
     "tender_id": "492525",
     "lang": "ru",
-    "created_at": "2026-12-03T11:16:33+05:00",
+    "created_at": "2026-12-03T11:41:36+05:00",
     "llm_used": false,
     "validation": {
       "passed": true,
@@ -1130,7 +1198,8 @@
               "label": "Лот 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Лот и участники",
@@ -1184,7 +1253,8 @@
               "label": "Протокол лота 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Сработавшие признаки",
@@ -1254,7 +1324,8 @@
               "label": "Лот 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Связи (группа)",
@@ -1284,7 +1355,8 @@
               "label": "Группа g_16"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "История пары «заказчик — поставщик»",
@@ -1314,7 +1386,8 @@
               "label": "Лот 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Оценка переплаты",
@@ -1336,7 +1409,8 @@
               "label": "Лот 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Правовая квалификация",
@@ -1350,25 +1424,36 @@
               "label": "ZRU-850:19"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Рекомендация",
         "text": "Рекомендуется провести проверку: запросить у оператора файлы заявок, IP-адреса подачи и сведения об учредителях участников, сверить с другими лотами группы.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       },
       {
         "title": "Ограничения",
         "text": "Это не доказательство сговора, а обоснованный повод для проверки. Часть признаков может иметь законное объяснение (узкий рынок, единственный поставщик). Модель ставок обучена на зарубежных картелях (Швейцария, Япония). Решение принимает сотрудник Комитета.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       }
-    ]
+    ],
+    "llm": {
+      "requested": false,
+      "available": false,
+      "model": null,
+      "paragraphs_rewritten": 0,
+      "paragraphs_kept": 0,
+      "paragraphs_rejected_by_validator": 0
+    }
   },
   "492525:uz": {
-    "id": "d_12",
+    "id": "d_15",
     "tender_id": "492525",
     "lang": "uz",
-    "created_at": "2026-12-03T11:16:35+05:00",
+    "created_at": "2026-12-03T11:41:39+05:00",
     "llm_used": false,
     "validation": {
       "passed": true,
@@ -1403,7 +1488,8 @@
               "label": "Lot 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Lot va ishtirokchilar",
@@ -1457,7 +1543,8 @@
               "label": "Lot 492525 bayonnomasi"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Ishga tushgan belgilar",
@@ -1527,7 +1614,8 @@
               "label": "Lot 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Aloqalar (guruh)",
@@ -1557,7 +1645,8 @@
               "label": "Guruh g_16"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "«Buyurtmachi — yetkazib beruvchi» juftligi tarixi",
@@ -1587,7 +1676,8 @@
               "label": "Lot 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Ortiqcha to'lov bahosi",
@@ -1601,7 +1691,8 @@
               "label": "Lot 492525"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Huquqiy baho",
@@ -1615,18 +1706,29 @@
               "label": "ZRU-850:19"
             }
           }
-        ]
+        ],
+        "source": "template"
       },
       {
         "title": "Tavsiya",
         "text": "Tekshiruv o'tkazish tavsiya etiladi: operatordan ariza fayllari, IP-manzillar va ishtirokchilar ta'sischilari haqida ma'lumot so'rash, guruhning boshqa lotlari bilan solishtirish.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       },
       {
         "title": "Cheklovlar",
         "text": "Bu til biriktirish isboti emas, balki tekshiruv uchun asosli sababdir. Ayrim belgilar qonuniy izohga ega bo'lishi mumkin (tor bozor, yagona yetkazib beruvchi). Takliflar modeli xorijiy kartellarda o'qitilgan (Shveytsariya, Yaponiya). Qarorni Qo'mita xodimi qabul qiladi.",
-        "facts": []
+        "facts": [],
+        "source": "template"
       }
-    ]
+    ],
+    "llm": {
+      "requested": false,
+      "available": false,
+      "model": null,
+      "paragraphs_rewritten": 0,
+      "paragraphs_kept": 0,
+      "paragraphs_rejected_by_validator": 0
+    }
   }
 }

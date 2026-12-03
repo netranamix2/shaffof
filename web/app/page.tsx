@@ -61,8 +61,8 @@ export default function Home() {
       <Section
         id="cartels"
         label="Картели"
-        title="Как Tracer находит картели"
-        lead="Сговор — это не один подозрительный лот, а группа, которая годами делит рынок. Поэтому Tracer ищет группы."
+        title="Как Shaffof находит картели"
+        lead="Сговор — это не один подозрительный лот, а группа, которая годами делит рынок. Поэтому Shaffof ищет группы."
       >
         <CartelSteps />
       </Section>
@@ -269,9 +269,9 @@ function Validation() {
           </div>
         </VCard>
         <VCard n="02" title="Синтетика в реальных лотах" text="В настоящие лоты подмешаны картели; полнота при 5% ложных тревог." delay={0.06}>
-          <Big value={s && s.n_lots > 0 ? fmtPct(s.ours.recall_at_fpr5, 1) : "—"} label="Tracer" hot />
+          <Big value={s && s.n_lots > 0 ? fmtPct(s.ours.recall_at_fpr5, 1) : "—"} label="Shaffof" hot />
           <div className="mt-3 space-y-2">
-            <MiniBar label="Tracer" v={s?.ours.recall_at_fpr5} hot />
+            <MiniBar label="Shaffof" v={s?.ours.recall_at_fpr5} hot />
             <MiniBar label="простые правила" v={ruleMax} />
           </div>
           {s && s.n_lots > 0 && (
@@ -476,10 +476,10 @@ function Footer() {
         <div className="max-w-2xl">
           <div className="mb-6 flex items-center gap-3 text-fg">
             <LogoMark className="h-10 w-10" animate={false} />
-            <span className="text-[22px] font-semibold tracking-[-0.02em]">Tracer</span>
+            <span className="text-[22px] font-semibold tracking-[-0.02em]">Shaffof</span>
           </div>
           <p className="serif text-[32px] sm:text-[44px]">
-            Tracer не выносит приговор. <span className="text-fg-muted">Он даёт обоснованный повод для проверки.</span>
+            Shaffof не выносит приговор. <span className="text-fg-muted">Он даёт обоснованный повод для проверки.</span>
           </p>
           <p className="mt-5 text-[14px] text-fg-muted">
             ЗРУ-850 «О конкуренции», ст. 19. Всё работает локально, без внешних AI-сервисов — данные Комитета никуда не уходят.

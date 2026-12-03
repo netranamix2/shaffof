@@ -19,7 +19,7 @@ const EDGES = [
 ] as const;
 
 /**
- * Tracer mark. On load the cartel triangle is drawn inside the lens and the amber node lands.
+ * Shaffof mark. On load the cartel triangle is drawn inside the lens and the amber node lands.
  * `animate={false}` renders the final state (footer, favicon-like uses).
  */
 export function LogoMark({ className, animate = true }: { className?: string; animate?: boolean }) {
@@ -67,7 +67,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5 text-fg", className)}>
       <LogoMark />
-      <span className="text-[18px] font-semibold tracking-[-0.02em]">Tracer</span>
+      <span className="text-[18px] font-semibold tracking-[-0.02em]">Shaffof</span>
     </span>
   );
 }

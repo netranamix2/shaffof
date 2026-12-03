@@ -101,7 +101,7 @@ function GroupView({ g }: { g: Group }) {
             className="col-span-12 xl:col-span-4"
             icon={<Users />} title="Участники"
             csv={() => ({
-              filename: `tracer_group_${g.id}_members`,
+              filename: `shaffof_group_${g.id}_members`,
               rows: members.map((m) => ({ key: m.key, name: m.name, participations: m.participations, wins: m.wins, perennial_loser: losers.has(m.key) })),
             })}
             bodyClassName="px-5 pb-2 pt-1"
@@ -145,7 +145,7 @@ function GroupView({ g }: { g: Group }) {
             className="col-span-12 xl:col-span-8"
             icon={<Rows3 />} title="Лоты группы"
             csv={() => ({
-              filename: `tracer_group_${g.id}_lots`,
+              filename: `shaffof_group_${g.id}_lots`,
               rows: lots.map((t) => ({ tender_id: t.tender_id, date: t.date ?? "", winner: names.get(t.winner_key) ?? t.winner_key, risk: t.risk })),
             })}
             bodyClassName="px-4 pb-2 pt-1"

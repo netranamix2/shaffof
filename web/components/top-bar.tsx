@@ -32,7 +32,7 @@ function LandingBar() {
   return (
     <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="glass pointer-events-auto mx-auto flex h-14 max-w-[1320px] items-center gap-6 !rounded-2xl pl-4 pr-2 sm:h-16 sm:pl-5">
-        <Link href="/" aria-label="Tracer" className="shrink-0">
+        <Link href="/" aria-label="Shaffof — на главную" className="shrink-0">
           <Logo />
         </Link>
         <nav className="hidden items-center lg:flex">
@@ -92,7 +92,7 @@ function DossierBar({ pathname }: { pathname: string }) {
     <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="glass pointer-events-auto mx-auto max-w-[1320px] !rounded-xl px-3 sm:px-5">
         <div className="flex h-12 items-center gap-6 sm:h-14">
-          <Link href="/" aria-label="Tracer" className="shrink-0">
+          <Link href="/" aria-label="Shaffof — на главную" className="shrink-0">
             <Logo />
           </Link>
           <nav className="hidden items-center md:flex">{nav}</nav>

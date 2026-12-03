@@ -4,7 +4,7 @@ import { Clock3, Gauge, Handshake, Layers3, Repeat } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/fx/reveal";
 
-/** Two panels side by side: the state AI module (start price only) vs Tracer (the bidders). */
+/** Two panels side by side: the state AI module (start price only) vs Shaffof (the bidders). */
 export function GapCompare() {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -23,7 +23,7 @@ export function GapCompare() {
       <Reveal delay={0.1} className="glass-card p-6 sm:p-8" >
         <div className="flex items-center gap-2.5 text-[13.5px] text-amber">
           <span className="h-1.5 w-1.5 rounded-full bg-amber shadow-[0_0_10px_2px_rgba(245,158,11,0.6)]" />
-          Tracer
+          Shaffof
         </div>
         <h3 className="mt-3 text-[24px] font-medium tracking-[-0.01em] text-fg">Проверяет участников торгов</h3>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">

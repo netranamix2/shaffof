@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Tracer design tokens — "case file".
+   Shaffof design tokens — "case file".
    Content sits on the dark page, separated by hairlines and space.
    Glass is reserved for floating layers (top bar, verdict panel, overlays).
    Amber = evidence: at most one accent per screen region.

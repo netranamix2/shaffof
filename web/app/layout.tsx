@@ -10,8 +10,14 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin",
 const display = Cormorant_Garamond({ variable: "--font-display", subsets: ["latin", "cyrillic"], weight: ["500", "600"] });
 
 export const metadata: Metadata = {
-  title: "Tracer — ИИ-ассистент антикартельного следователя",
-  description: "Поиск признаков сговора в госзакупках по четырём слоям улик",
+  title: "Shaffof — ИИ-ассистент антикартельного следователя",
+  description: "Shaffof: поиск признаков сговора в госзакупках по четырём слоям улик",
+  applicationName: "Shaffof",
+  openGraph: {
+    title: "Shaffof — ИИ-ассистент антикартельного следователя",
+    description: "Находит картели на госзакупках и собирает улики для следователя",
+    siteName: "Shaffof",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#060B16" };

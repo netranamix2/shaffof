@@ -206,5 +206,180 @@
         "share_medium_plus": 0.294
       }
     }
+  },
+  "explainability": [
+    {
+      "model": "bid_model",
+      "feature": "diffp",
+      "label_ru": "Отрыв второго места от победителя",
+      "importance": 0.4146
+    },
+    {
+      "model": "bid_model",
+      "feature": "cv",
+      "label_ru": "Разброс ставок (коэффициент вариации)",
+      "importance": 0.2817
+    },
+    {
+      "model": "bid_model",
+      "feature": "rd",
+      "label_ru": "Относительная дистанция (отрыв / разброс проигравших)",
+      "importance": 0.127
+    },
+    {
+      "model": "bid_model",
+      "feature": "spd",
+      "label_ru": "Размах ставок (макс − мин) / мин",
+      "importance": 0.1264
+    },
+    {
+      "model": "bid_model",
+      "feature": "skew",
+      "label_ru": "Асимметрия ставок",
+      "importance": 0.0504
+    },
+    {
+      "model": "coalition_model",
+      "feature": "Diffperc",
+      "label_ru": "Отрыв второго места, %",
+      "importance": 0.3426
+    },
+    {
+      "model": "coalition_model",
+      "feature": "cvbid",
+      "label_ru": "Разброс ставок тройки",
+      "importance": 0.2656
+    },
+    {
+      "model": "coalition_model",
+      "feature": "Spread",
+      "label_ru": "Размах ставок тройки",
+      "importance": 0.2012
+    },
+    {
+      "model": "coalition_model",
+      "feature": "RD1",
+      "label_ru": "Отрыв / разброс проигравших",
+      "importance": 0.0611
+    },
+    {
+      "model": "coalition_model",
+      "feature": "RDalter",
+      "label_ru": "Отрыв / шаг между проигравшими",
+      "importance": 0.055
+    },
+    {
+      "model": "coalition_model",
+      "feature": "RDnorm",
+      "label_ru": "Отрыв / средний шаг между ставками",
+      "importance": 0.0523
+    },
+    {
+      "model": "coalition_model",
+      "feature": "skew1",
+      "label_ru": "Асимметрия ставок тройки",
+      "importance": 0.0224
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "low_bid_spread",
+      "label_ru": "Малый разброс ставок",
+      "importance": 0.1695
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "near_start_price",
+      "label_ru": "Цена у стартовой",
+      "importance": 0.142
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "equal_prices",
+      "label_ru": "Одинаковые цены",
+      "importance": 0.1356
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "small_winner_gap",
+      "label_ru": "Малый отрыв победителя",
+      "importance": 0.1062
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "group_wins_inside",
+      "label_ru": "Победы внутри группы",
+      "importance": 0.1054
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "rotation_in_group",
+      "label_ru": "Ротация побед в группе",
+      "importance": 0.0885
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "customer_lock",
+      "label_ru": "Группа держит заказчика",
+      "importance": 0.0826
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "pair_concentration",
+      "label_ru": "Устойчивая пара заказчик — поставщик",
+      "importance": 0.0732
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "equal_scores",
+      "label_ru": "Одинаковые баллы",
+      "importance": 0.0262
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "perennial_loser",
+      "label_ru": "Вечный проигравший",
+      "importance": 0.0257
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "fast_submissions",
+      "label_ru": "Заявки с разницей в минуты",
+      "importance": 0.0133
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "few_bidders",
+      "label_ru": "Мало участников",
+      "importance": 0.0125
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "bid_model_high",
+      "label_ru": "Модель на раскрытых картелях",
+      "importance": 0.0083
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "cover_bids",
+      "label_ru": "Прикрывающие ставки",
+      "importance": 0.0078
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "category_anomaly",
+      "label_ru": "Аномалия в категории",
+      "importance": 0.0031
+    },
+    {
+      "model": "risk_scoring",
+      "feature": "bid_skew",
+      "label_ru": "Асимметрия ставок",
+      "importance": 0.0001
+    }
+  ],
+  "explainability_method": {
+    "bid_model": "permutation importance, падение ROC-AUC на отложенной части Mendeley",
+    "coalition_model": "permutation importance по скринам (сумма min/max/mean/median)",
+    "risk_scoring": "средняя доля сигнала в баллах реальных лотов с высоким риском"
   }
 }

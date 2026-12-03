@@ -44,7 +44,7 @@ export default function MarketPage() {
         title="Рынок"
         meta={
           <>
-            Нормы категорий, с которыми Tracer сравнивает каждый лот · etender.uzex.uz
+            Нормы категорий, с которыми Shaffof сравнивает каждый лот · etender.uzex.uz
             {period && (
               <span className="num">
                 {" "}
@@ -86,7 +86,7 @@ function MarketView({ m }: { m: MarketOverview }) {
           icon={<ChartColumn />} title="Насколько падает цена"
           info="Доля сделок по отношению итоговой цены к стартовой. Янтарный столбец — сделки, где цена почти не упала (≥ 98% стартовой)."
           expandable
-          csv={() => ({ filename: "tracer_market_final_to_start", rows: m.near_start_hist.map((b) => ({ bucket: b.bucket, share: b.share })) })}
+          csv={() => ({ filename: "shaffof_market_final_to_start", rows: m.near_start_hist.map((b) => ({ bucket: b.bucket, share: b.share })) })}
         >
           <Histogram data={m.near_start_hist} />
         </Panel>
@@ -95,7 +95,7 @@ function MarketView({ m }: { m: MarketOverview }) {
           className="col-span-12 xl:col-span-5"
           icon={<Handshake />} title="Устойчивые пары «заказчик — поставщик»"
           info="Пары с наибольшим числом лотов вместе. Справа — средняя итоговая цена к стартовой."
-          csv={() => ({ filename: "tracer_market_top_pairs", rows: m.top_pairs.map((p) => ({ customer: p.customer, supplier: p.supplier, lots: p.lots, avg_winner_to_start: p.avg_winner_to_start })) })}
+          csv={() => ({ filename: "shaffof_market_top_pairs", rows: m.top_pairs.map((p) => ({ customer: p.customer, supplier: p.supplier, lots: p.lots, avg_winner_to_start: p.avg_winner_to_start })) })}
           bodyClassName="px-4 pb-2 pt-1"
         >
           <div className="grid grid-cols-[minmax(0,1fr)_56px_64px] gap-3 border-b border-line py-2 text-[13px] text-fg-faint">
@@ -132,7 +132,7 @@ function MarketView({ m }: { m: MarketOverview }) {
           icon={<Tags />} title="Категории"
           info="Нажмите на заголовок столбца, чтобы отсортировать. «Высокий риск» заполнится после запуска модели оценки риска."
           csv={() => ({
-            filename: "tracer_market_categories",
+            filename: "shaffof_market_categories",
             rows: m.categories.map((c) => ({
               category: c.category,
               label: categoryLabel(c.category),

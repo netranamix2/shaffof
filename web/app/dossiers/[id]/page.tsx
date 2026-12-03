@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Fragment, useState } from "react";
+import { LogoMark } from "@/components/logo";
 import { useSettings } from "@/components/providers";
 import { ErrorBox, Loading } from "@/components/query-state";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,10 @@ const T = {
     replaced: "заменено абзацев",
     template: "текст по шаблону, без языковой модели",
     llm: "формулировки — локальная модель, факты сверены",
+    llmUnavailable: "локальная модель недоступна — текст по шаблону",
+    rewritten: "переписано абзацев",
+    rejected: "отклонено валидатором",
+    llmSection: "формулировка модели",
     sources: "Источники",
     print: "Печать / PDF",
     back: "К лоту",
@@ -42,6 +47,10 @@ const T = {
     replaced: "almashtirilgan xatboshilar",
     template: "matn shablon asosida, til modelisiz",
     llm: "ifodalar — mahalliy model, faktlar tekshirilgan",
+    llmUnavailable: "mahalliy model mavjud emas — matn shablon asosida",
+    rewritten: "qayta yozilgan xatboshilar",
+    rejected: "validator rad etgan",
+    llmSection: "model ifodasi",
     sources: "Manbalar",
     print: "Chop etish / PDF",
     back: "Lotga",
@@ -149,8 +158,12 @@ function Paper({ d, lang }: { d: Dossier; lang: Lang }) {
       className="mx-auto max-w-[860px] rounded-lg border border-white/[0.09] bg-[#121d30] px-5 py-8 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:px-14 sm:py-14"
     >
       <motion.header {...step(0)} className="border-b border-hairline-strong pb-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[13px] text-fg-faint">
-          <span className="num">№ {d.id}</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-fg-faint">
+          <span className="flex items-center gap-2.5">
+            <LogoMark className="h-5 w-5 text-fg-muted" animate={false} />
+            <span className="font-medium text-fg-muted">Shaffof</span>
+            <span className="num">· № {d.id}</span>
+          </span>
           <span className="num">
             {t.created}: {fmtDateTime(d.created_at)}
           </span>
@@ -175,7 +188,24 @@ function Paper({ d, lang }: { d: Dossier; lang: Lang }) {
               <span className="num">{d.validation.replaced_paragraphs}</span>
             </span>
           </span>
-          <span className="text-fg-faint">{d.llm_used ? t.llm : t.template}</span>
+          <span className="text-fg-faint">
+            {d.llm_used ? (
+              <>
+                {t.llm}
+                {d.llm?.model && <span className="num"> · {d.llm.model}</span>}
+                {d.llm && (
+                  <span className="num">
+                    {" "}
+                    · {t.rewritten}: {d.llm.paragraphs_rewritten}, {t.rejected}: {d.llm.paragraphs_rejected_by_validator}
+                  </span>
+                )}
+              </>
+            ) : d.llm?.requested && !d.llm.available ? (
+              t.llmUnavailable
+            ) : (
+              t.template
+            )}
+          </span>
         </div>
       </motion.header>
 
@@ -184,6 +214,9 @@ function Paper({ d, lang }: { d: Dossier; lang: Lang }) {
           <h2 className="serif text-[26px] sm:text-[30px]">
             <span className="num mr-3 align-[0.15em] text-[15px] text-fg-faint">{i + 1}.</span>
             {s.title}
+            {s.source === "llm" && (
+              <span className="ml-3 align-middle font-sans text-[12px] font-normal text-fg-faint">· {t.llmSection}</span>
+            )}
           </h2>
           <p className="mt-3 text-[16px] leading-[1.7] text-fg sm:text-[17px]">
             <Annotated text={s.text} facts={facts[i]} />

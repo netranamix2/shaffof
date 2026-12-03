@@ -32,7 +32,7 @@ export interface Health {
   data_until: string;
   deals: number;
   protocols_parsed: number;
-  /** Optional: lots with a category from GetTrade (not in the contract yet). */
+  /** Additive: lots with a category from GetTrade. */
   lots_with_category?: number;
 }
 
@@ -168,8 +168,18 @@ export interface Dossier {
   lang: "ru" | "uz";
   created_at: string;
   llm_used: boolean;
+  /** Additive: what the optional local LLM did (null model = template only). */
+  llm?: {
+    requested: boolean;
+    available: boolean;
+    model: string | null;
+    paragraphs_rewritten: number;
+    paragraphs_kept: number;
+    paragraphs_rejected_by_validator: number;
+  };
   validation: { passed: boolean; replaced_paragraphs: number };
-  sections: { title: string; text: string; facts: { text: string; ref: Ref }[] }[];
+  /** `source` is additive: "template" or "llm". */
+  sections: { title: string; text: string; source?: string; facts: { text: string; ref: Ref }[] }[];
 }
 
 export interface FeedbackResponse {
@@ -271,6 +281,10 @@ export interface ValidationMetrics {
   synthetic_in_real: SyntheticRun;
   /** Our own generator, used for tuning thresholds (additive). */
   tuning_gen_a?: SyntheticRun;
+  /** Additive: top features per model (bid_model, coalition_model, risk_scoring). */
+  explainability?: { model: string; feature: string; label_ru: string; importance: number }[];
+  /** Additive: how importance was measured, per model. */
+  explainability_method?: Record<string, string>;
   manual_review: { reviewed: number; legit_explanation_found: number; notes: string };
   real_data: {
     deals: number;

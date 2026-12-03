@@ -295,7 +295,7 @@ function MarkMenu({ tenderId, onMarked }: { tenderId: string; onMarked: (v: Verd
 }
 
 function exportCase(d: Tender) {
-  downloadCsv(`tracer_${caseNumber(d.tender_id, d.date)}`, [
+  downloadCsv(`shaffof_${caseNumber(d.tender_id, d.date)}`, [
     ...d.signals.map((s) => ({
       section: "signal",
       layer: s.layer,
@@ -336,7 +336,7 @@ function Overview({ d, log, onTab }: { d: Tender; log: LogEntry[]; onTab: (t: Ta
           icon={<ScanSearch />} title="Улики"
           info="Каждый сигнал сравнивается с нормой своей категории. Цвет полосы — вклад в риск: красный ≥ 25 баллов, жёлтый ≥ 15, серый — меньше."
           csv={() => ({
-            filename: `tracer_${d.tender_id}_signals`,
+            filename: `shaffof_${d.tender_id}_signals`,
             rows: signals.map((s) => ({ layer: s.layer, code: s.code, points: s.points, reason: s.reason, refs: s.refs.map((r) => r.label ?? r.id).join(" | ") })),
           })}
         >
@@ -506,7 +506,7 @@ function Bids({ d }: { d: Tender }) {
         icon={<FileText />} title={`Протокол лота ${d.tender_id}`}
         info="Цены сравниваются без НДС: часть протоколов оценивает ставки без НДС."
         csv={() => ({
-          filename: `tracer_${d.tender_id}_bids`,
+          filename: `shaffof_${d.tender_id}_bids`,
           rows: sorted.map((b) => ({
             company: b.company.name,
             price: b.price,
@@ -673,7 +673,7 @@ function History({ log, onNote }: { log: LogEntry[]; onNote: (text: string) => v
         className="col-span-12 lg:col-span-8"
         icon={<HistoryIcon />} title="Журнал действий"
         info="Кто, что и когда сделал по делу. Записи добавляются автоматически при смене статуса, формировании досье и отметках."
-        csv={() => ({ filename: "tracer_case_log", rows: log.map((e) => ({ at: e.at, actor: e.actor, action: e.action, detail: e.detail ?? "" })) })}
+        csv={() => ({ filename: "shaffof_case_log", rows: log.map((e) => ({ at: e.at, actor: e.actor, action: e.action, detail: e.detail ?? "" })) })}
       >
         <LogList log={[...log].reverse()} />
       </Panel>

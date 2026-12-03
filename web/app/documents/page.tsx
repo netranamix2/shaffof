@@ -115,7 +115,7 @@ export default function DocumentsPage() {
           <p className="mt-2 text-[14px] leading-relaxed text-fg-faint">
             {USE_MOCKS
               ? "В режиме моков загрузка отключена: анализ файлов делает бэкенд. Демо-наборы показывают заранее извлечённые метаданные."
-              : "Файлы отправляются только на ваш сервер Tracer, во внешние сервисы ничего не уходит."}
+              : "Файлы отправляются только на ваш сервер Shaffof, во внешние сервисы ничего не уходит."}
           </p>
         </Panel>
       </div>
@@ -167,7 +167,7 @@ function Result({ r }: { r: DocumentsCheck }) {
         icon={<FileText />} title="Метаданные файлов"
         info="Повторяющиеся значения отмечены точкой: один автор или одна программа у «разных» компаний."
         csv={() => ({
-          filename: "tracer_documents_metadata",
+          filename: "shaffof_documents_metadata",
           rows: r.files.map((f) => ({ file: f.name, author: f.author, last_modified_by: f.last_modified_by ?? "", app: f.app, created: f.created, modified: f.modified })),
         })}
         bodyClassName="px-4 pb-2 pt-1"
@@ -204,7 +204,7 @@ function Result({ r }: { r: DocumentsCheck }) {
         icon={<Copy />} title={`Пары файлов · ${matches.length} ${plural(matches.length, ["пара", "пары", "пар"])}`}
         info="Сначала самые подозрительные: один автор, создание с разницей до 30 минут, общие опечатки, сходство текста."
         csv={() => ({
-          filename: "tracer_documents_pairs",
+          filename: "shaffof_documents_pairs",
           rows: matches.map((m) => ({ a: m.a, b: m.b, same_author: m.same_author, minutes_apart: m.minutes_apart, text_similarity: m.text_similarity, shared_typos: m.shared_typos.join(", ") })),
         })}
         delay={0.1}

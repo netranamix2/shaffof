@@ -47,7 +47,7 @@ export default function GroupsPage() {
         icon={<Network />} title="Группы в ленте"
         info="Группа — сообщество в графе совместных участий: компании, которые регулярно встречаются в одних и тех же торгах."
         csv={() => ({
-          filename: "tracer_groups",
+          filename: "shaffof_groups",
           rows: groups.map((g) => ({ group_id: g.id, cases: g.items.length, max_risk: g.top.risk, overpay_uzs: g.overpay, last_case: g.last })),
         })}
         bodyClassName="px-4 pb-2 pt-1"

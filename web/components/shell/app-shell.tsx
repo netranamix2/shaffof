@@ -151,9 +151,9 @@ function Sidebar({
   return (
     <div className="flex h-full flex-col">
       <div className={cn("flex h-16 items-center border-b border-line", collapsed ? "justify-center" : "gap-3 px-5")}>
-        <Link href="/" aria-label="Tracer — на главную" className="flex items-center gap-2.5">
+        <Link href="/" aria-label="Shaffof — на главную" className="flex items-center gap-2.5">
           <LogoMark className="h-8 w-8" animate={false} />
-          {!collapsed && <span className="text-[18px] font-semibold tracking-[-0.02em]">Tracer</span>}
+          {!collapsed && <span className="text-[18px] font-semibold tracking-[-0.02em]">Shaffof</span>}
         </Link>
         {mobile && (
           <button type="button" onClick={onClose} aria-label="Закрыть меню" className="ml-auto rounded-md p-1.5 text-fg-faint hover:text-fg">

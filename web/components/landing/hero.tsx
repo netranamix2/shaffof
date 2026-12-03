@@ -57,7 +57,7 @@ export function Hero() {
             ИИ для Комитета по конкуренции · сговор на госзакупках
           </div>
           <h1 className="serif mt-6 text-balance text-[44px] leading-[1.02] sm:text-[60px] xl:text-[68px]">
-            Tracer находит картели на&nbsp;госзакупках <span className="text-fg-muted">— и собирает улики</span>
+            Shaffof находит картели на&nbsp;госзакупках <span className="text-fg-muted">— и собирает улики</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-fg-muted sm:text-[18px]">
             Анализирует ставки, поведение и связи участников торгов{dealsK ? ` на ${dealsK} реальных сделок` : " на реальных сделках"} и

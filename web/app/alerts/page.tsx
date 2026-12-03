@@ -304,7 +304,7 @@ function ExportButton({ rows, get }: { rows: AlertItem[]; get: ReturnType<typeof
       onClick={async () => {
         const { downloadCsv } = await import("@/lib/csv");
         downloadCsv(
-          "tracer_cases",
+          "shaffof_cases",
           rows.map((a) => {
             const c = get(a.tender_id, a);
             return {

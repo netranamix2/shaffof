@@ -9,7 +9,7 @@ import { fmtNum, fmtPct } from "@/lib/format";
 
 const VIEW = { once: true, amount: 0.5 } as const;
 
-/** "How Tracer finds cartels": graph → inside the group → model. Visuals are schematic. */
+/** "How Shaffof finds cartels": graph → inside the group → model. Visuals are schematic. */
 export function CartelSteps() {
   const v = useQuery({ queryKey: ["validation"], queryFn: api.validation }).data;
   const auc = v?.labeled.roc_auc;

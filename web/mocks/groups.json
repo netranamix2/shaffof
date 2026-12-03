@@ -3,16 +3,16 @@
     "id": "g_39",
     "members": [
       {
-        "key": "inn:309143923",
-        "name": "Компания 17776",
-        "participations": 26,
-        "wins": 13
-      },
-      {
         "key": "inn:307834024",
         "name": "Компания 14940",
         "participations": 52,
         "wins": 52
+      },
+      {
+        "key": "inn:309143923",
+        "name": "Компания 17776",
+        "participations": 26,
+        "wins": 13
       },
       {
         "key": "inn:310078031",
@@ -23,19 +23,19 @@
     ],
     "edges": [
       {
-        "source": "inn:309143923",
-        "target": "inn:307834024",
-        "shared_tenders": 8
-      },
-      {
-        "source": "inn:309143923",
-        "target": "inn:310078031",
+        "source": "inn:307834024",
+        "target": "inn:309143923",
         "shared_tenders": 8
       },
       {
         "source": "inn:307834024",
         "target": "inn:310078031",
         "shared_tenders": 20
+      },
+      {
+        "source": "inn:309143923",
+        "target": "inn:310078031",
+        "shared_tenders": 8
       }
     ],
     "shared_tenders": 20,
@@ -205,6 +205,12 @@
     "id": "g_15",
     "members": [
       {
+        "key": "inn:310921763",
+        "name": "Компания 21944",
+        "participations": 91,
+        "wins": 69
+      },
+      {
         "key": "inn:307930412",
         "name": "Компания 15148",
         "participations": 211,
@@ -215,12 +221,6 @@
         "name": "Компания 5223",
         "participations": 88,
         "wins": 55
-      },
-      {
-        "key": "inn:310921763",
-        "name": "Компания 21944",
-        "participations": 91,
-        "wins": 69
       },
       {
         "key": "inn:303815786",
@@ -257,29 +257,29 @@
         "shared_tenders": 14
       },
       {
-        "source": "inn:310921763",
+        "source": "inn:307930412",
         "target": "inn:203611079",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:310921763",
-        "target": "inn:303815786",
-        "shared_tenders": 26
-      },
-      {
-        "source": "inn:203611079",
-        "target": "inn:307930412",
         "shared_tenders": 20
-      },
-      {
-        "source": "inn:203611079",
-        "target": "inn:303815786",
-        "shared_tenders": 3
       },
       {
         "source": "inn:307930412",
         "target": "inn:303815786",
         "shared_tenders": 2
+      },
+      {
+        "source": "inn:303815786",
+        "target": "inn:203611079",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:303815786",
+        "target": "inn:310921763",
+        "shared_tenders": 26
+      },
+      {
+        "source": "inn:310921763",
+        "target": "inn:203611079",
+        "shared_tenders": 9
       }
     ],
     "shared_tenders": 100,
@@ -1001,24 +1001,6 @@
     "id": "g_16",
     "members": [
       {
-        "key": "inn:307692574",
-        "name": "Компания 14682",
-        "participations": 29,
-        "wins": 5
-      },
-      {
-        "key": "inn:309670180",
-        "name": "Компания 18994",
-        "participations": 113,
-        "wins": 108
-      },
-      {
-        "key": "inn:307428465",
-        "name": "Компания 14204",
-        "participations": 34,
-        "wins": 14
-      },
-      {
         "key": "inn:303474784",
         "name": "Компания 7136",
         "participations": 79,
@@ -1029,56 +1011,74 @@
         "name": "Компания 3097",
         "participations": 53,
         "wins": 47
+      },
+      {
+        "key": "inn:309670180",
+        "name": "Компания 18994",
+        "participations": 113,
+        "wins": 108
+      },
+      {
+        "key": "inn:307692574",
+        "name": "Компания 14682",
+        "participations": 29,
+        "wins": 5
+      },
+      {
+        "key": "inn:307428465",
+        "name": "Компания 14204",
+        "participations": 34,
+        "wins": 14
       }
     ],
     "edges": [
       {
-        "source": "inn:309670180",
-        "target": "inn:307428465",
-        "shared_tenders": 20
-      },
-      {
-        "source": "inn:309670180",
+        "source": "inn:207207205",
         "target": "inn:303474784",
-        "shared_tenders": 8
-      },
-      {
-        "source": "inn:309670180",
-        "target": "inn:307692574",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:307428465",
-        "target": "inn:303474784",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:307428465",
-        "target": "inn:307692574",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:303474784",
-        "target": "inn:307692574",
-        "shared_tenders": 22
-      },
-      {
-        "source": "inn:303474784",
-        "target": "inn:207207205",
         "shared_tenders": 6
       },
       {
         "source": "inn:207207205",
         "target": "inn:307692574",
         "shared_tenders": 6
+      },
+      {
+        "source": "inn:307692574",
+        "target": "inn:303474784",
+        "shared_tenders": 22
+      },
+      {
+        "source": "inn:307692574",
+        "target": "inn:307428465",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:307692574",
+        "target": "inn:309670180",
+        "shared_tenders": 9
+      },
+      {
+        "source": "inn:307428465",
+        "target": "inn:309670180",
+        "shared_tenders": 20
+      },
+      {
+        "source": "inn:307428465",
+        "target": "inn:303474784",
+        "shared_tenders": 9
+      },
+      {
+        "source": "inn:303474784",
+        "target": "inn:309670180",
+        "shared_tenders": 8
       }
     ],
     "shared_tenders": 40,
     "wins_inside": 1.0,
     "rotation": 0.779,
     "perennial_losers": [
-      "inn:307692574",
-      "inn:207207205"
+      "inn:207207205",
+      "inn:307692574"
     ],
     "top_customers": [
       {
@@ -1375,22 +1375,16 @@
     "id": "g_6",
     "members": [
       {
+        "key": "inn:309553437",
+        "name": "Компания 18723",
+        "participations": 176,
+        "wins": 109
+      },
+      {
         "key": "inn:307011732",
         "name": "Компания 13415",
         "participations": 266,
         "wins": 198
-      },
-      {
-        "key": "inn:311067377",
-        "name": "Компания 22188",
-        "participations": 187,
-        "wins": 177
-      },
-      {
-        "key": "inn:301052741",
-        "name": "Компания 3880",
-        "participations": 124,
-        "wins": 116
       },
       {
         "key": "inn:303307326",
@@ -1399,16 +1393,22 @@
         "wins": 97
       },
       {
+        "key": "inn:301052741",
+        "name": "Компания 3880",
+        "participations": 124,
+        "wins": 116
+      },
+      {
+        "key": "inn:311067377",
+        "name": "Компания 22188",
+        "participations": 187,
+        "wins": 177
+      },
+      {
         "key": "inn:302638248",
         "name": "Компания 5680",
         "participations": 118,
         "wins": 101
-      },
-      {
-        "key": "inn:309553437",
-        "name": "Компания 18723",
-        "participations": 176,
-        "wins": 109
       },
       {
         "key": "inn:300973127",
@@ -1419,59 +1419,19 @@
     ],
     "edges": [
       {
-        "source": "inn:311067377",
-        "target": "inn:307011732",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:311067377",
-        "target": "inn:302638248",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:301052741",
-        "target": "inn:309553437",
+        "source": "inn:309553437",
+        "target": "inn:301052741",
         "shared_tenders": 16
       },
       {
-        "source": "inn:301052741",
+        "source": "inn:309553437",
         "target": "inn:307011732",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:301052741",
-        "target": "inn:302638248",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:302638248",
-        "target": "inn:307011732",
-        "shared_tenders": 25
-      },
-      {
-        "source": "inn:302638248",
-        "target": "inn:309553437",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:302638248",
-        "target": "inn:300973127",
-        "shared_tenders": 6
-      },
-      {
-        "source": "inn:307011732",
-        "target": "inn:309553437",
         "shared_tenders": 22
       },
       {
-        "source": "inn:307011732",
-        "target": "inn:300973127",
-        "shared_tenders": 15
-      },
-      {
-        "source": "inn:307011732",
-        "target": "inn:303307326",
-        "shared_tenders": 3
+        "source": "inn:309553437",
+        "target": "inn:302638248",
+        "shared_tenders": 5
       },
       {
         "source": "inn:309553437",
@@ -1484,9 +1444,49 @@
         "shared_tenders": 2
       },
       {
+        "source": "inn:307011732",
+        "target": "inn:301052741",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:307011732",
+        "target": "inn:311067377",
+        "shared_tenders": 5
+      },
+      {
+        "source": "inn:307011732",
+        "target": "inn:302638248",
+        "shared_tenders": 25
+      },
+      {
+        "source": "inn:307011732",
+        "target": "inn:300973127",
+        "shared_tenders": 15
+      },
+      {
+        "source": "inn:307011732",
+        "target": "inn:303307326",
+        "shared_tenders": 3
+      },
+      {
         "source": "inn:303307326",
         "target": "inn:300973127",
         "shared_tenders": 2
+      },
+      {
+        "source": "inn:301052741",
+        "target": "inn:302638248",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:300973127",
+        "target": "inn:302638248",
+        "shared_tenders": 6
+      },
+      {
+        "source": "inn:311067377",
+        "target": "inn:302638248",
+        "shared_tenders": 4
       }
     ],
     "shared_tenders": 101,
@@ -2227,10 +2227,22 @@
     "id": "g_14",
     "members": [
       {
+        "key": "inn:302194841",
+        "name": "Компания 5066",
+        "participations": 400,
+        "wins": 341
+      },
+      {
         "key": "inn:307062908",
         "name": "Компания 13517",
         "participations": 874,
         "wins": 752
+      },
+      {
+        "key": "inn:203603285",
+        "name": "Компания 1714",
+        "participations": 73,
+        "wins": 55
       },
       {
         "key": "inn:309081012",
@@ -2243,40 +2255,28 @@
         "name": "Компания 23414",
         "participations": 133,
         "wins": 64
-      },
-      {
-        "key": "inn:302194841",
-        "name": "Компания 5066",
-        "participations": 400,
-        "wins": 341
-      },
-      {
-        "key": "inn:203603285",
-        "name": "Компания 1714",
-        "participations": 73,
-        "wins": 55
       }
     ],
     "edges": [
       {
-        "source": "inn:307062908",
+        "source": "inn:203603285",
         "target": "inn:302194841",
-        "shared_tenders": 78
+        "shared_tenders": 6
       },
       {
-        "source": "inn:307062908",
-        "target": "inn:309081012",
-        "shared_tenders": 46
-      },
-      {
-        "source": "inn:307062908",
-        "target": "inn:312453363",
-        "shared_tenders": 56
-      },
-      {
-        "source": "inn:307062908",
-        "target": "inn:203603285",
+        "source": "inn:203603285",
+        "target": "inn:307062908",
         "shared_tenders": 16
+      },
+      {
+        "source": "inn:203603285",
+        "target": "inn:312453363",
+        "shared_tenders": 12
+      },
+      {
+        "source": "inn:203603285",
+        "target": "inn:309081012",
+        "shared_tenders": 11
       },
       {
         "source": "inn:309081012",
@@ -2285,28 +2285,28 @@
       },
       {
         "source": "inn:309081012",
+        "target": "inn:307062908",
+        "shared_tenders": 46
+      },
+      {
+        "source": "inn:309081012",
         "target": "inn:312453363",
         "shared_tenders": 13
       },
       {
-        "source": "inn:309081012",
-        "target": "inn:203603285",
-        "shared_tenders": 11
-      },
-      {
-        "source": "inn:203603285",
-        "target": "inn:302194841",
-        "shared_tenders": 6
-      },
-      {
-        "source": "inn:203603285",
-        "target": "inn:312453363",
-        "shared_tenders": 12
+        "source": "inn:312453363",
+        "target": "inn:307062908",
+        "shared_tenders": 56
       },
       {
         "source": "inn:312453363",
         "target": "inn:302194841",
         "shared_tenders": 47
+      },
+      {
+        "source": "inn:302194841",
+        "target": "inn:307062908",
+        "shared_tenders": 78
       }
     ],
     "shared_tenders": 103,
@@ -3057,8 +3057,8 @@
     "members": [
       {
         "key": "name:masked-1",
-        "name": "Компания 25323",
-        "participations": 3,
+        "name": "Компания 25322",
+        "participations": 16,
         "wins": 0
       },
       {
@@ -3068,43 +3068,28 @@
         "wins": 250
       },
       {
-        "key": "inn:310681042",
-        "name": "Компания 21406",
-        "participations": 27,
-        "wins": 17
-      },
-      {
         "key": "inn:302207482",
         "name": "Компания 5090",
         "participations": 316,
         "wins": 260
       },
       {
+        "key": "inn:310681042",
+        "name": "Компания 21406",
+        "participations": 27,
+        "wins": 17
+      },
+      {
         "key": "name:masked-2",
-        "name": "Компания 25322",
-        "participations": 16,
+        "name": "Компания 25323",
+        "participations": 3,
         "wins": 0
       }
     ],
     "edges": [
       {
-        "source": "name:masked-2",
-        "target": "inn:300965144",
-        "shared_tenders": 8
-      },
-      {
-        "source": "name:masked-2",
-        "target": "inn:302207482",
-        "shared_tenders": 8
-      },
-      {
-        "source": "name:masked-2",
-        "target": "inn:310681042",
-        "shared_tenders": 8
-      },
-      {
         "source": "inn:302207482",
-        "target": "name:masked-1",
+        "target": "name:masked-2",
         "shared_tenders": 2
       },
       {
@@ -3118,17 +3103,32 @@
         "shared_tenders": 10
       },
       {
+        "source": "inn:302207482",
+        "target": "name:masked-1",
+        "shared_tenders": 8
+      },
+      {
         "source": "inn:310681042",
         "target": "inn:300965144",
         "shared_tenders": 9
+      },
+      {
+        "source": "inn:310681042",
+        "target": "name:masked-1",
+        "shared_tenders": 8
+      },
+      {
+        "source": "name:masked-1",
+        "target": "inn:300965144",
+        "shared_tenders": 8
       }
     ],
     "shared_tenders": 52,
     "wins_inside": 0.865,
     "rotation": 0.997,
     "perennial_losers": [
-      "inn:310681042",
-      "name:masked-2"
+      "name:masked-1",
+      "inn:310681042"
     ],
     "top_customers": [
       {
@@ -3514,22 +3514,10 @@
     "id": "g_8",
     "members": [
       {
-        "key": "inn:309184191",
-        "name": "Компания 17877",
-        "participations": 15,
-        "wins": 12
-      },
-      {
-        "key": "inn:302116913",
-        "name": "Компания 4969",
-        "participations": 71,
-        "wins": 59
-      },
-      {
-        "key": "inn:301057520",
-        "name": "Компания 3888",
-        "participations": 72,
-        "wins": 40
+        "key": "inn:303854897",
+        "name": "Компания 7417",
+        "participations": 80,
+        "wins": 66
       },
       {
         "key": "inn:302198718",
@@ -3544,68 +3532,60 @@
         "wins": 25
       },
       {
-        "key": "inn:303854897",
-        "name": "Компания 7417",
-        "participations": 80,
-        "wins": 66
+        "key": "inn:302116913",
+        "name": "Компания 4969",
+        "participations": 71,
+        "wins": 59
       },
       {
         "key": "inn:310854934",
         "name": "Компания 21817",
         "participations": 12,
         "wins": 9
+      },
+      {
+        "key": "inn:301057520",
+        "name": "Компания 3888",
+        "participations": 72,
+        "wins": 40
+      },
+      {
+        "key": "inn:309184191",
+        "name": "Компания 17877",
+        "participations": 15,
+        "wins": 12
       }
     ],
     "edges": [
       {
-        "source": "inn:302198718",
-        "target": "inn:301057520",
-        "shared_tenders": 14
+        "source": "inn:309777521",
+        "target": "inn:303854897",
+        "shared_tenders": 6
       },
       {
-        "source": "inn:302198718",
-        "target": "inn:309777521",
+        "source": "inn:309777521",
+        "target": "inn:302198718",
         "shared_tenders": 9
       },
       {
-        "source": "inn:302198718",
-        "target": "inn:303854897",
-        "shared_tenders": 5
+        "source": "inn:309777521",
+        "target": "inn:301057520",
+        "shared_tenders": 2
       },
       {
-        "source": "inn:302198718",
+        "source": "inn:309777521",
         "target": "inn:309184191",
         "shared_tenders": 2
       },
       {
-        "source": "inn:309184191",
-        "target": "inn:301057520",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:309184191",
-        "target": "inn:303854897",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:309184191",
-        "target": "inn:309777521",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:302116913",
-        "target": "inn:303854897",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:302116913",
-        "target": "inn:301057520",
+        "source": "inn:301057520",
+        "target": "inn:302116913",
         "shared_tenders": 7
       },
       {
-        "source": "inn:302116913",
-        "target": "inn:310854934",
-        "shared_tenders": 2
+        "source": "inn:301057520",
+        "target": "inn:302198718",
+        "shared_tenders": 14
       },
       {
         "source": "inn:301057520",
@@ -3614,16 +3594,36 @@
       },
       {
         "source": "inn:301057520",
-        "target": "inn:309777521",
+        "target": "inn:309184191",
         "shared_tenders": 2
       },
       {
-        "source": "inn:309777521",
+        "source": "inn:309184191",
+        "target": "inn:302198718",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:309184191",
         "target": "inn:303854897",
-        "shared_tenders": 6
+        "shared_tenders": 3
       },
       {
         "source": "inn:303854897",
+        "target": "inn:302116913",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:303854897",
+        "target": "inn:302198718",
+        "shared_tenders": 5
+      },
+      {
+        "source": "inn:303854897",
+        "target": "inn:310854934",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:302116913",
         "target": "inn:310854934",
         "shared_tenders": 2
       }
@@ -3632,8 +3632,8 @@
     "wins_inside": 0.885,
     "rotation": 0.782,
     "perennial_losers": [
-      "inn:309184191",
-      "inn:302116913"
+      "inn:302116913",
+      "inn:309184191"
     ],
     "top_customers": [
       {
@@ -4014,16 +4014,10 @@
     "id": "g_11",
     "members": [
       {
-        "key": "inn:309306798",
-        "name": "Компания 18170",
-        "participations": 138,
-        "wins": 112
-      },
-      {
-        "key": "inn:304814011",
-        "name": "Компания 8439",
-        "participations": 66,
-        "wins": 58
+        "key": "inn:301883824",
+        "name": "Компания 4742",
+        "participations": 36,
+        "wins": 24
       },
       {
         "key": "inn:310128110",
@@ -4032,10 +4026,10 @@
         "wins": 108
       },
       {
-        "key": "inn:207190546",
-        "name": "Компания 3071",
-        "participations": 89,
-        "wins": 66
+        "key": "inn:304814011",
+        "name": "Компания 8439",
+        "participations": 66,
+        "wins": 58
       },
       {
         "key": "inn:207186691",
@@ -4044,63 +4038,19 @@
         "wins": 85
       },
       {
-        "key": "inn:301883824",
-        "name": "Компания 4742",
-        "participations": 36,
-        "wins": 24
+        "key": "inn:309306798",
+        "name": "Компания 18170",
+        "participations": 138,
+        "wins": 112
+      },
+      {
+        "key": "inn:207190546",
+        "name": "Компания 3071",
+        "participations": 89,
+        "wins": 66
       }
     ],
     "edges": [
-      {
-        "source": "inn:309306798",
-        "target": "inn:207190546",
-        "shared_tenders": 15
-      },
-      {
-        "source": "inn:309306798",
-        "target": "inn:310128110",
-        "shared_tenders": 28
-      },
-      {
-        "source": "inn:309306798",
-        "target": "inn:207186691",
-        "shared_tenders": 17
-      },
-      {
-        "source": "inn:309306798",
-        "target": "inn:301883824",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:309306798",
-        "target": "inn:304814011",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:304814011",
-        "target": "inn:207186691",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:304814011",
-        "target": "inn:207190546",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:310128110",
-        "target": "inn:207190546",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:310128110",
-        "target": "inn:207186691",
-        "shared_tenders": 11
-      },
-      {
-        "source": "inn:310128110",
-        "target": "inn:301883824",
-        "shared_tenders": 6
-      },
       {
         "source": "inn:301883824",
         "target": "inn:207186691",
@@ -4112,9 +4062,59 @@
         "shared_tenders": 4
       },
       {
-        "source": "inn:207190546",
+        "source": "inn:301883824",
+        "target": "inn:310128110",
+        "shared_tenders": 6
+      },
+      {
+        "source": "inn:301883824",
+        "target": "inn:309306798",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:304814011",
         "target": "inn:207186691",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:304814011",
+        "target": "inn:207190546",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:304814011",
+        "target": "inn:309306798",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:207186691",
+        "target": "inn:207190546",
         "shared_tenders": 29
+      },
+      {
+        "source": "inn:207186691",
+        "target": "inn:309306798",
+        "shared_tenders": 17
+      },
+      {
+        "source": "inn:207186691",
+        "target": "inn:310128110",
+        "shared_tenders": 11
+      },
+      {
+        "source": "inn:309306798",
+        "target": "inn:207190546",
+        "shared_tenders": 15
+      },
+      {
+        "source": "inn:309306798",
+        "target": "inn:310128110",
+        "shared_tenders": 28
+      },
+      {
+        "source": "inn:207190546",
+        "target": "inn:310128110",
+        "shared_tenders": 7
       }
     ],
     "shared_tenders": 84,
@@ -4726,10 +4726,16 @@
     "id": "g_5",
     "members": [
       {
-        "key": "inn:308022568",
-        "name": "Компания 15298",
-        "participations": 179,
-        "wins": 143
+        "key": "inn:309155267",
+        "name": "Компания 17792",
+        "participations": 89,
+        "wins": 83
+      },
+      {
+        "key": "inn:302884204",
+        "name": "Компания 6120",
+        "participations": 9,
+        "wins": 9
       },
       {
         "key": "inn:203588922",
@@ -4738,10 +4744,10 @@
         "wins": 139
       },
       {
-        "key": "inn:309155267",
-        "name": "Компания 17792",
-        "participations": 89,
-        "wins": 83
+        "key": "inn:308805107",
+        "name": "Компания 16995",
+        "participations": 9,
+        "wins": 1
       },
       {
         "key": "inn:302015231",
@@ -4756,43 +4762,27 @@
         "wins": 0
       },
       {
-        "key": "inn:302884204",
-        "name": "Компания 6120",
-        "participations": 9,
-        "wins": 9
-      },
-      {
-        "key": "inn:308805107",
-        "name": "Компания 16995",
-        "participations": 9,
-        "wins": 1
+        "key": "inn:308022568",
+        "name": "Компания 15298",
+        "participations": 179,
+        "wins": 143
       }
     ],
     "edges": [
       {
-        "source": "inn:308022568",
+        "source": "inn:302884204",
         "target": "inn:203588922",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:302884204",
+        "target": "inn:308022568",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:203588922",
+        "target": "inn:308022568",
         "shared_tenders": 48
-      },
-      {
-        "source": "inn:308022568",
-        "target": "inn:309155267",
-        "shared_tenders": 24
-      },
-      {
-        "source": "inn:308022568",
-        "target": "inn:308805107",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:308022568",
-        "target": "inn:302884204",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:308022568",
-        "target": "name:masked-3",
-        "shared_tenders": 2
       },
       {
         "source": "inn:203588922",
@@ -4806,11 +4796,6 @@
       },
       {
         "source": "inn:203588922",
-        "target": "inn:302884204",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:203588922",
         "target": "name:masked-3",
         "shared_tenders": 2
       },
@@ -4820,17 +4805,32 @@
         "shared_tenders": 3
       },
       {
-        "source": "inn:309155267",
-        "target": "inn:308805107",
+        "source": "inn:308805107",
+        "target": "inn:308022568",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:308805107",
+        "target": "inn:309155267",
         "shared_tenders": 3
+      },
+      {
+        "source": "inn:308022568",
+        "target": "inn:309155267",
+        "shared_tenders": 24
+      },
+      {
+        "source": "inn:308022568",
+        "target": "name:masked-3",
+        "shared_tenders": 2
       }
     ],
     "shared_tenders": 60,
     "wins_inside": 1.0,
     "rotation": 0.87,
     "perennial_losers": [
-      "inn:302015231",
-      "inn:308805107"
+      "inn:308805107",
+      "inn:302015231"
     ],
     "top_customers": [
       {
@@ -5349,10 +5349,16 @@
     "id": "g_2",
     "members": [
       {
-        "key": "inn:311689569",
-        "name": "Компания 22852",
-        "participations": 45,
-        "wins": 35
+        "key": "inn:309345426",
+        "name": "Компания 18257",
+        "participations": 4,
+        "wins": 1
+      },
+      {
+        "key": "inn:303972086",
+        "name": "Компания 7596",
+        "participations": 57,
+        "wins": 27
       },
       {
         "key": "inn:203626834",
@@ -5367,10 +5373,10 @@
         "wins": 324
       },
       {
-        "key": "inn:309054701",
-        "name": "Компания 17573",
-        "participations": 61,
-        "wins": 37
+        "key": "inn:312709256",
+        "name": "Компания 23534",
+        "participations": 8,
+        "wins": 3
       },
       {
         "key": "inn:204350332",
@@ -5379,49 +5385,73 @@
         "wins": 66
       },
       {
-        "key": "inn:309345426",
-        "name": "Компания 18257",
-        "participations": 4,
-        "wins": 1
-      },
-      {
-        "key": "inn:312709256",
-        "name": "Компания 23534",
-        "participations": 8,
-        "wins": 3
-      },
-      {
         "key": "inn:302848359",
         "name": "Компания 6069",
         "participations": 66,
         "wins": 61
       },
       {
-        "key": "inn:303972086",
-        "name": "Компания 7596",
-        "participations": 57,
-        "wins": 27
+        "key": "inn:311689569",
+        "name": "Компания 22852",
+        "participations": 45,
+        "wins": 35
+      },
+      {
+        "key": "inn:309054701",
+        "name": "Компания 17573",
+        "participations": 61,
+        "wins": 37
       }
     ],
     "edges": [
       {
-        "source": "inn:311689569",
-        "target": "inn:310377729",
-        "shared_tenders": 10
-      },
-      {
-        "source": "inn:311689569",
+        "source": "inn:309345426",
         "target": "inn:204350332",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:311689569",
-        "target": "inn:303972086",
         "shared_tenders": 3
       },
       {
-        "source": "inn:311689569",
-        "target": "inn:309345426",
+        "source": "inn:309345426",
+        "target": "inn:310377729",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:309345426",
+        "target": "inn:311689569",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:310377729",
+        "shared_tenders": 14
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:309054701",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:204350332",
+        "shared_tenders": 8
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:302848359",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:311689569",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:312709256",
+        "shared_tenders": 5
+      },
+      {
+        "source": "inn:303972086",
+        "target": "inn:203626834",
         "shared_tenders": 2
       },
       {
@@ -5435,9 +5465,19 @@
         "shared_tenders": 2
       },
       {
-        "source": "inn:203626834",
-        "target": "inn:303972086",
-        "shared_tenders": 2
+        "source": "inn:312709256",
+        "target": "inn:204350332",
+        "shared_tenders": 5
+      },
+      {
+        "source": "inn:312709256",
+        "target": "inn:302848359",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:312709256",
+        "target": "inn:310377729",
+        "shared_tenders": 5
       },
       {
         "source": "inn:310377729",
@@ -5451,8 +5491,8 @@
       },
       {
         "source": "inn:310377729",
-        "target": "inn:303972086",
-        "shared_tenders": 14
+        "target": "inn:311689569",
+        "shared_tenders": 10
       },
       {
         "source": "inn:310377729",
@@ -5460,62 +5500,22 @@
         "shared_tenders": 10
       },
       {
-        "source": "inn:310377729",
-        "target": "inn:309345426",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:310377729",
-        "target": "inn:312709256",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:309054701",
-        "target": "inn:303972086",
-        "shared_tenders": 4
-      },
-      {
         "source": "inn:204350332",
         "target": "inn:302848359",
         "shared_tenders": 5
       },
       {
         "source": "inn:204350332",
-        "target": "inn:303972086",
-        "shared_tenders": 8
-      },
-      {
-        "source": "inn:204350332",
-        "target": "inn:309345426",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:204350332",
-        "target": "inn:312709256",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:312709256",
-        "target": "inn:302848359",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:312709256",
-        "target": "inn:303972086",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:302848359",
-        "target": "inn:303972086",
-        "shared_tenders": 4
+        "target": "inn:311689569",
+        "shared_tenders": 9
       }
     ],
     "shared_tenders": 73,
     "wins_inside": 0.795,
     "rotation": 0.731,
     "perennial_losers": [
-      "inn:311689569",
-      "inn:309345426"
+      "inn:309345426",
+      "inn:311689569"
     ],
     "top_customers": [
       {
@@ -6063,10 +6063,22 @@
     "id": "g_12",
     "members": [
       {
+        "key": "inn:202723160",
+        "name": "Компания 1470",
+        "participations": 12,
+        "wins": 10
+      },
+      {
         "key": "inn:201222058",
         "name": "Компания 991",
         "participations": 67,
         "wins": 64
+      },
+      {
+        "key": "inn:202288236",
+        "name": "Компания 1322",
+        "participations": 38,
+        "wins": 33
       },
       {
         "key": "inn:305684696",
@@ -6079,55 +6091,43 @@
         "name": "Компания 16217",
         "participations": 24,
         "wins": 22
-      },
-      {
-        "key": "inn:202288236",
-        "name": "Компания 1322",
-        "participations": 38,
-        "wins": 33
-      },
-      {
-        "key": "inn:202723160",
-        "name": "Компания 1470",
-        "participations": 12,
-        "wins": 10
       }
     ],
     "edges": [
+      {
+        "source": "inn:202723160",
+        "target": "inn:201222058",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:202723160",
+        "target": "inn:202288236",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:202723160",
+        "target": "inn:305684696",
+        "shared_tenders": 2
+      },
       {
         "source": "inn:308446198",
         "target": "inn:201222058",
         "shared_tenders": 2
       },
       {
-        "source": "inn:202288236",
-        "target": "inn:201222058",
+        "source": "inn:201222058",
+        "target": "inn:202288236",
         "shared_tenders": 4
-      },
-      {
-        "source": "inn:202288236",
-        "target": "inn:305684696",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:202288236",
-        "target": "inn:202723160",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:202723160",
-        "target": "inn:201222058",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:202723160",
-        "target": "inn:305684696",
-        "shared_tenders": 2
       },
       {
         "source": "inn:201222058",
         "target": "inn:305684696",
         "shared_tenders": 3
+      },
+      {
+        "source": "inn:202288236",
+        "target": "inn:305684696",
+        "shared_tenders": 4
       }
     ],
     "shared_tenders": 6,

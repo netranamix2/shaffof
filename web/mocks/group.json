@@ -2,16 +2,16 @@
   "id": "g_39",
   "members": [
     {
-      "key": "inn:309143923",
-      "name": "Компания 17776",
-      "participations": 26,
-      "wins": 13
-    },
-    {
       "key": "inn:307834024",
       "name": "Компания 14940",
       "participations": 52,
       "wins": 52
+    },
+    {
+      "key": "inn:309143923",
+      "name": "Компания 17776",
+      "participations": 26,
+      "wins": 13
     },
     {
       "key": "inn:310078031",
@@ -22,19 +22,19 @@
   ],
   "edges": [
     {
-      "source": "inn:309143923",
-      "target": "inn:307834024",
-      "shared_tenders": 8
-    },
-    {
-      "source": "inn:309143923",
-      "target": "inn:310078031",
+      "source": "inn:307834024",
+      "target": "inn:309143923",
       "shared_tenders": 8
     },
     {
       "source": "inn:307834024",
       "target": "inn:310078031",
       "shared_tenders": 20
+    },
+    {
+      "source": "inn:309143923",
+      "target": "inn:310078031",
+      "shared_tenders": 8
     }
   ],
   "shared_tenders": 20,

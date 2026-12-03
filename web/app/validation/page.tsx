@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Database, FlaskConical, ShieldCheck, SlidersHorizontal, UserCheck } from "lucide-react";
+import { BarChart3, Database, FlaskConical, ShieldCheck, SlidersHorizontal, UserCheck } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { CountUp } from "@/components/fx/count-up";
@@ -29,7 +29,7 @@ const int = (n: number) => fmtInt(Math.round(n));
 
 const CHECKS = [
   { n: "01", title: "Реальные картели", text: "Модель ставок на отложенной выборке доказанных картелей (Швейцария, Япония): точность, полнота, ROC-AUC." },
-  { n: "02", title: "Синтетические картели в реальных лотах", text: "В настоящие лоты подмешаны выдуманные картели (генератор gen_b пишет не автор модели); Tracer против простых правил." },
+  { n: "02", title: "Синтетические картели в реальных лотах", text: "В настоящие лоты подмешаны выдуманные картели (генератор gen_b пишет не автор модели); Shaffof против простых правил." },
   { n: "03", title: "Ручная проверка топ-20", text: "Команда разбирает самые рискованные реальные тендеры и ищет законные объяснения." },
   { n: "04", title: "Реальные данные", text: "Сколько сделок загружено и протоколов разобрано с etender.uzex.uz, доля неразобранных." },
 ];
@@ -135,7 +135,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
           <Compare
             title="Полнота при 5% ложных тревог"
             rows={[
-              { label: "Tracer", value: s.ours.recall_at_fpr5, ours: true },
+              { label: "Shaffof", value: s.ours.recall_at_fpr5, ours: true },
               ...Object.entries(s.baselines).map(([k, b]) => ({ label: BASELINES[k] ?? k, value: b.recall_at_fpr5 })),
             ]}
             fmt={pct}
@@ -144,7 +144,7 @@ function Checks({ v }: { v: ValidationMetrics }) {
           <Compare
             title="PR-AUC"
             rows={[
-              { label: "Tracer", value: s.ours.pr_auc, ours: true },
+              { label: "Shaffof", value: s.ours.pr_auc, ours: true },
               ...Object.entries(s.baselines).map(([k, b]) => ({ label: BASELINES[k] ?? k, value: b.pr_auc })),
             ]}
             fmt={dec}
@@ -204,6 +204,8 @@ function Checks({ v }: { v: ValidationMetrics }) {
         />
       </Panel>
 
+      {v.explainability && v.explainability.length > 0 && <Explainability v={v} />}
+
       {v.tuning_gen_a && (
         <Panel
           className="col-span-12"
@@ -228,6 +230,62 @@ function Checks({ v }: { v: ValidationMetrics }) {
         </Panel>
       )}
     </div>
+  );
+}
+
+const MODELS: Record<string, { title: string; note: string }> = {
+  bid_model: { title: "Модель ставок", note: "один тендер" },
+  coalition_model: { title: "Модель троек фирм", note: "три фирмы с общими лотами" },
+  risk_scoring: { title: "Оценка риска", note: "вклад сигналов в высокий риск" },
+};
+
+/** Top features per model: label_ru and importance as thin horizontal bars, one column per model. */
+function Explainability({ v }: { v: ValidationMetrics }) {
+  const rows = v.explainability ?? [];
+  const models = [...new Set(rows.map((r) => r.model))];
+  return (
+    <Panel
+      className="col-span-12"
+      icon={<BarChart3 />}
+      title="Что влияет на решение"
+      info="Какие признаки сильнее всего двигают каждую модель. Важность нормирована внутри модели; метод указан под заголовком колонки."
+    >
+      <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+        {models.map((m) => {
+          const items = rows.filter((r) => r.model === m).sort((a, b) => b.importance - a.importance);
+          const max = Math.max(...items.map((r) => r.importance), 0);
+          return (
+            <section key={m} className="min-w-0">
+              <h3 className="text-[16px] font-semibold text-fg">
+                {MODELS[m]?.title ?? m.replace(/_/g, " ")}
+                {MODELS[m] && <span className="ml-2 text-[13.5px] font-normal text-fg-faint">{MODELS[m].note}</span>}
+              </h3>
+              {v.explainability_method?.[m] && (
+                <p className="mt-1 text-[13px] leading-snug text-fg-faint">Метод: {v.explainability_method[m]}</p>
+              )}
+              <ul className="mt-4 space-y-3">
+                {items.map((r) => (
+                  <li key={r.feature}>
+                    <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                      <span className="min-w-0 text-fg-muted" title={r.feature}>
+                        {r.label_ru}
+                      </span>
+                      <span className="num shrink-0 text-fg">{pct(r.importance)}</span>
+                    </div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                      <div
+                        className="h-full rounded-full bg-amber"
+                        style={{ width: max > 0 ? `${(r.importance / max) * 100}%` : 0 }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </Panel>
   );
 }
 
@@ -326,7 +384,7 @@ function Title({ n, t }: { n: string; t: string }) {
   );
 }
 
-/** Ours vs rules on one metric: thin bars, Tracer in full white. */
+/** Ours vs rules on one metric: thin bars, Shaffof in full white. */
 function Compare({
   title,
   rows,
