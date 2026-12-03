@@ -142,6 +142,48 @@ def slide_lines(b: dict, a: dict) -> list[str]:
     ]
 
 
+README = config.REPO / "README.md"
+MARK_START, MARK_END = "<!-- metrics:start -->", "<!-- metrics:end -->"
+
+
+def readme_block(a: dict) -> str:
+    """Final metrics for README.md: gen_b vs simple rules, Mendeley, real data."""
+    sa = a["synthetic_in_real"]
+    o, lv = sa["ours"], sa["ours_levels"]
+    nr, sr = sa["baselines"]["near_start_rule"], sa["baselines"]["single_bidder_rule"]
+    rows = [
+        f"_Сгенерировано `python -m validation.slide_numbers --readme` из `validation/metrics.json` "
+        f"({a['generated_at'][:16]}). Руками не правится._",
+        "",
+        f"**Независимая проверка (gen_b):** {sa['n_injected']} синтетических картельных лотов, подмешанных в "
+        f"{n(sa['n_lots'])} реальных; генератор писал не автор модели, пороги подбирались только на нашем gen_a.",
+        "",
+        "| | Tracer | «≥ 98% стартовой» | «1 участник» |",
+        "| --- | --- | --- | --- |",
+        f"| Полнота при ≤ 5% ложных тревог | **{p(o['recall_at_fpr5'])}** | {p(nr['recall_at_fpr5'])} | "
+        f"{p(sr['recall_at_fpr5'])} |",
+        f"| PR-AUC | **{f(o['pr_auc'])}** | {f(nr['pr_auc'])} | {f(sr['pr_auc'])} |",
+        f"| Картелей среди 100 самых подозрительных | **{round(o['precision_at_top100'] * 100)}** | "
+        f"{round(nr['precision_at_top100'] * 100)} | {round(sr['precision_at_top100'] * 100)} |",
+        f"| Уровень «высокий»: точность / полнота | {p(lv['precision_high'])} / {p(lv['recall_high'])} | "
+        f"{p(nr['rule_precision'])} / {p(nr['rule_recall'])} | {p(sr['rule_precision'])} / {p(sr['rule_recall'])} |",
+        f"| Полнота «высокий» + «средний» | {p(lv['recall_medium_plus'])} | — | — |",
+        "",
+        "| Сценарий картеля (gen_b) | Лотов | Доля «высокий» | Доля «высокий» + «средний» |",
+        "| --- | --- | --- | --- |",
+    ]
+    for k, v in sa["by_pattern"].items():
+        rows.append(f"| {PATTERN_RU.get(k, k)} | {v['lots']} | {p(v['share_high'])} | {p(v['share_medium_plus'])} |")
+    rows += ["", mendeley(a), "", real(a)]
+    return "\n".join(rows)
+
+
+def write_readme(a: dict) -> None:
+    s = README.read_text()
+    i, j = s.index(MARK_START) + len(MARK_START), s.index(MARK_END)
+    README.write_text(s[:i] + "\n" + readme_block(a) + "\n" + s[j:])
+
+
 def write_report(text: str) -> None:
     s = REPORT.read_text()
     start, end = s.index("## 4. Финальная проверка"), s.index("## 5. ")
@@ -152,7 +194,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default="1b9e3be")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--readme", action="store_true", help="refresh the metrics block of README.md")
     args = ap.parse_args()
+    if args.readme:
+        write_readme(json.loads(config.METRICS.read_text()))
+        raise SystemExit(0)
     b, a = load(args.before)
     sec = section4(b, a, args.before)
     if args.report:

@@ -1,96 +1,153 @@
-# Tracer
+# Tracer — ИИ-ассистент антикартельного следователя
 
-**An AI assistant for Competition Committee investigators that detects bid rigging in public procurement.** Built for the AI Competition & Consumer Protection Challenge 2026, challenge AI-10.
+> Другие показывают подозрение. Мы показываем улики.
 
-> Others show suspicion. We show evidence.
+Tracer каждый день просматривает госзакупки портала etender.uzex.uz и находит торги, где участники, похоже, договорились между собой (сговор на торгах, ЗРУ-850 «О конкуренции», ст. 19). По каждому подозрительному тендеру он собирает досье: какие признаки сработали и с какими цифрами, какие компании связаны, сколько бюджет мог переплатить. Решение всегда принимает сотрудник Комитета; его отметки «подтверждено / ложная тревога» идут в дообучение.
 
-Every day, Tracer goes through all public procurement deals, finds tenders where the bidders appear to have agreed among themselves, and assembles a ready dossier for a Committee investigator: which collusion signals fired, which companies are linked, and how much the budget may have overpaid. It scores each tender on four independent evidence layers:
+AI Competition & Consumer Protection Challenge 2026, челлендж AI-10 «Сговор на торгах».
 
-- **A. bid statistics** from the protocol PDFs (spread, winner gap, cover bids), with a classifier trained on public labeled cartel datasets;
-- **B. behavior** across all deals (price near the start price, few bidders, customer–supplier concentration, submissions minutes apart);
-- **C. the co-bidding graph** (groups, win rotation, perennial losers);
-- **D. document metadata** (demo files only).
+## Как это работает
 
-A "high" risk rating requires signals from at least two layers. Every signal is compared with the norm for its product category and links to a lot or protocol. The decision always stays with a person, and the investigator's verdicts (confirmed or false alarm) feed retraining.
+```
+ etender.uzex.uz (публичный API)        Mendeley: раскрытые картели          демо-файлы заявок
+ сделки · детали лотов · протоколы       Швейцария, Япония (+ Италия — тест)   docx / pdf
+            │                                      │                               │
+            ▼ ingest/                              ▼                               │
+   data/processed/  deals · lots · bids · companies                                │
+            │                                                                      │
+            ▼ features/ + detectors/ + ml/                                         │
+   ┌──────────────┬────────────────┬──────────────────┬───────────────────────┐   │
+   │ A. Ставки    │ B. Поведение   │ C. Граф связей   │ D. Документы (демо)   │◄──┘
+   │ разброс,     │ цена у старта, │ группы (Louvain),│ автор, время,         │
+   │ отрыв, модель│ пары заказчик— │ ротация побед,   │ похожесть текста,     │
+   │ на картелях, │ поставщик,     │ вечные           │ общие опечатки        │
+   │ одинаковые   │ минуты между   │ проигравшие,     │                       │
+   │ баллы        │ заявками       │ привязка к       │                       │
+   │              │                │ заказчику        │                       │
+   └──────────────┴────────────────┴──────────────────┴───────────────────────┘
+            │  каждый признак сравнивается с нормой своей категории товара
+            ▼ scoring/  риск 0–100 · «высокий» только при 2+ независимых слоях · переплата
+            ▼ dossier/  шаблон ru/uz → (опц.) локальная LLM → проверка каждой цифры
+            ▼ api/      FastAPI, REST /api/v1 (docs/00_API_contract.md), Swagger /docs
+            ▼ web/      Next.js: лента алертов · карточка тендера · граф · досье · рынок · проверка модели
+```
 
-Everything runs locally, with no external AI services. The real data comes from the public API of etender.uzex.uz; synthetic cartels are used only for validation and are labeled as such.
+- **У каждого сигнала есть причина с цифрами и ссылка** на лот или протокол, например: «Ставки участников отличаются на 0,1%, а в категории обычно на 4,1%».
+- **Норма категории.** Признак, обычный для узкого рынка (например, оценка госимущества), там весит меньше; в причине так и написано.
+- **Где ИИ.** Классификаторы ставок обучены на реальных раскрытых картелях; IsolationForest ищет аномалии в категории; графовый анализ выделяет группы компаний; объяснимая оценка риска (вклад каждого признака — в `/api/v1/validation`, блок `explainability`); дообучение на решениях следователя.
+- **Без внешних AI-сервисов.** Всё работает локально; LLM для досье — только локальная (Ollama) и необязательная, а досье собирается и без неё.
+- **Приватность.** Индивидуальные предприниматели не показываются нигде; в демо названия компаний маскируются.
 
-## Team
+## Запуск с чистого клона
 
-- **Akmal**: features, detectors, ML, scoring, dossier, API, validation
-- **Hoji**: data ingest, demo documents, independent test generator (gen_b), frontend (team lead)
-- **Fara & Suraye**: pitch, slides, business model, landing texts, manual review of top alerts
+Нужно: Python 3.11+, Node.js 20+. Данные и модели в git не хранятся (`.gitignore`).
 
-## How to run
-
-Everything runs locally on one machine; no internet is needed once the data is in place.
-
-### 1. Setup
-
+**Linux / macOS**
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Python 3.11+
+git clone https://github.com/netranamix2/shaffof && cd shaffof
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cd web && npm install && cd ..
+# данные: см. «Источники данных» ниже
+make train          # модели на Mendeley -> models/
+make score          # признаки, сигналы, риск, переплата, объяснимость -> data/processed/scored/
+make api            # API: http://localhost:8000/docs
 ```
 
-### 2. Data
-
-Data and trained models are gitignored. Either download fresh data with `make data` (slow, 1 req/s) or put the shared files here:
-
-| File | Folder |
-| --- | --- |
-| `deals.parquet`, `bids.parquet`, `companies.parquet`, `category_groups.parquet`, `lots.parquet` (if available) | `data/processed/` |
-| `labeled_tenders.parquet`, `labeled_coalitions.parquet` | `data/external/` |
-
-### 3. Models and scores (about 30 seconds)
-
-```bash
-make train     # bid classifiers on Mendeley (Swiss + Japan): per-tender screens + 3-firm coalitions -> models/
-make score     # features, signals A/B/C, risk 0-100, overpay -> data/processed/scored/
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/netranamix2/shaffof; cd shaffof
+py -3 -m venv .venv; .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m ml.train_bids; python -m ml.train_coalitions
+python -m scoring.build; python -m ml.explain
+python -m uvicorn api.main:app --port 8000
 ```
 
-Re-run `make score` whenever new data arrives (for example `lots.parquet`).
-
-Norms: every lot is compared with its real GetTrade category (from `lots.parquet`) when that category has 30+ lots in 12 months, otherwise with its category group. Signals that fire far more often in a category than overall (e.g. the same few appraisers in valuation services) lose points there, and the reason says so. Results are deterministic (fixed seeds, ordered graph).
-
-### 4. Run
-
-```bash
-make api                   # API on :8000, Swagger at http://localhost:8000/docs
-make api API_PORT=8010     # if port 8000 is busy
-```
-
-Frontend against the real API: create `web/.env.local`:
-
+**Фронтенд** (оба варианта): создать `web/.env.local`
 ```
 NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 NEXT_PUBLIC_USE_MOCKS=false
 ```
+затем `cd web && npm install && npm run dev` → http://localhost:3000. Без бэкенда фронт работает на моках (`NEXT_PUBLIC_USE_MOCKS=true`).
 
-then `cd web && npm run dev` (http://localhost:3000). `make dev` starts both at once.
+**Проверка модели:** `make metrics` (Windows: `python -m validation.gen_a --seed 1; python -m validation.run_metrics --gen gen_b`) пишет `validation/metrics.json`. Все цифры для слайдов берутся только из этого файла.
 
-The API is a local server: the machine running it must stay on. For the demo, run the API and the frontend on the presenting laptop.
+**Локальная LLM для досье (необязательно):** установить [Ollama](https://ollama.com), `ollama pull qwen2.5:7b` (на видеокарте с 4 ГБ — `qwen2.5:3b` и `OLLAMA_MODEL=qwen2.5:3b`), затем `POST /api/v1/tenders/{id}/dossier?use_llm=true`. Каждый абзац LLM проходит проверку фактов; если в нём есть число, дата или номер лота, которых нет в фактах, абзац заменяется шаблонным. В ответе: `llm_used`, `llm.paragraphs_kept`, `llm.paragraphs_rejected_by_validator`. Без Ollama API работает как обычно.
 
-### Other commands
+## Источники данных
 
-```bash
-make metrics             # gen_a synthetic cartels + validation/metrics.json (uses data/synth/gen_b/ when present)
-python -m ml.retrain     # retrain on investigator feedback and rescore (also POST /api/v1/admin/retrain)
-python -m validation.review_list   # top-20 real alerts -> validation/top20_for_review.csv for the manual review
-make data                # download etender deals + protocol sample, parse bids (ingest/)
-```
+| Что | Откуда | Файл |
+| --- | --- | --- |
+| Все завершённые сделки (165 тыс., 2021–2026) | публичный API etender.uzex.uz (`DealsList`) | `data/processed/deals.parquet` |
+| Детали лотов: категория, регион, метод | etender `GetTrade` | `lots.parquet` |
+| Все участники с ценами, баллами и временем подачи | PDF-протоколы итогов etender | `bids.parquet` |
+| Размеченные картели (Швейцария, Япония, Италия) | Mendeley Data, Imhof & Wallimann, CC BY 4.0 | `data/external/labeled_*.parquet` |
 
-Optional: a local Ollama (`OLLAMA_URL`, `OLLAMA_MODEL`, default `qwen2.5:7b`) rewrites dossier wording with `use_llm=true`; every paragraph still goes through the fact validator, and the dossier works without it.
+Сбор вежливый: не больше 1 запроса в секунду, кеш, докачка (`make data`, `ingest/`). Портал xarid.uzex.uz пускает только браузер — его мы не обходили. Синтетические картели (`data/synth/`) используются только для проверки и помечены; API их не читает.
 
-Data collection is polite: at most 1 request per second per process, everything is cached, and interrupted runs resume. xarid.uzex.uz only accepts browsers, so we don't scrape it.
+## Результаты
 
-## Docs
+<!-- metrics:start -->
+_Сгенерировано `python -m validation.slide_numbers --readme` из `validation/metrics.json` (2026-12-03T10:43). Руками не правится._
 
-- [Idea](docs/01_Tracer_idea.md)
-- [Architecture](docs/02_Tracer_architecture.md)
-- [API contract](docs/00_API_contract.md): the source of truth between backend and frontend
-- [Backend & ML guide](docs/03_Akmal_backend_ml.md)
-- [Data & frontend guide](docs/04_Hoji_data_front.md)
-- [Pitch & business guide](docs/05_Fara_Suraye.md)
-- [etender endpoints](docs/etender_endpoints.md)
-- [CLAUDE.md](CLAUDE.md)
+**Независимая проверка (gen_b):** 260 синтетических картельных лотов, подмешанных в 6 493 реальных; генератор писал не автор модели, пороги подбирались только на нашем gen_a.
+
+| | Tracer | «≥ 98% стартовой» | «1 участник» |
+| --- | --- | --- | --- |
+| Полнота при ≤ 5% ложных тревог | **64%** | 0% | 0% |
+| PR-AUC | **0,338** | 0,057 | 0,029 |
+| Картелей среди 100 самых подозрительных | **41** | 0 | 0 |
+| Уровень «высокий»: точность / полнота | 36% / 40% | 6% / 41% | 0% / 0% |
+| Полнота «высокий» + «средний» | 78% | — | — |
+
+| Сценарий картеля (gen_b) | Лотов | Доля «высокий» | Доля «высокий» + «средний» |
+| --- | --- | --- | --- |
+| Прикрывающие ставки | 59 | 41% | 83% |
+| Частичное участие | 73 | 53% | 97% |
+| Мягкая ротация | 54 | 20% | 43% |
+| Один заказчик | 74 | 40% | 81% |
+
+**Mendeley** (отложенная часть Швейцария + Япония, 886 строк; Италия в обучении не участвовала):
+
+| Модель | ROC-AUC | Точность | Полнота | Италия: ROC-AUC / точность / полнота |
+| --- | --- | --- | --- | --- |
+| По одному тендеру | 0,905 | 0,699 | 0,866 | 0,866 / 0,560 / 0,494 |
+| По тройкам фирм | 0,962 | 0,848 | 0,866 | 0,835 / 0,478 / 0,181 |
+
+**Реальные данные (etender):**
+
+| Сделок всего / за 12 мес. | Протоколов | Доля нераспознанных | Алертов high / medium | Доля ≥ 98% стартовой | Доля с 1–2 участниками |
+| --- | --- | --- | --- | --- | --- |
+| 165 139 / 15 865 | 3 005 | 3,2% | 403 / 507 | 33,5% | 54,4% |
+<!-- metrics:end -->
+
+Подробнее о проверке: `docs/STATUS_REPORT_backend.md`, страница «Проверка модели» в интерфейсе, `GET /api/v1/validation`.
+
+## Честные ограничения
+
+- **Картели в проверке синтетические.** Размеченных узбекских дел о сговоре в открытом доступе нет, поэтому картели подмешаны в копию реальных лотов. Генератор для финальной проверки (gen_b) писал член команды, который не видел код модели; пороги подбирались только на нашем генераторе (gen_a) и на Mendeley.
+- **Мягкая ротация ловится хуже всего.** Неполный картель, который часто проигрывает чужим, оставляет мало улик: в проигранных лотах цена конкурентная.
+- **Модель по тройкам фирм почти не срабатывает на узбекских данных** (2 тройки из 334): здесь ставки разбросаны в 5–7 раз сильнее, чем в швейцарских данных, на которых она обучена. На отложенных зарубежных данных она работает хорошо; на наших нужны отметки следователей для дообучения.
+- **Протоколы — выборка.** Ставки разобраны для 3 005 лотов; слой «Ставки» есть только у них, остальные лоты оцениваются по поведению и графу.
+- **Документы заявок — только демо.** Файлов заявок в открытом доступе нет; слой D показан на подготовленных файлах.
+- **Tracer не выносит приговор.** Высокий риск — это повод для проверки, а не доказательство сговора.
+
+## Команда
+
+| Кто | Что сделал(а) |
+| --- | --- |
+| **Ходжи** (лидер команды) | сбор данных с etender (сделки, лоты, протоколы, ключи компаний), независимый генератор проверки gen_b, весь фронтенд, демо-файлы |
+| **Акмаль** | признаки и детекторы A–D, модели на Mendeley (по тендеру и по тройкам фирм), граф, оценка риска и калибровка, переплата, досье с проверкой фактов, API, проверка модели и метрики |
+| **Фара и Сурайё** | питч и слайды, бизнес-модель, тексты лендинга, ручная проверка топ-20 алертов |
+
+## Советы менторов
+
+| Ментор | Совет | Что сделали |
+| --- | --- | --- |
+| | | |
+
+## Документация
+
+- [Идея](docs/01_Tracer_idea.md) · [Архитектура](docs/02_Tracer_architecture.md) · [API-контракт](docs/00_API_contract.md)
+- [Бэкенд и ML](docs/03_Akmal_backend_ml.md) · [Данные и фронт](docs/04_Hoji_data_front.md) · [Питч](docs/05_Fara_Suraye.md)
+- [Статус бэкенда и проверка](docs/STATUS_REPORT_backend.md) · [Эндпоинты etender](docs/etender_endpoints.md)
