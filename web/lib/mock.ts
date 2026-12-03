@@ -16,6 +16,7 @@ import group from "@/mocks/group.json";
 import groups from "@/mocks/groups.json";
 import health from "@/mocks/health.json";
 import market from "@/mocks/market.json";
+import pipelineStatus from "@/mocks/pipeline_status.json";
 import tender from "@/mocks/tender.json";
 import tendersExtra from "@/mocks/tenders_extra.json";
 import validation from "@/mocks/validation.json";
@@ -41,8 +42,18 @@ function dossierFor(tenderId: string, lang: string) {
   return { ...(lang === "uz" ? dossierUz : dossier), tender_id: tenderId };
 }
 
+// The snapshot predates the daily pipeline (no is_new / new_since_last_run): mark the newest
+// last_run.new_alerts cases of the placeholder pipeline status as new, so the two agree.
+const NEW_IDS = new Set(
+  (alerts.items as AlertItem[])
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date) || b.risk - a.risk)
+    .slice(0, pipelineStatus.last_run.new_alerts)
+    .map((a) => a.tender_id),
+);
+
 function filterAlerts(sp: URLSearchParams): AlertsResponse {
-  let items = (alerts.items as AlertItem[]).slice();
+  let items = (alerts.items as AlertItem[]).map((a) => ({ ...a, is_new: NEW_IDS.has(a.tender_id) }));
   const level = sp.get("level");
   const category = sp.get("category");
   const region = sp.get("region");
@@ -85,7 +96,7 @@ export async function mockRequest<T>(method: string, fullPath: string): Promise<
   const out = ((): unknown => {
     if (method === "GET") {
       if (path === "/health") return health;
-      if (path === "/dashboard/summary") return dashboard;
+      if (path === "/dashboard/summary") return { ...dashboard, new_since_last_run: NEW_IDS.size };
       if (path === "/alerts") return filterAlerts(sp);
       if (path === "/graph") return graph;
       if (path === "/market/overview") return market;
