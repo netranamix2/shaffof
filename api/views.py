@@ -253,8 +253,10 @@ def company(s: Store, key: str, mask: bool) -> dict | None:
 
 # ---------------------------------------------------------------- dashboard, market, health
 def _window_deals(s: Store) -> pd.DataFrame:
-    start = pd.Timestamp(s.summary["window_from"])
-    return s.deals[s.deals["deal_date"] >= start].drop_duplicates("lot_id", keep="last")
+    """Deals of the last WINDOW_DAYS before the newest deal: the same definition as real_data in
+    validation/metrics.json (deals_last_12m, share_near_start, share_1_2_bidders), so the numbers match."""
+    d = pd.to_datetime(s.deals["deal_date"], errors="coerce")
+    return s.deals[d >= d.max() - pd.Timedelta(days=config.WINDOW_DAYS)]
 
 
 def health(s: Store) -> dict:
@@ -274,7 +276,9 @@ def dashboard(s: Store) -> dict:
     return {
         "period": {"from": s.summary["window_from"], "to": s.summary["window_to"]},
         "deals": int(len(w)), "tenders_with_bids": int(s.lots["has_bids"].sum()),
-        "alerts": {"high": int(lv.get("high", 0)), "medium": int(lv.get("medium", 0)), "low": int(lv.get("low", 0))},
+        # low = every scored lot of the window below medium (as in metrics.json), not only lots with a signal
+        "alerts": {"high": int(lv.get("high", 0)), "medium": int(lv.get("medium", 0)),
+                   "low": int((s.lots["level"] == "low").sum())},
         "overpay_total_uzs": _int(hm["overpay_uzs"].sum()),
         "overpay_range_uzs": [_int(hm["overpay_lo"].sum()), _int(hm["overpay_hi"].sum())],
         "share_near_start": round(float((r >= config.NEAR_START_RATIO).mean()), 4),

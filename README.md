@@ -38,7 +38,15 @@ AI Competition & Consumer Protection Challenge 2026, челлендж AI-10 «С
 - **Без внешних AI-сервисов.** Всё работает локально; LLM для досье — только локальная (Ollama) и необязательная, а досье собирается и без неё.
 - **Приватность.** Индивидуальные предприниматели не показываются нигде; в демо (`X-Demo-Mask: 1`, по умолчанию) маскируются и названия компаний, и ключи вида `name:<название>`: они заменяются стабильными псевдонимами `name:masked-…`, которые API принимает обратно. Проверка: `python tests/test_privacy.py`.
 
-## Запуск с чистого клона
+## Как запустить
+
+| Что | Порт | Команда (из корня репозитория) |
+| --- | --- | --- |
+| Бэкенд (FastAPI) | **8000** | `make api` или `python -m uvicorn api.main:app --port 8000` → Swagger http://localhost:8000/docs |
+| Фронтенд (Next.js) | **3000** | `cd web && npm run dev` → http://localhost:3000 |
+| Фронтенд без бэкенда (режим моков) | 3000 | в `web/.env.local`: `NEXT_PUBLIC_USE_MOCKS=true` — фронт берёт ответы из `web/mocks/*.json` |
+
+Фронт ищет API по адресу `NEXT_PUBLIC_API_URL` (по умолчанию `http://localhost:8000/api/v1`). Ниже — полная установка с чистого клона.
 
 Нужно: Python 3.11+, Node.js 20+. Данные и модели в git не хранятся (`.gitignore`).
 
@@ -68,7 +76,9 @@ python -m uvicorn api.main:app --port 8000
 NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 NEXT_PUBLIC_USE_MOCKS=false
 ```
-затем `cd web && npm install && npm run dev` → http://localhost:3000. Без бэкенда фронт работает на моках (`NEXT_PUBLIC_USE_MOCKS=true`).
+затем `cd web && npm install && npm run dev` → http://localhost:3000. Без бэкенда фронт работает на моках (`NEXT_PUBLIC_USE_MOCKS=true`), бэкенд при этом не нужен.
+
+**Проверка, что всё работает:** `python tests/test_privacy.py` (поднимает API и проверяет, что под маской нет реальных названий компаний).
 
 **Проверка модели:** `make metrics` (Windows: `python -m validation.gen_a --seed 1; python -m validation.run_metrics --gen gen_b`) пишет `validation/metrics.json`. Все цифры для слайдов берутся только из этого файла.
 
@@ -119,6 +129,8 @@ _Сгенерировано `python -m validation.slide_numbers --readme` из `
 | Сделок всего / за 12 мес. | Протоколов | Доля нераспознанных | Алертов high / medium | Доля ≥ 98% стартовой | Доля с 1–2 участниками |
 | --- | --- | --- | --- | --- | --- |
 | 165 139 / 15 865 | 3 005 | 3,2% | 403 / 507 | 33,5% | 54,4% |
+
+Оценено лотов за 12 месяцев: 15 141 (по одному на лот, без лотов, выигранных ИП); высокий риск — у 403 (2,7%), средний — у 507.
 <!-- metrics:end -->
 
 Подробнее о проверке: `docs/STATUS_REPORT_backend.md`, страница «Проверка модели» в интерфейсе, `GET /api/v1/validation`.
@@ -142,7 +154,9 @@ _Сгенерировано `python -m validation.slide_numbers --readme` из `
 
 ## Советы менторов
 
-| Ментор | Совет | Что сделали |
+_Заполняет команда после разговоров с менторами: один совет — одна строка, и что мы изменили или планируем._
+
+| Ментор | Совет | Что сделали / что планируем |
 | --- | --- | --- |
 | | | |
 

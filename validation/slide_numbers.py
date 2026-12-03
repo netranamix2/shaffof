@@ -137,8 +137,9 @@ def slide_lines(b: dict, a: dict) -> list[str]:
         f"{p(lv['precision_high'])}; вместе со средним — {p(lv['recall_medium_plus'])}.",
         f"Модель обучена на раскрытых картелях Швейцарии и Японии: ROC-AUC {f(c['roc_auc'])} на отложенной выборке "
         f"и {f(c['out_of_domain_italy']['roc_auc'])} на итальянских картелях, которых она не видела.",
-        f"На реальных торгах: из {n(r['deals_last_12m'])} сделок за год высокий риск у {r['alerts']['high']} "
-        f"({p(r['alerts']['high'] / r['deals_last_12m'], 1)}) — это повод для проверки, а не обвинение.",
+        f"На реальных торгах за год оценено лотов: {n(sum(r['alerts'].values()))} (без лотов ИП); высокий риск у "
+        f"{r['alerts']['high']} ({p(r['alerts']['high'] / sum(r['alerts'].values()), 1)}) — это повод для проверки, "
+        f"а не обвинение.",
     ]
 
 
@@ -174,7 +175,11 @@ def readme_block(a: dict) -> str:
     ]
     for k, v in sa["by_pattern"].items():
         rows.append(f"| {PATTERN_RU.get(k, k)} | {v['lots']} | {p(v['share_high'])} | {p(v['share_medium_plus'])} |")
-    rows += ["", mendeley(a), "", real(a)]
+    r = a["real_data"]
+    scored = sum(r["alerts"].values())
+    rows += ["", mendeley(a), "", real(a), "",
+             f"Оценено лотов за 12 месяцев: {n(scored)} (по одному на лот, без лотов, выигранных ИП); высокий риск — "
+             f"у {r['alerts']['high']} ({p(r['alerts']['high'] / scored, 1)}), средний — у {r['alerts']['medium']}."]
     return "\n".join(rows)
 
 
