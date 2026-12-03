@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:09:43+05:00",
+  "generated_at": "2026-12-03T09:54:42+05:00",
   "labeled": {
     "source": [
       "swiss",
@@ -32,6 +32,33 @@
       "recall": 0.862,
       "roc_auc": 0.92
     },
+    "coalition_model": {
+      "test_size": 886,
+      "precision": 0.848,
+      "recall": 0.866,
+      "roc_auc": 0.962,
+      "per_source": {
+        "swiss": {
+          "precision": 0.917,
+          "recall": 0.888,
+          "roc_auc": 0.949
+        },
+        "japan": {
+          "precision": 0.615,
+          "recall": 0.769,
+          "roc_auc": 0.959
+        }
+      },
+      "out_of_domain_italy": {
+        "precision": 0.478,
+        "recall": 0.181,
+        "roc_auc": 0.835
+      },
+      "applied_real": {
+        "coalitions": 334,
+        "flagged": 2
+      }
+    },
     "note": "Mendeley rows are 3-firm coalitions (median screens), not single tenders"
   },
   "synthetic_in_real": {
@@ -39,14 +66,14 @@
     "n_lots": 15380,
     "n_injected": 239,
     "ours": {
-      "recall_at_fpr5": 0.665,
-      "pr_auc": 0.159,
-      "precision_at_top100": 0.12
+      "recall_at_fpr5": 0.9,
+      "pr_auc": 0.266,
+      "precision_at_top100": 0.28
     },
     "ours_levels": {
-      "precision_high": 0.18,
-      "recall_high": 0.234,
-      "recall_medium_plus": 0.866
+      "precision_high": 0.378,
+      "recall_high": 0.305,
+      "recall_medium_plus": 0.9
     },
     "baselines": {
       "near_start_rule": {
@@ -63,27 +90,27 @@
     "by_pattern": {
       "cover": {
         "lots": 44,
-        "share_high": 0.114,
-        "share_medium_plus": 0.523
+        "share_high": 0.136,
+        "share_medium_plus": 0.75
       },
       "fast_submit": {
         "lots": 47,
-        "share_high": 0.404,
+        "share_high": 0.511,
         "share_medium_plus": 1.0
       },
       "mixed_honest": {
         "lots": 50,
-        "share_high": 0.12,
+        "share_high": 0.28,
         "share_medium_plus": 1.0
       },
       "near_start": {
         "lots": 51,
-        "share_high": 0.157,
-        "share_medium_plus": 0.784
+        "share_high": 0.255,
+        "share_medium_plus": 0.745
       },
       "rotation": {
         "lots": 47,
-        "share_high": 0.383,
+        "share_high": 0.34,
         "share_medium_plus": 1.0
       }
     },
@@ -92,19 +119,19 @@
   "manual_review": {
     "reviewed": 0,
     "legit_explanation_found": 0,
-    "notes": "ручная проверка топ-20 ещё не заполнена"
+    "notes": "список топ-20 готов (validation/manual_review.csv), ответов ещё нет"
   },
   "real_data": {
     "deals": 165139,
     "deals_last_12m": 15865,
     "protocols_parsed": 3005,
-    "parse_fail_rate": null,
+    "parse_fail_rate": 0.0316,
     "share_near_start": 0.3352,
     "share_1_2_bidders": 0.5443,
     "alerts": {
-      "high": 253,
-      "medium": 869,
-      "low": 14019
+      "high": 115,
+      "medium": 623,
+      "low": 14403
     }
   }
 }
