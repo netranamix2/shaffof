@@ -45,11 +45,13 @@ Data and trained models are gitignored. Either download fresh data with `make da
 ### 3. Models and scores (about 30 seconds)
 
 ```bash
-make train     # bid classifier on Mendeley (Swiss + Japan) -> models/
+make train     # bid classifiers on Mendeley (Swiss + Japan): per-tender screens + 3-firm coalitions -> models/
 make score     # features, signals A/B/C, risk 0-100, overpay -> data/processed/scored/
 ```
 
 Re-run `make score` whenever new data arrives (for example `lots.parquet`).
+
+Norms: every lot is compared with its real GetTrade category (from `lots.parquet`) when that category has 30+ lots in 12 months, otherwise with its category group. Signals that fire far more often in a category than overall (e.g. the same few appraisers in valuation services) lose points there, and the reason says so. Results are deterministic (fixed seeds, ordered graph).
 
 ### 4. Run
 
@@ -74,6 +76,7 @@ The API is a local server: the machine running it must stay on. For the demo, ru
 ```bash
 make metrics             # gen_a synthetic cartels + validation/metrics.json (uses data/synth/gen_b/ when present)
 python -m ml.retrain     # retrain on investigator feedback and rescore (also POST /api/v1/admin/retrain)
+python -m validation.review_list   # top-20 real alerts -> validation/manual_review.csv for the manual review
 make data                # download etender deals + protocol sample, parse bids (ingest/)
 ```
 
