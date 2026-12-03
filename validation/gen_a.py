@@ -3,7 +3,8 @@
 Each cartel = 3-6 synthetic firms ("SYN ...", fake INN starting with 9) working one category for 1-3 real
 customers. Cartel lots copy real lots (customer, date, start price, description) and add typical behavior:
   rotation of winners, cover bids 1-10% above the winner, price near the start price,
-  submissions minutes apart, partial participation of honest real firms.
+  submissions minutes apart, partial participation of honest real firms, and an incomplete cartel
+  (rotation_gaps) that takes turns but loses ~40% of its lots to cheaper honest outsiders.
 Validation only: written to data/synth/gen_a/ with parquet metadata tracer_synthetic=gen_a; the API never reads it.
 
 Usage: python -m validation.gen_a [--seed 1] [--cartels 30]
@@ -22,7 +23,7 @@ import config
 
 OUT = config.DATA / "synth" / "gen_a"
 CATEGORIES = ["building_materials", "food", "repair", "equipment", "it_electronics", "furniture"]
-PATTERNS = ["rotation", "cover", "near_start", "fast_submit", "mixed_honest"]
+PATTERNS = ["rotation", "cover", "near_start", "fast_submit", "mixed_honest", "rotation_gaps"]
 
 
 def _write(df: pd.DataFrame, path):
@@ -86,6 +87,17 @@ def generate(seed: int = 1, n_cartels: int = 30) -> dict:
             for i, f in enumerate(covers):
                 t = t + pd.Timedelta(minutes=gap())
                 rows.append((f["name"], f["inn"], round(win_p * (1 + rng.uniform(0.01, 0.10)), -3), False, i == 0, t))
+            if pattern == "rotation_gaps" and len(honest_pool) and rng.random() < 0.4:
+                # an outsider undercuts the cartel: it wins, the cartel members stay as covers
+                h = honest_pool.sample(1, random_state=int(rng.integers(1e9))).iloc[0]
+                out_p = round(win_p * rng.uniform(0.85, 0.97), -3)
+                rows = [(n, i, p, False, k == 0, ts) for k, (n, i, p, _, _, ts) in enumerate(rows)]
+                rows.insert(0, (h["participant_name"], h["participant_inn"], out_p, True, False,
+                                t0 - pd.Timedelta(minutes=int(rng.integers(30, 600)))))
+                win_p = out_p
+                outsider = {"name": h["participant_name"], "inn": h["participant_inn"]}
+            else:
+                outsider = None
             if pattern == "mixed_honest" and len(honest_pool) and rng.random() < 0.7:
                 h = honest_pool.sample(1, random_state=int(rng.integers(1e9))).iloc[0]
                 t = t + pd.Timedelta(minutes=int(rng.integers(30, 600)))
@@ -97,7 +109,7 @@ def generate(seed: int = 1, n_cartels: int = 30) -> dict:
                                  "price_without_vat": round(p / 1.12, 0), "score": None, "submitted_at": ts,
                                  "is_winner": is_w, "is_reserve": is_r, "disqualified": False})
             new_deals.append({**r.drop(labels=["category_group"]).to_dict(), "deal_id": next_deal, "lot_id": lot_id,
-                              "winner_inn": winner["inn"], "winner_name": winner["name"],
+                              "winner_inn": (outsider or winner)["inn"], "winner_name": (outsider or winner)["name"],
                               "winner_is_individual": False, "contract_price": win_p, "n_bidders": len(rows)})
             next_deal += 1
             labels.append({"lot_id": lot_id, "injected": 1, "cartel_id": f"A{c}", "pattern": pattern})

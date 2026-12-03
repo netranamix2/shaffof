@@ -45,7 +45,7 @@ def score(signals: pd.DataFrame) -> pd.DataFrame:
 
 # Signals without a built-in category comparison get one here. near_start_price, few_bidders and
 # category_anomaly already compare with the category inside their detectors.
-PROTOCOL_CODES = {"bid_model_high", "low_bid_spread", "small_winner_gap", "cover_bids", "bid_skew",
+PROTOCOL_CODES = {"bid_model_high", "equal_scores", "low_bid_spread", "small_winner_gap", "cover_bids", "bid_skew",
                   "equal_prices", "fast_submissions", "rotation_in_group", "group_wins_inside", "perennial_loser"}
 DEAL_CODES = {"pair_concentration", "customer_lock"}
 BASE_RATE_FLOOR = 0.3
