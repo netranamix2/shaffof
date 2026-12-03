@@ -202,16 +202,32 @@ class Store:
 
 
 _store: Store | None = None
+_stamp: float | None = None
+
+
+def _data_stamp() -> float | None:
+    """mtime of scored/summary.json: the daily pipeline swaps scored/ as a whole, so this changes per update."""
+    try:
+        return (config.OUT / "summary.json").stat().st_mtime
+    except OSError:
+        return None
 
 
 def get() -> Store:
-    global _store
-    if _store is None:
-        _store = Store()
+    """The store; reloaded when the pipeline (cron or in-process scheduler) has published new data. If the reload
+    fails (e.g. mid-swap), the previous store keeps serving."""
+    global _store, _stamp
+    stamp = _data_stamp()
+    if _store is None or (stamp is not None and stamp != _stamp):
+        try:
+            _store, _stamp = Store(), stamp
+        except Exception:
+            if _store is None:
+                raise
     return _store
 
 
 def reload() -> Store:
-    global _store
-    _store = Store()
+    global _store, _stamp
+    _store, _stamp = Store(), _data_stamp()
     return _store

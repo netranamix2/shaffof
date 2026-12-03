@@ -132,6 +132,18 @@ def validation():
     return m
 
 
+# ---------------------------------------------------------------- daily pipeline + model lifecycle
+@r.get("/pipeline/status")
+def pipeline_status():
+    return views.pipeline_status(store.get())
+
+
+@r.get("/model/info")
+def model_info():
+    from pipeline import lifecycle
+    return lifecycle.model_info()
+
+
 # ---------------------------------------------------------------- dossier
 @r.post("/tenders/{tender_id}/dossier")
 def make_dossier(tender_id: str, lang: Literal["ru", "uz"] = "ru", use_llm: bool = False,
@@ -183,12 +195,20 @@ async def documents_check(files: list[UploadFile] = File(...)):
 def retrain():
     """Feedback -> extra labeled rows -> retrain bid models -> rescore -> reload the store."""
     from ml import retrain as rt
+    from pipeline import lifecycle
     res = rt.main(rescore=True)
+    lifecycle.current_version("Переобучение на отметках инспекторов (вручную)")
     store.reload()
     return res
 
 
 app.include_router(r)
+
+
+@app.on_event("startup")
+def _start_scheduler():
+    from api import scheduler
+    scheduler.start()       # only with SHAFFOF_SCHEDULER=1
 
 
 @app.get("/")
