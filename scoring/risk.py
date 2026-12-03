@@ -8,6 +8,10 @@ import config
 LAYER_ORDER = ["bids", "behavior", "graph", "documents"]
 # one layer cannot carry a lot to 'high' on its own: correlated signals of a layer are capped
 LAYER_CAP = 45
+# equal_prices is shown in the behavior layer (contract) but is read off the same protocol prices as the bid
+# screens: two equal bids would otherwise fire low_bid_spread + small_winner_gap + equal_prices and count as
+# two independent layers.
+EVIDENCE_SOURCE = {"equal_prices": "bids"}
 
 
 def level_of(risk: int, n_layers: int) -> str:
@@ -22,13 +26,16 @@ def score(signals: pd.DataFrame) -> pd.DataFrame:
     """signals: lot_id, layer, code, points -> per lot: risk, level, layers, top_signals."""
     if signals.empty:
         return pd.DataFrame(columns=["lot_id", "risk", "level", "layers", "top_signals"])
-    per_layer = signals.groupby(["lot_id", "layer"])["points"].sum().clip(upper=LAYER_CAP).reset_index()
-    risk = per_layer.groupby("lot_id")["points"].sum().clip(upper=100).astype(int)
-    layers = per_layer.groupby("lot_id")["layer"].apply(lambda s: [x for x in LAYER_ORDER if x in set(s)])
+    # independence: signals read off the same facts share one cap and count as one layer for the high rule
+    src = signals.assign(source=signals["code"].map(EVIDENCE_SOURCE).fillna(signals["layer"]))
+    per_src = src.groupby(["lot_id", "source"])["points"].sum().clip(upper=LAYER_CAP).reset_index()
+    risk = per_src.groupby("lot_id")["points"].sum().clip(upper=100).astype(int)
+    n_src = per_src.groupby("lot_id")["source"].nunique()
+    layers = signals.groupby("lot_id")["layer"].apply(lambda s: [x for x in LAYER_ORDER if x in set(s)])
     top = (signals.sort_values("points", ascending=False).groupby("lot_id")["code"]
            .apply(lambda s: list(dict.fromkeys(s))[:3]))
     out = pd.DataFrame({"risk": risk, "layers": layers, "top_signals": top}).reset_index()
-    out["n_layers"] = out["layers"].str.len()
+    out["n_layers"] = out["lot_id"].map(n_src).astype(int)     # independent layers (see EVIDENCE_SOURCE)
     # one-layer lots stay below the high threshold: the rule is part of the score, not just the label
     one = (out["n_layers"] < config.MIN_LAYERS_HIGH) & (out["risk"] >= config.LEVEL_HIGH)
     out.loc[one, "risk"] = config.LEVEL_HIGH - 1
