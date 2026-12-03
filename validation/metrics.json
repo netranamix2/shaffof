@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:54:42+05:00",
+  "generated_at": "2026-12-03T10:03:44+05:00",
   "labeled": {
     "source": [
       "swiss",
@@ -62,6 +62,83 @@
     "note": "Mendeley rows are 3-firm coalitions (median screens), not single tenders"
   },
   "synthetic_in_real": {
+    "generator": "gen_b",
+    "n_lots": 6493,
+    "n_injected": 260,
+    "ours": {
+      "recall_at_fpr5": 0.665,
+      "pr_auc": 0.338,
+      "precision_at_top100": 0.39
+    },
+    "ours_levels": {
+      "precision_high": 0.385,
+      "recall_high": 0.142,
+      "recall_medium_plus": 0.715
+    },
+    "baselines": {
+      "near_start_rule": {
+        "recall_at_fpr5": 0.0,
+        "pr_auc": 0.057,
+        "precision_at_top100": 0.0,
+        "rule_precision": 0.057,
+        "rule_recall": 0.412,
+        "rule_fpr": 0.282,
+        "share_lots_flagged": 0.2869,
+        "share_real_lots_flagged": 0.3305
+      },
+      "single_bidder_rule": {
+        "recall_at_fpr5": 0.0,
+        "pr_auc": 0.029,
+        "precision_at_top100": 0.0,
+        "rule_precision": 0.0,
+        "rule_recall": 0.0,
+        "rule_fpr": 0.035,
+        "share_lots_flagged": 0.0337,
+        "share_real_lots_flagged": 0.0374
+      }
+    },
+    "by_pattern": {
+      "cover_bids": {
+        "lots": 59,
+        "share_high": 0.186,
+        "share_medium_plus": 0.729
+      },
+      "partial": {
+        "lots": 73,
+        "share_high": 0.137,
+        "share_medium_plus": 0.932
+      },
+      "rotation": {
+        "lots": 54,
+        "share_high": 0.111,
+        "share_medium_plus": 0.407
+      },
+      "single_customer": {
+        "lots": 74,
+        "share_high": 0.135,
+        "share_medium_plus": 0.716
+      }
+    }
+  },
+  "manual_review": {
+    "reviewed": 0,
+    "legit_explanation_found": 0,
+    "notes": "список топ-20 готов (validation/manual_review.csv), ответов ещё нет"
+  },
+  "real_data": {
+    "deals": 165139,
+    "deals_last_12m": 15865,
+    "protocols_parsed": 3005,
+    "parse_fail_rate": 0.0316,
+    "share_near_start": 0.3352,
+    "share_1_2_bidders": 0.5443,
+    "alerts": {
+      "high": 115,
+      "medium": 623,
+      "low": 14403
+    }
+  },
+  "tuning_gen_a": {
     "generator": "gen_a",
     "n_lots": 15380,
     "n_injected": 239,
@@ -79,12 +156,22 @@
       "near_start_rule": {
         "recall_at_fpr5": 0.0,
         "pr_auc": 0.022,
-        "precision_at_top100": 0.0
+        "precision_at_top100": 0.0,
+        "rule_precision": 0.029,
+        "rule_recall": 0.619,
+        "rule_fpr": 0.33,
+        "share_lots_flagged": 0.335,
+        "share_real_lots_flagged": 0.3305
       },
       "single_bidder_rule": {
         "recall_at_fpr5": 0.0,
         "pr_auc": 0.014,
-        "precision_at_top100": 0.0
+        "precision_at_top100": 0.0,
+        "rule_precision": 0.0,
+        "rule_recall": 0.0,
+        "rule_fpr": 0.037,
+        "share_lots_flagged": 0.0368,
+        "share_real_lots_flagged": 0.0374
       }
     },
     "by_pattern": {
@@ -113,25 +200,6 @@
         "share_high": 0.34,
         "share_medium_plus": 1.0
       }
-    },
-    "note": "gen_b ещё не получен: это наш генератор (gen_a), на нём подбирались веса"
-  },
-  "manual_review": {
-    "reviewed": 0,
-    "legit_explanation_found": 0,
-    "notes": "список топ-20 готов (validation/manual_review.csv), ответов ещё нет"
-  },
-  "real_data": {
-    "deals": 165139,
-    "deals_last_12m": 15865,
-    "protocols_parsed": 3005,
-    "parse_fail_rate": 0.0316,
-    "share_near_start": 0.3352,
-    "share_1_2_bidders": 0.5443,
-    "alerts": {
-      "high": 115,
-      "medium": 623,
-      "low": 14403
     }
   }
 }
