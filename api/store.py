@@ -4,8 +4,13 @@ The API never reads data/synth/. Individuals (YTT) are never returned; names can
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import math
+import os
+import re
+import secrets
 from functools import cached_property
 
 import pandas as pd
@@ -89,6 +94,76 @@ class Store:
         cus = sorted(set("inn:" + self.deals["customer_inn"].astype(str)))
         self.mask_sup = {k: i for i, k in enumerate(sup, 1)}
         self.mask_cus = {k: i for i, k in enumerate(cus, 1)}
+        self._build_key_mask(sup)
+
+    # name:<real normalized name> keys carry the real name: under X-Demo-Mask they become stable pseudonyms
+    MASK_PREFIX = "name:masked-"
+
+    @staticmethod
+    def _salt() -> bytes:
+        env = os.environ.get("TRACER_MASK_SALT")
+        if env:
+            return env.encode()
+        f = config.DATA / "mask_salt"                # server-side secret, gitignored; stable across restarts
+        if not f.exists():
+            f.write_text(secrets.token_hex(16))
+        return f.read_text().strip().encode()
+
+    def _build_key_mask(self, keys) -> None:
+        salt = self._salt()
+        names = sorted({k for k in keys if isinstance(k, str) and k.startswith("name:")
+                        and not k.startswith(self.MASK_PREFIX)}, key=len, reverse=True)
+        self.key_mask = {k: self.MASK_PREFIX + hmac.new(salt, k.encode(), hashlib.sha256).hexdigest()[:10]
+                         for k in names}
+        self.key_unmask = {v: k for k, v in self.key_mask.items()}
+        # longest first, so a key that is a prefix of another never wins inside a longer string
+        self._key_re = re.compile("|".join(re.escape(k) for k in names)) if names else None
+
+    def resolve_key(self, key: str) -> str:
+        """Input side: a masked key from a URL maps back to the real company key."""
+        return self.key_unmask.get(key, key)
+
+    def mask_str(self, v: str) -> str:
+        if v in self.key_mask:
+            return self.key_mask[v]
+        if "name:" in v and self._key_re is not None:
+            return self._key_re.sub(lambda m: self.key_mask[m.group(0)], v)
+        return v
+
+    def mask_json(self, o, names: dict | None = None):
+        """Every name:* key in a response (values, object keys, inside longer strings) -> pseudonym; optional
+        real display name -> masked display name replacements (for stored dossiers)."""
+        if isinstance(o, dict):
+            return {self.mask_str(k) if isinstance(k, str) else k: self.mask_json(v, names) for k, v in o.items()}
+        if isinstance(o, list):
+            return [self.mask_json(v, names) for v in o]
+        if isinstance(o, str):
+            v = self.mask_str(o)
+            if names:
+                for real, fake in names.items():
+                    if real in v:
+                        v = v.replace(real, fake)
+            return v
+        return o
+
+    def lot_party_names(self, lot_id: str) -> dict:
+        """Real names of everyone in a lot -> their masked display names (to scrub stored text)."""
+        out = {}
+        b = self.bids_by_lot.get(str(lot_id))
+        if b is not None:
+            for k, n in zip(b["company_key"], b["participant_name"]):
+                fake = self.party(k, True)["name"]
+                for real in {n, self.names.get(k)}:
+                    if isinstance(real, str) and len(real) >= 4:
+                        out[real] = fake
+        if str(lot_id) in self.lots_idx.index:
+            r = self.lots_idx.loc[str(lot_id)]
+            for k, n, cust in [(r["customer_key"], r["customer_name"], True), (r["winner_key"], r["winner_name"], False)]:
+                fake = self.party(k, True, customer=cust)["name"]
+                for real in {n, self.names.get(k)}:
+                    if isinstance(real, str) and len(real) >= 4:
+                        out[real] = fake
+        return dict(sorted(out.items(), key=lambda kv: -len(kv[0])))
 
     def is_individual(self, key) -> bool:
         return key in self.individual

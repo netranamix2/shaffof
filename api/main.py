@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import APIRouter, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
 import config
@@ -18,6 +18,25 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http
                    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):\d+",
                    allow_methods=["*"], allow_headers=["*"])
 r = APIRouter(prefix="/api/v1")
+
+
+@app.middleware("http")
+async def mask_name_keys(request: Request, call_next):
+    """Privacy under X-Demo-Mask (default on): company keys 'name:<real normalized name>' are replaced by stable
+    pseudonyms in every /api/v1 JSON response, so real names never reach URLs, graph nodes, group members, CSV
+    exports. One place for all endpoints; response formats and field names are unchanged."""
+    response = await call_next(request)
+    if (not request.url.path.startswith("/api/v1") or not mask_on(request.headers.get("X-Demo-Mask"))
+            or "application/json" not in response.headers.get("content-type", "")):
+        return response
+    body = b"".join([chunk async for chunk in response.body_iterator])
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return Response(content=body, status_code=response.status_code, media_type=response.media_type)
+    out = json.dumps(store.get().mask_json(data), ensure_ascii=False).encode()
+    headers = {k: v for k, v in response.headers.items() if k.lower() not in ("content-length", "content-type")}
+    return Response(content=out, status_code=response.status_code, headers=headers, media_type="application/json")
 
 
 class ApiErr(Exception):
@@ -81,7 +100,7 @@ def group(group_id: str, x_demo_mask: str | None = Mask):
 @r.get("/graph")
 def graph(center: str, depth: int = Query(2, ge=1, le=3), min_shared: int = Query(2, ge=1),
           x_demo_mask: str | None = Mask):
-    g = views.graph(store.get(), center, depth, min_shared, mask_on(x_demo_mask))
+    g = views.graph(store.get(), store.get().resolve_key(center), depth, min_shared, mask_on(x_demo_mask))
     if g is None:
         raise ApiErr(404, "not_found", f"Компания {center} не найдена в графе")
     return g
@@ -89,7 +108,7 @@ def graph(center: str, depth: int = Query(2, ge=1, le=3), min_shared: int = Quer
 
 @r.get("/companies/{key}")
 def company(key: str, x_demo_mask: str | None = Mask):
-    c = views.company(store.get(), key, mask_on(x_demo_mask))
+    c = views.company(store.get(), store.get().resolve_key(key), mask_on(x_demo_mask))
     if c is None:
         raise ApiErr(404, "not_found", f"Компания {key} не найдена")
     return c
@@ -125,10 +144,13 @@ def make_dossier(tender_id: str, lang: Literal["ru", "uz"] = "ru", use_llm: bool
 
 
 @r.get("/dossiers/{dossier_id}")
-def get_dossier(dossier_id: str):
+def get_dossier(dossier_id: str, x_demo_mask: str | None = Mask):
     d = db.get_dossier(dossier_id)
     if d is None:
         raise ApiErr(404, "not_found", f"Досье {dossier_id} не найдено")
+    if mask_on(x_demo_mask):        # a dossier made with the mask off keeps real names in its text: scrub them
+        s = store.get()
+        d = s.mask_json(d, s.lot_party_names(d["tender_id"]))
     return d
 
 

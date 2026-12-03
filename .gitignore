@@ -55,3 +55,4 @@ models/*.joblib
 Thumbs.db
 .idea/
 .vscode/
+data/mask_salt
