@@ -3,7 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   BarChart3,
+  BrainCircuit,
   ChevronRight,
+  DatabaseZap,
   FileSearch,
   FileSignature,
   GraduationCap,
@@ -25,6 +27,7 @@ import { SmoothScroll } from "@/components/fx/smooth-scroll";
 import { LogoMark } from "@/components/logo";
 import { PERIODS, useSettings, type Period } from "@/components/providers";
 import { openTour, Tour } from "@/components/help";
+import { PipelinePill } from "@/components/pipeline/status-pill";
 import { GlobalSearch } from "@/components/shell/search";
 import { TopBar } from "@/components/top-bar";
 import { Switch } from "@/components/ui/switch";
@@ -131,6 +134,8 @@ const NAV: { href: string; label: string; Icon: LucideIcon; match: string[]; bad
   { href: "/documents", label: "Документы", Icon: FileSearch, match: ["/documents"] },
   { href: "/dossiers", label: "Досье", Icon: FileSignature, match: ["/dossiers"] },
   { href: "/validation", label: "Проверка модели", Icon: ShieldCheck, match: ["/validation"] },
+  { href: "/model", label: "Модель", Icon: BrainCircuit, match: ["/model"] },
+  { href: "/sources", label: "Источники данных", Icon: DatabaseZap, match: ["/sources"] },
 ];
 
 function Sidebar({
@@ -294,6 +299,7 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
   const { t, lang, setLang, mask, setMask, period, setPeriod } = useSettings();
   return (
     <div className={cn("flex items-center gap-3", stacked && "flex-wrap")}>
+      <PipelinePill />
       <label className="relative flex items-center">
         <span className="sr-only">Период</span>
         <select
@@ -353,6 +359,8 @@ function Breadcrumbs() {
     documents: "Документы",
     dossiers: "Досье",
     validation: "Проверка модели",
+    model: "Модель",
+    sources: "Источники данных",
   };
   if (tenderId) {
     crumbs.push({ label: "Лента", href: "/alerts" }, { label: `Дело ${caseNumber(tenderId, tender.data?.date)}` });

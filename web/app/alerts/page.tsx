@@ -21,6 +21,7 @@ import { api } from "@/lib/api";
 import { caseNumber, STATUS_LABEL, useCase, useCases, type CaseStatus } from "@/lib/cases";
 import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtPct, plural } from "@/lib/format";
 import { signalLabel } from "@/lib/labels";
+import { isNewAlert } from "@/lib/pipeline";
 import type { AlertItem, Level } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -68,6 +69,7 @@ export default function AlertsPage() {
   const [level, setLevel] = useState("");
   const [category, setCategory] = useState("");
   const [region, setRegion] = useState("");
+  const [onlyFresh, setOnlyFresh] = useState(false);
   const [sort, setSort] = useState<Sort>("risk");
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -87,6 +89,7 @@ export default function AlertsPage() {
   const rows = useMemo(() => {
     let items = alerts.data?.items ?? [];
     if (view === "new" || view === "in_progress") items = items.filter((a) => get(a.tender_id, a)?.status === view);
+    if (onlyFresh) items = items.filter(isNewAlert);
     const key: Record<Sort, (a: AlertItem) => number | string> = {
       risk: (a) => a.risk,
       date: (a) => a.date,
@@ -98,7 +101,8 @@ export default function AlertsPage() {
       const y = key[sort](b);
       return x < y ? 1 : x > y ? -1 : 0;
     });
-  }, [alerts.data, view, sort, get]);
+  }, [alerts.data, view, sort, get, onlyFresh]);
+  const freshCount = useMemo(() => (alerts.data?.items ?? []).filter(isNewAlert).length, [alerts.data]);
 
   // Keep a valid selection: first row by default.
   const current = rows.find((r) => r.tender_id === selected) ?? rows[0] ?? null;
@@ -214,6 +218,20 @@ export default function AlertsPage() {
             {view !== "high" && <ChipSelect label="Риск" value={level} onChange={setLevel} options={LEVELS} allLabel="любой" />}
             <ChipSelect label="Категория" value={category} onChange={setCategory} options={options.categories} />
             <ChipSelect label="Регион" value={region} onChange={setRegion} options={options.regions} />
+            {(freshCount > 0 || onlyFresh) && (
+              <button
+                type="button"
+                aria-pressed={onlyFresh}
+                onClick={() => setOnlyFresh((x) => !x)}
+                title="Дела, появившиеся при последнем ежедневном обновлении"
+                className={cn(
+                  "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[14.5px] transition-colors",
+                  onlyFresh ? "border-amber/40 bg-amber/[0.08] font-medium text-amber" : "border-line-strong text-fg-muted hover:border-white/25 hover:text-fg",
+                )}
+              >
+                Новые с обновления <span className="num">{freshCount}</span>
+              </button>
+            )}
             {filtersOn && (
               <button
                 type="button"
@@ -369,6 +387,11 @@ function CaseRow({
           <div className="flex min-w-0 items-baseline gap-2.5">
             <span className="num shrink-0 text-[14.5px] text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
             <span className={cn("truncate text-[16.5px] text-fg", active && "font-medium")}>{a.category}</span>
+            {isNewAlert(a) && (
+              <span className="shrink-0 rounded-md bg-amber/10 px-1.5 py-px text-[12px] font-semibold text-amber" title="Появилось при последнем ежедневном обновлении">
+                Новое
+              </span>
+            )}
           </div>
           <div className="mt-2 flex min-w-0 items-center gap-2.5">
             {rec && <StatusChip status={rec.status} />}
