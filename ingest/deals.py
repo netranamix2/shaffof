@@ -17,8 +17,9 @@ from pathlib import Path
 from ingest.polite import API, Polite, atomic_write
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / "data"
-PAGE = int(sys.argv[2]) if len(sys.argv) > 2 else 500
+_ARGS = sys.argv[1:] if __name__ == "__main__" else []  # importable without argv side effects
+BASE = Path(_ARGS[0]).resolve() if len(_ARGS) > 0 else REPO / "data"
+PAGE = int(_ARGS[1]) if len(_ARGS) > 1 else 500
 OUT = BASE / "raw" / "etender" / "deals"
 OUT.mkdir(parents=True, exist_ok=True)
 http = Polite(OUT / "_requests.jsonl", min_interval=1.0, timeout=180)
