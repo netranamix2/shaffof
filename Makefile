@@ -12,9 +12,10 @@ data:
 features:
 	$(PYTHON) -c "from features.common import load_deals, load_bids; from features import bid_screens; d=load_deals(); s=bid_screens.build(load_bids()); print(len(d), 'lots,', len(s), 'lots with bid screens')"
 
-# Bid classifier (Mendeley), anomaly model, co-bidding graph (ml/, detectors/)
+# Bid classifiers on Mendeley: per-tender screens and 3-firm coalitions (ml/)
 train:
 	$(PYTHON) -m ml.train_bids
+	$(PYTHON) -m ml.train_coalitions
 
 # Risk 0-100, two-layer rule, alerts, overpayment (scoring/)
 score:

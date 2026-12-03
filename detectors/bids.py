@@ -58,3 +58,27 @@ def detect(s: pd.DataFrame, norms: pd.DataFrame) -> list[dict]:
                                   f"{num(n['median_skew'], 2)}",
                                   {"skew": r.skew, "category_median_skew": n["median_skew"], "z": z}, ref))
     return out
+
+
+def detect_coalitions(C: pd.DataFrame, window_lots: set) -> list[dict]:
+    """bid_model_high from the coalition model: a 3-firm group whose bids over its shared lots look like the
+    labeled cartels. One signal per lot (the strongest coalition), only for lots in the alert window."""
+    if C is None or not len(C) or "p_coalition" not in C:
+        return []
+    best = {}
+    for r in C[C["p_coalition"] >= config.BID_MODEL_P].itertuples(index=False):
+        for lot in r.lots:
+            if lot in window_lots and (lot not in best or r.p_coalition > best[lot].p_coalition):
+                best[lot] = r
+    out = []
+    for lot, r in best.items():
+        out.append(signal(lot, "bids", "bid_model_high", (r.p_coalition - 0.5) / 0.5,
+                          f"Три компании подавали заявки вместе в {r.n_tenders} лотах; по профилю их ставок модель, "
+                          f"обученная на раскрытых картелях Швейцарии и Японии, оценивает тройку как картель: "
+                          f"вероятность {pct(r.p_coalition, 0)}",
+                          {"p_coalition": r.p_coalition, "shared_lots": r.n_tenders,
+                           "median_cv_pct": r.median3cvbid, "median_winner_gap_pct": r.median3Diffperc,
+                           "members": len(r.members), "model": "coalition"},
+                          [protocol_ref(lot)] + [{"type": "protocol", "id": str(x), "label": f"Протокол лота {x}"}
+                                                 for x in r.lots if x != lot][:4]))
+    return out

@@ -77,7 +77,24 @@ def labeled() -> dict:
             "per_source": {"swiss": m2["test_swiss"], "japan": m2["test_japan"]},
             "out_of_domain_italy": m2.get("out_of_domain_italy"),
             "model_3plus_bids": {"test_size": m3["test_size"], **m3["test"]},
+            "coalition_model": _coalition(),
             "note": "Mendeley rows are 3-firm coalitions (median screens), not single tenders"}
+
+
+def _coalition() -> dict | None:
+    """3-firm coalition model on the full 28 Mendeley screens (ml/train_coalitions.py)."""
+    p = config.MODELS / "coalition_metrics.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text())
+    out = {"test_size": c["test_size"], **c["test"],
+           "per_source": {s: c[f"test_{s}"] for s in c["train_sources"]},
+           "out_of_domain_italy": c.get("out_of_domain_italy")}
+    s = config.OUT / "summary.json"
+    if s.exists():
+        sm = json.loads(s.read_text())
+        out["applied_real"] = {"coalitions": sm.get("coalitions"), "flagged": sm.get("coalitions_flagged")}
+    return out
 
 
 def manual() -> dict:

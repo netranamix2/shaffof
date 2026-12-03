@@ -17,9 +17,9 @@ from detectors import behavior as det_behavior
 from detectors import bids as det_bids
 from detectors import graph as det_graph
 from features import behavior as feat_behavior
-from features import bid_screens, category_norms
+from features import bid_screens, category_norms, coalition_screens
 from features.common import load_bids, load_deals
-from ml import train_bids
+from ml import train_bids, train_coalitions
 from scoring import overpay, risk
 
 
@@ -39,6 +39,8 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     # ---- features
     screens = bid_screens.build(bids)
     screens["p_collusion"] = train_bids.predict(screens)
+    coalitions = coalition_screens.build(bids)
+    coalitions["p_coalition"] = train_coalitions.predict(coalitions)
     norms = category_norms.build(deals, screens)
     pairs = feat_behavior.pair_features(deals)
     deals = deals.merge(pairs.drop(columns=["pair_first", "pair_last"]),
@@ -56,7 +58,11 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     groups, members, edges, lot_group, G = det_graph.find_groups(bids, deals)
     locks = det_graph.customer_lock(deals, members)
     sigs += det_graph.detect(W, bids, groups, members, lot_group, locks)
-    S = risk.adjust_base_rates(pd.DataFrame(sigs), W, set(screens["lot_id"]))
+    sigs += det_bids.detect_coalitions(coalitions, set(W["lot_id"]))
+    S = pd.DataFrame(sigs)
+    # per-lot and coalition models share the code bid_model_high: keep the stronger one per lot
+    S = S.sort_values("points", kind="stable").drop_duplicates(["lot_id", "code"], keep="last").reset_index(drop=True)
+    S = risk.adjust_base_rates(S, W, set(screens["lot_id"]))
     log(f"signals {len(S)}; groups {len(groups)}")
 
     # ---- risk + overpay
@@ -90,6 +96,10 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     S2["refs"] = S2["refs"].apply(lambda e: json.dumps(e, ensure_ascii=False))
     S2.to_parquet(out / "signals.parquet", index=False)
     screens.to_parquet(out / "screens.parquet", index=False)
+    c2 = coalitions.copy()
+    for c in ["members", "lots"]:
+        c2[c] = c2[c].apply(lambda e: json.dumps(list(e), ensure_ascii=False))
+    c2.to_parquet(out / "coalitions.parquet", index=False)
     norms.to_parquet(out / "norms.parquet", index=False)
     g2 = groups.copy()
     for c in ["perennial_losers", "top_customers", "lots"]:
@@ -104,6 +114,8 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     lv = L["level"].value_counts().to_dict()
     summary = {"window_from": str(start.date()), "window_to": str(deals["deal_date"].max().date()),
                "lots_scored": int(len(L)), "signals": int(len(S)), "groups": int(len(groups)),
+               "coalitions": int(len(coalitions)),
+               "coalitions_flagged": int((coalitions["p_coalition"] >= config.BID_MODEL_P).sum()),
                "levels": {k: int(lv.get(k, 0)) for k in ["high", "medium", "low"]},
                "signals_by_code": S["code"].value_counts().to_dict() if len(S) else {}}
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
