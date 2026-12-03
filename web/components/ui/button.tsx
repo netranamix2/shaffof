@@ -4,16 +4,17 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[14px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.5]",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-[14px] font-medium transition-[background-color,box-shadow,transform,color,border-color,filter] duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
   {
     variants: {
       variant: {
-        default: "bg-paper text-fg ring-1 ring-line-strong shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:bg-surface-2",
-        accent: "bg-amber text-on-accent shadow-[0_1px_2px_rgba(15,23,42,0.12)] hover:bg-[#1E40AF]",
-        light: "bg-paper text-fg ring-1 ring-line-strong hover:bg-surface-2",
-        outline: "border border-line-strong bg-paper text-fg hover:border-white/30 hover:bg-surface-2",
-        ghost: "text-fg-muted hover:bg-white/[0.05] hover:text-fg",
-        link: "text-fg underline underline-offset-4 decoration-white/30 hover:decoration-white",
+        default: "bg-paper text-fg ring-1 ring-line shadow-[0_1px_2px_rgba(16,24,64,0.05)] hover:bg-surface-2 hover:shadow-[0_4px_12px_-4px_rgba(16,24,64,0.12)]",
+        accent:
+          "bg-accent-grad text-on-accent shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_6px_16px_-6px_rgba(59,91,253,0.55)] hover:brightness-[1.06] hover:shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_10px_24px_-8px_rgba(59,91,253,0.6)]",
+        light: "bg-paper text-fg ring-1 ring-line hover:bg-surface-2",
+        outline: "border border-line bg-paper/80 text-fg shadow-[0_1px_2px_rgba(16,24,64,0.04)] hover:border-amber/30 hover:bg-paper hover:shadow-[0_4px_12px_-4px_rgba(16,24,64,0.12)]",
+        ghost: "text-fg-muted hover:bg-amber/[0.06] hover:text-fg",
+        link: "text-amber underline underline-offset-4 decoration-amber/30 hover:decoration-amber",
       },
       size: {
         default: "h-10 px-4",

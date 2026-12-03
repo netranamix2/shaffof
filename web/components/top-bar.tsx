@@ -37,7 +37,7 @@ function LandingBar() {
         </Link>
         <nav className="hidden items-center lg:flex">
           {LANDING_NAV.map((n) => (
-            <a key={n.href} href={n.href} className="rounded-md px-3 py-2 text-[14.5px] text-fg-muted transition-colors hover:text-fg">
+            <a key={n.href} href={n.href} className="rounded-lg px-3 py-2 text-[14.5px] text-fg-muted transition-colors hover:bg-amber/[0.06] hover:text-fg">
               {n.label}
             </a>
           ))}
@@ -97,7 +97,7 @@ function DossierBar({ pathname }: { pathname: string }) {
           </Link>
           <nav className="hidden items-center md:flex">{nav}</nav>
           <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-4">
-            {USE_MOCKS && (
+            {USE_MOCKS && process.env.NEXT_PUBLIC_SHOW_DEBUG === "1" && (
               <span
                 className="num hidden rounded border border-hairline-strong px-1.5 py-0.5 text-[13px] text-fg-faint lg:inline"
                 title="NEXT_PUBLIC_USE_MOCKS: данные из web/mocks"

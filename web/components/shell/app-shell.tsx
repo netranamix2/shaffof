@@ -36,6 +36,9 @@ import { caseNumber, useCases } from "@/lib/cases";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+/** Debug chips (e.g. «моки») only with NEXT_PUBLIC_SHOW_DEBUG=1: never in the demo video. */
+const SHOW_DEBUG = process.env.NEXT_PUBLIC_SHOW_DEBUG === "1";
+
 /** Landing and the dossier document keep the editorial layout; everything else is the workstation. */
 const isEditorial = (p: string) => p === "/" || /^\/dossiers\/.+/.test(p);
 
@@ -75,12 +78,13 @@ function Workstation({ children }: { children: React.ReactNode }) {
 
   return (
     <ShellCtx.Provider value={{ drawer, setDrawer }}>
-      <div className="min-h-dvh bg-app lg:flex">
+      <Background />
+      <div className="min-h-dvh lg:flex">
         {/* desktop sidebar */}
         {/* the column stretches with the page (continuous background); only its content is sticky */}
         <aside
           className={cn(
-            "no-print hidden shrink-0 border-r border-line bg-paper transition-[width] duration-200 lg:block",
+            "no-print hidden shrink-0 border-r border-line/80 bg-paper/70 backdrop-blur-xl transition-[width] duration-200 lg:block",
             collapsed ? "w-[72px]" : "w-[264px]",
           )}
         >
@@ -180,21 +184,26 @@ function Sidebar({
               href={href}
               title={collapsed ? label : undefined}
               className={cn(
-                "group relative flex h-11 items-center rounded-lg text-[15px] transition-colors",
+                "group relative flex h-11 items-center rounded-[10px] text-[15px] transition-colors",
                 collapsed ? "justify-center" : "gap-3 px-3",
-                active
-                  ? "bg-amber/[0.08] font-semibold text-amber"
-                  : "text-fg-muted hover:bg-white/[0.04] hover:text-fg",
+                active ? "font-medium text-on-accent" : "text-fg-muted hover:bg-amber/[0.05] hover:text-fg",
               )}
             >
-              {active && <span className="absolute inset-y-2.5 -left-3 w-[3px] rounded-r-full bg-amber" />}
-              <Icon className={cn("h-[19px] w-[19px] shrink-0 stroke-[1.75]", active ? "text-amber" : "text-fg-faint group-hover:text-fg-muted")} />
-              {!collapsed && <span className="truncate">{label}</span>}
+              {active && (
+                <motion.span
+                  layoutId={mobile ? "nav-pill-m" : "nav-pill"}
+                  className="bg-accent-grad absolute inset-0 rounded-[10px] shadow-[0_6px_16px_-6px_rgba(59,91,253,0.55)]"
+                  transition={{ type: "spring", stiffness: 420, damping: 38 }}
+                />
+              )}
+              <Icon className={cn("relative h-[19px] w-[19px] shrink-0 stroke-[1.75]", active ? "text-on-accent" : "text-fg-faint group-hover:text-fg-muted")} />
+              {!collapsed && <span className="relative truncate">{label}</span>}
               {badge && fresh != null && fresh > 0 && (
                 <span
                   aria-label={`Новые дела: ${fresh}`}
                   className={cn(
-                    "group/badge num rounded-full bg-amber text-[12px] font-semibold text-on-accent",
+                    "group/badge num rounded-full text-[12px] font-semibold",
+                    active ? "bg-paper text-amber" : "bg-accent-grad text-on-accent",
                     collapsed ? "absolute right-2 top-1.5 min-w-[18px] px-1 text-center" : "relative ml-auto min-w-[22px] px-1.5 py-px text-center",
                   )}
                 >
@@ -275,7 +284,7 @@ function Sidebar({
 function Toolbar() {
   const { setDrawer } = useContext(ShellCtx);
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+    <header className="no-print sticky top-0 z-40 border-b border-white/60 bg-paper/65 shadow-[0_1px_0_rgba(230,233,242,0.9),0_8px_24px_-16px_rgba(30,41,89,0.18)] backdrop-blur-[16px] backdrop-saturate-150">
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <button
           type="button"
@@ -315,7 +324,7 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
         </select>
         <ChevronRight className="pointer-events-none absolute right-2.5 h-4 w-4 rotate-90 text-fg-faint" />
       </label>
-      {USE_MOCKS && (
+      {USE_MOCKS && SHOW_DEBUG && (
         <span className="num rounded-md border border-line-strong px-2 py-1 text-[12.5px] text-fg-faint" title="NEXT_PUBLIC_USE_MOCKS: данные из web/mocks">
           {t("demo.mocks")}
         </span>
@@ -330,9 +339,12 @@ function ShellControls({ stacked }: { stacked?: boolean }) {
             key={l}
             type="button"
             onClick={() => setLang(l)}
-            className={cn("num rounded-md px-2.5 py-1 transition-colors", lang === l ? "bg-amber/10 font-medium text-amber" : "text-fg-faint hover:text-fg")}
+            className={cn("num relative rounded-md px-2.5 py-1 transition-colors", lang === l ? "font-medium text-amber" : "text-fg-faint hover:text-fg")}
           >
-            {l}
+            {lang === l && (
+              <motion.span layoutId={stacked ? "lang-pill-m" : "lang-pill"} className="absolute inset-0 rounded-md bg-amber/10" transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }} />
+            )}
+            <span className="relative">{l}</span>
           </button>
         ))}
       </div>

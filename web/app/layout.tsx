@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+// Self-hosted fonts (npm @fontsource*): nothing is fetched from Google at build or runtime.
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
 import { Providers } from "@/components/providers";
 import { AppShell } from "@/components/shell/app-shell";
 import "./globals.css";
-
-const geist = Geist({ variable: "--font-geist", subsets: ["latin", "cyrillic"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "cyrillic"] });
-// Display serif with Cyrillic (Instrument Serif and Fraunces ship Latin only).
-const display = Cormorant_Garamond({ variable: "--font-display", subsets: ["latin", "cyrillic"], weight: ["500", "600"] });
 
 export const metadata: Metadata = {
   title: "Shaffof — ИИ-ассистент антикартельного следователя",
@@ -20,12 +19,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#F6F7F9" };
+export const viewport: Viewport = { themeColor: "#F7F8FC" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <body className={`${geist.variable} ${geistMono.variable} ${display.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>

@@ -2,21 +2,21 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Coins, Eye, Inbox, Keyboard, Percent, ShieldAlert, UserCheck } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LayerBreakdown, LayerIcons, RiskCell, severityOf, StatusChip } from "@/components/case-ui";
+import { LayerBreakdown, LayerIcons, severityOf, StatusChip } from "@/components/case-ui";
 import { CountUp } from "@/components/fx/count-up";
 import { PageShell } from "@/components/page-shell";
 import { periodRange, useSettings } from "@/components/providers";
 import { ErrorBox } from "@/components/query-state";
-import { LAYER_ICON, LEVEL_BG, LEVEL_TEXT } from "@/components/risk";
+import { LAYER_ICON, LEVEL_BG, RiskChip } from "@/components/risk";
 import { BidLadder } from "@/components/tender/bid-ladder";
 import { DossierButton } from "@/components/tender/dossier-button";
 import { Button } from "@/components/ui/button";
 import { ChipSelect } from "@/components/ui/chip-select";
-import { EmptyState, Kpis, Panel, Skeleton, Sparkline, ViewHeader } from "@/components/ui/panel";
+import { EmptyState, Kpis, Panel, Skeleton, ViewHeader } from "@/components/ui/panel";
 import { api } from "@/lib/api";
 import { caseNumber, STATUS_LABEL, useCase, useCases, type CaseStatus } from "@/lib/cases";
 import { fmtDate, fmtDateTime, fmtInt, fmtMoney, fmtPct, plural } from "@/lib/format";
@@ -24,6 +24,7 @@ import { signalLabel } from "@/lib/labels";
 import { isNewAlert } from "@/lib/pipeline";
 import type { AlertItem, Level } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { whyFromAlert, whyLine, whySentences } from "@/lib/why";
 
 type View = "all" | "high" | "new" | "in_progress";
 type Sort = "risk" | "date" | "overpay" | "ofStart";
@@ -134,9 +135,17 @@ export default function AlertsPage() {
     const by = (s: CaseStatus) => items.filter((a) => get(a.tender_id, a)?.status === s).length;
     return { new: by("new"), in_progress: by("in_progress") };
   }, [all.data, get]);
-  const overpaySeries = useMemo(
-    () => [...(all.data?.items ?? [])].sort((a, b) => a.date.localeCompare(b.date)).map((a) => a.overpay_uzs),
-    [all.data],
+  // «Сегодня в приоритете»: the three riskiest open cases (ties: larger overpay first).
+  const priority = useMemo(
+    () =>
+      [...(all.data?.items ?? [])]
+        .filter((a) => {
+          const s = get(a.tender_id, a)?.status;
+          return s !== "confirmed" && s !== "false_alarm";
+        })
+        .sort((a, b) => b.risk - a.risk || b.overpay_uzs - a.overpay_uzs)
+        .slice(0, 3),
+    [all.data, get],
   );
 
   const filtersOn = level || category || region;
@@ -156,6 +165,8 @@ export default function AlertsPage() {
         }
       />
 
+      <Priority items={priority} />
+
       <Kpis
         className="mb-6"
         items={[
@@ -164,20 +175,28 @@ export default function AlertsPage() {
             label: "Высокий риск",
             value: d ? <CountUp value={d.alerts.high} /> : "—",
             note: d ? `${fmtInt(d.alerts.medium)} со средним` : undefined,
+            explain: "Лоты, где признаки сговора нашлись сразу в двух и более группах улик.",
           },
-          { icon: <Inbox />, label: "Новые дела", value: <CountUp value={counts.new} />, note: `${counts.in_progress} в работе` },
+          {
+            icon: <Inbox />,
+            label: "Новые дела",
+            value: <CountUp value={counts.new} />,
+            note: `${counts.in_progress} в работе`,
+            explain: "Дела, которые ещё никто не открыл и не взял в работу.",
+          },
           {
             icon: <Coins />,
             label: "Оценка переплаты",
             value: d ? <CountUp value={d.overpay_total_uzs} format={(n) => fmtMoney(n, "")} /> : "—",
-            note: d ? `сум · ${fmtMoney(d.overpay_range_uzs[0], "")}–${fmtMoney(d.overpay_range_uzs[1])}` : undefined,
-            spark: overpaySeries.length > 2 ? <span className="block h-full" title="переплата по делам ленты, по дате"><Sparkline values={overpaySeries} width={200} height={48} stretch /></span> : undefined,
+            note: d ? `сум · диапазон ${fmtMoney(d.overpay_range_uzs[0], "")}–${fmtMoney(d.overpay_range_uzs[1])}` : undefined,
+            explain: "Сколько бюджет мог переплатить по сравнению с конкурентными лотами той же категории.",
           },
           {
             icon: <Percent />,
             label: "Сделок ≥ 98% стартовой",
             value: d ? <CountUp value={d.share_near_start} format={(n) => fmtPct(n, 0)} /> : "—",
             note: d ? `${fmtPct(d.share_1_2_bidders, 0)} торгов с 1–2 участниками` : undefined,
+            explain: "Доля сделок почти по стартовой цене: при живой конкуренции цена обычно снижается.",
             hot: true,
           },
         ]}
@@ -204,9 +223,15 @@ export default function AlertsPage() {
                   >
                     {v.label}
                     {n != null && (
-                      <span className={cn("num rounded-md px-1.5 py-px text-[12.5px]", on ? "bg-amber/15 text-amber" : "bg-white/[0.07] text-fg-muted")}>{n}</span>
+                      <span className={cn("num rounded-md px-1.5 py-px text-[12.5px]", on ? "bg-amber/10 text-amber" : "bg-white/[0.06] text-fg-muted")}>{n}</span>
                     )}
-                    {on && <motion.span layoutId="view-underline" className="absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-amber" />}
+                    {on && (
+                      <motion.span
+                        layoutId="view-underline"
+                        className="bg-accent-grad absolute inset-x-3 -bottom-px h-[3px] rounded-full"
+                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -251,10 +276,9 @@ export default function AlertsPage() {
             </div>
           </div>
 
-          <div className="hidden grid-cols-[72px_minmax(0,1fr)_128px] gap-4 border-b border-line px-5 py-2.5 text-[12.5px] font-medium uppercase tracking-[0.05em] text-fg-faint sm:grid">
-            <span>Риск</span>
-            <span>Дело</span>
-            <span className="text-right">% старт. · сум</span>
+          <div className="hidden grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-line bg-surface-2/60 px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] text-fg-faint sm:grid">
+            <span>Дело и почему оно подозрительно</span>
+            <span className="text-right">цена · переплата</span>
           </div>
 
           <div ref={listRef} className="app-scroll min-h-0 flex-1 overflow-y-auto">
@@ -363,50 +387,135 @@ function CaseRow({
   onSelect: (e: React.MouseEvent) => void;
 }) {
   const { rec } = useCase(a);
+  const { mask, lang } = useSettings();
   const reduce = useReducedMotion();
   const ofStart = a.contract_price / a.start_price;
+  // The plain reason needs the case evidence: fetched once the row scrolls into view.
+  const ref = useRef<HTMLLIElement>(null);
+  const seen = useInView(ref, { once: true, margin: "200px 0px" });
+  const t = useQuery({
+    queryKey: ["tender", a.tender_id, mask],
+    queryFn: () => api.tender(a.tender_id),
+    enabled: seen,
+    retry: false,
+    staleTime: Infinity,
+  });
+  const reason = t.data ? whyLine(t.data) : whyFromAlert(a, lang);
   return (
     <motion.li
+      ref={ref}
       data-id={a.tender_id}
-      initial={reduce ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3, delay: Math.min(i, 12) * 0.03 }}
+      initial={reduce ? false : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0, transitionEnd: { transform: "none" } }}
+      transition={{ duration: 0.3, delay: Math.min(i, 12) * 0.03, ease: [0.16, 1, 0.3, 1] }}
     >
       <Link
         href={`/tenders/${a.tender_id}`}
         onClick={onSelect}
         aria-current={active || undefined}
         className={cn(
-          "relative grid min-h-[88px] grid-cols-[60px_minmax(0,1fr)_auto] items-center gap-4 border-b border-line px-4 py-4 transition-colors sm:grid-cols-[72px_minmax(0,1fr)_128px] sm:px-5",
-          active ? "bg-gradient-to-r from-amber/[0.09] via-white/[0.035] to-white/[0.02]" : "hover:bg-white/[0.03]",
+          "relative grid min-h-[92px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-line px-4 py-4 transition-colors duration-200 sm:px-5",
+          active ? "bg-amber/[0.045]" : "hover:bg-[#F5F7FD]",
         )}
       >
-        {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-amber" />}
-        <RiskCell risk={a.risk} level={a.level} />
+        {active && <motion.span layoutId="row-active" className="bg-accent-grad absolute inset-y-2 left-0 w-[3px] rounded-r-full" />}
         <div className="min-w-0">
-          <div className="flex min-w-0 items-baseline gap-2.5">
-            <span className="num shrink-0 text-[14.5px] text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
-            <span className={cn("truncate text-[16.5px] text-fg", active && "font-medium")}>{a.category}</span>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <RiskChip level={a.level} risk={a.risk} size="sm" />
+            <span className={cn("min-w-0 truncate text-[16px] text-fg", active ? "font-semibold" : "font-medium")} title={a.category}>
+              {a.category}
+            </span>
             {isNewAlert(a) && (
               <span className="shrink-0 rounded-md bg-amber/10 px-1.5 py-px text-[12px] font-semibold text-amber" title="Появилось при последнем ежедневном обновлении">
                 Новое
               </span>
             )}
           </div>
-          <div className="mt-2 flex min-w-0 items-center gap-2.5">
-            {rec && <StatusChip status={rec.status} />}
-            <LayerIcons layers={a.layers} size="sm" className="hidden sm:inline-flex" />
-            <span className="truncate text-[14px] text-fg-faint">
-              {a.region} · <span className="num">{fmtDate(a.date)}</span>
-            </span>
+          <p className="mt-1.5 line-clamp-2 text-[14.5px] leading-snug text-fg-body" title={reason}>
+            {reason}
+          </p>
+          <div className="mt-1.5 flex min-w-0 items-center gap-2 text-[13px] text-fg-faint">
+            {rec && rec.status !== "new" && <StatusChip status={rec.status} className="h-6 text-[12px]" />}
+            <span className="num shrink-0">{caseNumber(a.tender_id, a.date)}</span>
+            <span className="text-decor">·</span>
+            <span className="truncate">{a.region}</span>
+            <span className="text-decor">·</span>
+            <span className="num shrink-0">{fmtDate(a.date)}</span>
+            <LayerIcons layers={a.layers} size="xs" className="ml-auto hidden shrink-0 sm:inline-flex" />
           </div>
         </div>
         <div className="text-right">
-          <div className={cn("num text-[17px] font-medium", ofStart >= 0.98 ? "text-amber" : "text-fg")}>{fmtPct(ofStart)}</div>
-          <div className="num mt-1 text-[14px] text-fg-faint">{a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}</div>
+          <div className="num text-[17px] font-semibold tracking-[-0.02em] text-fg">{fmtPct(ofStart)}</div>
+          <div className="text-[12px] text-fg-faint">от стартовой</div>
+          <div className="num mt-1 text-[13.5px] text-fg-muted">{a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}</div>
         </div>
       </Link>
     </motion.li>
+  );
+}
+
+/* ───────────────────────── priority ───────────────────────── */
+
+function Priority({ items }: { items: AlertItem[] }) {
+  if (!items.length) return null;
+  return (
+    <section aria-labelledby="prio-title" className="mb-6">
+      <div className="mb-3 flex items-baseline gap-3">
+        <h2 id="prio-title" className="text-[18px] font-semibold tracking-[-0.02em] text-fg">
+          Сегодня в приоритете
+        </h2>
+        <span className="text-[14px] text-fg-faint">три самых рискованных открытых дела — начните с них</span>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+        {items.map((a, i) => (
+          <PriorityCard key={a.tender_id} a={a} i={i} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PriorityCard({ a, i }: { a: AlertItem; i: number }) {
+  const { mask, lang } = useSettings();
+  const reduce = useReducedMotion();
+  const t = useQuery({ queryKey: ["tender", a.tender_id, mask], queryFn: () => api.tender(a.tender_id), retry: false, staleTime: Infinity });
+  const why = t.data ? whySentences(t.data)[0] : whyFromAlert(a, lang);
+  return (
+    <motion.article
+      initial={reduce ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0, transitionEnd: { transform: "none" } }}
+      transition={{ duration: 0.45, delay: 0.05 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className={cn(
+        "panel lift relative flex min-w-0 flex-col overflow-hidden p-5",
+        i === 0 && "ring-1 ring-amber/20",
+      )}
+    >
+      {i === 0 && <span className="bg-accent-grad absolute inset-x-0 top-0 h-[3px]" />}
+      <div className="flex items-center gap-2.5">
+        <span className={cn("num grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-semibold", i === 0 ? "bg-accent-grad text-on-accent" : "bg-amber/[0.08] text-amber")}>
+          {i + 1}
+        </span>
+        <RiskChip level={a.level} risk={a.risk} />
+        <span className="num ml-auto truncate text-[13px] text-fg-faint">{caseNumber(a.tender_id, a.date)}</span>
+      </div>
+      <h3 className="mt-3.5 text-[18px] font-semibold leading-snug tracking-[-0.02em] text-fg">{a.category}</h3>
+      <div className="mt-0.5 text-[14px] text-fg-faint">{a.region}</div>
+      <div className="mt-3 rounded-xl bg-surface-2 px-3.5 py-3 ring-1 ring-inset ring-line">
+        <div className="text-[12px] font-medium uppercase tracking-[0.06em] text-fg-faint">Почему подозрительно</div>
+        <p className="mt-1 text-[14.5px] leading-snug text-fg">{why}</p>
+      </div>
+      <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div className="min-w-0">
+          <div className="text-[12.5px] text-fg-faint">Возможная переплата</div>
+          <div className="num text-[18px] font-semibold tracking-[-0.02em] text-fg">{a.overpay_uzs ? fmtMoney(a.overpay_uzs) : "—"}</div>
+        </div>
+        <Button asChild variant={i === 0 ? "accent" : "outline"} size="sm" className="h-9 px-3.5">
+          <Link href={`/tenders/${a.tender_id}`}>
+            Открыть дело <ArrowRight />
+          </Link>
+        </Button>
+      </div>
+    </motion.article>
   );
 }
 
@@ -422,8 +531,13 @@ function Preview({ a }: { a: AlertItem }) {
   const mine = rec?.status === "in_progress";
 
   return (
-    <section className="panel flex max-h-[calc(100dvh-104px)] flex-col overflow-hidden">
-      <div className="border-b border-line px-6 py-5">
+    <motion.section
+      initial={{ opacity: 0, x: 8 }}
+      animate={{ opacity: 1, x: 0, transitionEnd: { transform: "none" } }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      className="glass flex max-h-[calc(100dvh-104px)] flex-col overflow-hidden !rounded-2xl"
+    >
+      <div className="border-b border-line/80 px-6 py-5">
         <div className="flex items-center gap-2.5">
           <span className="num text-[17px] font-medium text-fg-muted">{caseNumber(a.tender_id, a.date)}</span>
           {rec && <StatusChip status={rec.status} />}
@@ -433,7 +547,7 @@ function Preview({ a }: { a: AlertItem }) {
             </Link>
           </Button>
         </div>
-        <div className="mt-2 truncate text-[22px] font-semibold tracking-[-0.01em] text-fg">{a.category}</div>
+        <div className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.025em] text-fg">{a.category}</div>
         <div className="num mt-1 flex flex-wrap gap-x-3 text-[14px] text-fg-faint">
           <span>лот № {a.tender_id}</span>
           <span className="font-sans">{a.region}</span>
@@ -443,11 +557,14 @@ function Preview({ a }: { a: AlertItem }) {
       </div>
 
       <div className="app-scroll min-h-0 flex-1 overflow-y-auto">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 border-b border-line px-6 py-6">
-          <div className="relative">
-            <div className={cn("num text-[60px] font-semibold leading-none tracking-[-0.04em]", LEVEL_TEXT[a.level])}>{a.risk}</div>
-            <div className="mt-2 text-[14px] text-fg-faint">риск из 100</div>
-            <div className="mt-2 h-1.5 w-[84px] overflow-hidden rounded-full bg-white/[0.08]">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 border-b border-line/80 px-6 py-6">
+          <div className="relative w-[104px]">
+            <div className="num text-[52px] font-semibold leading-none tracking-[-0.045em] text-fg">
+              <CountUp value={a.risk} duration={0.8} />
+            </div>
+            <div className="mt-1 text-[13px] text-fg-faint">риск из 100</div>
+            <RiskChip level={a.level} className="mt-2" />
+            <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-line">
               <div className={cn("h-full rounded-full", LEVEL_BG[a.level])} style={{ width: `${a.risk}%` }} />
             </div>
           </div>
@@ -472,9 +589,9 @@ function Preview({ a }: { a: AlertItem }) {
               {top.map((s) => {
                 const Icon = LAYER_ICON[s.layer];
                 return (
-                  <li key={s.code} className="relative flex gap-3 overflow-hidden rounded-xl border border-line bg-white/[0.025] py-3 pl-4 pr-4">
-                    <span className={cn("absolute inset-y-0 left-0 w-1", LEVEL_BG[severityOf(s.points)])} />
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-fg-muted">
+                  <li key={s.code} className="relative flex gap-3 overflow-hidden rounded-xl border border-line bg-paper/80 py-3 pl-4 pr-4">
+                    <span className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", LEVEL_BG[severityOf(s.points)])} />
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-amber/[0.07] text-amber">
                       <Icon className="h-4 w-4 stroke-[1.75]" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -508,7 +625,7 @@ function Preview({ a }: { a: AlertItem }) {
           <Link href={`/tenders/${a.tender_id}`}>Все улики</Link>
         </Button>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -516,7 +633,7 @@ function Mini({ label, value, note, hot }: { label: string; value: React.ReactNo
   return (
     <div className="kpi-cell min-w-0 px-5 py-4">
       <dt className="text-[13.5px] text-fg-faint">{label}</dt>
-      <dd className={cn("num mt-1 truncate text-[16.5px] font-medium", hot ? "text-amber" : "text-fg")}>{value}</dd>
+      <dd className={cn("num mt-1 line-clamp-2 text-[16px] font-semibold leading-snug tracking-[-0.015em]", hot ? "text-amber" : "text-fg")}>{value}</dd>
       {note && <div className="num truncate text-[13px] text-fg-faint">{note}</div>}
     </div>
   );
