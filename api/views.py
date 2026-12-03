@@ -113,7 +113,10 @@ def tender(s: Store, lot_id: str, mask: bool) -> dict | None:
     if lot_id not in s.lots_idx.index:
         return None
     r = s.lots_idx.loc[lot_id]
-    n = s.norms.loc[r["category_group"]] if r["category_group"] in s.norms.index else None
+    key = r.get("norm_key")
+    if not isinstance(key, str) or key not in s.norms.index:
+        key = r["category_group"]
+    n = s.norms.loc[key] if key in s.norms.index else None
     norms = {"median_winner_to_start": clean(n["median_winner_to_start"]) if n is not None else None,
              "median_bidders": clean(n["median_bidders"]) if n is not None else None,
              "median_cv": clean(n["median_cv"]) if n is not None else None}

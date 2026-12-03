@@ -9,10 +9,10 @@ from detectors.common import money, num, pct, protocol_ref, signal
 
 def detect(d: pd.DataFrame, norms: pd.DataFrame) -> list[dict]:
     """d: deals in the alert window with pair features, anomaly_pct and (optional) bid screens merged."""
-    nm = norms.set_index("category_group")
+    nm = norms.set_index("norm_key")
     out = []
     for r in d.itertuples(index=False):
-        n = nm.loc[r.category_group]
+        n = nm.loc[r.norm_key]
         cat = n["category"]
         lot = r.lot_id
 

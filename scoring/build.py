@@ -51,12 +51,12 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     log(f"window from {start.date()}: {len(W)} lots (individual winners excluded)")
 
     # ---- detectors
-    sc = screens.merge(W[["lot_id", "category_group"]], on="lot_id", how="inner")
+    sc = screens.merge(W[["lot_id", "category_group", "norm_key"]], on="lot_id", how="inner")
     sigs = det_bids.detect(sc, norms) + det_behavior.detect(W, norms)
     groups, members, edges, lot_group, G = det_graph.find_groups(bids, deals)
     locks = det_graph.customer_lock(deals, members)
     sigs += det_graph.detect(W, bids, groups, members, lot_group, locks)
-    S = pd.DataFrame(sigs)
+    S = risk.adjust_base_rates(pd.DataFrame(sigs), W, set(screens["lot_id"]))
     log(f"signals {len(S)}; groups {len(groups)}")
 
     # ---- risk + overpay
@@ -79,7 +79,7 @@ def run(proc: Path | None = None, out: Path | None = None, verbose: bool = True)
     # ---- save
     out.mkdir(parents=True, exist_ok=True)
     keep = ["lot_id", "deal_id", "deal_date", "customer_key", "customer_name", "winner_key", "winner_name",
-            "start_price", "contract_price", "currency", "n_bidders", "ratio", "category_group", "category_ru",
+            "start_price", "contract_price", "currency", "n_bidders", "ratio", "category_group", "category_ru", "norm_key",
             "category", "region", "method", "financing", "raw_category", "pair_lots", "pair_avg_ratio",
             "pair_total_uzs", "customer_lots", "pair_share", "anomaly_pct", "risk", "level", "layers",
             "top_signals", "n_layers", "overpay_uzs", "overpay_lo", "overpay_hi", "r_comp",

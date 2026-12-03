@@ -37,13 +37,15 @@ def _bid_stats(s: pd.DataFrame) -> dict:
 
 
 def build(deals: pd.DataFrame, screens: pd.DataFrame) -> pd.DataFrame:
+    """One row per norm_key: category groups (key = group code) and real categories with enough lots
+    (key = 'cat:<category>'). Category rows fall back to their group for bid norms when protocols are few."""
     end = deals["deal_date"].max()
     w12 = deals[deals["deal_date"] >= end - pd.Timedelta(days=365)]
     w24 = deals[deals["deal_date"] >= end - pd.Timedelta(days=730)]
-    s = screens.merge(deals[["lot_id", "category_group"]], on="lot_id", how="left")
+    s = screens.merge(deals[["lot_id", "category_group", "norm_key"]], on="lot_id", how="left")
 
     glob = {**_deal_stats(w12), **_bid_stats(s)}
-    rows = []
+    rows, by_group = [], {}
     for g in sorted(deals["category_group"].unique()):
         a = w12[w12["category_group"] == g]
         src = "12m"
@@ -54,12 +56,29 @@ def build(deals: pd.DataFrame, screens: pd.DataFrame) -> pd.DataFrame:
             src = "global"
         sg = s[s["category_group"] == g]
         bs = _bid_stats(sg) if len(sg) >= config.MIN_NORM_LOTS else {k: glob[k] for k in _bid_stats(s)}
-        row = {"category_group": g, "category": config.CATEGORY_RU.get(g, g), "norm_source": src,
+        row = {"norm_key": g, "category_group": g, "category": config.CATEGORY_RU.get(g, g), "norm_source": src,
                "bid_norm_source": "category" if len(sg) >= config.MIN_NORM_LOTS else "global", **ds, **bs}
         # overpay needs a competitive benchmark; fall back to the global one
         for k in ["r_comp", "r_comp_q25", "r_comp_q75"]:
             if pd.isna(row[k]):
                 row[k] = glob[k]
+        rows.append(row)
+        by_group[g] = row
+
+    for key in sorted(k for k in deals["norm_key"].dropna().unique() if str(k).startswith("cat:")):
+        a = w12[w12["norm_key"] == key]
+        grp = by_group[a["category_group"].mode().iloc[0]] if len(a) else None
+        if grp is None:
+            continue
+        ds = _deal_stats(a)
+        sk = s[s["norm_key"] == key]
+        has_bids = len(sk) >= config.MIN_NORM_LOTS
+        bs = _bid_stats(sk) if has_bids else {k: grp[k] for k in _bid_stats(s)}
+        row = {"norm_key": key, "category_group": grp["category_group"], "category": key[4:],
+               "norm_source": "category_12m", "bid_norm_source": "category" if has_bids else "group", **ds, **bs}
+        for k in ["r_comp", "r_comp_q25", "r_comp_q75"]:
+            if pd.isna(row[k]):
+                row[k] = grp[k]
         rows.append(row)
     norms = pd.DataFrame(rows)
     norms.attrs["global"] = glob

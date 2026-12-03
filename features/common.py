@@ -28,6 +28,8 @@ def load_deals() -> pd.DataFrame:
         d.loc[miss, "category_group"] = d.loc[miss, "raw_category"].map(group_of)
 
     lots_path = config.PROC / "lots.parquet"
+    if not lots_path.exists():                   # synthetic dirs: copied lots keep the real lot details
+        lots_path = config.REPO / "data" / "processed" / "lots.parquet"
     if lots_path.exists():
         lots = pd.read_parquet(lots_path)
         lots["lot_id"] = lots["lot_id"].astype(str)
@@ -49,6 +51,8 @@ def load_deals() -> pd.DataFrame:
 
     d["category_group"] = d["category_group"].fillna("other")
     d["category_ru"] = d["category_group"].map(config.CATEGORY_RU).fillna("Прочее")
+    _fill_category_from_description(d)
+    d["norm_key"] = norm_keys(d)
     d["ratio"] = d["contract_price"] / d["start_price"]
     d.loc[(d["start_price"] <= 0) | ~d["ratio"].between(0.01, 1.5), "ratio"] = float("nan")
     d["winner_is_individual"] = d["winner_is_individual"].fillna(0).astype(bool)
@@ -56,6 +60,31 @@ def load_deals() -> pd.DataFrame:
     d["winner_key"] = d["winner_inn"].apply(lambda x: f"inn:{x}" if pd.notna(x) and str(x).strip() else None)
     d["currency"] = d["currency"].fillna("UZS") if "currency" in d else "UZS"
     return d.reset_index(drop=True)
+
+
+def _fill_category_from_description(d: pd.DataFrame) -> None:
+    """Lots without GetTrade details (older lots, copies in synthetic sets) take the most common real category
+    of lots with the same description in the same category group."""
+    miss = d["category"].isna() & d["raw_category"].notna()
+    if not miss.any() or d["category"].notna().sum() == 0:
+        return
+    known = d[d["category"].notna() & d["raw_category"].notna()]
+    m = (known.groupby(["category_group", "raw_category"])["category"]
+         .agg(lambda s: s.value_counts().index[0]))
+    idx = pd.MultiIndex.from_frame(d.loc[miss, ["category_group", "raw_category"]])
+    d.loc[miss, "category"] = m.reindex(idx).to_numpy()
+
+
+def norm_keys(d: pd.DataFrame) -> pd.Series:
+    """Which norm a lot is compared with: its real category when that category has MIN_NORM_LOTS lots in the
+    last 12 months, else its category group. Narrow markets (e.g. valuation of state property) get their own norm
+    instead of being judged against a broad group."""
+    end = d["deal_date"].max()
+    w = d[d["deal_date"] >= end - pd.Timedelta(days=config.WINDOW_DAYS)]
+    counts = w["category"].value_counts()
+    big = set(counts[counts >= config.MIN_NORM_LOTS].index)
+    cat = d["category"].where(d["category"].isin(big))
+    return ("cat:" + cat).fillna(d["category_group"])
 
 
 def window_start(d: pd.DataFrame, days: int = config.WINDOW_DAYS) -> pd.Timestamp:

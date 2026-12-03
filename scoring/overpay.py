@@ -8,10 +8,10 @@ from detectors.common import pct
 
 
 def compute(d: pd.DataFrame, norms: pd.DataFrame) -> pd.DataFrame:
-    n = norms.set_index("category_group")
-    rc = d["category_group"].map(n["r_comp"])
-    q25 = d["category_group"].map(n["r_comp_q25"])
-    q75 = d["category_group"].map(n["r_comp_q75"])
+    n = norms.set_index("norm_key")
+    rc = d["norm_key"].map(n["r_comp"])
+    q25 = d["norm_key"].map(n["r_comp_q25"])
+    q75 = d["norm_key"].map(n["r_comp_q75"])
     uzs = d["currency"].eq("UZS") & d["start_price"].gt(0)
     est = (d["contract_price"] - d["start_price"] * rc).clip(lower=0)
     lo = (d["contract_price"] - d["start_price"] * q75).clip(lower=0)

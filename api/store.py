@@ -44,7 +44,10 @@ class Store:
         self.signals = pd.read_parquet(o / "signals.parquet")
         self.signals["lot_id"] = self.signals["lot_id"].astype(str)
         self.sig_by_lot = {k: g for k, g in self.signals.groupby("lot_id")}
-        self.norms = pd.read_parquet(o / "norms.parquet").set_index("category_group")
+        norms = pd.read_parquet(o / "norms.parquet")
+        if "norm_key" not in norms:                 # scores built before per-category norms
+            norms["norm_key"] = norms["category_group"]
+        self.norms = norms.set_index("norm_key")    # group codes + 'cat:<real category>' rows
         self.screens = pd.read_parquet(o / "screens.parquet").set_index("lot_id")
         self.groups = pd.read_parquet(o / "groups.parquet")
         if len(self.groups):

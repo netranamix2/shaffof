@@ -8,13 +8,13 @@ from detectors.common import num, pct, protocol_ref, signal
 
 
 def detect(s: pd.DataFrame, norms: pd.DataFrame) -> list[dict]:
-    """s: per-lot screens with category_group and p_collusion columns."""
-    nm = norms.set_index("category_group")
+    """s: per-lot screens with category_group, norm_key and p_collusion columns."""
+    nm = norms.set_index("norm_key")
     out = []
     for r in s.itertuples(index=False):
         if r.n_bids < 2 or pd.isna(r.cv):
             continue
-        n = nm.loc[r.category_group] if r.category_group in nm.index else nm.iloc[0]
+        n = nm.loc[r.norm_key] if r.norm_key in nm.index else nm.loc[r.category_group]
         cat = n["category"]
         ref = [protocol_ref(r.lot_id)]
 
