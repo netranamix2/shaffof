@@ -41,7 +41,7 @@ export function Hero() {
             Для Комитета по конкуренции Республики Узбекистан
           </div>
           <h1 className="mt-6 text-balance text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] text-fg sm:text-[54px]">
-            Shaffof находит сговор на госзакупках и собирает доказательства
+            Shaffof находит сговор на торгах и собирает доказательства
           </h1>
           <p className="mt-5 max-w-[560px] text-[18px] leading-relaxed text-fg-muted">
             Система проверяет каждую закупку{deals ? ` из ${fmtInt(deals)} реальных сделок` : ""} и показывает следователю, где участники,

@@ -126,8 +126,47 @@ export const api = {
     files.forEach((f) => fd.append("files", f));
     return request<DocumentsCheck>("POST", "/documents/check", fd);
   },
-  /** Demo set check: mocks return the precomputed result; with a backend the public demo files are uploaded. */
-  checkDemoSet: async (set: DemoSet): Promise<DocumentsCheck> => {
+  /**
+   * /documents only: the document check talks to the live backend even in mocks mode (the jury demo).
+   * True if {API_BASE}/health answers within 2 s.
+   */
+  pingLive: async (): Promise<boolean> => {
+    try {
+      const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(2000) });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  },
+  /** POST /documents/check straight to the backend, regardless of USE_MOCKS. */
+  checkDocumentsLive: async (files: File[]): Promise<DocumentsCheck> => {
+    const fd = new FormData();
+    files.forEach((f) => fd.append("files", f));
+    const res = await fetch(`${API_BASE}/documents/check`, { method: "POST", body: fd });
+    if (!res.ok) {
+      let msg = `Ошибка ${res.status}`;
+      try {
+        const j = await res.json();
+        msg = j?.error?.message ?? j?.detail ?? msg;
+      } catch {}
+      throw new ApiError(res.status, "documents_check", msg);
+    }
+    return (await res.json()) as DocumentsCheck;
+  },
+  /**
+   * Demo set check. live=true: the set's real files (web/public/demo_docs) are sent to the backend;
+   * otherwise (backend down) the precomputed result from the snapshot is shown.
+   */
+  checkDemoSet: async (set: DemoSet, live = false): Promise<DocumentsCheck> => {
+    if (live) {
+      const files = await Promise.all(
+        DEMO_SETS[set].map(async (name) => {
+          const blob = await (await fetch(`/demo_docs/${set}/${name}`)).blob();
+          return new File([blob], name, { type: blob.type });
+        }),
+      );
+      return api.checkDocumentsLive(files);
+    }
     if (USE_MOCKS) {
       await new Promise((r) => setTimeout(r, 400));
       const { DEMO_DOC_RESULTS } = await loadMock();
