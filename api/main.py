@@ -104,7 +104,13 @@ def market(category: str | None = None, x_demo_mask: str | None = Mask):
 def validation():
     if not config.METRICS.exists():
         raise ApiErr(404, "not_ready", "validation/metrics.json ещё не создан (make metrics)")
-    return json.loads(config.METRICS.read_text())
+    m = json.loads(config.METRICS.read_text())
+    ex = config.MODELS / "explainability.json"         # ml/explain.py (make score); additive block
+    if ex.exists():
+        e = json.loads(ex.read_text())
+        m["explainability"] = e["items"]                 # [{model, feature, label_ru, importance}]
+        m["explainability_method"] = e["method"]
+    return m
 
 
 # ---------------------------------------------------------------- dossier

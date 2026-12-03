@@ -20,6 +20,7 @@ train:
 # Risk 0-100, two-layer rule, alerts, overpayment (scoring/)
 score:
 	$(PYTHON) -m scoring.build
+	$(PYTHON) -m ml.explain
 
 # validation/metrics.json (validation/)
 metrics:
