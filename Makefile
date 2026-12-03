@@ -1,7 +1,7 @@
 PYTHON ?= python
 API_PORT ?= 8000
 
-.PHONY: data features train score metrics dev api pipeline
+.PHONY: data features train score metrics dev api pipeline daily
 
 # Download all etender deals + the protocol sample, parse bids (ingest/). Resumable, 1 req/s.
 data:
@@ -34,6 +34,10 @@ dev:
 # API only (backend)
 api:
 	$(PYTHON) -m uvicorn api.main:app --host 0.0.0.0 --port $(API_PORT) --reload
+
+# Daily incremental update: new deals, details, protocols, re-score (docs/PIPELINE.md)
+daily:
+	$(PYTHON) -X utf8 -m pipeline.daily
 
 # features + models + scores in one go (no downloads)
 pipeline: train score

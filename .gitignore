@@ -38,6 +38,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/processed_backup_*/
 data/external/*
 !data/external/.gitkeep
 data/synth/*
