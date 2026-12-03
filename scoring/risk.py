@@ -91,7 +91,10 @@ def adjust_base_rates(signals: pd.DataFrame, lots: pd.DataFrame, bid_lots: set) 
             continue
         f, rate, overall = fx
         idx = S.index[i]
-        S.at[idx, "points"] = max(1, int(round(S.at[idx, "points"] * f)))
+        before = S.at[idx, "points"]
+        S.at[idx, "points"] = max(1, int(round(before * f)))
+        if S.at[idx, "points"] == before:           # rounding left the points as they were: say nothing
+            continue
         S.at[idx, "reason"] = (f"{S.at[idx, 'reason']}. В этой категории признак встречается в {_pct(rate)} лотов "
                                f"(в среднем {_pct(overall)}), поэтому баллы снижены")
         ev = dict(S.at[idx, "evidence"])

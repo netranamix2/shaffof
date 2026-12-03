@@ -56,8 +56,13 @@ def _ddmmyyyy(iso: str | None) -> str:
     return f"{d}.{m}.{y}"
 
 
+REF_LABEL = {"protocol": "Протокол лота {id}", "lot": "Лот {id}", "deal": "Сделка {id}", "group": "Группа {id}",
+             "company": "Компания {id}", "category": "Категория {id}"}
+
+
 def _fact(text: str, ref_type: str, ref_id: str) -> dict:
-    return {"text": text, "ref": {"type": ref_type, "id": str(ref_id)}}
+    label = REF_LABEL.get(ref_type, "{id}").format(id=ref_id)
+    return {"text": text, "ref": {"type": ref_type, "id": str(ref_id), "label": label}}
 
 
 def collect(t: dict, lang: str) -> list[dict]:

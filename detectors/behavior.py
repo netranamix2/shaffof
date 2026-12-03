@@ -60,7 +60,8 @@ def detect(d: pd.DataFrame, norms: pd.DataFrame) -> list[dict]:
         mrd = getattr(r, "min_rel_diff", None)
         if mrd is not None and pd.notna(mrd) and mrd <= config.EQUAL_PRICE_TOL:
             out.append(signal(lot, "behavior", "equal_prices", 1.0,
-                              f"Цены двух участников совпадают с точностью до {pct(mrd, 2)}",
+                              ("Цены двух участников полностью совпадают" if mrd == 0 else
+                               f"Цены двух участников совпадают с точностью до {pct(mrd, 2)}"),
                               {"min_price_diff": mrd}, [protocol_ref(lot)]))
 
         # category_anomaly (IsolationForest within the category group)
