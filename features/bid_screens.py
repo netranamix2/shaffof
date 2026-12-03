@@ -47,6 +47,29 @@ def min_submit_gap(times: pd.Series) -> float:
     return float(t.diff().dt.total_seconds().div(60).min())
 
 
+def equal_scores(g: pd.DataFrame) -> dict:
+    """Bidders of one lot with identical technical scores (4 decimals). Score is not a function of price on
+    etender (equal prices with different scores are common), so identical score AND price means identical bids."""
+    out = {"eq_score_n": 0, "eq_score": np.nan, "eq_score_price": np.nan, "eq_score_same_price": False}
+    sc = g[g["score"].notna() & (g["score"] > 0)].drop_duplicates("company_key")
+    if len(sc) < 2:
+        return out
+    grp = sc.groupby(sc["score"].round(4))
+    sizes = grp.size()
+    if sizes.max() < 2:
+        return out
+    best = None
+    for val, h in grp:
+        if len(h) < 2:
+            continue
+        same_price = bool(h["p"].max() <= h["p"].min() * 1.001)
+        cand = (same_price, len(h), float(h["score"].iloc[0]), float(h["p"].min()))
+        best = max(best, cand) if best else cand
+    same, n, val, price = best
+    return {"eq_score_n": int(n), "eq_score": float(val), "eq_score_price": price if same else np.nan,
+            "eq_score_same_price": same}
+
+
 def build(bids: pd.DataFrame) -> pd.DataFrame:
     b = bids[~bids["disqualified"]].copy()
     b["p"] = _price(b)
@@ -59,6 +82,7 @@ def build(bids: pd.DataFrame) -> pd.DataFrame:
         r = lot_screens(g["p"].to_numpy())
         r["lot_id"] = lot_id
         r["min_gap_min"] = min_submit_gap(g.drop_duplicates("company_key")["submitted_at"])
+        r.update(equal_scores(g))
         w = g[g["is_winner"]]
         r["winner_price"] = float(w["p"].iloc[0]) if len(w) else float(g["p"].min())
         r["winner_is_lowest"] = bool(len(w) == 0 or w["p"].iloc[0] <= g["p"].min() + 1e-6)

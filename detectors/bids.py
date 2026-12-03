@@ -4,7 +4,7 @@ from __future__ import annotations
 import pandas as pd
 
 import config
-from detectors.common import num, pct, protocol_ref, signal
+from detectors.common import money, num, pct, protocol_ref, signal
 
 
 def detect(s: pd.DataFrame, norms: pd.DataFrame) -> list[dict]:
@@ -48,6 +48,18 @@ def detect(s: pd.DataFrame, norms: pd.DataFrame) -> list[dict]:
                               f"{r.n_bids - 1} проигравших ставки лежат кучно в пределах {pct(r.spd)} выше победителя: "
                               f"похоже на заявки «для вида»",
                               {"n_bids": r.n_bids, "spread_above_winner": r.spd, "rd": r.rd}, ref))
+
+        # equal_scores: identical technical scores (strongest with an identical price: identical bids)
+        n_eq = getattr(r, "eq_score_n", 0)
+        if pd.notna(n_eq) and n_eq >= 2:
+            if r.eq_score_same_price:
+                reason = (f"У {int(n_eq)} участников совпадают и балл ({num(r.eq_score, 5)}), и цена "
+                          f"({money(r.eq_score_price)}): заявки идентичны")
+            else:
+                reason = f"У {int(n_eq)} участников совпадает балл до 4 знаков ({num(r.eq_score, 5)}) при разных ценах"
+            out.append(signal(r.lot_id, "bids", "equal_scores", 1.0 if r.eq_score_same_price else 0.7, reason,
+                              {"bidders_same_score": int(n_eq), "score": r.eq_score,
+                               "same_price": bool(r.eq_score_same_price), "price": r.eq_score_price}, ref))
 
         # bid_skew: unusual asymmetry for the category (3+ bids)
         if pd.notna(r.skew) and pd.notna(n["std_skew"]) and n["std_skew"] > 0:
