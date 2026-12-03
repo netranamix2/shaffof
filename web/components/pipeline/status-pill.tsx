@@ -57,8 +57,8 @@ export function PipelinePill({ className }: { className?: string }) {
         aria-expanded={open}
         aria-haspopup="dialog"
         className={cn(
-          "flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border bg-paper px-3 text-[14px] text-fg-muted transition-colors hover:border-white/25 hover:text-fg",
-          open ? "border-amber/40 text-fg" : "border-line-strong",
+          "flex h-10 items-center gap-2 whitespace-nowrap rounded-full border bg-paper/80 px-3.5 text-[14px] text-fg-muted shadow-[0_1px_2px_rgba(11,18,32,0.04)] transition-[color,border-color,transform] duration-200 hover:border-amber/30 hover:text-fg active:scale-[0.98] motion-reduce:active:scale-100",
+          open ? "border-amber/40 text-fg" : "border-line",
         )}
       >
         <RunDot status={run.status} />
@@ -80,7 +80,7 @@ export function PipelinePill({ className }: { className?: string }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.16 }}
-            className="glass !absolute right-0 top-full z-50 mt-2 w-[340px] !rounded-xl p-4 text-left"
+            className="glass-pop !absolute right-0 top-full z-50 mt-2 w-[340px] !rounded-2xl p-4 text-left"
           >
             <div className="flex items-center gap-2">
               <RunDot status={run.status} />

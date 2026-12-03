@@ -277,7 +277,7 @@ function ShareBar({ v }: { v: number }) {
   return (
     <span className="inline-flex items-center justify-end gap-2.5">
       <span className="hidden h-1 w-16 overflow-hidden rounded-full bg-white/[0.07] sm:inline-block">
-        <span className="block h-full rounded-full bg-white/50" style={{ width: `${v * 100}%` }} />
+        <span className="block h-full rounded-full bg-amber/70" style={{ width: `${v * 100}%` }} />
       </span>
       {fmtPct(v, 0)}
     </span>
@@ -293,7 +293,7 @@ function TopAlerts({ rows }: { rows: Cat[] }) {
         <li key={c.category} className="grid grid-cols-[minmax(0,1fr)_120px_40px] items-center gap-4 border-b border-line py-2 text-[14.5px] last:border-0">
           <span className="truncate">{categoryLabel(c.category)}</span>
           <span className="h-1 overflow-hidden rounded-full bg-white/[0.07]">
-            <span className="block h-full rounded-full bg-white/60" style={{ width: `${(c.alerts_high! / max) * 100}%` }} />
+            <span className="block h-full rounded-full bg-risk-high/70" style={{ width: `${(c.alerts_high! / max) * 100}%` }} />
           </span>
           <span className="num text-right">{fmtInt(c.alerts_high!)}</span>
         </li>

@@ -46,7 +46,7 @@ function Body({ s }: { s: PipelineStatus }) {
   return (
     <>
       <motion.div
-        className="mb-6 flex items-start gap-3 rounded-xl border border-amber/25 bg-amber/[0.05] px-4 py-3.5 sm:px-5"
+        className="glass mb-6 flex items-start gap-3 !rounded-2xl px-4 py-3.5 sm:px-5"
         initial={reduce ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
@@ -74,7 +74,7 @@ function SourceCard({ src, i }: { src: DataSource; i: number }) {
   const on = src.status === "connected";
   return (
     <motion.section
-      className={cn("panel flex flex-col p-5 sm:p-6", !on && "bg-surface-2")}
+      className={cn("panel lift flex flex-col p-5 sm:p-6", !on && "!bg-surface-2")}
       initial={reduce ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.05 + i * 0.08 }}
@@ -83,18 +83,19 @@ function SourceCard({ src, i }: { src: DataSource; i: number }) {
         <span
           className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset [&_svg]:h-[19px] [&_svg]:w-[19px] [&_svg]:stroke-[1.75]",
-            on ? "bg-amber/10 text-amber ring-amber/20" : "bg-surface text-fg-faint ring-line",
+            on ? "bg-accent-grad text-on-accent shadow-[0_6px_16px_-6px_rgba(59,91,253,0.55)] ring-transparent" : "bg-paper text-fg-faint ring-line",
           )}
         >
           {on ? <PlugZap /> : <Lock />}
         </span>
-        <h2 className="num min-w-0 truncate text-[17px] font-semibold text-fg">{src.name}</h2>
+        <h2 className="num min-w-0 text-[17px] leading-snug font-semibold text-fg">{src.name}</h2>
         <span
           className={cn(
-            "ml-auto shrink-0 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold",
-            on ? "bg-amber/10 text-amber" : "bg-line text-fg-muted",
+            "ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold",
+            on ? "bg-ok/10 text-ok" : "bg-line text-fg-muted",
           )}
         >
+          {on && <span className="h-1.5 w-1.5 rounded-full bg-ok" />}
           {on ? "Подключено" : "Нужен доступ"}
         </span>
       </div>
@@ -149,7 +150,7 @@ function RunHistory({ s, className }: { s: PipelineStatus; className?: string })
             <span className="col-span-2 flex items-center gap-3 sm:col-span-1">
               <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-line">
                 <motion.span
-                  className="block h-full origin-left rounded-full bg-amber/70"
+                  className="bg-accent-grad block h-full origin-left rounded-full"
                   style={{ width: `${(h.new_deals / max) * 100}%` }}
                   initial={reduce ? false : { scaleX: 0 }}
                   animate={{ scaleX: 1 }}

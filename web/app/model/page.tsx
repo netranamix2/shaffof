@@ -61,9 +61,9 @@ function Hero({ m, className }: { m: ModelInfo; className?: string }) {
       <div className="mt-6 rounded-lg border border-line bg-surface-2 p-4">
         <div className="text-[13.5px] font-medium text-fg-muted">Пороги риска</div>
         <p className="mt-1 text-[15px] leading-relaxed text-fg">
-          <span className="font-semibold text-risk-high">Высокий риск</span> — от {t.high} и только если улики нашлись минимум в{" "}
+          <span className="rounded-full bg-risk-high-bg px-2 py-px text-[13.5px] font-semibold text-risk-high">Высокий риск</span> — от {t.high} и только если улики нашлись минимум в{" "}
           {t.min_layers_for_high === 2 ? "двух" : t.min_layers_for_high} {plural(t.min_layers_for_high, ["слое", "слоях", "слоях"])}.{" "}
-          <span className="font-semibold text-risk-medium">Средний</span> — от {t.medium}. Ниже — низкий.
+          <span className="rounded-full bg-risk-medium-bg px-2 py-px text-[13.5px] font-semibold text-risk-medium">Средний</span> — от {t.medium}. Ниже — низкий.
         </p>
         <ThresholdScale high={t.high} medium={t.medium} />
       </div>
@@ -74,13 +74,13 @@ function Hero({ m, className }: { m: ModelInfo; className?: string }) {
 function ThresholdScale({ high, medium }: { high: number; medium: number }) {
   const reduce = useReducedMotion();
   const seg = [
-    { from: 0, to: medium, cls: "bg-risk-low/35", label: "низкий" },
-    { from: medium, to: high, cls: "bg-risk-medium/70", label: "средний" },
-    { from: high, to: 100, cls: "bg-risk-high/80", label: "высокий" },
+    { from: 0, to: medium, cls: "bg-[#CBD5E1]", label: "низкий" },
+    { from: medium, to: high, cls: "bg-risk-medium/60", label: "средний" },
+    { from: high, to: 100, cls: "bg-risk-high/70", label: "высокий" },
   ];
   return (
     <div className="mt-4" aria-hidden>
-      <div className="flex h-2.5 overflow-hidden rounded-full bg-line">
+      <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full">
         {seg.map((s, i) => (
           <motion.div
             key={s.label}
@@ -184,15 +184,15 @@ function Cycle({ m, p, className }: { m: ModelInfo; p?: PipelineStatus; classNam
             >
               <div
                 className={cn(
-                  "relative flex w-full flex-col rounded-xl border p-4 transition-colors",
-                  on ? "border-amber/50 bg-amber/[0.05] ring-1 ring-inset ring-amber/20" : "border-line bg-surface",
+                  "lift relative flex w-full flex-col rounded-2xl border p-4 transition-colors",
+                  on ? "border-amber/40 bg-paper shadow-[0_10px_30px_-12px_rgba(59,91,253,0.35)] ring-1 ring-inset ring-amber/15" : "border-line bg-paper",
                 )}
               >
                 <div className="flex items-center gap-2.5">
                   <span
                     className={cn(
                       "num grid h-8 w-8 shrink-0 place-items-center rounded-full text-[13px] font-semibold",
-                      on ? "bg-amber text-on-accent" : "bg-surface-2 text-fg-muted ring-1 ring-inset ring-line",
+                      on ? "bg-accent-grad text-on-accent shadow-[0_4px_12px_-4px_rgba(59,91,253,0.6)]" : "bg-surface-2 text-fg-muted ring-1 ring-inset ring-line",
                     )}
                   >
                     {i + 1}
@@ -277,7 +277,7 @@ function FeedbackBlock({ m, className }: { m: ModelInfo; className?: string }) {
         </div>
         <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={target} aria-valuenow={f.since_last_training}>
           <motion.div
-            className="h-full origin-left rounded-full bg-amber"
+            className="bg-accent-grad h-full origin-left rounded-full"
             style={{ width: `${share * 100}%` }}
             initial={reduce ? false : { scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -314,7 +314,7 @@ function History({ m, className }: { m: ModelInfo; className?: string }) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.25 + i * 0.08 }}
           >
-            <span className={cn("relative mt-1 h-[15px] w-[15px] rounded-full border-2 bg-paper", i === 0 ? "border-amber" : "border-line-strong")} />
+            <span className={cn("relative mt-1 h-[15px] w-[15px] rounded-full border-2 bg-paper", i === 0 ? "border-amber shadow-[0_0_0_4px_rgba(59,91,253,0.12)]" : "border-line-strong")} />
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2.5">
                 <span className="num text-[15.5px] font-semibold text-fg">v{h.version}</span>

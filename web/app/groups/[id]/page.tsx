@@ -98,7 +98,7 @@ function GroupView({ g }: { g: Group }) {
               value: lots.length ? <CountUp value={Math.max(...lots.map((t) => t.risk))} /> : "—",
               note: `максимум · ${lots.length} ${plural(lots.length, ["лот", "лота", "лотов"])}`,
               spark: lots.length > 2 ? <span className="block h-full" title="риск лотов группы по дате, от старых к новым"><Sparkline values={lots.map((t) => t.risk)} width={96} height={40} stretch /></span> : undefined,
-              explain: "Справа — риск каждого лота группы по дате.",
+              explain: "Линия ниже — риск каждого лота группы по дате.",
             },
             {
               icon: <Coins />,

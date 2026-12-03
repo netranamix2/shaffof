@@ -113,7 +113,7 @@ function CompanyView({ c }: { c: Company }) {
                       <span className="num text-[14px] text-fg-muted">{fmtInt(b.shared_tenders)} общих торгов</span>
                     </div>
                     <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className="h-full rounded-full bg-white/50" style={{ width: `${(b.shared_tenders / maxShared) * 100}%` }} />
+                      <div className="h-full rounded-full bg-amber/70" style={{ width: `${(b.shared_tenders / maxShared) * 100}%` }} />
                     </div>
                   </li>
                 ))}
@@ -132,7 +132,7 @@ function CompanyView({ c }: { c: Company }) {
                       <span className="num text-[14px] text-fg-muted">{fmtInt(x.lots)} лотов</span>
                     </div>
                     <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className="h-full rounded-full bg-white/50" style={{ width: `${(x.lots / maxLots) * 100}%` }} />
+                      <div className="h-full rounded-full bg-amber/70" style={{ width: `${(x.lots / maxLots) * 100}%` }} />
                     </div>
                   </li>
                 ))}
