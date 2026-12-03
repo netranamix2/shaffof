@@ -1,40 +1,40 @@
 {
-  "g_39": {
-    "id": "g_39",
+  "g_44": {
+    "id": "g_44",
     "members": [
       {
-        "key": "inn:307834024",
-        "name": "Компания 14940",
-        "participations": 52,
-        "wins": 52
+        "key": "inn:310078031",
+        "name": "Компания 20039",
+        "participations": 59,
+        "wins": 39
       },
       {
         "key": "inn:309143923",
-        "name": "Компания 17776",
+        "name": "Компания 17786",
         "participations": 26,
         "wins": 13
       },
       {
-        "key": "inn:310078031",
-        "name": "Компания 20028",
-        "participations": 59,
-        "wins": 39
+        "key": "inn:307834024",
+        "name": "Компания 14946",
+        "participations": 52,
+        "wins": 52
       }
     ],
     "edges": [
       {
-        "source": "inn:307834024",
+        "source": "inn:310078031",
+        "target": "inn:307834024",
+        "shared_tenders": 20
+      },
+      {
+        "source": "inn:310078031",
         "target": "inn:309143923",
         "shared_tenders": 8
       },
       {
-        "source": "inn:307834024",
-        "target": "inn:310078031",
-        "shared_tenders": 20
-      },
-      {
         "source": "inn:309143923",
-        "target": "inn:310078031",
+        "target": "inn:307834024",
         "shared_tenders": 8
       }
     ],
@@ -42,8 +42,8 @@
     "wins_inside": 1.0,
     "rotation": 0.0,
     "perennial_losers": [
-      "inn:309143923",
-      "inn:310078031"
+      "inn:310078031",
+      "inn:309143923"
     ],
     "top_customers": [
       {
@@ -61,14 +61,14 @@
       {
         "tender_id": "518455",
         "winner_key": "inn:307834024",
-        "risk": 63,
+        "risk": 71,
         "level": "high",
         "date": "2026-10-22"
       },
       {
         "tender_id": "517844",
         "winner_key": "inn:307834024",
-        "risk": 63,
+        "risk": 71,
         "level": "high",
         "date": "2026-10-21"
       },
@@ -103,7 +103,7 @@
       {
         "tender_id": "503897",
         "winner_key": "inn:307834024",
-        "risk": 100,
+        "risk": 66,
         "level": "high",
         "date": "2026-08-06"
       },
@@ -117,7 +117,7 @@
       {
         "tender_id": "497687",
         "winner_key": "inn:307834024",
-        "risk": 100,
+        "risk": 82,
         "level": "high",
         "date": "2026-06-30"
       },
@@ -138,21 +138,21 @@
       {
         "tender_id": "488315",
         "winner_key": "inn:307834024",
-        "risk": 64,
+        "risk": 72,
         "level": "high",
         "date": "2026-05-25"
       },
       {
         "tender_id": "488319",
         "winner_key": "inn:307834024",
-        "risk": 61,
+        "risk": 69,
         "level": "high",
         "date": "2026-05-25"
       },
       {
         "tender_id": "482439",
         "winner_key": "inn:307834024",
-        "risk": 100,
+        "risk": 72,
         "level": "high",
         "date": "2026-05-04"
       },
@@ -180,14 +180,14 @@
       {
         "tender_id": "475901",
         "winner_key": "inn:307834024",
-        "risk": 61,
+        "risk": 69,
         "level": "high",
         "date": "2026-04-02"
       },
       {
         "tender_id": "470715",
         "winner_key": "inn:307834024",
-        "risk": 61,
+        "risk": 69,
         "level": "high",
         "date": "2026-03-02"
       },
@@ -199,67 +199,77 @@
         "date": "2026-03-02"
       }
     ],
-    "overpay_uzs": 377377079
+    "overpay_uzs": 346829425
   },
-  "g_15": {
-    "id": "g_15",
+  "g_14": {
+    "id": "g_14",
     "members": [
       {
-        "key": "inn:310921763",
-        "name": "Компания 21944",
-        "participations": 91,
-        "wins": 69
-      },
-      {
-        "key": "inn:307930412",
-        "name": "Компания 15148",
-        "participations": 211,
-        "wins": 201
-      },
-      {
         "key": "inn:302335926",
-        "name": "Компания 5223",
+        "name": "Компания 5225",
         "participations": 88,
         "wins": 55
       },
       {
+        "key": "inn:203611079",
+        "name": "Компания 1721",
+        "participations": 161,
+        "wins": 127
+      },
+      {
+        "key": "inn:310921763",
+        "name": "Компания 21955",
+        "participations": 93,
+        "wins": 69
+      },
+      {
         "key": "inn:303815786",
-        "name": "Компания 7367",
+        "name": "Компания 7369",
         "participations": 110,
         "wins": 89
       },
       {
-        "key": "inn:203611079",
-        "name": "Компания 1721",
-        "participations": 159,
-        "wins": 127
+        "key": "inn:307930412",
+        "name": "Компания 15154",
+        "participations": 211,
+        "wins": 201
       }
     ],
     "edges": [
       {
-        "source": "inn:302335926",
-        "target": "inn:303815786",
-        "shared_tenders": 16
+        "source": "inn:203611079",
+        "target": "inn:307930412",
+        "shared_tenders": 20
       },
       {
-        "source": "inn:302335926",
-        "target": "inn:203611079",
+        "source": "inn:203611079",
+        "target": "inn:303815786",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:203611079",
+        "target": "inn:302335926",
         "shared_tenders": 25
       },
       {
-        "source": "inn:302335926",
-        "target": "inn:307930412",
-        "shared_tenders": 5
+        "source": "inn:203611079",
+        "target": "inn:310921763",
+        "shared_tenders": 11
       },
       {
-        "source": "inn:302335926",
-        "target": "inn:310921763",
+        "source": "inn:310921763",
+        "target": "inn:302335926",
         "shared_tenders": 14
       },
       {
+        "source": "inn:310921763",
+        "target": "inn:303815786",
+        "shared_tenders": 26
+      },
+      {
         "source": "inn:307930412",
-        "target": "inn:203611079",
-        "shared_tenders": 20
+        "target": "inn:302335926",
+        "shared_tenders": 5
       },
       {
         "source": "inn:307930412",
@@ -267,667 +277,671 @@
         "shared_tenders": 2
       },
       {
-        "source": "inn:303815786",
-        "target": "inn:203611079",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:303815786",
-        "target": "inn:310921763",
-        "shared_tenders": 26
-      },
-      {
-        "source": "inn:310921763",
-        "target": "inn:203611079",
-        "shared_tenders": 9
+        "source": "inn:302335926",
+        "target": "inn:303815786",
+        "shared_tenders": 16
       }
     ],
-    "shared_tenders": 100,
-    "wins_inside": 1.0,
+    "shared_tenders": 102,
+    "wins_inside": 0.98,
     "rotation": 1.0,
     "perennial_losers": [],
     "top_customers": [
       {
         "key": "inn:200475851",
         "name": "Заказчик 1107",
-        "lots": 100
+        "lots": 102
       }
     ],
     "tenders": [
       {
+        "tender_id": "523378",
+        "winner_key": "inn:300987457",
+        "risk": 0,
+        "level": "low",
+        "date": "2026-12-03"
+      },
+      {
+        "tender_id": "523956",
+        "winner_key": "inn:300987457",
+        "risk": 0,
+        "level": "low",
+        "date": "2026-12-03"
+      },
+      {
         "tender_id": "522909",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-11-27"
       },
       {
         "tender_id": "522933",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-11-27"
       },
       {
         "tender_id": "522980",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-11-27"
       },
       {
         "tender_id": "523173",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-11-27"
       },
       {
         "tender_id": "521179",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-11-13"
       },
       {
         "tender_id": "521181",
         "winner_key": "inn:310921763",
-        "risk": 28,
+        "risk": 20,
         "level": "low",
         "date": "2026-11-13"
       },
       {
         "tender_id": "521509",
         "winner_key": "inn:203611079",
-        "risk": 97,
+        "risk": 98,
         "level": "high",
         "date": "2026-11-13"
       },
       {
         "tender_id": "519672",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-11-10"
       },
       {
         "tender_id": "514844",
         "winner_key": "inn:303815786",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514877",
         "winner_key": "inn:310921763",
-        "risk": 77,
+        "risk": 78,
         "level": "high",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514880",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514884",
         "winner_key": "inn:203611079",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514891",
         "winner_key": "inn:302335926",
-        "risk": 89,
+        "risk": 90,
         "level": "high",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514907",
         "winner_key": "inn:203611079",
-        "risk": 90,
+        "risk": 91,
         "level": "high",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514959",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514969",
         "winner_key": "inn:307930412",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-10-13"
       },
       {
         "tender_id": "514975",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-13"
       },
       {
         "tender_id": "515202",
         "winner_key": "inn:203611079",
-        "risk": 90,
+        "risk": 91,
         "level": "high",
         "date": "2026-10-13"
       },
       {
         "tender_id": "515997",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-10-13"
       },
       {
         "tender_id": "516010",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-13"
       },
       {
         "tender_id": "513788",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-10-07"
       },
       {
         "tender_id": "514368",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-07"
       },
       {
         "tender_id": "511993",
         "winner_key": "inn:203611079",
-        "risk": 78,
+        "risk": 79,
         "level": "high",
         "date": "2026-09-28"
       },
       {
         "tender_id": "512027",
         "winner_key": "inn:310921763",
-        "risk": 86,
+        "risk": 87,
         "level": "high",
         "date": "2026-09-28"
       },
       {
         "tender_id": "512030",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-09-28"
       },
       {
         "tender_id": "512035",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-09-28"
       },
       {
         "tender_id": "512042",
         "winner_key": "inn:302335926",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-09-28"
       },
       {
         "tender_id": "509679",
         "winner_key": "inn:203611079",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-09-16"
       },
       {
         "tender_id": "508498",
         "winner_key": "inn:302335926",
-        "risk": 57,
+        "risk": 58,
         "level": "high",
         "date": "2026-09-04"
       },
       {
         "tender_id": "508505",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-09-04"
       },
       {
         "tender_id": "499135",
         "winner_key": "inn:302335926",
-        "risk": 66,
+        "risk": 67,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499188",
         "winner_key": "inn:307930412",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499300",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499302",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499311",
         "winner_key": "inn:302335926",
-        "risk": 66,
+        "risk": 67,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499315",
         "winner_key": "inn:302335926",
-        "risk": 66,
+        "risk": 67,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499326",
         "winner_key": "inn:203611079",
-        "risk": 78,
+        "risk": 79,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499331",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499334",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499336",
         "winner_key": "inn:302335926",
-        "risk": 65,
+        "risk": 66,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499343",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499346",
         "winner_key": "inn:302335926",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499348",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499352",
         "winner_key": "inn:302335926",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499355",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499357",
         "winner_key": "inn:203611079",
-        "risk": 80,
+        "risk": 81,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499385",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499390",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499395",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499399",
         "winner_key": "inn:303815786",
-        "risk": 66,
+        "risk": 67,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499412",
         "winner_key": "inn:203611079",
-        "risk": 80,
+        "risk": 81,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499417",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499424",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499428",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499439",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499446",
         "winner_key": "inn:203611079",
-        "risk": 80,
+        "risk": 81,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499456",
         "winner_key": "inn:203611079",
-        "risk": 90,
+        "risk": 91,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499464",
         "winner_key": "inn:303815786",
-        "risk": 66,
+        "risk": 67,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499470",
         "winner_key": "inn:307930412",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-07-13"
       },
       {
         "tender_id": "499477",
         "winner_key": "inn:203611079",
-        "risk": 77,
+        "risk": 79,
         "level": "high",
         "date": "2026-07-13"
       },
       {
         "tender_id": "498717",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498721",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498730",
         "winner_key": "inn:303815786",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498741",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498748",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498759",
         "winner_key": "inn:303815786",
-        "risk": 37,
+        "risk": 38,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498768",
         "winner_key": "inn:307930412",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498891",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498925",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498931",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498937",
         "winner_key": "inn:307930412",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498939",
         "winner_key": "inn:310921763",
-        "risk": 51,
+        "risk": 52,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "498944",
         "winner_key": "inn:310921763",
-        "risk": 42,
+        "risk": 43,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "499013",
         "winner_key": "inn:310921763",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-07-06"
       },
       {
         "tender_id": "499024",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "499032",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "499088",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "499125",
         "winner_key": "inn:310921763",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-06"
       },
       {
         "tender_id": "497951",
         "winner_key": "inn:203611079",
-        "risk": 61,
+        "risk": 62,
         "level": "high",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498310",
         "winner_key": "inn:203611079",
-        "risk": 77,
+        "risk": 78,
         "level": "high",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498311",
         "winner_key": "inn:203611079",
-        "risk": 89,
+        "risk": 90,
         "level": "high",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498312",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498324",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498329",
         "winner_key": "inn:307930412",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498331",
         "winner_key": "inn:203611079",
-        "risk": 77,
+        "risk": 78,
         "level": "high",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498354",
         "winner_key": "inn:203611079",
-        "risk": 77,
+        "risk": 78,
         "level": "high",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498645",
         "winner_key": "inn:310921763",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-07-03"
       },
       {
         "tender_id": "498673",
         "winner_key": "inn:203611079",
-        "risk": 77,
+        "risk": 78,
         "level": "high",
         "date": "2026-07-03"
       },
       {
         "tender_id": "494896",
         "winner_key": "inn:203611079",
-        "risk": 80,
+        "risk": 81,
         "level": "high",
         "date": "2026-06-12"
       },
       {
         "tender_id": "494906",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-06-12"
       },
       {
         "tender_id": "489900",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-06-04"
       },
@@ -941,35 +955,35 @@
       {
         "tender_id": "488244",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-05-25"
       },
       {
         "tender_id": "488264",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-05-25"
       },
       {
         "tender_id": "488284",
         "winner_key": "inn:303815786",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-05-25"
       },
       {
         "tender_id": "488357",
         "winner_key": "inn:203611079",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-05-25"
       },
       {
         "tender_id": "488438",
         "winner_key": "inn:302335926",
-        "risk": 29,
+        "risk": 30,
         "level": "low",
         "date": "2026-05-25"
       },
@@ -990,48 +1004,73 @@
       {
         "tender_id": "476201",
         "winner_key": "inn:307930412",
-        "risk": 48,
+        "risk": 44,
         "level": "medium",
         "date": "2026-04-01"
       }
     ],
-    "overpay_uzs": 276625337
+    "overpay_uzs": 278667348
   },
-  "g_16": {
-    "id": "g_16",
+  "g_15": {
+    "id": "g_15",
     "members": [
       {
-        "key": "inn:303474784",
-        "name": "Компания 7136",
-        "participations": 79,
-        "wins": 74
-      },
-      {
         "key": "inn:207207205",
-        "name": "Компания 3097",
+        "name": "Компания 3098",
         "participations": 53,
         "wins": 47
       },
       {
         "key": "inn:309670180",
-        "name": "Компания 18994",
+        "name": "Компания 19004",
         "participations": 113,
         "wins": 108
       },
       {
+        "key": "inn:307428465",
+        "name": "Компания 14210",
+        "participations": 34,
+        "wins": 14
+      },
+      {
         "key": "inn:307692574",
-        "name": "Компания 14682",
+        "name": "Компания 14688",
         "participations": 29,
         "wins": 5
       },
       {
-        "key": "inn:307428465",
-        "name": "Компания 14204",
-        "participations": 34,
-        "wins": 14
+        "key": "inn:303474784",
+        "name": "Компания 7138",
+        "participations": 79,
+        "wins": 74
       }
     ],
     "edges": [
+      {
+        "source": "inn:309670180",
+        "target": "inn:307428465",
+        "shared_tenders": 20
+      },
+      {
+        "source": "inn:309670180",
+        "target": "inn:303474784",
+        "shared_tenders": 8
+      },
+      {
+        "source": "inn:309670180",
+        "target": "inn:307692574",
+        "shared_tenders": 9
+      },
+      {
+        "source": "inn:307428465",
+        "target": "inn:303474784",
+        "shared_tenders": 9
+      },
+      {
+        "source": "inn:307428465",
+        "target": "inn:307692574",
+        "shared_tenders": 7
+      },
       {
         "source": "inn:207207205",
         "target": "inn:303474784",
@@ -1046,31 +1085,6 @@
         "source": "inn:307692574",
         "target": "inn:303474784",
         "shared_tenders": 22
-      },
-      {
-        "source": "inn:307692574",
-        "target": "inn:307428465",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:307692574",
-        "target": "inn:309670180",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:307428465",
-        "target": "inn:309670180",
-        "shared_tenders": 20
-      },
-      {
-        "source": "inn:307428465",
-        "target": "inn:303474784",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:303474784",
-        "target": "inn:309670180",
-        "shared_tenders": 8
       }
     ],
     "shared_tenders": 40,
@@ -1091,84 +1105,84 @@
       {
         "tender_id": "520589",
         "winner_key": "inn:303474784",
-        "risk": 54,
+        "risk": 49,
         "level": "medium",
         "date": "2026-11-10"
       },
       {
         "tender_id": "520601",
         "winner_key": "inn:303474784",
-        "risk": 52,
+        "risk": 46,
         "level": "medium",
         "date": "2026-11-10"
       },
       {
         "tender_id": "520621",
         "winner_key": "inn:303474784",
-        "risk": 60,
-        "level": "high",
+        "risk": 54,
+        "level": "medium",
         "date": "2026-11-10"
       },
       {
         "tender_id": "513112",
         "winner_key": "inn:303474784",
-        "risk": 52,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "513114",
         "winner_key": "inn:303474784",
-        "risk": 43,
+        "risk": 38,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "513115",
         "winner_key": "inn:303474784",
-        "risk": 52,
+        "risk": 48,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "513357",
         "winner_key": "inn:303474784",
-        "risk": 52,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "513375",
         "winner_key": "inn:303474784",
-        "risk": 41,
+        "risk": 37,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "508983",
         "winner_key": "inn:303474784",
-        "risk": 35,
-        "level": "medium",
+        "risk": 32,
+        "level": "low",
         "date": "2026-09-21"
       },
       {
         "tender_id": "509001",
         "winner_key": "inn:309670180",
-        "risk": 56,
-        "level": "high",
+        "risk": 53,
+        "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "509002",
         "winner_key": "inn:309670180",
-        "risk": 100,
+        "risk": 98,
         "level": "high",
         "date": "2026-09-21"
       },
       {
         "tender_id": "490686",
         "winner_key": "inn:309670180",
-        "risk": 77,
+        "risk": 75,
         "level": "high",
         "date": "2026-06-15"
       },
@@ -1210,21 +1224,21 @@
       {
         "tender_id": "492059",
         "winner_key": "inn:309670180",
-        "risk": 83,
+        "risk": 80,
         "level": "high",
         "date": "2026-06-15"
       },
       {
         "tender_id": "492063",
         "winner_key": "inn:309670180",
-        "risk": 83,
+        "risk": 80,
         "level": "high",
         "date": "2026-06-15"
       },
       {
         "tender_id": "492113",
         "winner_key": "inn:309670180",
-        "risk": 83,
+        "risk": 80,
         "level": "high",
         "date": "2026-06-15"
       },
@@ -1266,158 +1280,168 @@
       {
         "tender_id": "492733",
         "winner_key": "inn:303474784",
-        "risk": 39,
-        "level": "medium",
+        "risk": 34,
+        "level": "low",
         "date": "2026-06-15"
       },
       {
         "tender_id": "492744",
         "winner_key": "inn:303474784",
-        "risk": 48,
+        "risk": 42,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "492746",
         "winner_key": "inn:303474784",
-        "risk": 32,
+        "risk": 27,
         "level": "low",
         "date": "2026-06-15"
       },
       {
         "tender_id": "492747",
         "winner_key": "inn:303474784",
-        "risk": 41,
+        "risk": 35,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "493939",
         "winner_key": "inn:303474784",
-        "risk": 69,
+        "risk": 65,
         "level": "high",
         "date": "2026-06-15"
       },
       {
         "tender_id": "493949",
         "winner_key": "inn:303474784",
-        "risk": 50,
+        "risk": 45,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "493985",
         "winner_key": "inn:303474784",
-        "risk": 50,
+        "risk": 45,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "494034",
         "winner_key": "inn:303474784",
-        "risk": 50,
+        "risk": 45,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "494068",
         "winner_key": "inn:303474784",
-        "risk": 62,
+        "risk": 57,
         "level": "high",
         "date": "2026-06-15"
       },
       {
         "tender_id": "494127",
         "winner_key": "inn:303474784",
-        "risk": 50,
+        "risk": 45,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "494161",
         "winner_key": "inn:303474784",
-        "risk": 50,
+        "risk": 45,
         "level": "medium",
         "date": "2026-06-15"
       },
       {
         "tender_id": "473306",
         "winner_key": "inn:307428465",
-        "risk": 33,
+        "risk": 29,
         "level": "low",
         "date": "2026-03-18"
       },
       {
         "tender_id": "473343",
         "winner_key": "inn:307428465",
-        "risk": 33,
+        "risk": 29,
         "level": "low",
         "date": "2026-03-18"
       },
       {
         "tender_id": "473472",
         "winner_key": "inn:309670180",
-        "risk": 42,
+        "risk": 37,
         "level": "medium",
         "date": "2026-03-18"
       },
       {
         "tender_id": "468401",
         "winner_key": "inn:309670180",
-        "risk": 33,
+        "risk": 29,
         "level": "low",
         "date": "2026-02-05"
       }
     ],
-    "overpay_uzs": 4441694816
+    "overpay_uzs": 4579944230
   },
-  "g_6": {
-    "id": "g_6",
+  "g_5": {
+    "id": "g_5",
     "members": [
       {
-        "key": "inn:309553437",
-        "name": "Компания 18723",
-        "participations": 176,
-        "wins": 109
-      },
-      {
-        "key": "inn:307011732",
-        "name": "Компания 13415",
-        "participations": 266,
-        "wins": 198
+        "key": "inn:311067377",
+        "name": "Компания 22199",
+        "participations": 187,
+        "wins": 177
       },
       {
         "key": "inn:303307326",
-        "name": "Компания 6809",
+        "name": "Компания 6811",
         "participations": 104,
         "wins": 97
       },
       {
         "key": "inn:301052741",
-        "name": "Компания 3880",
+        "name": "Компания 3881",
         "participations": 124,
         "wins": 116
       },
       {
-        "key": "inn:311067377",
-        "name": "Компания 22188",
-        "participations": 187,
-        "wins": 177
+        "key": "inn:309553437",
+        "name": "Компания 18733",
+        "participations": 176,
+        "wins": 109
+      },
+      {
+        "key": "inn:300973127",
+        "name": "Компания 3785",
+        "participations": 64,
+        "wins": 27
       },
       {
         "key": "inn:302638248",
-        "name": "Компания 5680",
+        "name": "Компания 5682",
         "participations": 118,
         "wins": 101
       },
       {
-        "key": "inn:300973127",
-        "name": "Компания 3784",
-        "participations": 64,
-        "wins": 27
+        "key": "inn:307011732",
+        "name": "Компания 13420",
+        "participations": 267,
+        "wins": 198
       }
     ],
     "edges": [
+      {
+        "source": "inn:311067377",
+        "target": "inn:307011732",
+        "shared_tenders": 5
+      },
+      {
+        "source": "inn:311067377",
+        "target": "inn:302638248",
+        "shared_tenders": 4
+      },
       {
         "source": "inn:309553437",
         "target": "inn:301052741",
@@ -1444,19 +1468,24 @@
         "shared_tenders": 2
       },
       {
+        "source": "inn:302638248",
+        "target": "inn:307011732",
+        "shared_tenders": 25
+      },
+      {
+        "source": "inn:302638248",
+        "target": "inn:300973127",
+        "shared_tenders": 6
+      },
+      {
+        "source": "inn:302638248",
+        "target": "inn:301052741",
+        "shared_tenders": 3
+      },
+      {
         "source": "inn:307011732",
         "target": "inn:301052741",
         "shared_tenders": 7
-      },
-      {
-        "source": "inn:307011732",
-        "target": "inn:311067377",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:307011732",
-        "target": "inn:302638248",
-        "shared_tenders": 25
       },
       {
         "source": "inn:307011732",
@@ -1472,21 +1501,6 @@
         "source": "inn:303307326",
         "target": "inn:300973127",
         "shared_tenders": 2
-      },
-      {
-        "source": "inn:301052741",
-        "target": "inn:302638248",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:300973127",
-        "target": "inn:302638248",
-        "shared_tenders": 6
-      },
-      {
-        "source": "inn:311067377",
-        "target": "inn:302638248",
-        "shared_tenders": 4
       }
     ],
     "shared_tenders": 101,
@@ -1544,7 +1558,7 @@
       {
         "tender_id": "524067",
         "winner_key": "inn:307011732",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-11-18"
       },
@@ -1565,22 +1579,22 @@
       {
         "tender_id": "521477",
         "winner_key": "inn:309553437",
-        "risk": 34,
-        "level": "low",
+        "risk": 35,
+        "level": "medium",
         "date": "2026-11-06"
       },
       {
         "tender_id": "521102",
         "winner_key": "inn:300973127",
-        "risk": 43,
+        "risk": 44,
         "level": "medium",
         "date": "2026-11-03"
       },
       {
         "tender_id": "518992",
         "winner_key": "inn:301052741",
-        "risk": 35,
-        "level": "medium",
+        "risk": 34,
+        "level": "low",
         "date": "2026-10-27"
       },
       {
@@ -1621,7 +1635,7 @@
       {
         "tender_id": "510202",
         "winner_key": "inn:302198718",
-        "risk": 71,
+        "risk": 72,
         "level": "high",
         "date": "2026-09-21"
       },
@@ -2221,22 +2235,22 @@
         "date": "2025-12-10"
       }
     ],
-    "overpay_uzs": 439714979
+    "overpay_uzs": 439782911
   },
-  "g_14": {
-    "id": "g_14",
+  "g_13": {
+    "id": "g_13",
     "members": [
       {
-        "key": "inn:302194841",
-        "name": "Компания 5066",
-        "participations": 400,
-        "wins": 341
+        "key": "inn:309081012",
+        "name": "Компания 17646",
+        "participations": 78,
+        "wins": 48
       },
       {
-        "key": "inn:307062908",
-        "name": "Компания 13517",
-        "participations": 874,
-        "wins": 752
+        "key": "inn:302194841",
+        "name": "Компания 5067",
+        "participations": 400,
+        "wins": 341
       },
       {
         "key": "inn:203603285",
@@ -2245,39 +2259,19 @@
         "wins": 55
       },
       {
-        "key": "inn:309081012",
-        "name": "Компания 17636",
-        "participations": 78,
-        "wins": 48
-      },
-      {
         "key": "inn:312453363",
-        "name": "Компания 23414",
+        "name": "Компания 23427",
         "participations": 133,
         "wins": 64
+      },
+      {
+        "key": "inn:307062908",
+        "name": "Компания 13523",
+        "participations": 874,
+        "wins": 752
       }
     ],
     "edges": [
-      {
-        "source": "inn:203603285",
-        "target": "inn:302194841",
-        "shared_tenders": 6
-      },
-      {
-        "source": "inn:203603285",
-        "target": "inn:307062908",
-        "shared_tenders": 16
-      },
-      {
-        "source": "inn:203603285",
-        "target": "inn:312453363",
-        "shared_tenders": 12
-      },
-      {
-        "source": "inn:203603285",
-        "target": "inn:309081012",
-        "shared_tenders": 11
-      },
       {
         "source": "inn:309081012",
         "target": "inn:302194841",
@@ -2294,19 +2288,39 @@
         "shared_tenders": 13
       },
       {
-        "source": "inn:312453363",
-        "target": "inn:307062908",
-        "shared_tenders": 56
-      },
-      {
-        "source": "inn:312453363",
-        "target": "inn:302194841",
-        "shared_tenders": 47
+        "source": "inn:309081012",
+        "target": "inn:203603285",
+        "shared_tenders": 11
       },
       {
         "source": "inn:302194841",
         "target": "inn:307062908",
         "shared_tenders": 78
+      },
+      {
+        "source": "inn:302194841",
+        "target": "inn:312453363",
+        "shared_tenders": 47
+      },
+      {
+        "source": "inn:302194841",
+        "target": "inn:203603285",
+        "shared_tenders": 6
+      },
+      {
+        "source": "inn:203603285",
+        "target": "inn:307062908",
+        "shared_tenders": 16
+      },
+      {
+        "source": "inn:203603285",
+        "target": "inn:312453363",
+        "shared_tenders": 12
+      },
+      {
+        "source": "inn:307062908",
+        "target": "inn:312453363",
+        "shared_tenders": 56
       }
     ],
     "shared_tenders": 103,
@@ -2352,7 +2366,7 @@
       {
         "tender_id": "514864",
         "winner_key": "inn:307062908",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-10-14"
       },
@@ -2373,7 +2387,7 @@
       {
         "tender_id": "514933",
         "winner_key": "inn:312453363",
-        "risk": 69,
+        "risk": 70,
         "level": "high",
         "date": "2026-10-14"
       },
@@ -2387,7 +2401,7 @@
       {
         "tender_id": "515020",
         "winner_key": "inn:307062908",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-10-14"
       },
@@ -2408,49 +2422,49 @@
       {
         "tender_id": "513489",
         "winner_key": "inn:307062908",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-10-06"
       },
       {
         "tender_id": "513524",
         "winner_key": "inn:312453363",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-10-06"
       },
       {
         "tender_id": "513527",
         "winner_key": "inn:307062908",
-        "risk": 64,
+        "risk": 57,
         "level": "high",
         "date": "2026-10-06"
       },
       {
         "tender_id": "513528",
         "winner_key": "inn:312453363",
-        "risk": 56,
+        "risk": 57,
         "level": "high",
         "date": "2026-10-06"
       },
       {
         "tender_id": "513529",
         "winner_key": "inn:312453363",
-        "risk": 56,
+        "risk": 57,
         "level": "high",
         "date": "2026-10-06"
       },
       {
         "tender_id": "513530",
         "winner_key": "inn:307062908",
-        "risk": 64,
+        "risk": 57,
         "level": "high",
         "date": "2026-10-06"
       },
       {
         "tender_id": "513650",
         "winner_key": "inn:312453363",
-        "risk": 69,
+        "risk": 70,
         "level": "high",
         "date": "2026-10-06"
       },
@@ -2478,7 +2492,7 @@
       {
         "tender_id": "513583",
         "winner_key": "inn:312453363",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-10-03"
       },
@@ -2499,7 +2513,7 @@
       {
         "tender_id": "507622",
         "winner_key": "inn:302194841",
-        "risk": 14,
+        "risk": 32,
         "level": "low",
         "date": "2026-09-09"
       },
@@ -2513,42 +2527,42 @@
       {
         "tender_id": "507628",
         "winner_key": "inn:307062908",
-        "risk": 47,
-        "level": "medium",
+        "risk": 57,
+        "level": "high",
         "date": "2026-09-09"
       },
       {
         "tender_id": "505596",
         "winner_key": "inn:312453363",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-08-13"
       },
       {
         "tender_id": "505602",
         "winner_key": "inn:302194841",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-08-13"
       },
       {
         "tender_id": "505604",
         "winner_key": "inn:302194841",
-        "risk": 39,
+        "risk": 40,
         "level": "medium",
         "date": "2026-08-13"
       },
       {
         "tender_id": "505606",
         "winner_key": "inn:312453363",
-        "risk": 69,
+        "risk": 70,
         "level": "high",
         "date": "2026-08-13"
       },
       {
         "tender_id": "505608",
         "winner_key": "inn:312453363",
-        "risk": 99,
+        "risk": 100,
         "level": "high",
         "date": "2026-08-13"
       },
@@ -3050,85 +3064,284 @@
         "date": "2025-12-04"
       }
     ],
-    "overpay_uzs": 1081868592
+    "overpay_uzs": 1089025709
   },
-  "g_17": {
-    "id": "g_17",
+  "g_7": {
+    "id": "g_7",
     "members": [
       {
-        "key": "name:masked-1",
-        "name": "Компания 25322",
-        "participations": 16,
-        "wins": 0
+        "key": "inn:306304074",
+        "name": "Компания 11656",
+        "participations": 58,
+        "wins": 55
       },
       {
+        "key": "inn:308060989",
+        "name": "Компания 15383",
+        "participations": 54,
+        "wins": 46
+      },
+      {
+        "key": "inn:307091144",
+        "name": "Компания 13599",
+        "participations": 26,
+        "wins": 21
+      },
+      {
+        "key": "inn:200210176",
+        "name": "Компания 400",
+        "participations": 17,
+        "wins": 15
+      },
+      {
+        "key": "inn:306517370",
+        "name": "Компания 12241",
+        "participations": 65,
+        "wins": 64
+      },
+      {
+        "key": "inn:306087536",
+        "name": "Компания 11164",
+        "participations": 20,
+        "wins": 18
+      }
+    ],
+    "edges": [
+      {
+        "source": "inn:306304074",
+        "target": "inn:306087536",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:306304074",
+        "target": "inn:306517370",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:306304074",
+        "target": "inn:308060989",
+        "shared_tenders": 9
+      },
+      {
+        "source": "inn:306304074",
+        "target": "inn:200210176",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:306304074",
+        "target": "inn:307091144",
+        "shared_tenders": 5
+      },
+      {
+        "source": "inn:308060989",
+        "target": "inn:306087536",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:308060989",
+        "target": "inn:306517370",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:308060989",
+        "target": "inn:200210176",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:308060989",
+        "target": "inn:307091144",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:306517370",
+        "target": "inn:306087536",
+        "shared_tenders": 2
+      }
+    ],
+    "shared_tenders": 10,
+    "wins_inside": 1.0,
+    "rotation": 0.73,
+    "perennial_losers": [
+      "inn:307091144"
+    ],
+    "top_customers": [
+      {
+        "key": "inn:207029545",
+        "name": "Заказчик 4588",
+        "lots": 2
+      },
+      {
+        "key": "inn:202696741",
+        "name": "Заказчик 3255",
+        "lots": 1
+      },
+      {
+        "key": "inn:201126381",
+        "name": "Заказчик 2175",
+        "lots": 1
+      },
+      {
+        "key": "inn:206959212",
+        "name": "Заказчик 4405",
+        "lots": 1
+      },
+      {
+        "key": "inn:207048356",
+        "name": "Заказчик 4610",
+        "lots": 1
+      }
+    ],
+    "tenders": [
+      {
+        "tender_id": "524093",
+        "winner_key": "inn:306517370",
+        "risk": 97,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524116",
+        "winner_key": "inn:306304074",
+        "risk": 83,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524120",
+        "winner_key": "inn:306304074",
+        "risk": 88,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524152",
+        "winner_key": "inn:306304074",
+        "risk": 80,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524163",
+        "winner_key": "inn:306304074",
+        "risk": 88,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524177",
+        "winner_key": "inn:306304074",
+        "risk": 91,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524185",
+        "winner_key": "inn:306304074",
+        "risk": 88,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "524207",
+        "winner_key": "inn:306304074",
+        "risk": 100,
+        "level": "high",
+        "date": "2026-12-02"
+      },
+      {
+        "tender_id": "515724",
+        "winner_key": "inn:308060989",
+        "risk": 85,
+        "level": "high",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "510427",
+        "winner_key": "inn:308060989",
+        "risk": 57,
+        "level": "high",
+        "date": "2026-09-23"
+      }
+    ],
+    "overpay_uzs": 1125958310
+  },
+  "g_16": {
+    "id": "g_16",
+    "members": [
+      {
         "key": "inn:300965144",
-        "name": "Компания 3776",
+        "name": "Компания 3777",
         "participations": 283,
         "wins": 250
       },
       {
-        "key": "inn:302207482",
-        "name": "Компания 5090",
-        "participations": 316,
-        "wins": 260
-      },
-      {
         "key": "inn:310681042",
-        "name": "Компания 21406",
+        "name": "Компания 21417",
         "participations": 27,
         "wins": 17
       },
       {
         "key": "name:masked-2",
-        "name": "Компания 25323",
+        "name": "Компания 25341",
         "participations": 3,
         "wins": 0
+      },
+      {
+        "key": "name:masked-3",
+        "name": "Компания 25340",
+        "participations": 16,
+        "wins": 0
+      },
+      {
+        "key": "inn:302207482",
+        "name": "Компания 5091",
+        "participations": 316,
+        "wins": 260
       }
     ],
     "edges": [
       {
-        "source": "inn:302207482",
-        "target": "name:masked-2",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:302207482",
+        "source": "name:masked-3",
         "target": "inn:300965144",
-        "shared_tenders": 49
-      },
-      {
-        "source": "inn:302207482",
-        "target": "inn:310681042",
-        "shared_tenders": 10
-      },
-      {
-        "source": "inn:302207482",
-        "target": "name:masked-1",
         "shared_tenders": 8
       },
       {
-        "source": "inn:310681042",
-        "target": "inn:300965144",
+        "source": "name:masked-3",
+        "target": "inn:302207482",
+        "shared_tenders": 8
+      },
+      {
+        "source": "name:masked-3",
+        "target": "inn:310681042",
+        "shared_tenders": 8
+      },
+      {
+        "source": "inn:300965144",
+        "target": "inn:302207482",
+        "shared_tenders": 49
+      },
+      {
+        "source": "inn:300965144",
+        "target": "inn:310681042",
         "shared_tenders": 9
       },
       {
         "source": "inn:310681042",
-        "target": "name:masked-1",
-        "shared_tenders": 8
+        "target": "inn:302207482",
+        "shared_tenders": 10
       },
       {
-        "source": "name:masked-1",
-        "target": "inn:300965144",
-        "shared_tenders": 8
+        "source": "name:masked-2",
+        "target": "inn:302207482",
+        "shared_tenders": 2
       }
     ],
     "shared_tenders": 52,
     "wins_inside": 0.865,
     "rotation": 0.997,
     "perennial_losers": [
-      "name:masked-1",
-      "inn:310681042"
+      "inn:310681042",
+      "name:masked-3"
     ],
     "top_customers": [
       {
@@ -3174,15 +3387,15 @@
       {
         "tender_id": "522050",
         "winner_key": "inn:300965144",
-        "risk": 64,
+        "risk": 57,
         "level": "high",
         "date": "2026-11-05"
       },
       {
         "tender_id": "522052",
         "winner_key": "inn:300965144",
-        "risk": 58,
-        "level": "high",
+        "risk": 51,
+        "level": "medium",
         "date": "2026-11-05"
       },
       {
@@ -3216,84 +3429,84 @@
       {
         "tender_id": "520820",
         "winner_key": "inn:300965144",
-        "risk": 26,
+        "risk": 17,
         "level": "low",
         "date": "2026-11-02"
       },
       {
         "tender_id": "520829",
         "winner_key": "inn:300965144",
-        "risk": 26,
+        "risk": 17,
         "level": "low",
         "date": "2026-11-02"
       },
       {
         "tender_id": "520838",
         "winner_key": "inn:300965144",
-        "risk": 56,
-        "level": "high",
+        "risk": 47,
+        "level": "medium",
         "date": "2026-11-02"
       },
       {
         "tender_id": "515309",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515311",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515312",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515316",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515326",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515328",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515329",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515162",
         "winner_key": "inn:302207482",
-        "risk": 38,
+        "risk": 39,
         "level": "medium",
         "date": "2026-10-09"
       },
       {
         "tender_id": "515860",
         "winner_key": "inn:302207482",
-        "risk": 40,
+        "risk": 41,
         "level": "medium",
         "date": "2026-10-09"
       },
@@ -3314,112 +3527,112 @@
       {
         "tender_id": "511618",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "511622",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "511626",
         "winner_key": "inn:302207482",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "511628",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "511634",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "511635",
         "winner_key": "inn:302207482",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "511636",
         "winner_key": "inn:302207482",
-        "risk": 14,
+        "risk": 7,
         "level": "low",
         "date": "2026-09-24"
       },
       {
         "tender_id": "510953",
         "winner_key": "inn:309665108",
-        "risk": 54,
+        "risk": 47,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "510956",
         "winner_key": "inn:309665108",
-        "risk": 48,
+        "risk": 41,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "510962",
         "winner_key": "inn:309665108",
-        "risk": 52,
+        "risk": 45,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "510966",
         "winner_key": "inn:309665108",
-        "risk": 42,
+        "risk": 35,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "510968",
         "winner_key": "inn:309665108",
-        "risk": 42,
+        "risk": 35,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "509259",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 31,
         "level": "low",
         "date": "2026-09-10"
       },
       {
         "tender_id": "509268",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 31,
         "level": "low",
         "date": "2026-09-10"
       },
       {
         "tender_id": "509272",
         "winner_key": "inn:302207482",
-        "risk": 44,
-        "level": "medium",
+        "risk": 61,
+        "level": "high",
         "date": "2026-09-10"
       },
       {
         "tender_id": "509275",
         "winner_key": "inn:300965144",
-        "risk": 14,
+        "risk": 31,
         "level": "low",
         "date": "2026-09-10"
       },
@@ -3468,7 +3681,7 @@
       {
         "tender_id": "475921",
         "winner_key": "inn:302207482",
-        "risk": 47,
+        "risk": 48,
         "level": "medium",
         "date": "2026-03-27"
       },
@@ -3508,59 +3721,59 @@
         "date": "2025-12-04"
       }
     ],
-    "overpay_uzs": 197265547
+    "overpay_uzs": 198048703
   },
-  "g_8": {
-    "id": "g_8",
+  "g_6": {
+    "id": "g_6",
     "members": [
       {
-        "key": "inn:303854897",
-        "name": "Компания 7417",
-        "participations": 80,
-        "wins": 66
+        "key": "inn:309777521",
+        "name": "Компания 19270",
+        "participations": 44,
+        "wins": 25
       },
       {
         "key": "inn:302198718",
-        "name": "Компания 5075",
+        "name": "Компания 5076",
         "participations": 99,
         "wins": 85
       },
       {
-        "key": "inn:309777521",
-        "name": "Компания 19259",
-        "participations": 43,
-        "wins": 25
+        "key": "inn:310854934",
+        "name": "Компания 21828",
+        "participations": 13,
+        "wins": 9
       },
       {
         "key": "inn:302116913",
-        "name": "Компания 4969",
+        "name": "Компания 4970",
         "participations": 71,
         "wins": 59
       },
       {
-        "key": "inn:310854934",
-        "name": "Компания 21817",
-        "participations": 12,
-        "wins": 9
-      },
-      {
-        "key": "inn:301057520",
-        "name": "Компания 3888",
-        "participations": 72,
-        "wins": 40
+        "key": "inn:303854897",
+        "name": "Компания 7419",
+        "participations": 81,
+        "wins": 67
       },
       {
         "key": "inn:309184191",
-        "name": "Компания 17877",
+        "name": "Компания 17887",
         "participations": 15,
         "wins": 12
+      },
+      {
+        "key": "inn:301057520",
+        "name": "Компания 3889",
+        "participations": 73,
+        "wins": 40
       }
     ],
     "edges": [
       {
         "source": "inn:309777521",
         "target": "inn:303854897",
-        "shared_tenders": 6
+        "shared_tenders": 7
       },
       {
         "source": "inn:309777521",
@@ -3570,7 +3783,7 @@
       {
         "source": "inn:309777521",
         "target": "inn:301057520",
-        "shared_tenders": 2
+        "shared_tenders": 3
       },
       {
         "source": "inn:309777521",
@@ -3578,28 +3791,23 @@
         "shared_tenders": 2
       },
       {
-        "source": "inn:301057520",
-        "target": "inn:302116913",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:301057520",
-        "target": "inn:302198718",
+        "source": "inn:302198718",
+        "target": "inn:301057520",
         "shared_tenders": 14
       },
       {
-        "source": "inn:301057520",
+        "source": "inn:302198718",
         "target": "inn:303854897",
-        "shared_tenders": 18
+        "shared_tenders": 5
       },
       {
-        "source": "inn:301057520",
+        "source": "inn:302198718",
         "target": "inn:309184191",
         "shared_tenders": 2
       },
       {
         "source": "inn:309184191",
-        "target": "inn:302198718",
+        "target": "inn:301057520",
         "shared_tenders": 2
       },
       {
@@ -3608,29 +3816,34 @@
         "shared_tenders": 3
       },
       {
-        "source": "inn:303854897",
+        "source": "inn:310854934",
         "target": "inn:302116913",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:303854897",
-        "target": "inn:302198718",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:303854897",
-        "target": "inn:310854934",
         "shared_tenders": 2
+      },
+      {
+        "source": "inn:310854934",
+        "target": "inn:303854897",
+        "shared_tenders": 3
       },
       {
         "source": "inn:302116913",
-        "target": "inn:310854934",
-        "shared_tenders": 2
+        "target": "inn:303854897",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:302116913",
+        "target": "inn:301057520",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:303854897",
+        "target": "inn:301057520",
+        "shared_tenders": 19
       }
     ],
-    "shared_tenders": 52,
-    "wins_inside": 0.885,
-    "rotation": 0.782,
+    "shared_tenders": 53,
+    "wins_inside": 0.887,
+    "rotation": 0.78,
     "perennial_losers": [
       "inn:302116913",
       "inn:309184191"
@@ -3639,10 +3852,17 @@
       {
         "key": "inn:201986982",
         "name": "Заказчик 2829",
-        "lots": 52
+        "lots": 53
       }
     ],
     "tenders": [
+      {
+        "tender_id": "526690",
+        "winner_key": "inn:303854897",
+        "risk": 26,
+        "level": "low",
+        "date": "2026-12-03"
+      },
       {
         "tender_id": "522987",
         "winner_key": "inn:302198718",
@@ -3660,14 +3880,14 @@
       {
         "tender_id": "520332",
         "winner_key": "inn:310854934",
-        "risk": 77,
+        "risk": 78,
         "level": "high",
         "date": "2026-10-30"
       },
       {
         "tender_id": "520325",
         "winner_key": "inn:302198718",
-        "risk": 72,
+        "risk": 73,
         "level": "high",
         "date": "2026-10-29"
       },
@@ -3702,21 +3922,21 @@
       {
         "tender_id": "511135",
         "winner_key": "inn:309777521",
-        "risk": 44,
+        "risk": 45,
         "level": "medium",
         "date": "2026-09-28"
       },
       {
         "tender_id": "511137",
         "winner_key": "inn:310036234",
-        "risk": 82,
+        "risk": 83,
         "level": "high",
         "date": "2026-09-28"
       },
       {
         "tender_id": "511526",
         "winner_key": "inn:303854897",
-        "risk": 35,
+        "risk": 36,
         "level": "medium",
         "date": "2026-09-28"
       },
@@ -3730,21 +3950,21 @@
       {
         "tender_id": "510191",
         "winner_key": "inn:301057520",
-        "risk": 42,
+        "risk": 43,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "510196",
         "winner_key": "inn:301057520",
-        "risk": 44,
+        "risk": 45,
         "level": "medium",
         "date": "2026-09-21"
       },
       {
         "tender_id": "510202",
         "winner_key": "inn:302198718",
-        "risk": 71,
+        "risk": 72,
         "level": "high",
         "date": "2026-09-21"
       },
@@ -3814,7 +4034,7 @@
       {
         "tender_id": "498328",
         "winner_key": "inn:310036234",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-07-09"
       },
@@ -3863,21 +4083,21 @@
       {
         "tender_id": "496710",
         "winner_key": "inn:301057520",
-        "risk": 93,
+        "risk": 94,
         "level": "high",
         "date": "2026-06-26"
       },
       {
         "tender_id": "496713",
         "winner_key": "inn:301057520",
-        "risk": 93,
+        "risk": 94,
         "level": "high",
         "date": "2026-06-26"
       },
       {
         "tender_id": "496715",
         "winner_key": "inn:301057520",
-        "risk": 68,
+        "risk": 69,
         "level": "high",
         "date": "2026-06-26"
       },
@@ -3905,21 +4125,21 @@
       {
         "tender_id": "487632",
         "winner_key": "inn:301057520",
-        "risk": 74,
+        "risk": 75,
         "level": "high",
         "date": "2026-05-20"
       },
       {
         "tender_id": "487635",
         "winner_key": "inn:301057520",
-        "risk": 82,
+        "risk": 83,
         "level": "high",
         "date": "2026-05-20"
       },
       {
         "tender_id": "487638",
         "winner_key": "inn:301057520",
-        "risk": 82,
+        "risk": 83,
         "level": "high",
         "date": "2026-05-20"
       },
@@ -3989,14 +4209,14 @@
       {
         "tender_id": "467360",
         "winner_key": "inn:301057520",
-        "risk": 68,
+        "risk": 69,
         "level": "high",
         "date": "2026-01-27"
       },
       {
         "tender_id": "464935",
         "winner_key": "inn:303854897",
-        "risk": 65,
+        "risk": 66,
         "level": "high",
         "date": "2025-12-22"
       },
@@ -4008,776 +4228,79 @@
         "date": "2025-12-09"
       }
     ],
-    "overpay_uzs": 236508799
+    "overpay_uzs": 249935753
   },
-  "g_11": {
-    "id": "g_11",
+  "g_4": {
+    "id": "g_4",
     "members": [
       {
-        "key": "inn:301883824",
-        "name": "Компания 4742",
-        "participations": 36,
-        "wins": 24
+        "key": "inn:302884204",
+        "name": "Компания 6122",
+        "participations": 9,
+        "wins": 9
       },
       {
-        "key": "inn:310128110",
-        "name": "Компания 20135",
-        "participations": 131,
-        "wins": 108
+        "key": "name:masked-4",
+        "name": "Компания 25242",
+        "participations": 2,
+        "wins": 0
       },
       {
-        "key": "inn:304814011",
-        "name": "Компания 8439",
-        "participations": 66,
-        "wins": 58
+        "key": "inn:302015231",
+        "name": "Компания 4861",
+        "participations": 40,
+        "wins": 34
       },
       {
-        "key": "inn:207186691",
-        "name": "Компания 3065",
-        "participations": 111,
-        "wins": 85
+        "key": "inn:308805107",
+        "name": "Компания 17003",
+        "participations": 9,
+        "wins": 1
       },
-      {
-        "key": "inn:309306798",
-        "name": "Компания 18170",
-        "participations": 138,
-        "wins": 112
-      },
-      {
-        "key": "inn:207190546",
-        "name": "Компания 3071",
-        "participations": 89,
-        "wins": 66
-      }
-    ],
-    "edges": [
-      {
-        "source": "inn:301883824",
-        "target": "inn:207186691",
-        "shared_tenders": 9
-      },
-      {
-        "source": "inn:301883824",
-        "target": "inn:207190546",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:301883824",
-        "target": "inn:310128110",
-        "shared_tenders": 6
-      },
-      {
-        "source": "inn:301883824",
-        "target": "inn:309306798",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:304814011",
-        "target": "inn:207186691",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:304814011",
-        "target": "inn:207190546",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:304814011",
-        "target": "inn:309306798",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:207186691",
-        "target": "inn:207190546",
-        "shared_tenders": 29
-      },
-      {
-        "source": "inn:207186691",
-        "target": "inn:309306798",
-        "shared_tenders": 17
-      },
-      {
-        "source": "inn:207186691",
-        "target": "inn:310128110",
-        "shared_tenders": 11
-      },
-      {
-        "source": "inn:309306798",
-        "target": "inn:207190546",
-        "shared_tenders": 15
-      },
-      {
-        "source": "inn:309306798",
-        "target": "inn:310128110",
-        "shared_tenders": 28
-      },
-      {
-        "source": "inn:207190546",
-        "target": "inn:310128110",
-        "shared_tenders": 7
-      }
-    ],
-    "shared_tenders": 84,
-    "wins_inside": 0.988,
-    "rotation": 0.891,
-    "perennial_losers": [
-      "inn:301883824"
-    ],
-    "top_customers": [
-      {
-        "key": "inn:200055528",
-        "name": "Заказчик 135",
-        "lots": 84
-      }
-    ],
-    "tenders": [
-      {
-        "tender_id": "525516",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-12-01"
-      },
-      {
-        "tender_id": "524981",
-        "winner_key": "inn:207186691",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-11-23"
-      },
-      {
-        "tender_id": "524001",
-        "winner_key": "inn:310128110",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-11-17"
-      },
-      {
-        "tender_id": "524002",
-        "winner_key": "inn:309306798",
-        "risk": 64,
-        "level": "high",
-        "date": "2026-11-17"
-      },
-      {
-        "tender_id": "520471",
-        "winner_key": "inn:309306798",
-        "risk": 76,
-        "level": "high",
-        "date": "2026-11-05"
-      },
-      {
-        "tender_id": "520248",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "520275",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "520276",
-        "winner_key": "inn:309306798",
-        "risk": 61,
-        "level": "high",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "520277",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "520278",
-        "winner_key": "inn:309306798",
-        "risk": 92,
-        "level": "high",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "520279",
-        "winner_key": "inn:309306798",
-        "risk": 75,
-        "level": "high",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "520280",
-        "winner_key": "inn:309306798",
-        "risk": 61,
-        "level": "high",
-        "date": "2026-11-02"
-      },
-      {
-        "tender_id": "518807",
-        "winner_key": "inn:207190546",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-10-28"
-      },
-      {
-        "tender_id": "519107",
-        "winner_key": "inn:207190546",
-        "risk": 41,
-        "level": "medium",
-        "date": "2026-10-28"
-      },
-      {
-        "tender_id": "519716",
-        "winner_key": "inn:309306798",
-        "risk": 65,
-        "level": "high",
-        "date": "2026-10-28"
-      },
-      {
-        "tender_id": "519725",
-        "winner_key": "inn:310128110",
-        "risk": 64,
-        "level": "high",
-        "date": "2026-10-28"
-      },
-      {
-        "tender_id": "518625",
-        "winner_key": "inn:309306798",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518626",
-        "winner_key": "inn:309306798",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518633",
-        "winner_key": "inn:309306798",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518642",
-        "winner_key": "inn:310128110",
-        "risk": 64,
-        "level": "high",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518643",
-        "winner_key": "inn:310128110",
-        "risk": 64,
-        "level": "high",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518646",
-        "winner_key": "inn:310128110",
-        "risk": 64,
-        "level": "high",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518648",
-        "winner_key": "inn:309306798",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518650",
-        "winner_key": "inn:309306798",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "518654",
-        "winner_key": "inn:309306798",
-        "risk": 7,
-        "level": "low",
-        "date": "2026-10-23"
-      },
-      {
-        "tender_id": "516355",
-        "winner_key": "inn:309306798",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-19"
-      },
-      {
-        "tender_id": "516367",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-19"
-      },
-      {
-        "tender_id": "514892",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-15"
-      },
-      {
-        "tender_id": "515279",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-15"
-      },
-      {
-        "tender_id": "514893",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-12"
-      },
-      {
-        "tender_id": "514900",
-        "winner_key": "inn:309306798",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-12"
-      },
-      {
-        "tender_id": "515256",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-09"
-      },
-      {
-        "tender_id": "515257",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-09"
-      },
-      {
-        "tender_id": "515260",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-09"
-      },
-      {
-        "tender_id": "512118",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "514944",
-        "winner_key": "inn:310377729",
-        "risk": 24,
-        "level": "low",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "514947",
-        "winner_key": "inn:309306798",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "514954",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "514992",
-        "winner_key": "inn:309306798",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "514994",
-        "winner_key": "inn:207186691",
-        "risk": 41,
-        "level": "medium",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "514997",
-        "winner_key": "inn:207186691",
-        "risk": 41,
-        "level": "medium",
-        "date": "2026-10-08"
-      },
-      {
-        "tender_id": "511248",
-        "winner_key": "inn:207186691",
-        "risk": 14,
-        "level": "low",
-        "date": "2026-09-29"
-      },
-      {
-        "tender_id": "511326",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-09-29"
-      },
-      {
-        "tender_id": "511247",
-        "winner_key": "inn:309306798",
-        "risk": 69,
-        "level": "high",
-        "date": "2026-09-28"
-      },
-      {
-        "tender_id": "511325",
-        "winner_key": "inn:207186691",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-09-28"
-      },
-      {
-        "tender_id": "510901",
-        "winner_key": "inn:207186691",
-        "risk": 14,
-        "level": "low",
-        "date": "2026-09-25"
-      },
-      {
-        "tender_id": "510905",
-        "winner_key": "inn:309306798",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-09-25"
-      },
-      {
-        "tender_id": "510907",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-09-25"
-      },
-      {
-        "tender_id": "510910",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-09-23"
-      },
-      {
-        "tender_id": "508016",
-        "winner_key": "inn:207190546",
-        "risk": 59,
-        "level": "high",
-        "date": "2026-08-28"
-      },
-      {
-        "tender_id": "508105",
-        "winner_key": "inn:309306798",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-08-28"
-      },
-      {
-        "tender_id": "506423",
-        "winner_key": "inn:207190546",
-        "risk": 7,
-        "level": "low",
-        "date": "2026-08-21"
-      },
-      {
-        "tender_id": "506764",
-        "winner_key": "inn:207190546",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-08-21"
-      },
-      {
-        "tender_id": "505725",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-08-13"
-      },
-      {
-        "tender_id": "505938",
-        "winner_key": "inn:207186691",
-        "risk": 41,
-        "level": "medium",
-        "date": "2026-08-13"
-      },
-      {
-        "tender_id": "505095",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-08-11"
-      },
-      {
-        "tender_id": "505270",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-08-11"
-      },
-      {
-        "tender_id": "502348",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-27"
-      },
-      {
-        "tender_id": "501498",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-24"
-      },
-      {
-        "tender_id": "501500",
-        "winner_key": "inn:207190546",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-24"
-      },
-      {
-        "tender_id": "501501",
-        "winner_key": "inn:207190546",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-24"
-      },
-      {
-        "tender_id": "501936",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-24"
-      },
-      {
-        "tender_id": "500731",
-        "winner_key": "inn:310128110",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-13"
-      },
-      {
-        "tender_id": "500732",
-        "winner_key": "inn:310128110",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-13"
-      },
-      {
-        "tender_id": "499099",
-        "winner_key": "inn:207190546",
-        "risk": 86,
-        "level": "high",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "499059",
-        "winner_key": "inn:207186691",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499062",
-        "winner_key": "inn:310128110",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499066",
-        "winner_key": "inn:310128110",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499069",
-        "winner_key": "inn:310128110",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499073",
-        "winner_key": "inn:310128110",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499075",
-        "winner_key": "inn:304814011",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499092",
-        "winner_key": "inn:310128110",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499100",
-        "winner_key": "inn:207186691",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499106",
-        "winner_key": "inn:207186691",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499110",
-        "winner_key": "inn:207186691",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499116",
-        "winner_key": "inn:310128110",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "499120",
-        "winner_key": "inn:207186691",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "497932",
-        "winner_key": "inn:207186691",
-        "risk": 36,
-        "level": "medium",
-        "date": "2026-07-02"
-      },
-      {
-        "tender_id": "497937",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-02"
-      },
-      {
-        "tender_id": "497948",
-        "winner_key": "inn:310128110",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-02"
-      },
-      {
-        "tender_id": "496920",
-        "winner_key": "inn:207190546",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-06-24"
-      },
-      {
-        "tender_id": "496926",
-        "winner_key": "inn:310128110",
-        "risk": 62,
-        "level": "high",
-        "date": "2026-06-24"
-      },
-      {
-        "tender_id": "482672",
-        "winner_key": "inn:207186691",
-        "risk": 36,
-        "level": "medium",
-        "date": "2026-05-07"
-      },
-      {
-        "tender_id": "466745",
-        "winner_key": "inn:310128110",
-        "risk": 75,
-        "level": "high",
-        "date": "2026-01-20"
-      }
-    ],
-    "overpay_uzs": 646489536
-  },
-  "g_5": {
-    "id": "g_5",
-    "members": [
       {
         "key": "inn:309155267",
-        "name": "Компания 17792",
+        "name": "Компания 17802",
         "participations": 89,
         "wins": 83
       },
       {
-        "key": "inn:302884204",
-        "name": "Компания 6120",
-        "participations": 9,
-        "wins": 9
+        "key": "inn:308022568",
+        "name": "Компания 15305",
+        "participations": 179,
+        "wins": 143
       },
       {
         "key": "inn:203588922",
         "name": "Компания 1706",
         "participations": 176,
         "wins": 139
-      },
-      {
-        "key": "inn:308805107",
-        "name": "Компания 16995",
-        "participations": 9,
-        "wins": 1
-      },
-      {
-        "key": "inn:302015231",
-        "name": "Компания 4860",
-        "participations": 40,
-        "wins": 34
-      },
-      {
-        "key": "name:masked-3",
-        "name": "Компания 25224",
-        "participations": 2,
-        "wins": 0
-      },
-      {
-        "key": "inn:308022568",
-        "name": "Компания 15298",
-        "participations": 179,
-        "wins": 143
       }
     ],
     "edges": [
       {
-        "source": "inn:302884204",
+        "source": "name:masked-4",
         "target": "inn:203588922",
         "shared_tenders": 2
       },
       {
-        "source": "inn:302884204",
+        "source": "name:masked-4",
         "target": "inn:308022568",
         "shared_tenders": 2
+      },
+      {
+        "source": "inn:309155267",
+        "target": "inn:203588922",
+        "shared_tenders": 15
+      },
+      {
+        "source": "inn:309155267",
+        "target": "inn:308022568",
+        "shared_tenders": 24
+      },
+      {
+        "source": "inn:309155267",
+        "target": "inn:308805107",
+        "shared_tenders": 3
       },
       {
         "source": "inn:203588922",
@@ -4786,17 +4309,12 @@
       },
       {
         "source": "inn:203588922",
-        "target": "inn:309155267",
-        "shared_tenders": 15
-      },
-      {
-        "source": "inn:203588922",
         "target": "inn:308805107",
         "shared_tenders": 6
       },
       {
         "source": "inn:203588922",
-        "target": "name:masked-3",
+        "target": "inn:302884204",
         "shared_tenders": 2
       },
       {
@@ -4805,32 +4323,22 @@
         "shared_tenders": 3
       },
       {
-        "source": "inn:308805107",
+        "source": "inn:302884204",
         "target": "inn:308022568",
-        "shared_tenders": 7
-      },
-      {
-        "source": "inn:308805107",
-        "target": "inn:309155267",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:308022568",
-        "target": "inn:309155267",
-        "shared_tenders": 24
-      },
-      {
-        "source": "inn:308022568",
-        "target": "name:masked-3",
         "shared_tenders": 2
+      },
+      {
+        "source": "inn:308022568",
+        "target": "inn:308805107",
+        "shared_tenders": 7
       }
     ],
     "shared_tenders": 60,
     "wins_inside": 1.0,
     "rotation": 0.87,
     "perennial_losers": [
-      "inn:308805107",
-      "inn:302015231"
+      "inn:302015231",
+      "inn:308805107"
     ],
     "top_customers": [
       {
@@ -4850,21 +4358,21 @@
       {
         "tender_id": "522273",
         "winner_key": "inn:203588922",
-        "risk": 92,
+        "risk": 93,
         "level": "high",
         "date": "2026-11-16"
       },
       {
         "tender_id": "523175",
         "winner_key": "inn:203588922",
-        "risk": 41,
+        "risk": 42,
         "level": "medium",
         "date": "2026-11-16"
       },
       {
         "tender_id": "523558",
         "winner_key": "inn:203588922",
-        "risk": 88,
+        "risk": 89,
         "level": "high",
         "date": "2026-11-16"
       },
@@ -4934,7 +4442,7 @@
       {
         "tender_id": "515442",
         "winner_key": "inn:309155267",
-        "risk": 38,
+        "risk": 39,
         "level": "medium",
         "date": "2026-10-12"
       },
@@ -4948,42 +4456,42 @@
       {
         "tender_id": "515932",
         "winner_key": "inn:309155267",
-        "risk": 38,
+        "risk": 39,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515940",
         "winner_key": "inn:203588922",
-        "risk": 38,
+        "risk": 39,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515949",
         "winner_key": "inn:302884204",
-        "risk": 45,
+        "risk": 46,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515952",
         "winner_key": "inn:203588922",
-        "risk": 38,
+        "risk": 39,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515953",
         "winner_key": "inn:309155267",
-        "risk": 49,
+        "risk": 50,
         "level": "medium",
         "date": "2026-10-12"
       },
       {
         "tender_id": "515954",
         "winner_key": "inn:203588922",
-        "risk": 46,
+        "risk": 47,
         "level": "medium",
         "date": "2026-10-12"
       },
@@ -5249,7 +4757,7 @@
       {
         "tender_id": "480981",
         "winner_key": "inn:203588922",
-        "risk": 50,
+        "risk": 54,
         "level": "medium",
         "date": "2026-04-27"
       },
@@ -5261,16 +4769,827 @@
         "date": "2026-01-16"
       }
     ],
-    "overpay_uzs": 454593013
+    "overpay_uzs": 454653841
   },
-  "g_27": {
-    "id": "g_27",
+  "g_10": {
+    "id": "g_10",
     "members": [
       {
-        "key": "inn:309500035",
-        "name": "Компания 18606",
-        "participations": 23,
-        "wins": 21
+        "key": "inn:207190546",
+        "name": "Компания 3072",
+        "participations": 89,
+        "wins": 66
+      },
+      {
+        "key": "inn:301883824",
+        "name": "Компания 4743",
+        "participations": 36,
+        "wins": 24
+      },
+      {
+        "key": "inn:207186691",
+        "name": "Компания 3066",
+        "participations": 111,
+        "wins": 85
+      },
+      {
+        "key": "inn:310128110",
+        "name": "Компания 20146",
+        "participations": 131,
+        "wins": 108
+      },
+      {
+        "key": "inn:304814011",
+        "name": "Компания 8442",
+        "participations": 66,
+        "wins": 58
+      },
+      {
+        "key": "inn:309306798",
+        "name": "Компания 18180",
+        "participations": 138,
+        "wins": 112
+      }
+    ],
+    "edges": [
+      {
+        "source": "inn:207190546",
+        "target": "inn:309306798",
+        "shared_tenders": 15
+      },
+      {
+        "source": "inn:207190546",
+        "target": "inn:310128110",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:207190546",
+        "target": "inn:207186691",
+        "shared_tenders": 29
+      },
+      {
+        "source": "inn:207190546",
+        "target": "inn:301883824",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:207190546",
+        "target": "inn:304814011",
+        "shared_tenders": 7
+      },
+      {
+        "source": "inn:301883824",
+        "target": "inn:207186691",
+        "shared_tenders": 9
+      },
+      {
+        "source": "inn:301883824",
+        "target": "inn:310128110",
+        "shared_tenders": 6
+      },
+      {
+        "source": "inn:301883824",
+        "target": "inn:309306798",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:207186691",
+        "target": "inn:309306798",
+        "shared_tenders": 17
+      },
+      {
+        "source": "inn:207186691",
+        "target": "inn:310128110",
+        "shared_tenders": 11
+      },
+      {
+        "source": "inn:207186691",
+        "target": "inn:304814011",
+        "shared_tenders": 4
+      },
+      {
+        "source": "inn:304814011",
+        "target": "inn:309306798",
+        "shared_tenders": 2
+      },
+      {
+        "source": "inn:310128110",
+        "target": "inn:309306798",
+        "shared_tenders": 28
+      }
+    ],
+    "shared_tenders": 84,
+    "wins_inside": 0.988,
+    "rotation": 0.891,
+    "perennial_losers": [
+      "inn:301883824"
+    ],
+    "top_customers": [
+      {
+        "key": "inn:200055528",
+        "name": "Заказчик 135",
+        "lots": 84
+      }
+    ],
+    "tenders": [
+      {
+        "tender_id": "525516",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-12-01"
+      },
+      {
+        "tender_id": "524981",
+        "winner_key": "inn:207186691",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-11-23"
+      },
+      {
+        "tender_id": "524001",
+        "winner_key": "inn:310128110",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-11-17"
+      },
+      {
+        "tender_id": "524002",
+        "winner_key": "inn:309306798",
+        "risk": 64,
+        "level": "high",
+        "date": "2026-11-17"
+      },
+      {
+        "tender_id": "520471",
+        "winner_key": "inn:309306798",
+        "risk": 76,
+        "level": "high",
+        "date": "2026-11-05"
+      },
+      {
+        "tender_id": "520248",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "520275",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "520276",
+        "winner_key": "inn:309306798",
+        "risk": 61,
+        "level": "high",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "520277",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "520278",
+        "winner_key": "inn:309306798",
+        "risk": 92,
+        "level": "high",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "520279",
+        "winner_key": "inn:309306798",
+        "risk": 75,
+        "level": "high",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "520280",
+        "winner_key": "inn:309306798",
+        "risk": 61,
+        "level": "high",
+        "date": "2026-11-02"
+      },
+      {
+        "tender_id": "518807",
+        "winner_key": "inn:207190546",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-10-28"
+      },
+      {
+        "tender_id": "519107",
+        "winner_key": "inn:207190546",
+        "risk": 42,
+        "level": "medium",
+        "date": "2026-10-28"
+      },
+      {
+        "tender_id": "519716",
+        "winner_key": "inn:309306798",
+        "risk": 65,
+        "level": "high",
+        "date": "2026-10-28"
+      },
+      {
+        "tender_id": "519725",
+        "winner_key": "inn:310128110",
+        "risk": 64,
+        "level": "high",
+        "date": "2026-10-28"
+      },
+      {
+        "tender_id": "518625",
+        "winner_key": "inn:309306798",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518626",
+        "winner_key": "inn:309306798",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518633",
+        "winner_key": "inn:309306798",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518642",
+        "winner_key": "inn:310128110",
+        "risk": 64,
+        "level": "high",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518643",
+        "winner_key": "inn:310128110",
+        "risk": 64,
+        "level": "high",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518646",
+        "winner_key": "inn:310128110",
+        "risk": 64,
+        "level": "high",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518648",
+        "winner_key": "inn:309306798",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518650",
+        "winner_key": "inn:309306798",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "518654",
+        "winner_key": "inn:309306798",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-10-23"
+      },
+      {
+        "tender_id": "516355",
+        "winner_key": "inn:309306798",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-19"
+      },
+      {
+        "tender_id": "516367",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-19"
+      },
+      {
+        "tender_id": "514892",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-15"
+      },
+      {
+        "tender_id": "515279",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-15"
+      },
+      {
+        "tender_id": "514893",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-12"
+      },
+      {
+        "tender_id": "514900",
+        "winner_key": "inn:309306798",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-12"
+      },
+      {
+        "tender_id": "515256",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-09"
+      },
+      {
+        "tender_id": "515257",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-09"
+      },
+      {
+        "tender_id": "515260",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-09"
+      },
+      {
+        "tender_id": "512118",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "514944",
+        "winner_key": "inn:310377729",
+        "risk": 24,
+        "level": "low",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "514947",
+        "winner_key": "inn:309306798",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "514954",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "514992",
+        "winner_key": "inn:309306798",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "514994",
+        "winner_key": "inn:207186691",
+        "risk": 42,
+        "level": "medium",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "514997",
+        "winner_key": "inn:207186691",
+        "risk": 42,
+        "level": "medium",
+        "date": "2026-10-08"
+      },
+      {
+        "tender_id": "511248",
+        "winner_key": "inn:207186691",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-09-29"
+      },
+      {
+        "tender_id": "511326",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-09-29"
+      },
+      {
+        "tender_id": "511247",
+        "winner_key": "inn:309306798",
+        "risk": 69,
+        "level": "high",
+        "date": "2026-09-28"
+      },
+      {
+        "tender_id": "511325",
+        "winner_key": "inn:207186691",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-09-28"
+      },
+      {
+        "tender_id": "510901",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-09-25"
+      },
+      {
+        "tender_id": "510905",
+        "winner_key": "inn:309306798",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-09-25"
+      },
+      {
+        "tender_id": "510907",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-09-25"
+      },
+      {
+        "tender_id": "510910",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-09-23"
+      },
+      {
+        "tender_id": "508016",
+        "winner_key": "inn:207190546",
+        "risk": 59,
+        "level": "high",
+        "date": "2026-08-28"
+      },
+      {
+        "tender_id": "508105",
+        "winner_key": "inn:309306798",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-08-28"
+      },
+      {
+        "tender_id": "506423",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-08-21"
+      },
+      {
+        "tender_id": "506764",
+        "winner_key": "inn:207190546",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-08-21"
+      },
+      {
+        "tender_id": "505725",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-08-13"
+      },
+      {
+        "tender_id": "505938",
+        "winner_key": "inn:207186691",
+        "risk": 41,
+        "level": "medium",
+        "date": "2026-08-13"
+      },
+      {
+        "tender_id": "505095",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-08-11"
+      },
+      {
+        "tender_id": "505270",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-08-11"
+      },
+      {
+        "tender_id": "502348",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-27"
+      },
+      {
+        "tender_id": "501498",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-24"
+      },
+      {
+        "tender_id": "501500",
+        "winner_key": "inn:207190546",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-24"
+      },
+      {
+        "tender_id": "501501",
+        "winner_key": "inn:207190546",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-24"
+      },
+      {
+        "tender_id": "501936",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-24"
+      },
+      {
+        "tender_id": "500731",
+        "winner_key": "inn:310128110",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-13"
+      },
+      {
+        "tender_id": "500732",
+        "winner_key": "inn:310128110",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-13"
+      },
+      {
+        "tender_id": "499099",
+        "winner_key": "inn:207190546",
+        "risk": 86,
+        "level": "high",
+        "date": "2026-07-10"
+      },
+      {
+        "tender_id": "499059",
+        "winner_key": "inn:207186691",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499062",
+        "winner_key": "inn:310128110",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499066",
+        "winner_key": "inn:310128110",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499069",
+        "winner_key": "inn:310128110",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499073",
+        "winner_key": "inn:310128110",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499075",
+        "winner_key": "inn:304814011",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499092",
+        "winner_key": "inn:310128110",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499100",
+        "winner_key": "inn:207186691",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499106",
+        "winner_key": "inn:207186691",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499110",
+        "winner_key": "inn:207186691",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499116",
+        "winner_key": "inn:310128110",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "499120",
+        "winner_key": "inn:207186691",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-07"
+      },
+      {
+        "tender_id": "497932",
+        "winner_key": "inn:207186691",
+        "risk": 36,
+        "level": "medium",
+        "date": "2026-07-02"
+      },
+      {
+        "tender_id": "497937",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-02"
+      },
+      {
+        "tender_id": "497948",
+        "winner_key": "inn:310128110",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-07-02"
+      },
+      {
+        "tender_id": "496920",
+        "winner_key": "inn:207190546",
+        "risk": 34,
+        "level": "low",
+        "date": "2026-06-24"
+      },
+      {
+        "tender_id": "496926",
+        "winner_key": "inn:310128110",
+        "risk": 62,
+        "level": "high",
+        "date": "2026-06-24"
+      },
+      {
+        "tender_id": "482672",
+        "winner_key": "inn:207186691",
+        "risk": 36,
+        "level": "medium",
+        "date": "2026-05-07"
+      },
+      {
+        "tender_id": "466745",
+        "winner_key": "inn:310128110",
+        "risk": 75,
+        "level": "high",
+        "date": "2026-01-20"
+      }
+    ],
+    "overpay_uzs": 653576287
+  },
+  "g_21": {
+    "id": "g_21",
+    "members": [
+      {
+        "key": "inn:307263166",
+        "name": "Компания 13941",
+        "participations": 19,
+        "wins": 16
+      },
+      {
+        "key": "inn:203605228",
+        "name": "Компания 1715",
+        "participations": 12,
+        "wins": 11
+      },
+      {
+        "key": "inn:308532409",
+        "name": "Компания 16416",
+        "participations": 3,
+        "wins": 1
+      },
+      {
+        "key": "name:masked-5",
+        "name": "Компания 26005",
+        "participations": 3,
+        "wins": 0
+      }
+    ],
+    "edges": [
+      {
+        "source": "inn:307263166",
+        "target": "inn:203605228",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:307263166",
+        "target": "inn:308532409",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:307263166",
+        "target": "name:masked-5",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:203605228",
+        "target": "inn:308532409",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:203605228",
+        "target": "name:masked-5",
+        "shared_tenders": 3
+      },
+      {
+        "source": "inn:308532409",
+        "target": "name:masked-5",
+        "shared_tenders": 3
+      }
+    ],
+    "shared_tenders": 3,
+    "wins_inside": 1.0,
+    "rotation": 0.918,
+    "perennial_losers": [
+      "inn:307263166",
+      "name:masked-5"
+    ],
+    "top_customers": [
+      {
+        "key": "inn:305084042",
+        "name": "Заказчик 5827",
+        "lots": 3
+      }
+    ],
+    "tenders": [
+      {
+        "tender_id": "526837",
+        "winner_key": "inn:308532409",
+        "risk": 45,
+        "level": "medium",
+        "date": "2026-12-03"
+      },
+      {
+        "tender_id": "526839",
+        "winner_key": "inn:203605228",
+        "risk": 78,
+        "level": "high",
+        "date": "2026-12-03"
+      },
+      {
+        "tender_id": "526845",
+        "winner_key": "inn:203605228",
+        "risk": 90,
+        "level": "high",
+        "date": "2026-12-03"
+      }
+    ],
+    "overpay_uzs": 43012962
+  },
+  "g_31": {
+    "id": "g_31",
+    "members": [
+      {
+        "key": "inn:305278813",
+        "name": "Компания 9240",
+        "participations": 17,
+        "wins": 15
       },
       {
         "key": "inn:201059014",
@@ -5279,21 +5598,21 @@
         "wins": 386
       },
       {
-        "key": "inn:305278813",
-        "name": "Компания 9237",
-        "participations": 17,
-        "wins": 15
+        "key": "inn:309500035",
+        "name": "Компания 18616",
+        "participations": 23,
+        "wins": 21
       }
     ],
     "edges": [
       {
-        "source": "inn:309500035",
+        "source": "inn:305278813",
         "target": "inn:201059014",
         "shared_tenders": 2
       },
       {
         "source": "inn:201059014",
-        "target": "inn:305278813",
+        "target": "inn:309500035",
         "shared_tenders": 2
       }
     ],
@@ -5338,1288 +5657,181 @@
       {
         "tender_id": "459791",
         "winner_key": "inn:201059014",
-        "risk": 59,
+        "risk": 67,
         "level": "high",
         "date": "2025-12-22"
       }
     ],
-    "overpay_uzs": 48889927060
+    "overpay_uzs": 48877767730
   },
-  "g_2": {
-    "id": "g_2",
+  "g_46": {
+    "id": "g_46",
     "members": [
       {
-        "key": "inn:309345426",
-        "name": "Компания 18257",
-        "participations": 4,
-        "wins": 1
+        "key": "inn:309696797",
+        "name": "Компания 19066",
+        "participations": 19,
+        "wins": 19
       },
       {
-        "key": "inn:303972086",
-        "name": "Компания 7596",
-        "participations": 57,
-        "wins": 27
+        "key": "inn:310289465",
+        "name": "Компания 20554",
+        "participations": 32,
+        "wins": 29
       },
       {
-        "key": "inn:203626834",
-        "name": "Компания 1734",
-        "participations": 86,
-        "wins": 85
-      },
-      {
-        "key": "inn:310377729",
-        "name": "Компания 20706",
-        "participations": 518,
-        "wins": 324
-      },
-      {
-        "key": "inn:312709256",
-        "name": "Компания 23534",
-        "participations": 8,
-        "wins": 3
-      },
-      {
-        "key": "inn:204350332",
-        "name": "Компания 1952",
-        "participations": 89,
-        "wins": 66
-      },
-      {
-        "key": "inn:302848359",
-        "name": "Компания 6069",
-        "participations": 66,
-        "wins": 61
-      },
-      {
-        "key": "inn:311689569",
-        "name": "Компания 22852",
-        "participations": 45,
-        "wins": 35
-      },
-      {
-        "key": "inn:309054701",
-        "name": "Компания 17573",
-        "participations": 61,
-        "wins": 37
+        "key": "inn:308932543",
+        "name": "Компания 17288",
+        "participations": 34,
+        "wins": 19
       }
     ],
     "edges": [
       {
-        "source": "inn:309345426",
-        "target": "inn:204350332",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:309345426",
-        "target": "inn:310377729",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:309345426",
-        "target": "inn:311689569",
+        "source": "inn:309696797",
+        "target": "inn:310289465",
         "shared_tenders": 2
       },
       {
-        "source": "inn:303972086",
-        "target": "inn:310377729",
-        "shared_tenders": 14
-      },
-      {
-        "source": "inn:303972086",
-        "target": "inn:309054701",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:303972086",
-        "target": "inn:204350332",
-        "shared_tenders": 8
-      },
-      {
-        "source": "inn:303972086",
-        "target": "inn:302848359",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:303972086",
-        "target": "inn:311689569",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:303972086",
-        "target": "inn:312709256",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:303972086",
-        "target": "inn:203626834",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:203626834",
-        "target": "inn:310377729",
-        "shared_tenders": 10
-      },
-      {
-        "source": "inn:203626834",
-        "target": "inn:302848359",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:312709256",
-        "target": "inn:204350332",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:312709256",
-        "target": "inn:302848359",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:312709256",
-        "target": "inn:310377729",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:310377729",
-        "target": "inn:204350332",
-        "shared_tenders": 43
-      },
-      {
-        "source": "inn:310377729",
-        "target": "inn:302848359",
-        "shared_tenders": 6
-      },
-      {
-        "source": "inn:310377729",
-        "target": "inn:311689569",
-        "shared_tenders": 10
-      },
-      {
-        "source": "inn:310377729",
-        "target": "inn:309054701",
-        "shared_tenders": 10
-      },
-      {
-        "source": "inn:204350332",
-        "target": "inn:302848359",
-        "shared_tenders": 5
-      },
-      {
-        "source": "inn:204350332",
-        "target": "inn:311689569",
-        "shared_tenders": 9
+        "source": "inn:309696797",
+        "target": "inn:308932543",
+        "shared_tenders": 15
       }
     ],
-    "shared_tenders": 73,
-    "wins_inside": 0.795,
-    "rotation": 0.731,
+    "shared_tenders": 17,
+    "wins_inside": 1.0,
+    "rotation": 0.0,
     "perennial_losers": [
-      "inn:309345426",
-      "inn:311689569"
+      "inn:308932543"
     ],
     "top_customers": [
       {
-        "key": "inn:202157098",
-        "name": "Заказчик 2980",
-        "lots": 44
-      },
-      {
-        "key": "inn:200342273",
-        "name": "Заказчик 833",
-        "lots": 11
-      },
-      {
-        "key": "inn:200237728",
-        "name": "Заказчик 563",
-        "lots": 4
-      },
-      {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829",
-        "lots": 4
-      },
-      {
-        "key": "inn:200322622",
-        "name": "Заказчик 764",
-        "lots": 4
+        "key": "inn:207225025",
+        "name": "Заказчик 4836",
+        "lots": 17
       }
     ],
     "tenders": [
       {
-        "tender_id": "523286",
-        "winner_key": "inn:203626834",
-        "risk": 38,
+        "tender_id": "507783",
+        "winner_key": "inn:309696797",
+        "risk": 31,
+        "level": "low",
+        "date": "2026-09-02"
+      },
+      {
+        "tender_id": "501422",
+        "winner_key": "inn:309696797",
+        "risk": 54,
         "level": "medium",
-        "date": "2026-11-11"
+        "date": "2026-07-28"
       },
       {
-        "tender_id": "520173",
-        "winner_key": "inn:310377729",
-        "risk": 62,
-        "level": "high",
-        "date": "2026-11-09"
-      },
-      {
-        "tender_id": "507945",
-        "winner_key": "inn:203626834",
-        "risk": 44,
-        "level": "medium",
-        "date": "2026-09-15"
-      },
-      {
-        "tender_id": "506253",
-        "winner_key": "inn:310036234",
-        "risk": 17,
-        "level": "low",
-        "date": "2026-08-19"
-      },
-      {
-        "tender_id": "506255",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "506272",
-        "winner_key": "inn:303972086",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "506317",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "506319",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "506322",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "506331",
-        "winner_key": "inn:312709256",
-        "risk": 35,
-        "level": "medium",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "506351",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-08-18"
-      },
-      {
-        "tender_id": "505959",
-        "winner_key": "inn:204350332",
-        "risk": 55,
-        "level": "high",
-        "date": "2026-08-14"
-      },
-      {
-        "tender_id": "505963",
-        "winner_key": "inn:310377729",
-        "risk": 60,
-        "level": "high",
-        "date": "2026-08-14"
-      },
-      {
-        "tender_id": "504604",
-        "winner_key": "inn:302848359",
-        "risk": 53,
-        "level": "medium",
-        "date": "2026-08-07"
-      },
-      {
-        "tender_id": "504839",
-        "winner_key": "inn:203626834",
+        "tender_id": "502149",
+        "winner_key": "inn:309696797",
         "risk": 51,
         "level": "medium",
-        "date": "2026-08-06"
+        "date": "2026-07-23"
       },
       {
-        "tender_id": "499519",
-        "winner_key": "inn:203626834",
-        "risk": 53,
-        "level": "medium",
-        "date": "2026-07-13"
-      },
-      {
-        "tender_id": "500022",
-        "winner_key": "inn:302848359",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-13"
-      },
-      {
-        "tender_id": "500164",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-11"
-      },
-      {
-        "tender_id": "500186",
-        "winner_key": "inn:310377729",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-11"
-      },
-      {
-        "tender_id": "500041",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500044",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500051",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500052",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500058",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500062",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500066",
-        "winner_key": "inn:310377729",
-        "risk": 26,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500076",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500095",
-        "winner_key": "inn:310377729",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500146",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500152",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500162",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500167",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500168",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500169",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500180",
-        "winner_key": "inn:204350332",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500183",
-        "winner_key": "inn:310377729",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500187",
-        "winner_key": "inn:310377729",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500189",
-        "winner_key": "inn:204350332",
-        "risk": 23,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "500195",
-        "winner_key": "inn:204350332",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-09"
-      },
-      {
-        "tender_id": "500197",
-        "winner_key": "inn:310377729",
-        "risk": 31,
-        "level": "low",
-        "date": "2026-07-09"
-      },
-      {
-        "tender_id": "500297",
-        "winner_key": "inn:204350332",
-        "risk": 33,
-        "level": "low",
-        "date": "2026-07-09"
-      },
-      {
-        "tender_id": "500298",
-        "winner_key": "inn:310377729",
-        "risk": 33,
-        "level": "low",
-        "date": "2026-07-09"
-      },
-      {
-        "tender_id": "497789",
-        "winner_key": "inn:309054701",
-        "risk": 36,
-        "level": "medium",
-        "date": "2026-06-30"
-      },
-      {
-        "tender_id": "498118",
-        "winner_key": "inn:309785765",
-        "risk": 30,
-        "level": "low",
-        "date": "2026-06-30"
-      },
-      {
-        "tender_id": "498123",
-        "winner_key": "inn:204996114",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-06-30"
-      },
-      {
-        "tender_id": "496254",
-        "winner_key": "inn:309054701",
-        "risk": 0,
-        "level": "low",
-        "date": "2026-06-19"
-      },
-      {
-        "tender_id": "495880",
-        "winner_key": "inn:308881505",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-06-17"
-      },
-      {
-        "tender_id": "494903",
-        "winner_key": "inn:203626834",
-        "risk": 60,
+        "tender_id": "501419",
+        "winner_key": "inn:309696797",
+        "risk": 72,
         "level": "high",
-        "date": "2026-06-15"
+        "date": "2026-07-20"
       },
       {
-        "tender_id": "493665",
-        "winner_key": "inn:203626834",
-        "risk": 40,
+        "tender_id": "501426",
+        "winner_key": "inn:309696797",
+        "risk": 58,
+        "level": "high",
+        "date": "2026-07-20"
+      },
+      {
+        "tender_id": "501427",
+        "winner_key": "inn:309696797",
+        "risk": 82,
+        "level": "high",
+        "date": "2026-07-20"
+      },
+      {
+        "tender_id": "501428",
+        "winner_key": "inn:309696797",
+        "risk": 39,
         "level": "medium",
-        "date": "2026-06-11"
+        "date": "2026-07-20"
       },
       {
-        "tender_id": "493003",
-        "winner_key": "inn:308881505",
-        "risk": 5,
+        "tender_id": "501429",
+        "winner_key": "inn:309696797",
+        "risk": 58,
+        "level": "high",
+        "date": "2026-07-20"
+      },
+      {
+        "tender_id": "495350",
+        "winner_key": "inn:309696797",
+        "risk": 35,
+        "level": "medium",
+        "date": "2026-06-18"
+      },
+      {
+        "tender_id": "495351",
+        "winner_key": "inn:309696797",
+        "risk": 58,
+        "level": "high",
+        "date": "2026-06-18"
+      },
+      {
+        "tender_id": "495352",
+        "winner_key": "inn:309696797",
+        "risk": 39,
+        "level": "medium",
+        "date": "2026-06-18"
+      },
+      {
+        "tender_id": "495353",
+        "winner_key": "inn:309696797",
+        "risk": 63,
+        "level": "high",
+        "date": "2026-06-18"
+      },
+      {
+        "tender_id": "495354",
+        "winner_key": "inn:309696797",
+        "risk": 41,
+        "level": "medium",
+        "date": "2026-06-18"
+      },
+      {
+        "tender_id": "491166",
+        "winner_key": "inn:309696797",
+        "risk": 30,
         "level": "low",
         "date": "2026-06-08"
       },
       {
-        "tender_id": "488299",
-        "winner_key": "inn:204996114",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-05-22"
-      },
-      {
-        "tender_id": "488301",
-        "winner_key": "inn:204996114",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-05-22"
-      },
-      {
-        "tender_id": "483741",
-        "winner_key": "inn:310036234",
-        "risk": 37,
-        "level": "medium",
-        "date": "2026-05-21"
-      },
-      {
-        "tender_id": "487632",
-        "winner_key": "inn:301057520",
-        "risk": 74,
+        "tender_id": "491203",
+        "winner_key": "inn:309696797",
+        "risk": 58,
         "level": "high",
-        "date": "2026-05-20"
+        "date": "2026-06-08"
       },
       {
-        "tender_id": "487635",
-        "winner_key": "inn:301057520",
-        "risk": 82,
-        "level": "high",
-        "date": "2026-05-20"
-      },
-      {
-        "tender_id": "487638",
-        "winner_key": "inn:301057520",
-        "risk": 82,
-        "level": "high",
-        "date": "2026-05-20"
-      },
-      {
-        "tender_id": "480981",
-        "winner_key": "inn:203588922",
-        "risk": 50,
-        "level": "medium",
-        "date": "2026-04-27"
-      },
-      {
-        "tender_id": "478200",
-        "winner_key": "inn:204724277",
-        "risk": 22,
-        "level": "low",
-        "date": "2026-04-15"
-      },
-      {
-        "tender_id": "478204",
-        "winner_key": "inn:204724277",
-        "risk": 22,
-        "level": "low",
-        "date": "2026-04-15"
-      },
-      {
-        "tender_id": "478206",
-        "winner_key": "inn:310377729",
-        "risk": 17,
-        "level": "low",
-        "date": "2026-04-15"
-      },
-      {
-        "tender_id": "476349",
-        "winner_key": "inn:203626834",
-        "risk": 44,
-        "level": "medium",
-        "date": "2026-04-02"
-      },
-      {
-        "tender_id": "475551",
-        "winner_key": "inn:310377729",
-        "risk": 26,
-        "level": "low",
-        "date": "2026-04-01"
-      },
-      {
-        "tender_id": "475554",
-        "winner_key": "inn:204350332",
-        "risk": 26,
-        "level": "low",
-        "date": "2026-04-01"
-      },
-      {
-        "tender_id": "475558",
-        "winner_key": "inn:310377729",
-        "risk": 26,
-        "level": "low",
-        "date": "2026-04-01"
-      },
-      {
-        "tender_id": "476545",
-        "winner_key": "inn:204350332",
-        "risk": 43,
-        "level": "medium",
-        "date": "2026-04-01"
-      },
-      {
-        "tender_id": "475139",
-        "winner_key": "inn:203534094",
-        "risk": 20,
+        "tender_id": "476032",
+        "winner_key": "inn:309696797",
+        "risk": 23,
         "level": "low",
         "date": "2026-03-31"
       },
       {
-        "tender_id": "473747",
-        "winner_key": "inn:310377729",
-        "risk": 41,
-        "level": "medium",
-        "date": "2026-03-16"
-      },
-      {
-        "tender_id": "472459",
-        "winner_key": "inn:203626834",
-        "risk": 43,
-        "level": "medium",
-        "date": "2026-03-06"
-      },
-      {
-        "tender_id": "470773",
-        "winner_key": "inn:203626834",
-        "risk": 43,
-        "level": "medium",
-        "date": "2026-02-25"
-      },
-      {
-        "tender_id": "470444",
-        "winner_key": "inn:203626834",
-        "risk": 55,
-        "level": "high",
-        "date": "2026-02-23"
-      },
-      {
-        "tender_id": "470045",
-        "winner_key": "inn:203626834",
-        "risk": 47,
-        "level": "medium",
-        "date": "2026-02-19"
-      },
-      {
-        "tender_id": "466665",
-        "winner_key": "inn:204350332",
-        "risk": 29,
+        "tender_id": "470380",
+        "winner_key": "inn:309696797",
+        "risk": 24,
         "level": "low",
-        "date": "2026-01-16"
-      },
-      {
-        "tender_id": "466402",
-        "winner_key": "inn:204350332",
-        "risk": 26,
-        "level": "low",
-        "date": "2026-01-15"
+        "date": "2026-02-24"
       }
     ],
-    "overpay_uzs": 621151572
-  },
-  "g_12": {
-    "id": "g_12",
-    "members": [
-      {
-        "key": "inn:202723160",
-        "name": "Компания 1470",
-        "participations": 12,
-        "wins": 10
-      },
-      {
-        "key": "inn:201222058",
-        "name": "Компания 991",
-        "participations": 67,
-        "wins": 64
-      },
-      {
-        "key": "inn:202288236",
-        "name": "Компания 1322",
-        "participations": 38,
-        "wins": 33
-      },
-      {
-        "key": "inn:305684696",
-        "name": "Компания 10041",
-        "participations": 52,
-        "wins": 51
-      },
-      {
-        "key": "inn:308446198",
-        "name": "Компания 16217",
-        "participations": 24,
-        "wins": 22
-      }
-    ],
-    "edges": [
-      {
-        "source": "inn:202723160",
-        "target": "inn:201222058",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:202723160",
-        "target": "inn:202288236",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:202723160",
-        "target": "inn:305684696",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:308446198",
-        "target": "inn:201222058",
-        "shared_tenders": 2
-      },
-      {
-        "source": "inn:201222058",
-        "target": "inn:202288236",
-        "shared_tenders": 4
-      },
-      {
-        "source": "inn:201222058",
-        "target": "inn:305684696",
-        "shared_tenders": 3
-      },
-      {
-        "source": "inn:202288236",
-        "target": "inn:305684696",
-        "shared_tenders": 4
-      }
-    ],
-    "shared_tenders": 6,
-    "wins_inside": 0.833,
-    "rotation": 0.971,
-    "perennial_losers": [
-      "inn:202288236"
-    ],
-    "top_customers": [
-      {
-        "key": "inn:206948470",
-        "name": "Заказчик 4391",
-        "lots": 1
-      },
-      {
-        "key": "inn:301035105",
-        "name": "Заказчик 5548",
-        "lots": 1
-      },
-      {
-        "key": "inn:302762364",
-        "name": "Заказчик 5640",
-        "lots": 1
-      },
-      {
-        "key": "inn:306349304",
-        "name": "Заказчик 6192",
-        "lots": 1
-      },
-      {
-        "key": "inn:200002933",
-        "name": "Заказчик 4",
-        "lots": 1
-      }
-    ],
-    "tenders": [
-      {
-        "tender_id": "520878",
-        "winner_key": "inn:207002342",
-        "risk": 36,
-        "level": "medium",
-        "date": "2026-11-09"
-      },
-      {
-        "tender_id": "507202",
-        "winner_key": "inn:305684696",
-        "risk": 39,
-        "level": "medium",
-        "date": "2026-09-18"
-      },
-      {
-        "tender_id": "506024",
-        "winner_key": "inn:201222058",
-        "risk": 36,
-        "level": "medium",
-        "date": "2026-08-28"
-      },
-      {
-        "tender_id": "506210",
-        "winner_key": "inn:305684696",
-        "risk": 39,
-        "level": "medium",
-        "date": "2026-08-14"
-      },
-      {
-        "tender_id": "477577",
-        "winner_key": "inn:201222058",
-        "risk": 50,
-        "level": "medium",
-        "date": "2026-04-15"
-      },
-      {
-        "tender_id": "470257",
-        "winner_key": "inn:305684696",
-        "risk": 80,
-        "level": "high",
-        "date": "2026-03-19"
-      }
-    ],
-    "overpay_uzs": 162431004842
-  },
-  "g_34": {
-    "id": "g_34",
-    "members": [
-      {
-        "key": "inn:307101367",
-        "name": "Компания 13610",
-        "participations": 116,
-        "wins": 106
-      },
-      {
-        "key": "inn:310325737",
-        "name": "Компания 20620",
-        "participations": 140,
-        "wins": 89
-      },
-      {
-        "key": "inn:300990580",
-        "name": "Компания 3804",
-        "participations": 98,
-        "wins": 90
-      }
-    ],
-    "edges": [
-      {
-        "source": "inn:307101367",
-        "target": "inn:310325737",
-        "shared_tenders": 28
-      },
-      {
-        "source": "inn:310325737",
-        "target": "inn:300990580",
-        "shared_tenders": 24
-      }
-    ],
-    "shared_tenders": 52,
-    "wins_inside": 0.923,
-    "rotation": 0.995,
-    "perennial_losers": [],
-    "top_customers": [
-      {
-        "key": "inn:202034765",
-        "name": "Заказчик 2891",
-        "lots": 52
-      }
-    ],
-    "tenders": [
-      {
-        "tender_id": "526872",
-        "winner_key": "inn:300990580",
-        "risk": 71,
-        "level": "high",
-        "date": "2026-12-02"
-      },
-      {
-        "tender_id": "525323",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-11-26"
-      },
-      {
-        "tender_id": "524067",
-        "winner_key": "inn:307011732",
-        "risk": 45,
-        "level": "medium",
-        "date": "2026-11-18"
-      },
-      {
-        "tender_id": "524044",
-        "winner_key": "inn:300990580",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-11-17"
-      },
-      {
-        "tender_id": "519250",
-        "winner_key": "inn:302638248",
-        "risk": 56,
-        "level": "high",
-        "date": "2026-10-27"
-      },
-      {
-        "tender_id": "518164",
-        "winner_key": "inn:300990580",
-        "risk": 56,
-        "level": "high",
-        "date": "2026-10-26"
-      },
-      {
-        "tender_id": "518176",
-        "winner_key": "inn:310325737",
-        "risk": 41,
-        "level": "medium",
-        "date": "2026-10-26"
-      },
-      {
-        "tender_id": "513208",
-        "winner_key": "inn:307101367",
-        "risk": 59,
-        "level": "high",
-        "date": "2026-10-05"
-      },
-      {
-        "tender_id": "509435",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-09-11"
-      },
-      {
-        "tender_id": "508714",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-09-04"
-      },
-      {
-        "tender_id": "507955",
-        "winner_key": "inn:300990580",
-        "risk": 53,
-        "level": "medium",
-        "date": "2026-08-27"
-      },
-      {
-        "tender_id": "507566",
-        "winner_key": "inn:300990580",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-08-25"
-      },
-      {
-        "tender_id": "506716",
-        "winner_key": "inn:300990580",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-08-22"
-      },
-      {
-        "tender_id": "502361",
-        "winner_key": "inn:307101367",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-07-24"
-      },
-      {
-        "tender_id": "498859",
-        "winner_key": "inn:310325737",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-07-18"
-      },
-      {
-        "tender_id": "498863",
-        "winner_key": "inn:307011732",
-        "risk": 44,
-        "level": "medium",
-        "date": "2026-07-18"
-      },
-      {
-        "tender_id": "498872",
-        "winner_key": "inn:307011732",
-        "risk": 30,
-        "level": "low",
-        "date": "2026-07-18"
-      },
-      {
-        "tender_id": "498886",
-        "winner_key": "inn:310325737",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-07-18"
-      },
-      {
-        "tender_id": "498657",
-        "winner_key": "inn:310325737",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "498838",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "498851",
-        "winner_key": "inn:300990580",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-07-10"
-      },
-      {
-        "tender_id": "498888",
-        "winner_key": "inn:307101367",
-        "risk": 58,
-        "level": "high",
-        "date": "2026-07-08"
-      },
-      {
-        "tender_id": "499744",
-        "winner_key": "inn:307101367",
-        "risk": 79,
-        "level": "high",
-        "date": "2026-07-08"
-      },
-      {
-        "tender_id": "499803",
-        "winner_key": "inn:300990580",
-        "risk": 58,
-        "level": "high",
-        "date": "2026-07-07"
-      },
-      {
-        "tender_id": "495444",
-        "winner_key": "inn:310325737",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-06-17"
-      },
-      {
-        "tender_id": "495262",
-        "winner_key": "inn:310325737",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-06-15"
-      },
-      {
-        "tender_id": "495264",
-        "winner_key": "inn:310325737",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-06-15"
-      },
-      {
-        "tender_id": "489502",
-        "winner_key": "inn:307101367",
-        "risk": 54,
-        "level": "medium",
-        "date": "2026-06-10"
-      },
-      {
-        "tender_id": "489505",
-        "winner_key": "inn:310325737",
-        "risk": 34,
-        "level": "low",
-        "date": "2026-06-08"
-      },
-      {
-        "tender_id": "491627",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-06-05"
-      },
-      {
-        "tender_id": "489493",
-        "winner_key": "inn:307101367",
-        "risk": 42,
-        "level": "medium",
-        "date": "2026-06-04"
-      },
-      {
-        "tender_id": "487668",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-19"
-      },
-      {
-        "tender_id": "487949",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-19"
-      },
-      {
-        "tender_id": "487951",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-19"
-      },
-      {
-        "tender_id": "487954",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-19"
-      },
-      {
-        "tender_id": "485941",
-        "winner_key": "inn:300990580",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-18"
-      },
-      {
-        "tender_id": "486901",
-        "winner_key": "inn:300990580",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-18"
-      },
-      {
-        "tender_id": "487572",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-18"
-      },
-      {
-        "tender_id": "487575",
-        "winner_key": "inn:300990580",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-18"
-      },
-      {
-        "tender_id": "482862",
-        "winner_key": "inn:307101367",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-05-12"
-      },
-      {
-        "tender_id": "480422",
-        "winner_key": "inn:310325737",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-04-22"
-      },
-      {
-        "tender_id": "480660",
-        "winner_key": "inn:310325737",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-04-22"
-      },
-      {
-        "tender_id": "479571",
-        "winner_key": "inn:300990580",
-        "risk": 28,
-        "level": "low",
-        "date": "2026-04-17"
-      },
-      {
-        "tender_id": "479572",
-        "winner_key": "inn:300990580",
-        "risk": 37,
-        "level": "medium",
-        "date": "2026-04-17"
-      },
-      {
-        "tender_id": "478141",
-        "winner_key": "inn:300990580",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-04-13"
-      },
-      {
-        "tender_id": "477960",
-        "winner_key": "inn:300990580",
-        "risk": 32,
-        "level": "low",
-        "date": "2026-04-10"
-      },
-      {
-        "tender_id": "471399",
-        "winner_key": "inn:300990580",
-        "risk": 22,
-        "level": "low",
-        "date": "2026-03-02"
-      },
-      {
-        "tender_id": "471405",
-        "winner_key": "inn:307101367",
-        "risk": 30,
-        "level": "low",
-        "date": "2026-03-02"
-      },
-      {
-        "tender_id": "469670",
-        "winner_key": "inn:310325737",
-        "risk": 25,
-        "level": "low",
-        "date": "2026-02-16"
-      },
-      {
-        "tender_id": "466426",
-        "winner_key": "inn:310325737",
-        "risk": 38,
-        "level": "medium",
-        "date": "2026-01-16"
-      },
-      {
-        "tender_id": "462549",
-        "winner_key": "inn:310325737",
-        "risk": 42,
-        "level": "medium",
-        "date": "2025-12-10"
-      },
-      {
-        "tender_id": "461363",
-        "winner_key": "inn:310325737",
-        "risk": 0,
-        "level": "low",
-        "date": null
-      }
-    ],
-    "overpay_uzs": 188718047
+    "overpay_uzs": 52458733
   }
 }

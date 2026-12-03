@@ -1,14 +1,14 @@
 {
   "inn:307834024": {
     "key": "inn:307834024",
-    "name": "Компания 14940",
+    "name": "Компания 14946",
     "inn": null,
     "is_individual": false,
     "participations": 52,
     "wins": 52,
     "win_rate": 1.0,
     "groups": [
-      "g_39"
+      "g_44"
     ],
     "top_customers": [
       {
@@ -25,12 +25,12 @@
     "co_bidders": [
       {
         "key": "inn:310078031",
-        "name": "Компания 20028",
+        "name": "Компания 20039",
         "shared_tenders": 20
       },
       {
         "key": "inn:309143923",
-        "name": "Компания 17776",
+        "name": "Компания 17786",
         "shared_tenders": 8
       }
     ],
@@ -39,14 +39,7 @@
         "tender_id": "518455",
         "date": "2026-10-22",
         "is_winner": true,
-        "risk": 63,
-        "level": "high"
-      },
-      {
-        "tender_id": "517844",
-        "date": "2026-10-21",
-        "is_winner": true,
-        "risk": 63,
+        "risk": 71,
         "level": "high"
       },
       {
@@ -54,6 +47,13 @@
         "date": "2026-10-21",
         "is_winner": true,
         "risk": 66,
+        "level": "high"
+      },
+      {
+        "tender_id": "517844",
+        "date": "2026-10-21",
+        "is_winner": true,
+        "risk": 71,
         "level": "high"
       },
       {
@@ -88,14 +88,14 @@
         "tender_id": "503897",
         "date": "2026-08-06",
         "is_winner": true,
-        "risk": 100,
+        "risk": 66,
         "level": "high"
       },
       {
         "tender_id": "497687",
         "date": "2026-06-30",
         "is_winner": true,
-        "risk": 100,
+        "risk": 82,
         "level": "high"
       },
       {
@@ -123,14 +123,14 @@
         "tender_id": "488319",
         "date": "2026-05-25",
         "is_winner": true,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
         "tender_id": "488315",
         "date": "2026-05-25",
         "is_winner": true,
-        "risk": 64,
+        "risk": 72,
         "level": "high"
       },
       {
@@ -144,8 +144,15 @@
         "tender_id": "482439",
         "date": "2026-05-04",
         "is_winner": true,
-        "risk": 100,
+        "risk": 72,
         "level": "high"
+      },
+      {
+        "tender_id": "478149",
+        "date": "2026-04-17",
+        "is_winner": true,
+        "risk": 33,
+        "level": "low"
       },
       {
         "tender_id": "478150",
@@ -162,24 +169,10 @@
         "level": "medium"
       },
       {
-        "tender_id": "478149",
-        "date": "2026-04-17",
-        "is_winner": true,
-        "risk": 33,
-        "level": "low"
-      },
-      {
         "tender_id": "477319",
         "date": "2026-04-06",
         "is_winner": true,
         "risk": 63,
-        "level": "high"
-      },
-      {
-        "tender_id": "475901",
-        "date": "2026-04-02",
-        "is_winner": true,
-        "risk": 61,
         "level": "high"
       },
       {
@@ -190,14 +183,21 @@
         "level": "high"
       },
       {
-        "tender_id": "470910",
-        "date": "2026-03-02",
+        "tender_id": "475901",
+        "date": "2026-04-02",
         "is_winner": true,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
         "tender_id": "470715",
+        "date": "2026-03-02",
+        "is_winner": true,
+        "risk": 69,
+        "level": "high"
+      },
+      {
+        "tender_id": "470910",
         "date": "2026-03-02",
         "is_winner": true,
         "risk": 61,
@@ -281,14 +281,14 @@
         "level": "low"
       },
       {
-        "tender_id": "409976",
+        "tender_id": "409874",
         "date": "2025-01-24",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "409874",
+        "tender_id": "409976",
         "date": "2025-01-24",
         "is_winner": true,
         "risk": 0,
@@ -372,14 +372,14 @@
         "level": "low"
       },
       {
-        "tender_id": "354914",
+        "tender_id": "354912",
         "date": "2024-04-26",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "354912",
+        "tender_id": "354914",
         "date": "2024-04-26",
         "is_winner": true,
         "risk": 0,
@@ -403,14 +403,14 @@
   },
   "inn:310078031": {
     "key": "inn:310078031",
-    "name": "Компания 20028",
+    "name": "Компания 20039",
     "inn": null,
     "is_individual": false,
     "participations": 59,
     "wins": 39,
     "win_rate": 0.661,
     "groups": [
-      "g_39"
+      "g_44"
     ],
     "top_customers": [
       {
@@ -427,12 +427,12 @@
     "co_bidders": [
       {
         "key": "inn:307834024",
-        "name": "Компания 14940",
+        "name": "Компания 14946",
         "shared_tenders": 20
       },
       {
         "key": "inn:309143923",
-        "name": "Компания 17776",
+        "name": "Компания 17786",
         "shared_tenders": 8
       }
     ],
@@ -441,14 +441,7 @@
         "tender_id": "518455",
         "date": "2026-10-22",
         "is_winner": false,
-        "risk": 63,
-        "level": "high"
-      },
-      {
-        "tender_id": "517844",
-        "date": "2026-10-21",
-        "is_winner": false,
-        "risk": 63,
+        "risk": 71,
         "level": "high"
       },
       {
@@ -459,7 +452,14 @@
         "level": "high"
       },
       {
-        "tender_id": "506776",
+        "tender_id": "517844",
+        "date": "2026-10-21",
+        "is_winner": false,
+        "risk": 71,
+        "level": "high"
+      },
+      {
+        "tender_id": "507047",
         "date": "2026-08-25",
         "is_winner": false,
         "risk": 63,
@@ -473,7 +473,7 @@
         "level": "high"
       },
       {
-        "tender_id": "507047",
+        "tender_id": "506776",
         "date": "2026-08-25",
         "is_winner": false,
         "risk": 63,
@@ -483,14 +483,14 @@
         "tender_id": "503897",
         "date": "2026-08-06",
         "is_winner": false,
-        "risk": 100,
+        "risk": 66,
         "level": "high"
       },
       {
         "tender_id": "497687",
         "date": "2026-06-30",
         "is_winner": false,
-        "risk": 100,
+        "risk": 82,
         "level": "high"
       },
       {
@@ -518,14 +518,14 @@
         "tender_id": "488319",
         "date": "2026-05-25",
         "is_winner": false,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
         "tender_id": "488315",
         "date": "2026-05-25",
         "is_winner": false,
-        "risk": 64,
+        "risk": 72,
         "level": "high"
       },
       {
@@ -539,7 +539,7 @@
         "tender_id": "482439",
         "date": "2026-05-04",
         "is_winner": false,
-        "risk": 100,
+        "risk": 72,
         "level": "high"
       },
       {
@@ -581,7 +581,7 @@
         "tender_id": "475901",
         "date": "2026-04-02",
         "is_winner": false,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
@@ -620,14 +620,14 @@
         "level": "low"
       },
       {
-        "tender_id": "470910",
+        "tender_id": "470715",
         "date": "2026-03-02",
         "is_winner": false,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
-        "tender_id": "470715",
+        "tender_id": "470910",
         "date": "2026-03-02",
         "is_winner": false,
         "risk": 61,
@@ -648,14 +648,14 @@
         "level": "low"
       },
       {
-        "tender_id": "452571",
+        "tender_id": "452566",
         "date": "2025-10-07",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "452566",
+        "tender_id": "452571",
         "date": "2025-10-07",
         "is_winner": true,
         "risk": 0,
@@ -718,14 +718,14 @@
         "level": "low"
       },
       {
-        "tender_id": "391114",
+        "tender_id": "391177",
         "date": "2024-10-08",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "391177",
+        "tender_id": "391114",
         "date": "2024-10-08",
         "is_winner": true,
         "risk": 0,
@@ -746,13 +746,6 @@
         "level": "low"
       },
       {
-        "tender_id": "353082",
-        "date": "2024-04-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
         "tender_id": "353087",
         "date": "2024-04-18",
         "is_winner": true,
@@ -761,6 +754,13 @@
       },
       {
         "tender_id": "353078",
+        "date": "2024-04-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "353082",
         "date": "2024-04-18",
         "is_winner": true,
         "risk": 0,
@@ -854,14 +854,14 @@
   },
   "inn:309143923": {
     "key": "inn:309143923",
-    "name": "Компания 17776",
+    "name": "Компания 17786",
     "inn": null,
     "is_individual": false,
     "participations": 26,
     "wins": 13,
     "win_rate": 0.5,
     "groups": [
-      "g_39"
+      "g_44"
     ],
     "top_customers": [
       {
@@ -893,12 +893,12 @@
     "co_bidders": [
       {
         "key": "inn:310078031",
-        "name": "Компания 20028",
+        "name": "Компания 20039",
         "shared_tenders": 8
       },
       {
         "key": "inn:307834024",
-        "name": "Компания 14940",
+        "name": "Компания 14946",
         "shared_tenders": 8
       }
     ],
@@ -911,14 +911,14 @@
         "level": "low"
       },
       {
-        "tender_id": "497777",
+        "tender_id": "497926",
         "date": "2026-07-10",
         "is_winner": true,
         "risk": 3,
         "level": "low"
       },
       {
-        "tender_id": "497926",
+        "tender_id": "497777",
         "date": "2026-07-10",
         "is_winner": true,
         "risk": 3,
@@ -939,17 +939,17 @@
         "level": "high"
       },
       {
-        "tender_id": "488315",
-        "date": "2026-05-25",
-        "is_winner": false,
-        "risk": 64,
-        "level": "high"
-      },
-      {
         "tender_id": "488319",
         "date": "2026-05-25",
         "is_winner": false,
-        "risk": 61,
+        "risk": 69,
+        "level": "high"
+      },
+      {
+        "tender_id": "488315",
+        "date": "2026-05-25",
+        "is_winner": false,
+        "risk": 72,
         "level": "high"
       },
       {
@@ -963,7 +963,7 @@
         "tender_id": "482439",
         "date": "2026-05-04",
         "is_winner": false,
-        "risk": 100,
+        "risk": 72,
         "level": "high"
       },
       {
@@ -1002,17 +1002,17 @@
         "level": "low"
       },
       {
-        "tender_id": "475901",
+        "tender_id": "475898",
         "date": "2026-04-02",
         "is_winner": false,
         "risk": 61,
         "level": "high"
       },
       {
-        "tender_id": "475898",
+        "tender_id": "475901",
         "date": "2026-04-02",
         "is_winner": false,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
@@ -1037,17 +1037,17 @@
         "level": "low"
       },
       {
-        "tender_id": "470715",
+        "tender_id": "470910",
         "date": "2026-03-02",
         "is_winner": false,
         "risk": 61,
         "level": "high"
       },
       {
-        "tender_id": "470910",
+        "tender_id": "470715",
         "date": "2026-03-02",
         "is_winner": false,
-        "risk": 61,
+        "risk": 69,
         "level": "high"
       },
       {
@@ -1072,14 +1072,14 @@
         "level": "low"
       },
       {
-        "tender_id": "461419",
+        "tender_id": "461241",
         "date": "2025-12-03",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "461241",
+        "tender_id": "461419",
         "date": "2025-12-03",
         "is_winner": true,
         "risk": 0,
@@ -1092,11 +1092,11 @@
     "name": "Компания 1721",
     "inn": null,
     "is_individual": false,
-    "participations": 159,
+    "participations": 161,
     "wins": 127,
-    "win_rate": 0.799,
+    "win_rate": 0.789,
     "groups": [
-      "g_15"
+      "g_14"
     ],
     "top_customers": [
       {
@@ -1108,141 +1108,165 @@
     "co_bidders": [
       {
         "key": "inn:302335926",
-        "name": "Компания 5223",
+        "name": "Компания 5225",
         "shared_tenders": 25
       },
       {
         "key": "inn:307930412",
-        "name": "Компания 15148",
+        "name": "Компания 15154",
         "shared_tenders": 20
       },
       {
         "key": "inn:310921763",
-        "name": "Компания 21944",
-        "shared_tenders": 9
+        "name": "Компания 21955",
+        "shared_tenders": 11
       },
       {
         "key": "inn:310377729",
-        "name": "Компания 20706",
+        "name": "Компания 20717",
         "shared_tenders": 5
       },
       {
         "key": "inn:303815786",
-        "name": "Компания 7367",
+        "name": "Компания 7369",
         "shared_tenders": 3
+      },
+      {
+        "key": "inn:300987457",
+        "name": "Компания 3801",
+        "shared_tenders": 2
+      },
+      {
+        "key": "inn:310036234",
+        "name": "Компания 19934",
+        "shared_tenders": 2
       }
     ],
     "tenders": [
       {
+        "tender_id": "523956",
+        "date": "2026-12-03",
+        "is_winner": false,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "523378",
+        "date": "2026-12-03",
+        "is_winner": false,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "521509",
         "date": "2026-11-13",
         "is_winner": true,
-        "risk": 97,
+        "risk": 98,
         "level": "high"
       },
       {
-        "tender_id": "515202",
-        "date": "2026-10-13",
-        "is_winner": true,
-        "risk": 90,
-        "level": "high"
-      },
-      {
-        "tender_id": "514877",
+        "tender_id": "514959",
         "date": "2026-10-13",
         "is_winner": false,
-        "risk": 77,
-        "level": "high"
-      },
-      {
-        "tender_id": "516010",
-        "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
-        "tender_id": "514884",
+        "tender_id": "514975",
         "date": "2026-10-13",
-        "is_winner": true,
-        "risk": 41,
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "514969",
+        "date": "2026-10-13",
+        "is_winner": false,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "515997",
         "date": "2026-10-13",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "514975",
+        "tender_id": "514884",
         "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 45,
+        "is_winner": true,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "514907",
         "date": "2026-10-13",
         "is_winner": true,
-        "risk": 90,
+        "risk": 91,
         "level": "high"
       },
       {
-        "tender_id": "514969",
+        "tender_id": "515202",
         "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 41,
-        "level": "medium"
+        "is_winner": true,
+        "risk": 91,
+        "level": "high"
       },
       {
-        "tender_id": "514959",
+        "tender_id": "514877",
         "date": "2026-10-13",
         "is_winner": false,
-        "risk": 45,
+        "risk": 78,
+        "level": "high"
+      },
+      {
+        "tender_id": "516010",
+        "date": "2026-10-13",
+        "is_winner": false,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "514368",
         "date": "2026-10-07",
         "is_winner": false,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "512042",
         "date": "2026-09-28",
         "is_winner": false,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "511993",
         "date": "2026-09-28",
         "is_winner": true,
-        "risk": 78,
+        "risk": 79,
         "level": "high"
       },
       {
         "tender_id": "509679",
         "date": "2026-09-16",
         "is_winner": true,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "508498",
         "date": "2026-09-04",
         "is_winner": false,
-        "risk": 57,
+        "risk": 58,
         "level": "high"
       },
       {
         "tender_id": "508505",
         "date": "2026-09-04",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -1253,234 +1277,234 @@
         "level": "low"
       },
       {
-        "tender_id": "499424",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
         "tender_id": "499412",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 80,
+        "risk": 81,
         "level": "high"
       },
       {
         "tender_id": "499477",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 77,
-        "level": "high"
-      },
-      {
-        "tender_id": "499428",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499470",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499417",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499135",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499311",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
+        "risk": 79,
         "level": "high"
       },
       {
         "tender_id": "499357",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 80,
+        "risk": 81,
+        "level": "high"
+      },
+      {
+        "tender_id": "499424",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499188",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499135",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499428",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499470",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499326",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 79,
         "level": "high"
       },
       {
         "tender_id": "499395",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
+      },
+      {
+        "tender_id": "499417",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
       },
       {
         "tender_id": "499315",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 66,
+        "risk": 67,
         "level": "high"
-      },
-      {
-        "tender_id": "499188",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 41,
-        "level": "medium"
       },
       {
         "tender_id": "499456",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 90,
-        "level": "high"
-      },
-      {
-        "tender_id": "499326",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 78,
+        "risk": 91,
         "level": "high"
       },
       {
         "tender_id": "499446",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 80,
+        "risk": 81,
         "level": "high"
+      },
+      {
+        "tender_id": "499311",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "498939",
+        "date": "2026-07-06",
+        "is_winner": false,
+        "risk": 52,
+        "level": "medium"
       },
       {
         "tender_id": "498931",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "498891",
-        "date": "2026-07-06",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498937",
+        "tender_id": "499013",
         "date": "2026-07-06",
         "is_winner": false,
         "risk": 41,
         "level": "medium"
       },
       {
-        "tender_id": "498939",
+        "tender_id": "498891",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 51,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499013",
-        "date": "2026-07-06",
-        "is_winner": false,
-        "risk": 40,
-        "level": "medium"
+        "risk": 30,
+        "level": "low"
       },
       {
         "tender_id": "499125",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498748",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498944",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 42,
+        "risk": 43,
         "level": "medium"
       },
       {
         "tender_id": "498925",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "498937",
+        "date": "2026-07-06",
+        "is_winner": false,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "498312",
+        "date": "2026-07-03",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "498311",
+        "date": "2026-07-03",
+        "is_winner": true,
+        "risk": 90,
+        "level": "high"
       },
       {
         "tender_id": "498354",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 77,
+        "risk": 78,
         "level": "high"
       },
       {
         "tender_id": "498310",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 77,
-        "level": "high"
-      },
-      {
-        "tender_id": "498312",
-        "date": "2026-07-03",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "497951",
-        "date": "2026-07-03",
-        "is_winner": true,
-        "risk": 61,
-        "level": "high"
-      },
-      {
-        "tender_id": "498311",
-        "date": "2026-07-03",
-        "is_winner": true,
-        "risk": 89,
+        "risk": 78,
         "level": "high"
       },
       {
         "tender_id": "498673",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 77,
+        "risk": 78,
         "level": "high"
       },
       {
         "tender_id": "498331",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 77,
+        "risk": 78,
+        "level": "high"
+      },
+      {
+        "tender_id": "497951",
+        "date": "2026-07-03",
+        "is_winner": true,
+        "risk": 62,
         "level": "high"
       },
       {
         "tender_id": "494896",
         "date": "2026-06-12",
         "is_winner": true,
-        "risk": 80,
+        "risk": 81,
         "level": "high"
       },
       {
         "tender_id": "489900",
         "date": "2026-06-04",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -1494,7 +1518,7 @@
         "tender_id": "488357",
         "date": "2026-05-25",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -1505,31 +1529,31 @@
         "level": "low"
       },
       {
-        "tender_id": "476204",
-        "date": "2026-04-01",
-        "is_winner": true,
-        "risk": 17,
-        "level": "low"
-      },
-      {
         "tender_id": "476201",
         "date": "2026-04-01",
         "is_winner": false,
-        "risk": 48,
+        "risk": 44,
         "level": "medium"
       },
       {
-        "tender_id": "472744",
-        "date": "2026-03-11",
+        "tender_id": "476204",
+        "date": "2026-04-01",
         "is_winner": true,
-        "risk": 17,
+        "risk": 16,
         "level": "low"
       },
       {
         "tender_id": "472738",
         "date": "2026-03-11",
         "is_winner": true,
-        "risk": 17,
+        "risk": 16,
+        "level": "low"
+      },
+      {
+        "tender_id": "472744",
+        "date": "2026-03-11",
+        "is_winner": true,
+        "risk": 16,
         "level": "low"
       },
       {
@@ -1694,14 +1718,14 @@
         "level": "low"
       },
       {
-        "tender_id": "427745",
+        "tender_id": "428467",
         "date": "2025-05-08",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "428467",
+        "tender_id": "427745",
         "date": "2025-05-08",
         "is_winner": true,
         "risk": 0,
@@ -1729,7 +1753,7 @@
         "level": "low"
       },
       {
-        "tender_id": "423761",
+        "tender_id": "423795",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
@@ -1743,14 +1767,14 @@
         "level": "low"
       },
       {
-        "tender_id": "423790",
+        "tender_id": "423559",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "423559",
+        "tender_id": "423790",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
@@ -1764,21 +1788,21 @@
         "level": "low"
       },
       {
-        "tender_id": "423795",
+        "tender_id": "423761",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "424302",
+        "tender_id": "424034",
         "date": "2025-04-24",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "424034",
+        "tender_id": "424302",
         "date": "2025-04-24",
         "is_winner": true,
         "risk": 0,
@@ -1818,33 +1842,19 @@
         "is_winner": true,
         "risk": 0,
         "level": "low"
-      },
-      {
-        "tender_id": "416500",
-        "date": "2025-03-06",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "415214",
-        "date": "2025-03-04",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
       }
     ]
   },
   "inn:302335926": {
     "key": "inn:302335926",
-    "name": "Компания 5223",
+    "name": "Компания 5225",
     "inn": null,
     "is_individual": false,
     "participations": 88,
     "wins": 55,
     "win_rate": 0.625,
     "groups": [
-      "g_15"
+      "g_14"
     ],
     "top_customers": [
       {
@@ -1861,330 +1871,330 @@
       },
       {
         "key": "inn:303815786",
-        "name": "Компания 7367",
+        "name": "Компания 7369",
         "shared_tenders": 16
       },
       {
         "key": "inn:310921763",
-        "name": "Компания 21944",
+        "name": "Компания 21955",
         "shared_tenders": 14
       },
       {
         "key": "inn:307930412",
-        "name": "Компания 15148",
+        "name": "Компания 15154",
         "shared_tenders": 5
       },
       {
         "key": "inn:310377729",
-        "name": "Компания 20706",
+        "name": "Компания 20717",
         "shared_tenders": 3
       },
       {
         "key": "inn:300987457",
-        "name": "Компания 3800",
+        "name": "Компания 3801",
         "shared_tenders": 2
       }
     ],
     "tenders": [
       {
-        "tender_id": "521509",
+        "tender_id": "521181",
         "date": "2026-11-13",
         "is_winner": false,
-        "risk": 97,
-        "level": "high"
+        "risk": 20,
+        "level": "low"
       },
       {
         "tender_id": "521179",
         "date": "2026-11-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "521181",
+        "tender_id": "521509",
         "date": "2026-11-13",
         "is_winner": false,
-        "risk": 28,
-        "level": "low"
+        "risk": 98,
+        "level": "high"
       },
       {
         "tender_id": "519672",
         "date": "2026-11-10",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
-      },
-      {
-        "tender_id": "514891",
-        "date": "2026-10-13",
-        "is_winner": true,
-        "risk": 89,
-        "level": "high"
       },
       {
         "tender_id": "514880",
         "date": "2026-10-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "514844",
         "date": "2026-10-13",
         "is_winner": false,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
+      },
+      {
+        "tender_id": "514891",
+        "date": "2026-10-13",
+        "is_winner": true,
+        "risk": 90,
+        "level": "high"
       },
       {
         "tender_id": "513788",
         "date": "2026-10-07",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "512035",
+        "date": "2026-09-28",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
       },
       {
         "tender_id": "512042",
         "date": "2026-09-28",
         "is_winner": true,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "511993",
         "date": "2026-09-28",
         "is_winner": false,
-        "risk": 78,
+        "risk": 79,
         "level": "high"
-      },
-      {
-        "tender_id": "512035",
-        "date": "2026-09-28",
-        "is_winner": false,
-        "risk": 45,
-        "level": "medium"
       },
       {
         "tender_id": "512027",
         "date": "2026-09-28",
         "is_winner": false,
-        "risk": 86,
+        "risk": 87,
         "level": "high"
       },
       {
         "tender_id": "512030",
         "date": "2026-09-28",
         "is_winner": false,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "509679",
         "date": "2026-09-16",
         "is_winner": false,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "508498",
         "date": "2026-09-04",
         "is_winner": true,
-        "risk": 57,
-        "level": "high"
-      },
-      {
-        "tender_id": "499135",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499464",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
+        "risk": 58,
         "level": "high"
       },
       {
         "tender_id": "499412",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 80,
+        "risk": 81,
         "level": "high"
       },
       {
         "tender_id": "499477",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 77,
-        "level": "high"
-      },
-      {
-        "tender_id": "499399",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499311",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499336",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 65,
+        "risk": 79,
         "level": "high"
       },
       {
         "tender_id": "499357",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 80,
-        "level": "high"
-      },
-      {
-        "tender_id": "499315",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499456",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 90,
+        "risk": 81,
         "level": "high"
       },
       {
         "tender_id": "499326",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 78,
+        "risk": 79,
         "level": "high"
       },
       {
-        "tender_id": "499446",
+        "tender_id": "499464",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 80,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499135",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499336",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 66,
+        "level": "high"
+      },
+      {
+        "tender_id": "499399",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499315",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499456",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 91,
         "level": "high"
       },
       {
         "tender_id": "499352",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "499346",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
+      },
+      {
+        "tender_id": "499446",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 81,
+        "level": "high"
+      },
+      {
+        "tender_id": "499311",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 67,
+        "level": "high"
       },
       {
         "tender_id": "498931",
         "date": "2026-07-06",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498891",
         "date": "2026-07-06",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498925",
         "date": "2026-07-06",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
-      },
-      {
-        "tender_id": "498311",
-        "date": "2026-07-03",
-        "is_winner": false,
-        "risk": 89,
-        "level": "high"
-      },
-      {
-        "tender_id": "498354",
-        "date": "2026-07-03",
-        "is_winner": false,
-        "risk": 77,
-        "level": "high"
       },
       {
         "tender_id": "498324",
         "date": "2026-07-03",
         "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498310",
-        "date": "2026-07-03",
-        "is_winner": false,
-        "risk": 77,
-        "level": "high"
-      },
-      {
-        "tender_id": "498673",
-        "date": "2026-07-03",
-        "is_winner": false,
-        "risk": 77,
-        "level": "high"
-      },
-      {
-        "tender_id": "498312",
-        "date": "2026-07-03",
-        "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498645",
         "date": "2026-07-03",
         "is_winner": false,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
-      },
-      {
-        "tender_id": "498331",
-        "date": "2026-07-03",
-        "is_winner": false,
-        "risk": 77,
-        "level": "high"
       },
       {
         "tender_id": "498329",
         "date": "2026-07-03",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "498312",
+        "date": "2026-07-03",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "498310",
+        "date": "2026-07-03",
+        "is_winner": false,
+        "risk": 78,
+        "level": "high"
+      },
+      {
+        "tender_id": "498673",
+        "date": "2026-07-03",
+        "is_winner": false,
+        "risk": 78,
+        "level": "high"
+      },
+      {
+        "tender_id": "498311",
+        "date": "2026-07-03",
+        "is_winner": false,
+        "risk": 90,
+        "level": "high"
+      },
+      {
+        "tender_id": "498331",
+        "date": "2026-07-03",
+        "is_winner": false,
+        "risk": 78,
+        "level": "high"
+      },
+      {
+        "tender_id": "498354",
+        "date": "2026-07-03",
+        "is_winner": false,
+        "risk": 78,
+        "level": "high"
       },
       {
         "tender_id": "497951",
         "date": "2026-07-03",
         "is_winner": false,
-        "risk": 61,
+        "risk": 62,
         "level": "high"
       },
       {
         "tender_id": "494906",
         "date": "2026-06-12",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -2195,31 +2205,31 @@
         "level": "low"
       },
       {
+        "tender_id": "488264",
+        "date": "2026-05-25",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
         "tender_id": "488244",
         "date": "2026-05-25",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "488438",
         "date": "2026-05-25",
         "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "488264",
-        "date": "2026-05-25",
-        "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "488284",
         "date": "2026-05-25",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -2265,14 +2275,14 @@
         "level": "low"
       },
       {
-        "tender_id": "463949",
+        "tender_id": "463907",
         "date": "2025-12-18",
         "is_winner": true,
         "risk": 10,
         "level": "low"
       },
       {
-        "tender_id": "463907",
+        "tender_id": "463949",
         "date": "2025-12-18",
         "is_winner": true,
         "risk": 10,
@@ -2289,15 +2299,8 @@
         "tender_id": "462357",
         "date": "2025-12-11",
         "is_winner": false,
-        "risk": 31,
+        "risk": 32,
         "level": "low"
-      },
-      {
-        "tender_id": "462544",
-        "date": "2025-12-10",
-        "is_winner": false,
-        "risk": 58,
-        "level": "high"
       },
       {
         "tender_id": "462549",
@@ -2305,6 +2308,13 @@
         "is_winner": false,
         "risk": 42,
         "level": "medium"
+      },
+      {
+        "tender_id": "462544",
+        "date": "2025-12-10",
+        "is_winner": false,
+        "risk": 58,
+        "level": "high"
       },
       {
         "tender_id": "459080",
@@ -2335,14 +2345,14 @@
         "level": "low"
       },
       {
-        "tender_id": "446693",
+        "tender_id": "446695",
         "date": "2025-08-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "446695",
+        "tender_id": "446693",
         "date": "2025-08-25",
         "is_winner": true,
         "risk": 0,
@@ -2363,14 +2373,14 @@
         "level": "low"
       },
       {
-        "tender_id": "433955",
+        "tender_id": "433978",
         "date": "2025-06-04",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "433978",
+        "tender_id": "433955",
         "date": "2025-06-04",
         "is_winner": true,
         "risk": 0,
@@ -2426,6 +2436,13 @@
         "level": "low"
       },
       {
+        "tender_id": "417610",
+        "date": "2025-03-13",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "417615",
         "date": "2025-03-13",
         "is_winner": true,
@@ -2434,13 +2451,6 @@
       },
       {
         "tender_id": "417614",
-        "date": "2025-03-13",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "417610",
         "date": "2025-03-13",
         "is_winner": true,
         "risk": 0,
@@ -2506,14 +2516,14 @@
   },
   "inn:310921763": {
     "key": "inn:310921763",
-    "name": "Компания 21944",
+    "name": "Компания 21955",
     "inn": null,
     "is_individual": false,
-    "participations": 91,
+    "participations": 93,
     "wins": 69,
-    "win_rate": 0.758,
+    "win_rate": 0.742,
     "groups": [
-      "g_15"
+      "g_14"
     ],
     "top_customers": [
       {
@@ -2535,212 +2545,240 @@
     "co_bidders": [
       {
         "key": "inn:303815786",
-        "name": "Компания 7367",
+        "name": "Компания 7369",
         "shared_tenders": 26
       },
       {
         "key": "inn:302335926",
-        "name": "Компания 5223",
+        "name": "Компания 5225",
         "shared_tenders": 14
       },
       {
         "key": "inn:203611079",
         "name": "Компания 1721",
-        "shared_tenders": 9
+        "shared_tenders": 11
       },
       {
         "key": "inn:300987457",
-        "name": "Компания 3800",
-        "shared_tenders": 2
+        "name": "Компания 3801",
+        "shared_tenders": 4
       },
       {
         "key": "inn:310036234",
-        "name": "Компания 19923",
-        "shared_tenders": 2
+        "name": "Компания 19934",
+        "shared_tenders": 4
       }
     ],
     "tenders": [
       {
-        "tender_id": "522980",
-        "date": "2026-11-27",
-        "is_winner": true,
-        "risk": 29,
+        "tender_id": "523956",
+        "date": "2026-12-03",
+        "is_winner": false,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "523378",
+        "date": "2026-12-03",
+        "is_winner": false,
+        "risk": 0,
         "level": "low"
       },
       {
         "tender_id": "522909",
         "date": "2026-11-27",
         "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "522933",
-        "date": "2026-11-27",
-        "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "523173",
         "date": "2026-11-27",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "521179",
-        "date": "2026-11-13",
-        "is_winner": false,
-        "risk": 29,
+        "tender_id": "522933",
+        "date": "2026-11-27",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "522980",
+        "date": "2026-11-27",
+        "is_winner": true,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "521181",
         "date": "2026-11-13",
         "is_winner": true,
-        "risk": 28,
+        "risk": 20,
+        "level": "low"
+      },
+      {
+        "tender_id": "521179",
+        "date": "2026-11-13",
+        "is_winner": false,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "519672",
         "date": "2026-11-10",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "514877",
         "date": "2026-10-13",
         "is_winner": true,
-        "risk": 77,
+        "risk": 78,
         "level": "high"
       },
       {
         "tender_id": "513788",
         "date": "2026-10-07",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "512027",
         "date": "2026-09-28",
         "is_winner": true,
-        "risk": 86,
+        "risk": 87,
         "level": "high"
       },
       {
-        "tender_id": "499331",
+        "tender_id": "499300",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499348",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499135",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499355",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499390",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499439",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499385",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499464",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499399",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499311",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499336",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 65,
-        "level": "high"
-      },
-      {
-        "tender_id": "499343",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "499302",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "499315",
+        "tender_id": "499355",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499334",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499464",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499390",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499135",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499336",
         "date": "2026-07-13",
         "is_winner": false,
         "risk": 66,
         "level": "high"
       },
       {
-        "tender_id": "499334",
+        "tender_id": "499348",
         "date": "2026-07-13",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "499300",
+        "tender_id": "499399",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499315",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499331",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "499439",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499352",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499346",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499385",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499343",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499311",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 67,
+        "level": "high"
       },
       {
         "tender_id": "499195",
@@ -2750,109 +2788,88 @@
         "level": "low"
       },
       {
-        "tender_id": "499352",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499346",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "498730",
-        "date": "2026-07-06",
-        "is_winner": false,
-        "risk": 40,
-        "level": "medium"
-      },
-      {
         "tender_id": "498721",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "498939",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 52,
+        "level": "medium"
       },
       {
         "tender_id": "499024",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
-        "tender_id": "499125",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499032",
+        "tender_id": "498730",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498944",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 42,
+        "risk": 41,
         "level": "medium"
       },
       {
         "tender_id": "498717",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499013",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 41,
+        "level": "medium"
+      },
+      {
+        "tender_id": "498944",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 43,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499125",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498741",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498759",
         "date": "2026-07-06",
         "is_winner": false,
-        "risk": 37,
+        "risk": 38,
         "level": "medium"
       },
       {
-        "tender_id": "499013",
+        "tender_id": "499032",
         "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 40,
-        "level": "medium"
-      },
-      {
-        "tender_id": "498939",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 51,
-        "level": "medium"
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
       },
       {
         "tender_id": "498645",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 41,
+        "risk": 42,
         "level": "medium"
-      },
-      {
-        "tender_id": "494896",
-        "date": "2026-06-12",
-        "is_winner": false,
-        "risk": 80,
-        "level": "high"
       },
       {
         "tender_id": "494912",
@@ -2860,6 +2877,13 @@
         "is_winner": true,
         "risk": 7,
         "level": "low"
+      },
+      {
+        "tender_id": "494896",
+        "date": "2026-06-12",
+        "is_winner": false,
+        "risk": 81,
+        "level": "high"
       },
       {
         "tender_id": "482209",
@@ -2879,14 +2903,7 @@
         "tender_id": "469971",
         "date": "2026-02-18",
         "is_winner": true,
-        "risk": 17,
-        "level": "low"
-      },
-      {
-        "tender_id": "468281",
-        "date": "2026-02-11",
-        "is_winner": true,
-        "risk": 7,
+        "risk": 16,
         "level": "low"
       },
       {
@@ -2894,6 +2911,13 @@
         "date": "2026-02-11",
         "is_winner": true,
         "risk": 19,
+        "level": "low"
+      },
+      {
+        "tender_id": "468281",
+        "date": "2026-02-11",
+        "is_winner": true,
+        "risk": 7,
         "level": "low"
       },
       {
@@ -2953,14 +2977,14 @@
         "level": "low"
       },
       {
-        "tender_id": "434816",
+        "tender_id": "434802",
         "date": "2025-06-09",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "434802",
+        "tender_id": "434816",
         "date": "2025-06-09",
         "is_winner": true,
         "risk": 0,
@@ -3009,14 +3033,7 @@
         "level": "low"
       },
       {
-        "tender_id": "423783",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423854",
+        "tender_id": "424001",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
@@ -3030,15 +3047,15 @@
         "level": "low"
       },
       {
-        "tender_id": "424001",
+        "tender_id": "423854",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "424022",
-        "date": "2025-04-24",
+        "tender_id": "423783",
+        "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -3065,15 +3082,15 @@
         "level": "low"
       },
       {
-        "tender_id": "413662",
-        "date": "2025-02-19",
+        "tender_id": "424022",
+        "date": "2025-04-24",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "411761",
-        "date": "2025-02-08",
+        "tender_id": "413662",
+        "date": "2025-02-19",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -3086,7 +3103,7 @@
         "level": "low"
       },
       {
-        "tender_id": "411759",
+        "tender_id": "411761",
         "date": "2025-02-08",
         "is_winner": true,
         "risk": 0,
@@ -3100,7 +3117,14 @@
         "level": "low"
       },
       {
-        "tender_id": "411691",
+        "tender_id": "411759",
+        "date": "2025-02-08",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "411683",
         "date": "2025-02-07",
         "is_winner": true,
         "risk": 0,
@@ -3114,7 +3138,7 @@
         "level": "low"
       },
       {
-        "tender_id": "411683",
+        "tender_id": "411691",
         "date": "2025-02-07",
         "is_winner": true,
         "risk": 0,
@@ -3128,14 +3152,21 @@
         "level": "low"
       },
       {
-        "tender_id": "408863",
+        "tender_id": "408865",
         "date": "2025-01-17",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "408865",
+        "tender_id": "408866",
+        "date": "2025-01-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "408863",
         "date": "2025-01-17",
         "is_winner": true,
         "risk": 0,
@@ -3156,20 +3187,6 @@
         "level": "low"
       },
       {
-        "tender_id": "408866",
-        "date": "2025-01-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "406625",
-        "date": "2024-12-20",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
         "tender_id": "407389",
         "date": "2024-12-20",
         "is_winner": true,
@@ -3177,8 +3194,8 @@
         "level": "low"
       },
       {
-        "tender_id": "406627",
-        "date": "2024-12-19",
+        "tender_id": "406625",
+        "date": "2024-12-20",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -3196,19 +3213,779 @@
         "is_winner": true,
         "risk": 0,
         "level": "low"
+      },
+      {
+        "tender_id": "406627",
+        "date": "2024-12-19",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      }
+    ]
+  },
+  "inn:303815786": {
+    "key": "inn:303815786",
+    "name": "Компания 7369",
+    "inn": null,
+    "is_individual": false,
+    "participations": 110,
+    "wins": 89,
+    "win_rate": 0.809,
+    "groups": [
+      "g_14"
+    ],
+    "top_customers": [
+      {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107",
+        "lots": 83
+      },
+      {
+        "key": "inn:202034765",
+        "name": "Заказчик 2891",
+        "lots": 6
+      }
+    ],
+    "co_bidders": [
+      {
+        "key": "inn:310921763",
+        "name": "Компания 21955",
+        "shared_tenders": 26
+      },
+      {
+        "key": "inn:302335926",
+        "name": "Компания 5225",
+        "shared_tenders": 16
+      },
+      {
+        "key": "inn:310377729",
+        "name": "Компания 20717",
+        "shared_tenders": 3
+      },
+      {
+        "key": "inn:203611079",
+        "name": "Компания 1721",
+        "shared_tenders": 3
+      },
+      {
+        "key": "inn:307930412",
+        "name": "Компания 15154",
+        "shared_tenders": 2
+      }
+    ],
+    "tenders": [
+      {
+        "tender_id": "522909",
+        "date": "2026-11-27",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "522980",
+        "date": "2026-11-27",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "523173",
+        "date": "2026-11-27",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "522933",
+        "date": "2026-11-27",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "514880",
+        "date": "2026-10-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "514891",
+        "date": "2026-10-13",
+        "is_winner": false,
+        "risk": 90,
+        "level": "high"
+      },
+      {
+        "tender_id": "515997",
+        "date": "2026-10-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "514844",
+        "date": "2026-10-13",
+        "is_winner": true,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499302",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499464",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499348",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499331",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499346",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499385",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499300",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499355",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499334",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499390",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499336",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 66,
+        "level": "high"
+      },
+      {
+        "tender_id": "499399",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 67,
+        "level": "high"
+      },
+      {
+        "tender_id": "499439",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499352",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499343",
+        "date": "2026-07-13",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "498730",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 41,
+        "level": "medium"
+      },
+      {
+        "tender_id": "498759",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 38,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499088",
+        "date": "2026-07-06",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "498721",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499024",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "498717",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "498768",
+        "date": "2026-07-06",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "498741",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "499032",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "494906",
+        "date": "2026-06-12",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "489900",
+        "date": "2026-06-04",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "489917",
+        "date": "2026-06-03",
+        "is_winner": true,
+        "risk": 33,
+        "level": "low"
+      },
+      {
+        "tender_id": "488264",
+        "date": "2026-05-25",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "488244",
+        "date": "2026-05-25",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "488438",
+        "date": "2026-05-25",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "488284",
+        "date": "2026-05-25",
+        "is_winner": true,
+        "risk": 30,
+        "level": "low"
+      },
+      {
+        "tender_id": "477578",
+        "date": "2026-04-14",
+        "is_winner": true,
+        "risk": 36,
+        "level": "medium"
+      },
+      {
+        "tender_id": "477261",
+        "date": "2026-04-14",
+        "is_winner": false,
+        "risk": 36,
+        "level": "medium"
+      },
+      {
+        "tender_id": "476474",
+        "date": "2026-04-01",
+        "is_winner": true,
+        "risk": 16,
+        "level": "low"
+      },
+      {
+        "tender_id": "469961",
+        "date": "2026-02-25",
+        "is_winner": true,
+        "risk": 8,
+        "level": "low"
+      },
+      {
+        "tender_id": "469097",
+        "date": "2026-02-11",
+        "is_winner": true,
+        "risk": 16,
+        "level": "low"
+      },
+      {
+        "tender_id": "460419",
+        "date": "2025-11-27",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458456",
+        "date": "2025-11-12",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458021",
+        "date": "2025-11-12",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458352",
+        "date": "2025-11-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458353",
+        "date": "2025-11-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458357",
+        "date": "2025-11-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458355",
+        "date": "2025-11-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458359",
+        "date": "2025-11-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "453300",
+        "date": "2025-10-15",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "450870",
+        "date": "2025-09-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "448231",
+        "date": "2025-09-06",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "443010",
+        "date": "2025-07-29",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "439233",
+        "date": "2025-07-04",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "437042",
+        "date": "2025-06-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "433287",
+        "date": "2025-05-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "433282",
+        "date": "2025-05-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "432106",
+        "date": "2025-05-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "428431",
+        "date": "2025-05-08",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "427260",
+        "date": "2025-05-02",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "427265",
+        "date": "2025-05-02",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "423416",
+        "date": "2025-04-26",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "423506",
+        "date": "2025-04-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "423549",
+        "date": "2025-04-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "423939",
+        "date": "2025-04-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "425911",
+        "date": "2025-04-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "425920",
+        "date": "2025-04-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "423787",
+        "date": "2025-04-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "424097",
+        "date": "2025-04-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "424078",
+        "date": "2025-04-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "424092",
+        "date": "2025-04-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "420920",
+        "date": "2025-04-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416499",
+        "date": "2025-03-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "411862",
+        "date": "2025-02-07",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "411200",
+        "date": "2025-02-03",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "400439",
+        "date": "2024-11-29",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "398164",
+        "date": "2024-11-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "395750",
+        "date": "2024-10-31",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "387949",
+        "date": "2024-09-19",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "372809",
+        "date": "2024-07-10",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "369968",
+        "date": "2024-06-25",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "362495",
+        "date": "2024-06-21",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "362391",
+        "date": "2024-06-21",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "362475",
+        "date": "2024-05-29",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "362183",
+        "date": "2024-05-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "362492",
+        "date": "2024-05-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "362424",
+        "date": "2024-05-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "361190",
+        "date": "2024-05-21",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "343611",
+        "date": "2024-02-23",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "342036",
+        "date": "2024-02-16",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "329027",
+        "date": "2023-12-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "327782",
+        "date": "2023-12-12",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "322200",
+        "date": "2023-11-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "322191",
+        "date": "2023-11-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "318661",
+        "date": "2023-11-15",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "318754",
+        "date": "2023-11-15",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "318553",
+        "date": "2023-11-15",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
       }
     ]
   },
   "inn:307930412": {
     "key": "inn:307930412",
-    "name": "Компания 15148",
+    "name": "Компания 15154",
     "inn": null,
     "is_individual": false,
     "participations": 211,
     "wins": 201,
     "win_rate": 0.953,
     "groups": [
-      "g_15"
+      "g_14"
     ],
     "top_customers": [
       {
@@ -3240,118 +4017,118 @@
       },
       {
         "key": "inn:302335926",
-        "name": "Компания 5223",
+        "name": "Компания 5225",
         "shared_tenders": 5
       },
       {
         "key": "inn:207186691",
-        "name": "Компания 3065",
+        "name": "Компания 3066",
         "shared_tenders": 4
       },
       {
         "key": "inn:309306798",
-        "name": "Компания 18170",
+        "name": "Компания 18180",
         "shared_tenders": 4
       },
       {
         "key": "inn:310377729",
-        "name": "Компания 20706",
+        "name": "Компания 20717",
         "shared_tenders": 4
       },
       {
         "key": "inn:308881505",
-        "name": "Компания 17194",
+        "name": "Компания 17203",
         "shared_tenders": 3
       },
       {
         "key": "inn:303815786",
-        "name": "Компания 7367",
+        "name": "Компания 7369",
         "shared_tenders": 2
       }
     ],
     "tenders": [
       {
-        "tender_id": "515202",
-        "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 90,
-        "level": "high"
-      },
-      {
-        "tender_id": "516010",
+        "tender_id": "514959",
         "date": "2026-10-13",
         "is_winner": true,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "514884",
-        "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 41,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "514975",
         "date": "2026-10-13",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "514969",
+        "date": "2026-10-13",
+        "is_winner": true,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "514884",
+        "date": "2026-10-13",
+        "is_winner": false,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "514907",
         "date": "2026-10-13",
         "is_winner": false,
-        "risk": 90,
+        "risk": 91,
         "level": "high"
       },
       {
-        "tender_id": "514969",
+        "tender_id": "515202",
         "date": "2026-10-13",
-        "is_winner": true,
-        "risk": 41,
-        "level": "medium"
+        "is_winner": false,
+        "risk": 91,
+        "level": "high"
       },
       {
-        "tender_id": "514959",
+        "tender_id": "516010",
         "date": "2026-10-13",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "514368",
         "date": "2026-10-07",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "512035",
         "date": "2026-09-28",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "512030",
         "date": "2026-09-28",
         "is_winner": true,
-        "risk": 45,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "508498",
         "date": "2026-09-04",
         "is_winner": false,
-        "risk": 57,
+        "risk": 58,
         "level": "high"
       },
       {
         "tender_id": "508505",
         "date": "2026-09-04",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -3364,13 +4141,6 @@
       {
         "tender_id": "505725",
         "date": "2026-08-13",
-        "is_winner": false,
-        "risk": 31,
-        "level": "low"
-      },
-      {
-        "tender_id": "505095",
-        "date": "2026-08-11",
         "is_winner": false,
         "risk": 31,
         "level": "low"
@@ -3390,101 +4160,94 @@
         "level": "low"
       },
       {
+        "tender_id": "505095",
+        "date": "2026-08-11",
+        "is_winner": false,
+        "risk": 31,
+        "level": "low"
+      },
+      {
         "tender_id": "499424",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "499188",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 42,
+        "level": "medium"
       },
       {
         "tender_id": "499428",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "499470",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 41,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "499395",
+        "date": "2026-07-13",
+        "is_winner": true,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "499417",
         "date": "2026-07-13",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
-      },
-      {
-        "tender_id": "499395",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499188",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "498937",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "498768",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 45,
-        "level": "medium"
       },
       {
         "tender_id": "499088",
         "date": "2026-07-06",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498748",
         "date": "2026-07-06",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
+      },
+      {
+        "tender_id": "498937",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "498768",
+        "date": "2026-07-06",
+        "is_winner": true,
+        "risk": 46,
+        "level": "medium"
       },
       {
         "tender_id": "498324",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 29,
+        "risk": 30,
         "level": "low"
       },
       {
         "tender_id": "498329",
         "date": "2026-07-03",
         "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "488357",
-        "date": "2026-05-25",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "488257",
-        "date": "2026-05-25",
-        "is_winner": true,
-        "risk": 7,
+        "risk": 30,
         "level": "low"
       },
       {
@@ -3495,22 +4258,22 @@
         "level": "low"
       },
       {
-        "tender_id": "477495",
-        "date": "2026-04-13",
+        "tender_id": "488257",
+        "date": "2026-05-25",
         "is_winner": true,
-        "risk": 19,
+        "risk": 7,
         "level": "low"
       },
       {
-        "tender_id": "476201",
-        "date": "2026-04-01",
-        "is_winner": true,
-        "risk": 48,
-        "level": "medium"
+        "tender_id": "488357",
+        "date": "2026-05-25",
+        "is_winner": false,
+        "risk": 30,
+        "level": "low"
       },
       {
-        "tender_id": "476463",
-        "date": "2026-04-01",
+        "tender_id": "477495",
+        "date": "2026-04-13",
         "is_winner": true,
         "risk": 19,
         "level": "low"
@@ -3521,6 +4284,20 @@
         "is_winner": true,
         "risk": 19,
         "level": "low"
+      },
+      {
+        "tender_id": "476463",
+        "date": "2026-04-01",
+        "is_winner": true,
+        "risk": 19,
+        "level": "low"
+      },
+      {
+        "tender_id": "476201",
+        "date": "2026-04-01",
+        "is_winner": true,
+        "risk": 44,
+        "level": "medium"
       },
       {
         "tender_id": "470976",
@@ -3614,14 +4391,14 @@
         "level": "low"
       },
       {
-        "tender_id": "450638",
+        "tender_id": "450607",
         "date": "2025-09-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "450607",
+        "tender_id": "450638",
         "date": "2025-09-25",
         "is_winner": true,
         "risk": 0,
@@ -3705,20 +4482,6 @@
         "level": "low"
       },
       {
-        "tender_id": "434175",
-        "date": "2025-06-05",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434322",
-        "date": "2025-06-05",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
         "tender_id": "434338",
         "date": "2025-06-05",
         "is_winner": true,
@@ -3733,8 +4496,29 @@
         "level": "low"
       },
       {
+        "tender_id": "434175",
+        "date": "2025-06-05",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434322",
+        "date": "2025-06-05",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "434305",
         "date": "2025-06-05",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "432497",
+        "date": "2025-05-26",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -3748,13 +4532,6 @@
       },
       {
         "tender_id": "432492",
-        "date": "2025-05-26",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "432497",
         "date": "2025-05-26",
         "is_winner": true,
         "risk": 0,
@@ -3796,7 +4573,7 @@
         "level": "low"
       },
       {
-        "tender_id": "422782",
+        "tender_id": "422682",
         "date": "2025-04-26",
         "is_winner": true,
         "risk": 0,
@@ -3810,8 +4587,15 @@
         "level": "low"
       },
       {
-        "tender_id": "422682",
+        "tender_id": "422782",
         "date": "2025-04-26",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "424129",
+        "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -3831,7 +4615,7 @@
         "level": "low"
       },
       {
-        "tender_id": "424129",
+        "tender_id": "423509",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
@@ -3839,13 +4623,6 @@
       },
       {
         "tender_id": "423511",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423509",
         "date": "2025-04-25",
         "is_winner": true,
         "risk": 0,
@@ -3922,7 +4699,7 @@
         "level": "low"
       },
       {
-        "tender_id": "411738",
+        "tender_id": "411554",
         "date": "2025-02-06",
         "is_winner": true,
         "risk": 0,
@@ -3936,6 +4713,13 @@
         "level": "low"
       },
       {
+        "tender_id": "411553",
+        "date": "2025-02-06",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "411551",
         "date": "2025-02-06",
         "is_winner": true,
@@ -3943,21 +4727,14 @@
         "level": "low"
       },
       {
+        "tender_id": "411738",
+        "date": "2025-02-06",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "411550",
-        "date": "2025-02-06",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "411554",
-        "date": "2025-02-06",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "411553",
         "date": "2025-02-06",
         "is_winner": true,
         "risk": 0,
@@ -3972,769 +4749,16 @@
       }
     ]
   },
-  "inn:303815786": {
-    "key": "inn:303815786",
-    "name": "Компания 7367",
-    "inn": null,
-    "is_individual": false,
-    "participations": 110,
-    "wins": 89,
-    "win_rate": 0.809,
-    "groups": [
-      "g_15"
-    ],
-    "top_customers": [
-      {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107",
-        "lots": 83
-      },
-      {
-        "key": "inn:202034765",
-        "name": "Заказчик 2891",
-        "lots": 6
-      }
-    ],
-    "co_bidders": [
-      {
-        "key": "inn:310921763",
-        "name": "Компания 21944",
-        "shared_tenders": 26
-      },
-      {
-        "key": "inn:302335926",
-        "name": "Компания 5223",
-        "shared_tenders": 16
-      },
-      {
-        "key": "inn:310377729",
-        "name": "Компания 20706",
-        "shared_tenders": 3
-      },
-      {
-        "key": "inn:203611079",
-        "name": "Компания 1721",
-        "shared_tenders": 3
-      },
-      {
-        "key": "inn:307930412",
-        "name": "Компания 15148",
-        "shared_tenders": 2
-      }
-    ],
-    "tenders": [
-      {
-        "tender_id": "522980",
-        "date": "2026-11-27",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "522933",
-        "date": "2026-11-27",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "522909",
-        "date": "2026-11-27",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "523173",
-        "date": "2026-11-27",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "514891",
-        "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 89,
-        "level": "high"
-      },
-      {
-        "tender_id": "514880",
-        "date": "2026-10-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "515997",
-        "date": "2026-10-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "514844",
-        "date": "2026-10-13",
-        "is_winner": true,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499348",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499355",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499385",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499464",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499399",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 66,
-        "level": "high"
-      },
-      {
-        "tender_id": "499336",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 65,
-        "level": "high"
-      },
-      {
-        "tender_id": "499343",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499300",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499331",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499390",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499439",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499302",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499334",
-        "date": "2026-07-13",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499352",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499346",
-        "date": "2026-07-13",
-        "is_winner": false,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "498730",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 40,
-        "level": "medium"
-      },
-      {
-        "tender_id": "498721",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499032",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498768",
-        "date": "2026-07-06",
-        "is_winner": false,
-        "risk": 45,
-        "level": "medium"
-      },
-      {
-        "tender_id": "499088",
-        "date": "2026-07-06",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "499024",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498717",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498741",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "498759",
-        "date": "2026-07-06",
-        "is_winner": true,
-        "risk": 37,
-        "level": "medium"
-      },
-      {
-        "tender_id": "494906",
-        "date": "2026-06-12",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "489900",
-        "date": "2026-06-04",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "489917",
-        "date": "2026-06-03",
-        "is_winner": true,
-        "risk": 33,
-        "level": "low"
-      },
-      {
-        "tender_id": "488244",
-        "date": "2026-05-25",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "488264",
-        "date": "2026-05-25",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "488438",
-        "date": "2026-05-25",
-        "is_winner": false,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "488284",
-        "date": "2026-05-25",
-        "is_winner": true,
-        "risk": 29,
-        "level": "low"
-      },
-      {
-        "tender_id": "477578",
-        "date": "2026-04-14",
-        "is_winner": true,
-        "risk": 36,
-        "level": "medium"
-      },
-      {
-        "tender_id": "477261",
-        "date": "2026-04-14",
-        "is_winner": false,
-        "risk": 36,
-        "level": "medium"
-      },
-      {
-        "tender_id": "476474",
-        "date": "2026-04-01",
-        "is_winner": true,
-        "risk": 17,
-        "level": "low"
-      },
-      {
-        "tender_id": "469961",
-        "date": "2026-02-25",
-        "is_winner": true,
-        "risk": 8,
-        "level": "low"
-      },
-      {
-        "tender_id": "469097",
-        "date": "2026-02-11",
-        "is_winner": true,
-        "risk": 17,
-        "level": "low"
-      },
-      {
-        "tender_id": "460419",
-        "date": "2025-11-27",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458021",
-        "date": "2025-11-12",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458456",
-        "date": "2025-11-12",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458355",
-        "date": "2025-11-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458352",
-        "date": "2025-11-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458359",
-        "date": "2025-11-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458357",
-        "date": "2025-11-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458353",
-        "date": "2025-11-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "453300",
-        "date": "2025-10-15",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "450870",
-        "date": "2025-09-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "448231",
-        "date": "2025-09-06",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "443010",
-        "date": "2025-07-29",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "439233",
-        "date": "2025-07-04",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "437042",
-        "date": "2025-06-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "433282",
-        "date": "2025-05-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "433287",
-        "date": "2025-05-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "432106",
-        "date": "2025-05-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "428431",
-        "date": "2025-05-08",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "427265",
-        "date": "2025-05-02",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "427260",
-        "date": "2025-05-02",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423416",
-        "date": "2025-04-26",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423939",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "425911",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423506",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423787",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "423549",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "425920",
-        "date": "2025-04-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "424092",
-        "date": "2025-04-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "420920",
-        "date": "2025-04-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "424078",
-        "date": "2025-04-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "424097",
-        "date": "2025-04-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416499",
-        "date": "2025-03-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "411862",
-        "date": "2025-02-07",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "411200",
-        "date": "2025-02-03",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "400439",
-        "date": "2024-11-29",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "398164",
-        "date": "2024-11-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "395750",
-        "date": "2024-10-31",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "387949",
-        "date": "2024-09-19",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "372809",
-        "date": "2024-07-10",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "369968",
-        "date": "2024-06-25",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "362391",
-        "date": "2024-06-21",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "362495",
-        "date": "2024-06-21",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "362475",
-        "date": "2024-05-29",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "362424",
-        "date": "2024-05-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "362183",
-        "date": "2024-05-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "362492",
-        "date": "2024-05-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "361190",
-        "date": "2024-05-21",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "343611",
-        "date": "2024-02-23",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "342036",
-        "date": "2024-02-16",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "329027",
-        "date": "2023-12-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "327782",
-        "date": "2023-12-12",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "322191",
-        "date": "2023-11-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "322200",
-        "date": "2023-11-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "318754",
-        "date": "2023-11-15",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "318553",
-        "date": "2023-11-15",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "318661",
-        "date": "2023-11-15",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      }
-    ]
-  },
   "inn:307428465": {
     "key": "inn:307428465",
-    "name": "Компания 14204",
+    "name": "Компания 14210",
     "inn": null,
     "is_individual": false,
     "participations": 34,
     "wins": 14,
     "win_rate": 0.412,
     "groups": [
-      "g_16"
+      "g_15"
     ],
     "top_customers": [
       {
@@ -4746,156 +4770,37 @@
     "co_bidders": [
       {
         "key": "inn:309670180",
-        "name": "Компания 18994",
+        "name": "Компания 19004",
         "shared_tenders": 20
       },
       {
         "key": "inn:303474784",
-        "name": "Компания 7136",
+        "name": "Компания 7138",
         "shared_tenders": 9
       },
       {
         "key": "inn:307692574",
-        "name": "Компания 14682",
+        "name": "Компания 14688",
         "shared_tenders": 7
       }
     ],
     "tenders": [
       {
-        "tender_id": "492059",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "494556",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 9,
-        "level": "low"
-      },
-      {
-        "tender_id": "492210",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "490686",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 77,
-        "level": "high"
-      },
-      {
         "tender_id": "492063",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "492746",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 32,
-        "level": "low"
-      },
-      {
-        "tender_id": "492235",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492744",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 48,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492009",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492117",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492525",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "491954",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492162",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "494558",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 9,
-        "level": "low"
-      },
-      {
-        "tender_id": "491974",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "494557",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 9,
-        "level": "low"
-      },
-      {
-        "tender_id": "492113",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
+        "risk": 80,
         "level": "high"
       },
       {
         "tender_id": "492747",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 41,
+        "risk": 35,
         "level": "medium"
       },
       {
-        "tender_id": "492733",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 39,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492033",
+        "tender_id": "492162",
         "date": "2026-06-15",
         "is_winner": false,
         "risk": 100,
@@ -4909,17 +4814,136 @@
         "level": "high"
       },
       {
+        "tender_id": "492525",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492744",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
         "tender_id": "494555",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 14,
+        "risk": 15,
+        "level": "low"
+      },
+      {
+        "tender_id": "492210",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "491954",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492117",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492033",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492746",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 27,
+        "level": "low"
+      },
+      {
+        "tender_id": "494557",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 10,
+        "level": "low"
+      },
+      {
+        "tender_id": "494556",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 10,
+        "level": "low"
+      },
+      {
+        "tender_id": "491974",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492059",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "490686",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 75,
+        "level": "high"
+      },
+      {
+        "tender_id": "492009",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492235",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "494558",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 10,
+        "level": "low"
+      },
+      {
+        "tender_id": "492113",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "492733",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 34,
         "level": "low"
       },
       {
         "tender_id": "489200",
         "date": "2026-06-05",
         "is_winner": true,
-        "risk": 9,
+        "risk": 10,
         "level": "low"
       },
       {
@@ -4933,29 +4957,29 @@
         "tender_id": "473306",
         "date": "2026-03-18",
         "is_winner": true,
-        "risk": 33,
-        "level": "low"
-      },
-      {
-        "tender_id": "473351",
-        "date": "2026-03-18",
-        "is_winner": true,
-        "risk": 7,
+        "risk": 29,
         "level": "low"
       },
       {
         "tender_id": "473343",
         "date": "2026-03-18",
         "is_winner": true,
-        "risk": 33,
+        "risk": 29,
         "level": "low"
       },
       {
-        "tender_id": "473373",
+        "tender_id": "473354",
         "date": "2026-03-18",
         "is_winner": true,
         "risk": 7,
         "level": "low"
+      },
+      {
+        "tender_id": "473472",
+        "date": "2026-03-18",
+        "is_winner": false,
+        "risk": 37,
+        "level": "medium"
       },
       {
         "tender_id": "473358",
@@ -4972,45 +4996,45 @@
         "level": "low"
       },
       {
-        "tender_id": "473354",
+        "tender_id": "473351",
         "date": "2026-03-18",
         "is_winner": true,
         "risk": 7,
         "level": "low"
       },
       {
-        "tender_id": "473472",
+        "tender_id": "473373",
         "date": "2026-03-18",
-        "is_winner": false,
-        "risk": 42,
-        "level": "medium"
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
       },
       {
         "tender_id": "469238",
         "date": "2026-02-27",
         "is_winner": true,
-        "risk": 9,
+        "risk": 8,
         "level": "low"
       },
       {
         "tender_id": "468401",
         "date": "2026-02-05",
         "is_winner": false,
-        "risk": 33,
+        "risk": 29,
         "level": "low"
       }
     ]
   },
   "inn:309670180": {
     "key": "inn:309670180",
-    "name": "Компания 18994",
+    "name": "Компания 19004",
     "inn": null,
     "is_individual": false,
     "participations": 113,
     "wins": 108,
     "win_rate": 0.956,
     "groups": [
-      "g_16"
+      "g_15"
     ],
     "top_customers": [
       {
@@ -5022,117 +5046,250 @@
     "co_bidders": [
       {
         "key": "inn:307428465",
-        "name": "Компания 14204",
+        "name": "Компания 14210",
         "shared_tenders": 20
       },
       {
         "key": "inn:307692574",
-        "name": "Компания 14682",
+        "name": "Компания 14688",
         "shared_tenders": 9
       },
       {
         "key": "inn:303474784",
-        "name": "Компания 7136",
+        "name": "Компания 7138",
         "shared_tenders": 8
       }
     ],
     "tenders": [
       {
-        "tender_id": "523338",
-        "date": "2026-11-17",
-        "is_winner": true,
-        "risk": 40,
-        "level": "medium"
-      },
-      {
         "tender_id": "523341",
         "date": "2026-11-17",
         "is_winner": true,
-        "risk": 40,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "523336",
         "date": "2026-11-17",
         "is_winner": true,
-        "risk": 40,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "523338",
+        "date": "2026-11-17",
+        "is_winner": true,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "523340",
         "date": "2026-11-17",
         "is_winner": true,
-        "risk": 40,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "523342",
         "date": "2026-11-17",
         "is_winner": true,
-        "risk": 40,
+        "risk": 42,
         "level": "medium"
       },
       {
         "tender_id": "509001",
         "date": "2026-09-21",
         "is_winner": true,
-        "risk": 56,
-        "level": "high"
+        "risk": 53,
+        "level": "medium"
       },
       {
         "tender_id": "509002",
         "date": "2026-09-21",
         "is_winner": true,
-        "risk": 100,
+        "risk": 98,
         "level": "high"
       },
       {
         "tender_id": "508983",
         "date": "2026-09-21",
         "is_winner": false,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "493625",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 33,
+        "risk": 32,
         "level": "low"
       },
       {
-        "tender_id": "490686",
+        "tender_id": "493832",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 77,
-        "level": "high"
+        "risk": 26,
+        "level": "low"
       },
       {
-        "tender_id": "492744",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 48,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492671",
+        "tender_id": "492260",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 35,
+        "risk": 37,
         "level": "medium"
       },
       {
         "tender_id": "492746",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 32,
+        "risk": 27,
         "level": "low"
+      },
+      {
+        "tender_id": "492733",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 34,
+        "level": "low"
+      },
+      {
+        "tender_id": "492744",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492498",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "490686",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 75,
+        "level": "high"
+      },
+      {
+        "tender_id": "492063",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "491954",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492117",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "493625",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 34,
+        "level": "low"
+      },
+      {
+        "tender_id": "492210",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 100,
+        "level": "high"
       },
       {
         "tender_id": "492255",
         "date": "2026-06-15",
         "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492747",
+        "date": "2026-06-15",
+        "is_winner": false,
         "risk": 35,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492477",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492484",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492162",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492490",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "493678",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 34,
+        "level": "low"
+      },
+      {
+        "tender_id": "493719",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "493817",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "491941",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492033",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 100,
+        "level": "high"
+      },
+      {
+        "tender_id": "492745",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "492671",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 37,
         "level": "medium"
       },
       {
@@ -5143,52 +5300,10 @@
         "level": "high"
       },
       {
-        "tender_id": "491941",
+        "tender_id": "492113",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492477",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492009",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "493678",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 33,
-        "level": "low"
-      },
-      {
-        "tender_id": "492747",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492733",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 39,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492210",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 100,
+        "risk": 80,
         "level": "high"
       },
       {
@@ -5202,49 +5317,21 @@
         "tender_id": "492245",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "493817",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
+        "risk": 37,
         "level": "medium"
       },
       {
         "tender_id": "493828",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 35,
+        "risk": 37,
         "level": "medium"
       },
       {
-        "tender_id": "492745",
+        "tender_id": "492250",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "492113",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "492484",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "493719",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
+        "risk": 37,
         "level": "medium"
       },
       {
@@ -5255,77 +5342,14 @@
         "level": "high"
       },
       {
-        "tender_id": "493832",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 24,
-        "level": "low"
-      },
-      {
-        "tender_id": "492033",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492498",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492117",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "492162",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 100,
-        "level": "high"
-      },
-      {
         "tender_id": "492059",
         "date": "2026-06-15",
         "is_winner": true,
-        "risk": 83,
+        "risk": 80,
         "level": "high"
       },
       {
-        "tender_id": "492063",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "492260",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492490",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492250",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "491954",
+        "tender_id": "492009",
         "date": "2026-06-15",
         "is_winner": true,
         "risk": 100,
@@ -5335,155 +5359,148 @@
         "tender_id": "489935",
         "date": "2026-06-05",
         "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489953",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489957",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489791",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489946",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489817",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489826",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489794",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489808",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489918",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489933",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489785",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "489847",
-        "date": "2026-06-05",
-        "is_winner": true,
-        "risk": 35,
+        "risk": 37,
         "level": "medium"
       },
       {
         "tender_id": "489820",
         "date": "2026-06-05",
         "is_winner": true,
-        "risk": 35,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489946",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489817",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489953",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
         "level": "medium"
       },
       {
         "tender_id": "489924",
         "date": "2026-06-05",
         "is_winner": true,
-        "risk": 35,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489847",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489794",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489918",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489791",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489957",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489808",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489826",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489933",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "489785",
+        "date": "2026-06-05",
+        "is_winner": true,
+        "risk": 37,
         "level": "medium"
       },
       {
         "tender_id": "477678",
         "date": "2026-04-22",
         "is_winner": true,
-        "risk": 16,
-        "level": "low"
-      },
-      {
-        "tender_id": "477696",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 16,
+        "risk": 15,
         "level": "low"
       },
       {
         "tender_id": "477672",
         "date": "2026-04-22",
         "is_winner": true,
-        "risk": 16,
-        "level": "low"
-      },
-      {
-        "tender_id": "477661",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 16,
+        "risk": 15,
         "level": "low"
       },
       {
         "tender_id": "477691",
         "date": "2026-04-22",
         "is_winner": true,
-        "risk": 16,
+        "risk": 15,
+        "level": "low"
+      },
+      {
+        "tender_id": "477661",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 15,
+        "level": "low"
+      },
+      {
+        "tender_id": "477696",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 15,
         "level": "low"
       },
       {
         "tender_id": "477684",
         "date": "2026-04-22",
         "is_winner": true,
-        "risk": 16,
+        "risk": 15,
         "level": "low"
-      },
-      {
-        "tender_id": "473472",
-        "date": "2026-03-18",
-        "is_winner": true,
-        "risk": 42,
-        "level": "medium"
       },
       {
         "tender_id": "473442",
@@ -5493,10 +5510,38 @@
         "level": "low"
       },
       {
+        "tender_id": "473342",
+        "date": "2026-03-18",
+        "is_winner": true,
+        "risk": 18,
+        "level": "low"
+      },
+      {
+        "tender_id": "473520",
+        "date": "2026-03-18",
+        "is_winner": true,
+        "risk": 15,
+        "level": "low"
+      },
+      {
         "tender_id": "473282",
         "date": "2026-03-18",
         "is_winner": true,
-        "risk": 35,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "473434",
+        "date": "2026-03-18",
+        "is_winner": true,
+        "risk": 18,
+        "level": "low"
+      },
+      {
+        "tender_id": "473472",
+        "date": "2026-03-18",
+        "is_winner": true,
+        "risk": 37,
         "level": "medium"
       },
       {
@@ -5510,39 +5555,32 @@
         "tender_id": "473462",
         "date": "2026-03-18",
         "is_winner": true,
-        "risk": 16,
-        "level": "low"
-      },
-      {
-        "tender_id": "473520",
-        "date": "2026-03-18",
-        "is_winner": true,
-        "risk": 16,
-        "level": "low"
-      },
-      {
-        "tender_id": "473342",
-        "date": "2026-03-18",
-        "is_winner": true,
-        "risk": 18,
+        "risk": 15,
         "level": "low"
       },
       {
         "tender_id": "473290",
         "date": "2026-03-18",
         "is_winner": true,
-        "risk": 16,
+        "risk": 15,
         "level": "low"
       },
       {
-        "tender_id": "473434",
-        "date": "2026-03-18",
+        "tender_id": "468406",
+        "date": "2026-02-05",
         "is_winner": true,
-        "risk": 18,
+        "risk": 12,
         "level": "low"
       },
       {
-        "tender_id": "468403",
+        "tender_id": "468402",
+        "date": "2026-02-05",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "468415",
         "date": "2026-02-05",
         "is_winner": true,
         "risk": 12,
@@ -5556,17 +5594,31 @@
         "level": "low"
       },
       {
-        "tender_id": "468415",
+        "tender_id": "468416",
+        "date": "2026-02-05",
+        "is_winner": true,
+        "risk": 20,
+        "level": "low"
+      },
+      {
+        "tender_id": "468408",
         "date": "2026-02-05",
         "is_winner": true,
         "risk": 12,
         "level": "low"
       },
       {
-        "tender_id": "468407",
+        "tender_id": "468400",
         "date": "2026-02-05",
         "is_winner": true,
-        "risk": 21,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "468399",
+        "date": "2026-02-05",
+        "is_winner": true,
+        "risk": 7,
         "level": "low"
       },
       {
@@ -5584,14 +5636,21 @@
         "level": "low"
       },
       {
-        "tender_id": "466195",
+        "tender_id": "468403",
         "date": "2026-02-05",
         "is_winner": true,
-        "risk": 16,
+        "risk": 12,
         "level": "low"
       },
       {
-        "tender_id": "468402",
+        "tender_id": "466195",
+        "date": "2026-02-05",
+        "is_winner": true,
+        "risk": 15,
+        "level": "low"
+      },
+      {
+        "tender_id": "468398",
         "date": "2026-02-05",
         "is_winner": true,
         "risk": 7,
@@ -5605,10 +5664,17 @@
         "level": "low"
       },
       {
-        "tender_id": "468400",
+        "tender_id": "468412",
         "date": "2026-02-05",
         "is_winner": true,
-        "risk": 7,
+        "risk": 12,
+        "level": "low"
+      },
+      {
+        "tender_id": "468407",
+        "date": "2026-02-05",
+        "is_winner": true,
+        "risk": 20,
         "level": "low"
       },
       {
@@ -5619,59 +5685,10 @@
         "level": "low"
       },
       {
-        "tender_id": "468408",
-        "date": "2026-02-05",
-        "is_winner": true,
-        "risk": 12,
-        "level": "low"
-      },
-      {
-        "tender_id": "468406",
-        "date": "2026-02-05",
-        "is_winner": true,
-        "risk": 12,
-        "level": "low"
-      },
-      {
         "tender_id": "468401",
         "date": "2026-02-05",
         "is_winner": true,
-        "risk": 33,
-        "level": "low"
-      },
-      {
-        "tender_id": "468399",
-        "date": "2026-02-05",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "468398",
-        "date": "2026-02-05",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "468416",
-        "date": "2026-02-05",
-        "is_winner": true,
-        "risk": 21,
-        "level": "low"
-      },
-      {
-        "tender_id": "468412",
-        "date": "2026-02-05",
-        "is_winner": true,
-        "risk": 12,
-        "level": "low"
-      },
-      {
-        "tender_id": "340377",
-        "date": "2024-06-21",
-        "is_winner": true,
-        "risk": 0,
+        "risk": 29,
         "level": "low"
       },
       {
@@ -5689,7 +5706,14 @@
         "level": "low"
       },
       {
-        "tender_id": "322086",
+        "tender_id": "340377",
+        "date": "2024-06-21",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "320194",
         "date": "2023-11-30",
         "is_winner": true,
         "risk": 0,
@@ -5703,21 +5727,14 @@
         "level": "low"
       },
       {
-        "tender_id": "320194",
+        "tender_id": "322086",
         "date": "2023-11-30",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "306968",
-        "date": "2023-10-20",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "306883",
+        "tender_id": "306870",
         "date": "2023-10-20",
         "is_winner": true,
         "risk": 0,
@@ -5731,609 +5748,15 @@
         "level": "low"
       },
       {
-        "tender_id": "306849",
+        "tender_id": "306883",
         "date": "2023-10-20",
         "is_winner": true,
         "risk": 0,
         "level": "low"
-      }
-    ]
-  },
-  "inn:303474784": {
-    "key": "inn:303474784",
-    "name": "Компания 7136",
-    "inn": null,
-    "is_individual": false,
-    "participations": 79,
-    "wins": 74,
-    "win_rate": 0.937,
-    "groups": [
-      "g_16"
-    ],
-    "top_customers": [
-      {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073",
-        "lots": 70
-      },
-      {
-        "key": "inn:204808298",
-        "name": "Заказчик 3942",
-        "lots": 4
-      }
-    ],
-    "co_bidders": [
-      {
-        "key": "inn:307692574",
-        "name": "Компания 14682",
-        "shared_tenders": 22
-      },
-      {
-        "key": "inn:307428465",
-        "name": "Компания 14204",
-        "shared_tenders": 9
-      },
-      {
-        "key": "inn:309670180",
-        "name": "Компания 18994",
-        "shared_tenders": 8
-      },
-      {
-        "key": "inn:207207205",
-        "name": "Компания 3097",
-        "shared_tenders": 6
-      }
-    ],
-    "tenders": [
-      {
-        "tender_id": "520621",
-        "date": "2026-11-10",
-        "is_winner": true,
-        "risk": 60,
-        "level": "high"
-      },
-      {
-        "tender_id": "520601",
-        "date": "2026-11-10",
-        "is_winner": true,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "520589",
-        "date": "2026-11-10",
-        "is_winner": true,
-        "risk": 54,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513114",
-        "date": "2026-10-12",
-        "is_winner": true,
-        "risk": 43,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513115",
-        "date": "2026-10-12",
-        "is_winner": true,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513112",
-        "date": "2026-10-12",
-        "is_winner": true,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513375",
-        "date": "2026-10-12",
-        "is_winner": true,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513357",
-        "date": "2026-10-12",
-        "is_winner": true,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "508983",
-        "date": "2026-09-21",
-        "is_winner": true,
-        "risk": 35,
-        "level": "medium"
-      },
-      {
-        "tender_id": "494034",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 50,
-        "level": "medium"
-      },
-      {
-        "tender_id": "494068",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 62,
-        "level": "high"
-      },
-      {
-        "tender_id": "492744",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 48,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492113",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "493939",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 69,
-        "level": "high"
-      },
-      {
-        "tender_id": "492746",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 32,
-        "level": "low"
-      },
-      {
-        "tender_id": "494127",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 50,
-        "level": "medium"
-      },
-      {
-        "tender_id": "493985",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 50,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492059",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "492063",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "494161",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 50,
-        "level": "medium"
-      },
-      {
-        "tender_id": "494169",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 18,
-        "level": "low"
-      },
-      {
-        "tender_id": "492747",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 41,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492733",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 39,
-        "level": "medium"
-      },
-      {
-        "tender_id": "493949",
-        "date": "2026-06-15",
-        "is_winner": true,
-        "risk": 50,
-        "level": "medium"
-      },
-      {
-        "tender_id": "477641",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "477645",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "478572",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "477666",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "477656",
-        "date": "2026-04-22",
-        "is_winner": true,
-        "risk": 7,
-        "level": "low"
-      },
-      {
-        "tender_id": "473306",
-        "date": "2026-03-18",
-        "is_winner": false,
-        "risk": 33,
-        "level": "low"
-      },
-      {
-        "tender_id": "473343",
-        "date": "2026-03-18",
-        "is_winner": false,
-        "risk": 33,
-        "level": "low"
-      },
-      {
-        "tender_id": "458215",
-        "date": "2025-11-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458323",
-        "date": "2025-11-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458311",
-        "date": "2025-11-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458307",
-        "date": "2025-11-24",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458423",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458434",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458425",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458444",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458338",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458446",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458429",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "458335",
-        "date": "2025-11-18",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "450854",
-        "date": "2025-10-09",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "450869",
-        "date": "2025-10-08",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "450914",
-        "date": "2025-10-08",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "450862",
-        "date": "2025-10-08",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "450832",
-        "date": "2025-10-08",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434938",
-        "date": "2025-07-23",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434905",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "436603",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434940",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434928",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434916",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434943",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "434907",
-        "date": "2025-07-22",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "421998",
-        "date": "2025-04-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416779",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416744",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416698",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416750",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416747",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416714",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416733",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "416788",
-        "date": "2025-03-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "322054",
-        "date": "2023-11-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "322032",
-        "date": "2023-11-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "322067",
-        "date": "2023-11-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "322036",
-        "date": "2023-11-30",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "274600",
-        "date": "2023-07-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "274597",
-        "date": "2023-07-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "274616",
-        "date": "2023-07-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "258700",
-        "date": "2023-05-29",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "258716",
-        "date": "2023-05-29",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "258682",
-        "date": "2023-05-29",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "189095",
-        "date": "2022-11-19",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "118882",
-        "date": "2022-07-20",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "72496",
-        "date": "2022-04-28",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
       },
       {
-        "tender_id": "72708",
-        "date": "2022-04-28",
+        "tender_id": "306897",
+        "date": "2023-10-20",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -6342,14 +5765,14 @@
   },
   "inn:207207205": {
     "key": "inn:207207205",
-    "name": "Компания 3097",
+    "name": "Компания 3098",
     "inn": null,
     "is_individual": false,
     "participations": 53,
     "wins": 47,
     "win_rate": 0.887,
     "groups": [
-      "g_16"
+      "g_15"
     ],
     "top_customers": [
       {
@@ -6381,36 +5804,36 @@
     "co_bidders": [
       {
         "key": "inn:303474784",
-        "name": "Компания 7136",
+        "name": "Компания 7138",
         "shared_tenders": 6
       },
       {
         "key": "inn:307692574",
-        "name": "Компания 14682",
+        "name": "Компания 14688",
         "shared_tenders": 6
       }
     ],
     "tenders": [
       {
-        "tender_id": "520601",
-        "date": "2026-11-10",
-        "is_winner": false,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "520589",
+        "tender_id": "520621",
         "date": "2026-11-10",
         "is_winner": false,
         "risk": 54,
         "level": "medium"
       },
       {
-        "tender_id": "520621",
+        "tender_id": "520589",
         "date": "2026-11-10",
         "is_winner": false,
-        "risk": 60,
-        "level": "high"
+        "risk": 49,
+        "level": "medium"
+      },
+      {
+        "tender_id": "520601",
+        "date": "2026-11-10",
+        "is_winner": false,
+        "risk": 46,
+        "level": "medium"
       },
       {
         "tender_id": "518000",
@@ -6420,24 +5843,24 @@
         "level": "low"
       },
       {
-        "tender_id": "513112",
-        "date": "2026-10-12",
-        "is_winner": false,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
         "tender_id": "513114",
         "date": "2026-10-12",
         "is_winner": false,
-        "risk": 43,
+        "risk": 38,
+        "level": "medium"
+      },
+      {
+        "tender_id": "513112",
+        "date": "2026-10-12",
+        "is_winner": false,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "513357",
         "date": "2026-10-12",
         "is_winner": false,
-        "risk": 52,
+        "risk": 46,
         "level": "medium"
       },
       {
@@ -6462,13 +5885,6 @@
         "level": "low"
       },
       {
-        "tender_id": "475009",
-        "date": "2026-03-27",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
         "tender_id": "475013",
         "date": "2026-03-27",
         "is_winner": true,
@@ -6483,8 +5899,29 @@
         "level": "low"
       },
       {
+        "tender_id": "475009",
+        "date": "2026-03-27",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "475017",
         "date": "2026-03-27",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "469241",
+        "date": "2026-02-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "469247",
+        "date": "2026-02-17",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -6504,22 +5941,15 @@
         "level": "low"
       },
       {
-        "tender_id": "469241",
-        "date": "2026-02-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "469247",
-        "date": "2026-02-17",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
         "tender_id": "469239",
         "date": "2026-02-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "464934",
+        "date": "2025-12-22",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -6532,8 +5962,8 @@
         "level": "low"
       },
       {
-        "tender_id": "464934",
-        "date": "2025-12-22",
+        "tender_id": "464079",
+        "date": "2025-12-19",
         "is_winner": true,
         "risk": 0,
         "level": "low"
@@ -6553,21 +5983,7 @@
         "level": "low"
       },
       {
-        "tender_id": "464079",
-        "date": "2025-12-19",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "460701",
-        "date": "2025-12-11",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "460698",
+        "tender_id": "460700",
         "date": "2025-12-11",
         "is_winner": true,
         "risk": 0,
@@ -6581,7 +5997,14 @@
         "level": "low"
       },
       {
-        "tender_id": "460700",
+        "tender_id": "460698",
+        "date": "2025-12-11",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "460701",
         "date": "2025-12-11",
         "is_winner": true,
         "risk": 0,
@@ -6651,14 +6074,14 @@
         "level": "low"
       },
       {
-        "tender_id": "194532",
+        "tender_id": "196255",
         "date": "2022-12-02",
         "is_winner": true,
         "risk": 0,
         "level": "low"
       },
       {
-        "tender_id": "196255",
+        "tender_id": "194532",
         "date": "2022-12-02",
         "is_winner": true,
         "risk": 0,
@@ -6679,6 +6102,13 @@
         "level": "low"
       },
       {
+        "tender_id": "180718",
+        "date": "2022-11-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
         "tender_id": "180731",
         "date": "2022-11-14",
         "is_winner": true,
@@ -6687,13 +6117,6 @@
       },
       {
         "tender_id": "180739",
-        "date": "2022-11-14",
-        "is_winner": true,
-        "risk": 0,
-        "level": "low"
-      },
-      {
-        "tender_id": "180718",
         "date": "2022-11-14",
         "is_winner": true,
         "risk": 0,
@@ -6766,14 +6189,14 @@
   },
   "inn:307692574": {
     "key": "inn:307692574",
-    "name": "Компания 14682",
+    "name": "Компания 14688",
     "inn": null,
     "is_individual": false,
     "participations": 29,
     "wins": 5,
     "win_rate": 0.172,
     "groups": [
-      "g_16"
+      "g_15"
     ],
     "top_customers": [
       {
@@ -6790,22 +6213,22 @@
     "co_bidders": [
       {
         "key": "inn:303474784",
-        "name": "Компания 7136",
+        "name": "Компания 7138",
         "shared_tenders": 22
       },
       {
         "key": "inn:309670180",
-        "name": "Компания 18994",
+        "name": "Компания 19004",
         "shared_tenders": 9
       },
       {
         "key": "inn:307428465",
-        "name": "Компания 14204",
+        "name": "Компания 14210",
         "shared_tenders": 7
       },
       {
         "key": "inn:207207205",
-        "name": "Компания 3097",
+        "name": "Компания 3098",
         "shared_tenders": 6
       }
     ],
@@ -6814,172 +6237,172 @@
         "tender_id": "520601",
         "date": "2026-11-10",
         "is_winner": false,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "520589",
-        "date": "2026-11-10",
-        "is_winner": false,
-        "risk": 54,
+        "risk": 46,
         "level": "medium"
       },
       {
         "tender_id": "520621",
         "date": "2026-11-10",
         "is_winner": false,
-        "risk": 60,
-        "level": "high"
-      },
-      {
-        "tender_id": "513114",
-        "date": "2026-10-12",
-        "is_winner": false,
-        "risk": 43,
+        "risk": 54,
         "level": "medium"
       },
       {
-        "tender_id": "513115",
-        "date": "2026-10-12",
+        "tender_id": "520589",
+        "date": "2026-11-10",
         "is_winner": false,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513112",
-        "date": "2026-10-12",
-        "is_winner": false,
-        "risk": 52,
-        "level": "medium"
-      },
-      {
-        "tender_id": "513357",
-        "date": "2026-10-12",
-        "is_winner": false,
-        "risk": 52,
+        "risk": 49,
         "level": "medium"
       },
       {
         "tender_id": "513375",
         "date": "2026-10-12",
         "is_winner": false,
-        "risk": 41,
+        "risk": 37,
         "level": "medium"
       },
       {
-        "tender_id": "509001",
-        "date": "2026-09-21",
+        "tender_id": "513357",
+        "date": "2026-10-12",
         "is_winner": false,
-        "risk": 56,
-        "level": "high"
-      },
-      {
-        "tender_id": "509002",
-        "date": "2026-09-21",
-        "is_winner": false,
-        "risk": 100,
-        "level": "high"
-      },
-      {
-        "tender_id": "494127",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 50,
+        "risk": 46,
         "level": "medium"
       },
       {
-        "tender_id": "492059",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "493939",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 69,
-        "level": "high"
-      },
-      {
-        "tender_id": "492063",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 83,
-        "level": "high"
-      },
-      {
-        "tender_id": "494034",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 50,
-        "level": "medium"
-      },
-      {
-        "tender_id": "492746",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 32,
-        "level": "low"
-      },
-      {
-        "tender_id": "494068",
-        "date": "2026-06-15",
-        "is_winner": false,
-        "risk": 62,
-        "level": "high"
-      },
-      {
-        "tender_id": "492744",
-        "date": "2026-06-15",
+        "tender_id": "513115",
+        "date": "2026-10-12",
         "is_winner": false,
         "risk": 48,
         "level": "medium"
       },
       {
-        "tender_id": "494161",
-        "date": "2026-06-15",
+        "tender_id": "513114",
+        "date": "2026-10-12",
         "is_winner": false,
-        "risk": 50,
+        "risk": 38,
         "level": "medium"
       },
       {
-        "tender_id": "493985",
-        "date": "2026-06-15",
+        "tender_id": "513112",
+        "date": "2026-10-12",
         "is_winner": false,
-        "risk": 50,
+        "risk": 46,
         "level": "medium"
       },
       {
-        "tender_id": "492113",
+        "tender_id": "509002",
+        "date": "2026-09-21",
+        "is_winner": false,
+        "risk": 98,
+        "level": "high"
+      },
+      {
+        "tender_id": "509001",
+        "date": "2026-09-21",
+        "is_winner": false,
+        "risk": 53,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492063",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 83,
+        "risk": 80,
         "level": "high"
       },
       {
         "tender_id": "492747",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 41,
+        "risk": 35,
         "level": "medium"
+      },
+      {
+        "tender_id": "492744",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492746",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 27,
+        "level": "low"
+      },
+      {
+        "tender_id": "494068",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 57,
+        "level": "high"
       },
       {
         "tender_id": "492733",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 39,
+        "risk": 34,
+        "level": "low"
+      },
+      {
+        "tender_id": "492059",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "494034",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 45,
         "level": "medium"
+      },
+      {
+        "tender_id": "493985",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "493939",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 65,
+        "level": "high"
       },
       {
         "tender_id": "493949",
         "date": "2026-06-15",
         "is_winner": false,
-        "risk": 50,
+        "risk": 45,
         "level": "medium"
       },
       {
-        "tender_id": "187630",
+        "tender_id": "494161",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "494127",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492113",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "187653",
         "date": "2022-11-18",
         "is_winner": true,
         "risk": 0,
@@ -7000,7 +6423,7 @@
         "level": "low"
       },
       {
-        "tender_id": "187653",
+        "tender_id": "187630",
         "date": "2022-11-18",
         "is_winner": true,
         "risk": 0,
@@ -7009,6 +6432,607 @@
       {
         "tender_id": "40570",
         "date": "2022-03-09",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      }
+    ]
+  },
+  "inn:303474784": {
+    "key": "inn:303474784",
+    "name": "Компания 7138",
+    "inn": null,
+    "is_individual": false,
+    "participations": 79,
+    "wins": 74,
+    "win_rate": 0.937,
+    "groups": [
+      "g_15"
+    ],
+    "top_customers": [
+      {
+        "key": "inn:305666630",
+        "name": "Заказчик 6073",
+        "lots": 70
+      },
+      {
+        "key": "inn:204808298",
+        "name": "Заказчик 3942",
+        "lots": 4
+      }
+    ],
+    "co_bidders": [
+      {
+        "key": "inn:307692574",
+        "name": "Компания 14688",
+        "shared_tenders": 22
+      },
+      {
+        "key": "inn:307428465",
+        "name": "Компания 14210",
+        "shared_tenders": 9
+      },
+      {
+        "key": "inn:309670180",
+        "name": "Компания 19004",
+        "shared_tenders": 8
+      },
+      {
+        "key": "inn:207207205",
+        "name": "Компания 3098",
+        "shared_tenders": 6
+      }
+    ],
+    "tenders": [
+      {
+        "tender_id": "520589",
+        "date": "2026-11-10",
+        "is_winner": true,
+        "risk": 49,
+        "level": "medium"
+      },
+      {
+        "tender_id": "520621",
+        "date": "2026-11-10",
+        "is_winner": true,
+        "risk": 54,
+        "level": "medium"
+      },
+      {
+        "tender_id": "520601",
+        "date": "2026-11-10",
+        "is_winner": true,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "513114",
+        "date": "2026-10-12",
+        "is_winner": true,
+        "risk": 38,
+        "level": "medium"
+      },
+      {
+        "tender_id": "513112",
+        "date": "2026-10-12",
+        "is_winner": true,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "513375",
+        "date": "2026-10-12",
+        "is_winner": true,
+        "risk": 37,
+        "level": "medium"
+      },
+      {
+        "tender_id": "513357",
+        "date": "2026-10-12",
+        "is_winner": true,
+        "risk": 46,
+        "level": "medium"
+      },
+      {
+        "tender_id": "513115",
+        "date": "2026-10-12",
+        "is_winner": true,
+        "risk": 48,
+        "level": "medium"
+      },
+      {
+        "tender_id": "508983",
+        "date": "2026-09-21",
+        "is_winner": true,
+        "risk": 32,
+        "level": "low"
+      },
+      {
+        "tender_id": "492747",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 35,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492746",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 27,
+        "level": "low"
+      },
+      {
+        "tender_id": "494169",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 18,
+        "level": "low"
+      },
+      {
+        "tender_id": "493939",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 65,
+        "level": "high"
+      },
+      {
+        "tender_id": "492733",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 34,
+        "level": "low"
+      },
+      {
+        "tender_id": "492744",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 42,
+        "level": "medium"
+      },
+      {
+        "tender_id": "494068",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 57,
+        "level": "high"
+      },
+      {
+        "tender_id": "494034",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "494127",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492063",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "493985",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "492113",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "492059",
+        "date": "2026-06-15",
+        "is_winner": false,
+        "risk": 80,
+        "level": "high"
+      },
+      {
+        "tender_id": "493949",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "494161",
+        "date": "2026-06-15",
+        "is_winner": true,
+        "risk": 45,
+        "level": "medium"
+      },
+      {
+        "tender_id": "477666",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "477641",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "477645",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "478572",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "477656",
+        "date": "2026-04-22",
+        "is_winner": true,
+        "risk": 7,
+        "level": "low"
+      },
+      {
+        "tender_id": "473306",
+        "date": "2026-03-18",
+        "is_winner": false,
+        "risk": 29,
+        "level": "low"
+      },
+      {
+        "tender_id": "473343",
+        "date": "2026-03-18",
+        "is_winner": false,
+        "risk": 29,
+        "level": "low"
+      },
+      {
+        "tender_id": "458307",
+        "date": "2025-11-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458311",
+        "date": "2025-11-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458323",
+        "date": "2025-11-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458215",
+        "date": "2025-11-24",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458338",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458434",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458444",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458429",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458423",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458446",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458425",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "458335",
+        "date": "2025-11-18",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "450854",
+        "date": "2025-10-09",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "450862",
+        "date": "2025-10-08",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "450914",
+        "date": "2025-10-08",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "450832",
+        "date": "2025-10-08",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "450869",
+        "date": "2025-10-08",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434938",
+        "date": "2025-07-23",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434916",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434905",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434940",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434907",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434943",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "434928",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "436603",
+        "date": "2025-07-22",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "421998",
+        "date": "2025-04-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416747",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416744",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416733",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416714",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416698",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416779",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416750",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "416788",
+        "date": "2025-03-14",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "322054",
+        "date": "2023-11-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "322067",
+        "date": "2023-11-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "322036",
+        "date": "2023-11-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "322032",
+        "date": "2023-11-30",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "274597",
+        "date": "2023-07-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "274616",
+        "date": "2023-07-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "274600",
+        "date": "2023-07-17",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "258700",
+        "date": "2023-05-29",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "258682",
+        "date": "2023-05-29",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "258716",
+        "date": "2023-05-29",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "189095",
+        "date": "2022-11-19",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "118882",
+        "date": "2022-07-20",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "72496",
+        "date": "2022-04-28",
+        "is_winner": true,
+        "risk": 0,
+        "level": "low"
+      },
+      {
+        "tender_id": "72708",
+        "date": "2022-04-28",
         "is_winner": true,
         "risk": 0,
         "level": "low"

@@ -1,30 +1,34 @@
 {
   "period": {
-    "from": "2025-12-02",
-    "to": "2026-12-02"
+    "from": "2025-12-03",
+    "to": "2026-12-03"
   },
-  "deals": 15644,
-  "tenders_with_bids": 2967,
+  "deals": 15899,
+  "tenders_with_bids": 3056,
   "alerts": {
-    "high": 403,
-    "medium": 507,
-    "low": 8104
+    "high": 409,
+    "medium": 531,
+    "low": 14229
   },
-  "overpay_total_uzs": 84507978612,
+  "overpay_total_uzs": 84944900339,
   "overpay_range_uzs": [
-    23746383303,
-    179102191883
+    23827485575,
+    180128437992
   ],
-  "share_near_start": 0.3362,
-  "share_1_2_bidders": 0.5446,
+  "share_near_start": 0.3361,
+  "share_1_2_bidders": 0.5449,
   "top_categories": [
     {
       "category": "Услуги и консалтинг",
-      "alerts_high": 148
+      "alerts_high": 146
     },
     {
       "category": "Проектирование и изыскания",
-      "alerts_high": 68
+      "alerts_high": 67
+    },
+    {
+      "category": "Продукты питания",
+      "alerts_high": 37
     },
     {
       "category": "ИТ и связь",
@@ -32,23 +36,20 @@
     },
     {
       "category": "Прочее",
-      "alerts_high": 32
-    },
-    {
-      "category": "Продукты питания",
-      "alerts_high": 30
-    },
-    {
-      "category": "Дороги и благоустройство улиц",
-      "alerts_high": 17
-    },
-    {
-      "category": "Энергетика и коммунальные",
-      "alerts_high": 16
+      "alerts_high": 31
     },
     {
       "category": "Строительные материалы",
-      "alerts_high": 14
+      "alerts_high": 16
+    },
+    {
+      "category": "Дороги и благоустройство улиц",
+      "alerts_high": 16
+    },
+    {
+      "category": "Ремонт",
+      "alerts_high": 16
     }
-  ]
+  ],
+  "new_since_last_run": 49
 }

@@ -1,38 +1,6 @@
 {
-  "total": 910,
+  "total": 940,
   "items": [
-    {
-      "tender_id": "482439",
-      "date": "2026-05-04",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
-      },
-      "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
-      },
-      "start_price": 47143886,
-      "contract_price": 47000012,
-      "n_bidders": 3,
-      "risk": 100,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 5295805,
-      "group_id": "g_39",
-      "feedback": null
-    },
     {
       "tender_id": "494143",
       "date": "2026-06-10",
@@ -44,7 +12,7 @@
       },
       "winner": {
         "key": "inn:307834024",
-        "name": "Компания 14940"
+        "name": "Компания 14946"
       },
       "start_price": 175392000,
       "contract_price": 174720000,
@@ -62,8 +30,9 @@
         "customer_lock"
       ],
       "overpay_uzs": 19565538,
-      "group_id": "g_39",
-      "feedback": null
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492525",
@@ -76,7 +45,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 155000000,
       "contract_price": 155000000,
@@ -93,9 +62,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 25665365,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 26597633,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492235",
@@ -108,7 +78,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 80000000,
       "contract_price": 80000000,
@@ -125,9 +95,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 13246640,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 13727811,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492210",
@@ -140,7 +111,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 53000000,
       "contract_price": 53000000,
@@ -157,9 +128,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 8775899,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 9094675,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492162",
@@ -172,7 +144,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 73000000,
       "contract_price": 73000000,
@@ -189,9 +161,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 12087559,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 12526627,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492117",
@@ -204,7 +177,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 95000000,
       "contract_price": 95000000,
@@ -221,9 +194,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 15730385,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 16301775,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492033",
@@ -236,7 +210,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 85000000,
       "contract_price": 85000000,
@@ -253,9 +227,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 14074555,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 14585799,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "492009",
@@ -268,7 +243,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 77000000,
       "contract_price": 77000000,
@@ -285,9 +260,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 12749891,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 13213018,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "491974",
@@ -300,7 +276,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 69000000,
       "contract_price": 69000000,
@@ -317,9 +293,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 11425227,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 11840237,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "491954",
@@ -332,7 +309,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 73000000,
       "contract_price": 73000000,
@@ -349,9 +326,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 12087559,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 12526627,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "491941",
@@ -364,7 +342,7 @@
       },
       "winner": {
         "key": "inn:309670180",
-        "name": "Компания 18994"
+        "name": "Компания 19004"
       },
       "start_price": 51000000,
       "contract_price": 51000000,
@@ -381,41 +359,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 8444733,
-      "group_id": "g_16",
-      "feedback": null
-    },
-    {
-      "tender_id": "497687",
-      "date": "2026-06-30",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
-      },
-      "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
-      },
-      "start_price": 178554270,
-      "contract_price": 178080000,
-      "n_bidders": 2,
-      "risk": 100,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "customer_lock"
-      ],
-      "overpay_uzs": 20128146,
-      "group_id": "g_39",
-      "feedback": null
+      "overpay_uzs": 8751479,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "504055",
@@ -428,7 +375,7 @@
       },
       "winner": {
         "key": "inn:300973127",
-        "name": "Компания 3784"
+        "name": "Компания 3785"
       },
       "start_price": 618000,
       "contract_price": 618000,
@@ -446,72 +393,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 389831,
-      "group_id": "g_6",
-      "feedback": null
-    },
-    {
-      "tender_id": "503897",
-      "date": "2026-08-06",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
-      },
-      "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
-      },
-      "start_price": 173308188,
-      "contract_price": 172816000,
-      "n_bidders": 2,
-      "risk": 100,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 19504911,
-      "group_id": "g_39",
-      "feedback": null
-    },
-    {
-      "tender_id": "509002",
-      "date": "2026-09-21",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
-      "customer": {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073"
-      },
-      "winner": {
-        "key": "inn:309670180",
-        "name": "Компания 18994"
-      },
-      "start_price": 58000000,
-      "contract_price": 50000000,
-      "n_bidders": 2,
-      "risk": 100,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "pair_concentration"
-      ],
-      "overpay_uzs": 1603814,
-      "group_id": "g_16",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "505608",
@@ -524,12 +408,12 @@
       },
       "winner": {
         "key": "inn:312453363",
-        "name": "Компания 23414"
+        "name": "Компания 23427"
       },
       "start_price": 2811900,
       "contract_price": 2799990,
       "n_bidders": 4,
-      "risk": 99,
+      "risk": 100,
       "level": "high",
       "layers": [
         "bids",
@@ -542,8 +426,75 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 1761822,
-      "group_id": "g_14",
-      "feedback": null
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "524207",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:207024441",
+        "name": "Заказчик 4582"
+      },
+      "winner": {
+        "key": "inn:306304074",
+        "name": "Компания 11656"
+      },
+      "start_price": 65707040,
+      "contract_price": 65140600,
+      "n_bidders": 4,
+      "risk": 100,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 7015142,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": true
+    },
+    {
+      "tender_id": "509002",
+      "date": "2026-09-21",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
+      "customer": {
+        "key": "inn:305666630",
+        "name": "Заказчик 6073"
+      },
+      "winner": {
+        "key": "inn:309670180",
+        "name": "Компания 19004"
+      },
+      "start_price": 58000000,
+      "contract_price": 50000000,
+      "n_bidders": 2,
+      "risk": 98,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "pair_concentration",
+        "equal_prices"
+      ],
+      "overpay_uzs": 1952663,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "521509",
@@ -561,7 +512,7 @@
       "start_price": 6952000,
       "contract_price": 6930000,
       "n_bidders": 2,
-      "risk": 97,
+      "risk": 98,
       "level": "high",
       "layers": [
         "bids",
@@ -573,9 +524,43 @@
         "near_start_price",
         "rotation_in_group"
       ],
-      "overpay_uzs": 2842589,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 2862080,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "524093",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201126381",
+        "name": "Заказчик 2175"
+      },
+      "winner": {
+        "key": "inn:306517370",
+        "name": "Компания 12241"
+      },
+      "start_price": 579114209,
+      "contract_price": 555032707,
+      "n_bidders": 6,
+      "risk": 97,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "customer_lock",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 42739369,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "506760",
@@ -588,7 +573,7 @@
       },
       "winner": {
         "key": "inn:302207482",
-        "name": "Компания 5090"
+        "name": "Компания 5091"
       },
       "start_price": 618000,
       "contract_price": 618000,
@@ -606,8 +591,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 389831,
-      "group_id": "g_17",
-      "feedback": null
+      "group_id": "g_16",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "496713",
@@ -620,12 +606,12 @@
       },
       "winner": {
         "key": "inn:301057520",
-        "name": "Компания 3888"
+        "name": "Компания 3889"
       },
       "start_price": 5000000,
       "contract_price": 5000000,
       "n_bidders": 2,
-      "risk": 93,
+      "risk": 94,
       "level": "high",
       "layers": [
         "bids",
@@ -638,8 +624,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 3153973,
-      "group_id": "g_8",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "496710",
@@ -652,12 +639,12 @@
       },
       "winner": {
         "key": "inn:301057520",
-        "name": "Компания 3888"
+        "name": "Компания 3889"
       },
       "start_price": 5000000,
       "contract_price": 5000000,
       "n_bidders": 2,
-      "risk": 93,
+      "risk": 94,
       "level": "high",
       "layers": [
         "bids",
@@ -670,40 +657,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 3153973,
-      "group_id": "g_8",
-      "feedback": null
-    },
-    {
-      "tender_id": "520278",
-      "date": "2026-11-02",
-      "category": "Услуги и консалтинг",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200055528",
-        "name": "Заказчик 135"
-      },
-      "winner": {
-        "key": "inn:309306798",
-        "name": "Компания 18170"
-      },
-      "start_price": 19175200,
-      "contract_price": 19090000,
-      "n_bidders": 3,
-      "risk": 92,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "near_start_price"
-      ],
-      "overpay_uzs": 12010414,
-      "group_id": "g_11",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "522273",
@@ -721,7 +677,7 @@
       "start_price": 6820000,
       "contract_price": 6790000,
       "n_bidders": 2,
-      "risk": 92,
+      "risk": 93,
       "level": "high",
       "layers": [
         "bids",
@@ -731,29 +687,30 @@
       "top_signals": [
         "low_bid_spread",
         "near_start_price",
-        "rotation_in_group"
+        "small_winner_gap"
       ],
       "overpay_uzs": 4272020,
-      "group_id": "g_5",
-      "feedback": null
+      "group_id": "g_4",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "498345",
-      "date": "2026-07-06",
+      "tender_id": "520278",
+      "date": "2026-11-02",
       "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
+      "region": "Наманганская область",
       "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
+        "key": "inn:200055528",
+        "name": "Заказчик 135"
       },
       "winner": {
-        "key": "inn:301057520",
-        "name": "Компания 3888"
+        "key": "inn:309306798",
+        "name": "Компания 18180"
       },
-      "start_price": 5000000,
-      "contract_price": 5000000,
-      "n_bidders": 2,
-      "risk": 90,
+      "start_price": 19175200,
+      "contract_price": 19090000,
+      "n_bidders": 3,
+      "risk": 92,
       "level": "high",
       "layers": [
         "bids",
@@ -765,9 +722,10 @@
         "equal_prices",
         "near_start_price"
       ],
-      "overpay_uzs": 3153973,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 12010414,
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "499456",
@@ -785,7 +743,7 @@
       "start_price": 9064000,
       "contract_price": 9059000,
       "n_bidders": 2,
-      "risk": 90,
+      "risk": 91,
       "level": "high",
       "layers": [
         "bids",
@@ -797,9 +755,10 @@
         "equal_prices",
         "near_start_price"
       ],
-      "overpay_uzs": 3729844,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 3755256,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "515202",
@@ -817,7 +776,7 @@
       "start_price": 4620000,
       "contract_price": 4610000,
       "n_bidders": 2,
-      "risk": 90,
+      "risk": 91,
       "level": "high",
       "layers": [
         "bids",
@@ -827,11 +786,12 @@
       "top_signals": [
         "low_bid_spread",
         "near_start_price",
-        "fast_submissions"
+        "rotation_in_group"
       ],
-      "overpay_uzs": 1893683,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 1906635,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "514907",
@@ -849,7 +809,7 @@
       "start_price": 4620000,
       "contract_price": 4610000,
       "n_bidders": 2,
-      "risk": 90,
+      "risk": 91,
       "level": "high",
       "layers": [
         "bids",
@@ -859,42 +819,45 @@
       "top_signals": [
         "low_bid_spread",
         "near_start_price",
-        "fast_submissions"
+        "rotation_in_group"
       ],
-      "overpay_uzs": 1893683,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 1906635,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "517053",
-      "date": "2026-10-16",
-      "category": "ИТ и связь",
-      "region": "Джизакская область",
+      "tender_id": "524177",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:207361862",
-        "name": "Заказчик 5447"
+        "key": "inn:207015136",
+        "name": "Заказчик 4559"
       },
       "winner": {
-        "key": "inn:310684544",
-        "name": "Компания 21417"
+        "key": "inn:306304074",
+        "name": "Компания 11656"
       },
-      "start_price": 7600000,
-      "contract_price": 7600000,
-      "n_bidders": 2,
-      "risk": 90,
+      "start_price": 126509600,
+      "contract_price": 125419000,
+      "n_bidders": 3,
+      "risk": 91,
       "level": "high",
       "layers": [
         "bids",
-        "behavior"
+        "behavior",
+        "graph"
       ],
       "top_signals": [
         "low_bid_spread",
         "equal_prices",
-        "equal_scores"
+        "rotation_in_group"
       ],
-      "overpay_uzs": 702603,
-      "group_id": null,
-      "feedback": null
+      "overpay_uzs": 13506662,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": true
     },
     {
       "tender_id": "498311",
@@ -912,7 +875,7 @@
       "start_price": 5768000,
       "contract_price": 5750000,
       "n_bidders": 2,
-      "risk": 89,
+      "risk": 90,
       "level": "high",
       "layers": [
         "bids",
@@ -924,9 +887,43 @@
         "near_start_price",
         "rotation_in_group"
       ],
-      "overpay_uzs": 2358719,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 2374890,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498345",
+      "date": "2026-07-06",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:301057520",
+        "name": "Компания 3889"
+      },
+      "start_price": 5000000,
+      "contract_price": 5000000,
+      "n_bidders": 2,
+      "risk": 90,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "near_start_price"
+      ],
+      "overpay_uzs": 3153973,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "514891",
@@ -939,12 +936,12 @@
       },
       "winner": {
         "key": "inn:302335926",
-        "name": "Компания 5223"
+        "name": "Компания 5225"
       },
       "start_price": 4620000,
       "contract_price": 4599999,
       "n_bidders": 2,
-      "risk": 89,
+      "risk": 90,
       "level": "high",
       "layers": [
         "bids",
@@ -956,9 +953,108 @@
         "near_start_price",
         "rotation_in_group"
       ],
-      "overpay_uzs": 1883682,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 1896634,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "517053",
+      "date": "2026-10-16",
+      "category": "ИТ и связь",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:207361862",
+        "name": "Заказчик 5447"
+      },
+      "winner": {
+        "key": "inn:310684544",
+        "name": "Компания 21428"
+      },
+      "start_price": 7600000,
+      "contract_price": 7600000,
+      "n_bidders": 2,
+      "risk": 90,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "equal_scores"
+      ],
+      "overpay_uzs": 705232,
+      "group_id": null,
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "526845",
+      "date": "2026-12-03",
+      "category": "Ремонт",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:305084042",
+        "name": "Заказчик 5827"
+      },
+      "winner": {
+        "key": "inn:203605228",
+        "name": "Компания 1715"
+      },
+      "start_price": 180000000,
+      "contract_price": 159982143,
+      "n_bidders": 4,
+      "risk": 90,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 9381387,
+      "group_id": "g_21",
+      "feedback": null,
+      "is_new": true
+    },
+    {
+      "tender_id": "523558",
+      "date": "2026-11-16",
+      "category": "Услуги и консалтинг",
+      "region": "Кашкадарьинская область",
+      "customer": {
+        "key": "inn:200667723",
+        "name": "Заказчик 1415"
+      },
+      "winner": {
+        "key": "inn:203588922",
+        "name": "Компания 1706"
+      },
+      "start_price": 9460000,
+      "contract_price": 9390000,
+      "n_bidders": 2,
+      "risk": 89,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "small_winner_gap",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 5897318,
+      "group_id": "g_4",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "522016",
@@ -986,27 +1082,28 @@
       "top_signals": [
         "low_bid_spread",
         "near_start_price",
-        "customer_lock"
+        "group_wins_inside"
       ],
       "overpay_uzs": 620348437,
-      "group_id": "g_27",
-      "feedback": null
+      "group_id": "g_31",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "523558",
-      "date": "2026-11-16",
-      "category": "Услуги и консалтинг",
-      "region": "Кашкадарьинская область",
+      "tender_id": "524120",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:200667723",
-        "name": "Заказчик 1415"
+        "key": "inn:207029545",
+        "name": "Заказчик 4588"
       },
       "winner": {
-        "key": "inn:203588922",
-        "name": "Компания 1706"
+        "key": "inn:306304074",
+        "name": "Компания 11656"
       },
-      "start_price": 9460000,
-      "contract_price": 9390000,
+      "start_price": 79135200,
+      "contract_price": 78453000,
       "n_bidders": 2,
       "risk": 88,
       "level": "high",
@@ -1017,12 +1114,112 @@
       ],
       "top_signals": [
         "low_bid_spread",
-        "rotation_in_group",
-        "small_winner_gap"
+        "equal_prices",
+        "rotation_in_group"
       ],
-      "overpay_uzs": 5897318,
-      "group_id": "g_5",
-      "feedback": null
+      "overpay_uzs": 8448785,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "524163",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:207015144",
+        "name": "Заказчик 4560"
+      },
+      "winner": {
+        "key": "inn:306304074",
+        "name": "Компания 11656"
+      },
+      "start_price": 168854400,
+      "contract_price": 149371200,
+      "n_bidders": 3,
+      "risk": 88,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 0,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "524185",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:207026336",
+        "name": "Заказчик 4584"
+      },
+      "winner": {
+        "key": "inn:306304074",
+        "name": "Компания 11656"
+      },
+      "start_price": 87986000,
+      "contract_price": 87227500,
+      "n_bidders": 2,
+      "risk": 88,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 9393731,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": true
+    },
+    {
+      "tender_id": "512027",
+      "date": "2026-09-28",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:310921763",
+        "name": "Компания 21955"
+      },
+      "start_price": 7620000,
+      "contract_price": 7600000,
+      "n_bidders": 2,
+      "risk": 87,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 3141204,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "499099",
@@ -1035,7 +1232,7 @@
       },
       "winner": {
         "key": "inn:207186691",
-        "name": "Компания 3065"
+        "name": "Компания 3066"
       },
       "start_price": 8134940,
       "contract_price": 7800000,
@@ -1053,40 +1250,9 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 4796537,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "512027",
-      "date": "2026-09-28",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:310921763",
-        "name": "Компания 21944"
-      },
-      "start_price": 7620000,
-      "contract_price": 7600000,
-      "n_bidders": 2,
-      "risk": 86,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 3119840,
-      "group_id": "g_15",
-      "feedback": null
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "525050",
@@ -1099,7 +1265,7 @@
       },
       "winner": {
         "key": "inn:308881505",
-        "name": "Компания 17194"
+        "name": "Компания 17203"
       },
       "start_price": 6468000,
       "contract_price": 6468000,
@@ -1117,101 +1283,174 @@
         "near_start_price"
       ],
       "overpay_uzs": 4079980,
-      "group_id": "g_14",
-      "feedback": null
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "492113",
-      "date": "2026-06-15",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
+      "tender_id": "515724",
+      "date": "2026-10-23",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073"
+        "key": "inn:207029545",
+        "name": "Заказчик 4588"
       },
       "winner": {
-        "key": "inn:309670180",
-        "name": "Компания 18994"
+        "key": "inn:308060989",
+        "name": "Компания 15383"
       },
-      "start_price": 185000000,
-      "contract_price": 185000000,
+      "start_price": 120477600,
+      "contract_price": 119438894,
+      "n_bidders": 3,
+      "risk": 85,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 12862556,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "487635",
+      "date": "2026-05-20",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:301057520",
+        "name": "Компания 3889"
+      },
+      "start_price": 5000000,
+      "contract_price": 4980000,
       "n_bidders": 4,
       "risk": 83,
       "level": "high",
       "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 3133973,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "487638",
+      "date": "2026-05-20",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:301057520",
+        "name": "Компания 3889"
+      },
+      "start_price": 5000000,
+      "contract_price": 4980000,
+      "n_bidders": 4,
+      "risk": 83,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 3133973,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "511137",
+      "date": "2026-09-28",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:310036234",
+        "name": "Компания 19934"
+      },
+      "start_price": 8000000,
+      "contract_price": 2498000,
+      "n_bidders": 7,
+      "risk": 83,
+      "level": "high",
+      "layers": [
+        "bids",
         "behavior",
         "graph"
       ],
       "top_signals": [
         "equal_prices",
-        "pair_concentration",
-        "rotation_in_group"
+        "small_winner_gap",
+        "equal_scores"
       ],
-      "overpay_uzs": 30632855,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 0,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "492063",
-      "date": "2026-06-15",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
+      "tender_id": "524116",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073"
+        "key": "inn:206959212",
+        "name": "Заказчик 4405"
       },
       "winner": {
-        "key": "inn:309670180",
-        "name": "Компания 18994"
+        "key": "inn:306304074",
+        "name": "Компания 11656"
       },
-      "start_price": 165000000,
-      "contract_price": 165000000,
-      "n_bidders": 4,
+      "start_price": 77420200,
+      "contract_price": 68487100,
+      "n_bidders": 2,
       "risk": 83,
       "level": "high",
       "layers": [
+        "bids",
         "behavior",
         "graph"
       ],
       "top_signals": [
+        "low_bid_spread",
         "equal_prices",
-        "pair_concentration",
         "rotation_in_group"
       ],
-      "overpay_uzs": 27321195,
-      "group_id": "g_16",
-      "feedback": null
-    },
-    {
-      "tender_id": "492059",
-      "date": "2026-06-15",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
-      "customer": {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073"
-      },
-      "winner": {
-        "key": "inn:309670180",
-        "name": "Компания 18994"
-      },
-      "start_price": 85000000,
-      "contract_price": 85000000,
-      "n_bidders": 4,
-      "risk": 83,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "pair_concentration",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 14074555,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 0,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "483730",
@@ -1224,7 +1463,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 9000000,
       "contract_price": 9000000,
@@ -1242,104 +1481,206 @@
         "near_start_price"
       ],
       "overpay_uzs": 5677152,
-      "group_id": "g_8",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "487635",
-      "date": "2026-05-20",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
+      "tender_id": "497687",
+      "date": "2026-06-30",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
       "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
       },
       "winner": {
-        "key": "inn:301057520",
-        "name": "Компания 3888"
+        "key": "inn:307834024",
+        "name": "Компания 14946"
       },
-      "start_price": 5000000,
-      "contract_price": 4980000,
-      "n_bidders": 4,
+      "start_price": 178554270,
+      "contract_price": 178080000,
+      "n_bidders": 2,
       "risk": 82,
       "level": "high",
       "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 3133973,
-      "group_id": "g_2",
-      "feedback": null
-    },
-    {
-      "tender_id": "487638",
-      "date": "2026-05-20",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:301057520",
-        "name": "Компания 3888"
-      },
-      "start_price": 5000000,
-      "contract_price": 4980000,
-      "n_bidders": 4,
-      "risk": 82,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 3133973,
-      "group_id": "g_2",
-      "feedback": null
-    },
-    {
-      "tender_id": "511137",
-      "date": "2026-09-28",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:310036234",
-        "name": "Компания 19923"
-      },
-      "start_price": 8000000,
-      "contract_price": 2498000,
-      "n_bidders": 7,
-      "risk": 82,
-      "level": "high",
-      "layers": [
-        "bids",
         "behavior",
         "graph"
       ],
       "top_signals": [
         "equal_prices",
-        "small_winner_gap",
-        "equal_scores"
+        "customer_lock",
+        "near_start_price"
       ],
-      "overpay_uzs": 0,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 20128146,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "501427",
+      "date": "2026-07-20",
+      "category": "Дороги и благоустройство улиц",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:207225025",
+        "name": "Заказчик 4836"
+      },
+      "winner": {
+        "key": "inn:309696797",
+        "name": "Компания 19066"
+      },
+      "start_price": 4478000,
+      "contract_price": 4458400,
+      "n_bidders": 2,
+      "risk": 82,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "group_wins_inside",
+        "customer_lock"
+      ],
+      "overpay_uzs": 612759,
+      "group_id": "g_46",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "494896",
+      "date": "2026-06-12",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 8652000,
+      "contract_price": 8640000,
+      "n_bidders": 3,
+      "risk": 81,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 3577335,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499446",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 5768000,
+      "contract_price": 5760000,
+      "n_bidders": 2,
+      "risk": 81,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 2384890,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499412",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 5768000,
+      "contract_price": 5760000,
+      "n_bidders": 2,
+      "risk": 81,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 2384890,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499357",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 7416000,
+      "contract_price": 7405000,
+      "n_bidders": 2,
+      "risk": 81,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 3065573,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "470257",
@@ -1352,7 +1693,7 @@
       },
       "winner": {
         "key": "inn:305684696",
-        "name": "Компания 10041"
+        "name": "Компания 10044"
       },
       "start_price": 21580000000,
       "contract_price": 16663500000,
@@ -1371,7 +1712,8 @@
       ],
       "overpay_uzs": 6592833333,
       "group_id": "g_12",
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "494926",
@@ -1402,40 +1744,105 @@
         "near_start_price"
       ],
       "overpay_uzs": 1088377871,
-      "group_id": "g_27",
-      "feedback": null
+      "group_id": "g_31",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "494896",
-      "date": "2026-06-12",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
+      "tender_id": "492113",
+      "date": "2026-06-15",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
       "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
+        "key": "inn:305666630",
+        "name": "Заказчик 6073"
       },
       "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
+        "key": "inn:309670180",
+        "name": "Компания 19004"
       },
-      "start_price": 8652000,
-      "contract_price": 8640000,
-      "n_bidders": 3,
+      "start_price": 185000000,
+      "contract_price": 185000000,
+      "n_bidders": 4,
       "risk": 80,
       "level": "high",
       "layers": [
-        "bids",
         "behavior",
         "graph"
       ],
       "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "small_winner_gap"
+        "equal_prices",
+        "pair_concentration",
+        "rotation_in_group"
       ],
-      "overpay_uzs": 3553078,
+      "overpay_uzs": 31745562,
       "group_id": "g_15",
-      "feedback": null
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "492063",
+      "date": "2026-06-15",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
+      "customer": {
+        "key": "inn:305666630",
+        "name": "Заказчик 6073"
+      },
+      "winner": {
+        "key": "inn:309670180",
+        "name": "Компания 19004"
+      },
+      "start_price": 165000000,
+      "contract_price": 165000000,
+      "n_bidders": 4,
+      "risk": 80,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "pair_concentration",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 28313609,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "492059",
+      "date": "2026-06-15",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
+      "customer": {
+        "key": "inn:305666630",
+        "name": "Заказчик 6073"
+      },
+      "winner": {
+        "key": "inn:309670180",
+        "name": "Компания 19004"
+      },
+      "start_price": 85000000,
+      "contract_price": 85000000,
+      "n_bidders": 4,
+      "risk": 80,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "pair_concentration",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 14585799,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498262",
@@ -1448,7 +1855,7 @@
       },
       "winner": {
         "key": "inn:302194841",
-        "name": "Компания 5066"
+        "name": "Компания 5067"
       },
       "start_price": 2811900,
       "contract_price": 2500000,
@@ -1466,25 +1873,26 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 1461832,
-      "group_id": "g_14",
-      "feedback": null
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "499446",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
+      "tender_id": "524152",
+      "date": "2026-12-02",
+      "category": "Продукты питания",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
+        "key": "inn:207048356",
+        "name": "Заказчик 4610"
       },
       "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
+        "key": "inn:306304074",
+        "name": "Компания 11656"
       },
-      "start_price": 5768000,
-      "contract_price": 5760000,
-      "n_bidders": 2,
+      "start_price": 76219000,
+      "contract_price": 67424500,
+      "n_bidders": 3,
       "risk": 80,
       "level": "high",
       "layers": [
@@ -1494,76 +1902,13 @@
       ],
       "top_signals": [
         "low_bid_spread",
-        "near_start_price",
-        "small_winner_gap"
+        "equal_prices",
+        "rotation_in_group"
       ],
-      "overpay_uzs": 2368719,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "499412",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 5768000,
-      "contract_price": 5760000,
-      "n_bidders": 2,
-      "risk": 80,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 2368719,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "499357",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 7416000,
-      "contract_price": 7405000,
-      "n_bidders": 2,
-      "risk": 80,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 3044781,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 0,
+      "group_id": "g_7",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "499744",
@@ -1576,7 +1921,7 @@
       },
       "winner": {
         "key": "inn:307101367",
-        "name": "Компания 13610"
+        "name": "Компания 13616"
       },
       "start_price": 7310940,
       "contract_price": 7300000,
@@ -1594,8 +1939,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 4600762,
-      "group_id": "g_34",
-      "feedback": null
+      "group_id": "g_38",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498325",
@@ -1608,7 +1954,7 @@
       },
       "winner": {
         "key": "inn:301057520",
-        "name": "Компания 3888"
+        "name": "Компания 3889"
       },
       "start_price": 5000000,
       "contract_price": 4990000,
@@ -1626,378 +1972,27 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 3143973,
-      "group_id": "g_8",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "504410",
-      "date": "2026-08-03",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
+      "tender_id": "499477",
+      "date": "2026-07-13",
+      "category": "Дороги и благоустройство улиц",
+      "region": "Сурхандарьинская область",
       "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
       },
       "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
+        "key": "inn:203611079",
+        "name": "Компания 1721"
       },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504351",
-      "date": "2026-08-03",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504440",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504199",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504344",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504112",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504342",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504340",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504160",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504090",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "504102",
-      "date": "2026-08-07",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 618000,
-      "contract_price": 616000,
-      "n_bidders": 3,
-      "risk": 79,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 387831,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "482081",
-      "date": "2026-05-01",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:303854897",
-        "name": "Компания 7417"
-      },
-      "start_price": 12633980,
-      "contract_price": 12600000,
+      "start_price": 4120000,
+      "contract_price": 4100000,
       "n_bidders": 2,
-      "risk": 78,
+      "risk": 79,
       "level": "high",
       "layers": [
         "bids",
@@ -2009,41 +2004,10 @@
         "near_start_price",
         "rotation_in_group"
       ],
-      "overpay_uzs": 7935467,
-      "group_id": "g_8",
-      "feedback": null
-    },
-    {
-      "tender_id": "494588",
-      "date": "2026-06-18",
-      "category": "Строительные материалы",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:305501353",
-        "name": "Заказчик 6051"
-      },
-      "winner": {
-        "key": "inn:311947800",
-        "name": "Компания 23114"
-      },
-      "start_price": 21122107,
-      "contract_price": 21115363,
-      "n_bidders": 2,
-      "risk": 78,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 3792762,
-      "group_id": "g_24",
-      "feedback": null
+      "overpay_uzs": 1689207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "499326",
@@ -2061,7 +2025,7 @@
       "start_price": 4120000,
       "contract_price": 4110000,
       "n_bidders": 2,
-      "risk": 78,
+      "risk": 79,
       "level": "high",
       "layers": [
         "bids",
@@ -2073,9 +2037,373 @@
         "near_start_price",
         "rotation_in_group"
       ],
-      "overpay_uzs": 1687656,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 1699207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504410",
+      "date": "2026-08-03",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504351",
+      "date": "2026-08-03",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504440",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504199",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504344",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504112",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504342",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504340",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504160",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504090",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "504102",
+      "date": "2026-08-07",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:307062908",
+        "name": "Компания 13523"
+      },
+      "start_price": 618000,
+      "contract_price": 616000,
+      "n_bidders": 3,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 387831,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "511993",
@@ -2093,6 +2421,105 @@
       "start_price": 4620000,
       "contract_price": 4610000,
       "n_bidders": 2,
+      "risk": 79,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1906635,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "482081",
+      "date": "2026-05-01",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:303854897",
+        "name": "Компания 7419"
+      },
+      "start_price": 12633980,
+      "contract_price": 12600000,
+      "n_bidders": 2,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 7935467,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "494588",
+      "date": "2026-06-18",
+      "category": "Строительные материалы",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:305501353",
+        "name": "Заказчик 6051"
+      },
+      "winner": {
+        "key": "inn:311947800",
+        "name": "Компания 23127"
+      },
+      "start_price": 21122107,
+      "contract_price": 21115363,
+      "n_bidders": 2,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "equal_prices",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 3792762,
+      "group_id": "g_27",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498673",
+      "date": "2026-07-03",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 4120000,
+      "contract_price": 4100000,
+      "n_bidders": 2,
       "risk": 78,
       "level": "high",
       "layers": [
@@ -2105,9 +2532,207 @@
         "near_start_price",
         "rotation_in_group"
       ],
-      "overpay_uzs": 1893683,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 1689207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498354",
+      "date": "2026-07-03",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 4120000,
+      "contract_price": 4100000,
+      "n_bidders": 2,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1689207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498331",
+      "date": "2026-07-03",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 4120000,
+      "contract_price": 4100000,
+      "n_bidders": 2,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1689207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498310",
+      "date": "2026-07-03",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:203611079",
+        "name": "Компания 1721"
+      },
+      "start_price": 4120000,
+      "contract_price": 4100000,
+      "n_bidders": 2,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1689207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "514877",
+      "date": "2026-10-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:310921763",
+        "name": "Компания 21955"
+      },
+      "start_price": 6380000,
+      "contract_price": 6350000,
+      "n_bidders": 2,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 2616782,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "520332",
+      "date": "2026-10-30",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:310854934",
+        "name": "Компания 21828"
+      },
+      "start_price": 5000000,
+      "contract_price": 1500000,
+      "n_bidders": 4,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "small_winner_gap",
+        "equal_scores"
+      ],
+      "overpay_uzs": 0,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "526839",
+      "date": "2026-12-03",
+      "category": "Ремонт",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:305084042",
+        "name": "Заказчик 5827"
+      },
+      "winner": {
+        "key": "inn:203605228",
+        "name": "Компания 1715"
+      },
+      "start_price": 250000000,
+      "contract_price": 220875000,
+      "n_bidders": 4,
+      "risk": 78,
+      "level": "high",
+      "layers": [
+        "bids",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "rotation_in_group",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 11707283,
+      "group_id": "g_21",
+      "feedback": null,
+      "is_new": true
     },
     {
       "tender_id": "489402",
@@ -2136,264 +2761,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 44101106,
-      "group_id": "g_26",
-      "feedback": null
-    },
-    {
-      "tender_id": "490686",
-      "date": "2026-06-15",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
-      "customer": {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073"
-      },
-      "winner": {
-        "key": "inn:309670180",
-        "name": "Компания 18994"
-      },
-      "start_price": 59000000,
-      "contract_price": 59000000,
-      "n_bidders": 3,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "pair_concentration",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 9769397,
-      "group_id": "g_16",
-      "feedback": null
-    },
-    {
-      "tender_id": "498673",
-      "date": "2026-07-03",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 4120000,
-      "contract_price": 4100000,
-      "n_bidders": 2,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1677656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "498354",
-      "date": "2026-07-03",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 4120000,
-      "contract_price": 4100000,
-      "n_bidders": 2,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1677656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "498331",
-      "date": "2026-07-03",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 4120000,
-      "contract_price": 4100000,
-      "n_bidders": 2,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1677656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "498310",
-      "date": "2026-07-03",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 4120000,
-      "contract_price": 4100000,
-      "n_bidders": 2,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1677656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "499477",
-      "date": "2026-07-13",
-      "category": "Дороги и благоустройство улиц",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:203611079",
-        "name": "Компания 1721"
-      },
-      "start_price": 4120000,
-      "contract_price": 4100000,
-      "n_bidders": 2,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1677656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "514877",
-      "date": "2026-10-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:310921763",
-        "name": "Компания 21944"
-      },
-      "start_price": 6380000,
-      "contract_price": 6350000,
-      "n_bidders": 2,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 2598895,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "520332",
-      "date": "2026-10-30",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:310854934",
-        "name": "Компания 21817"
-      },
-      "start_price": 5000000,
-      "contract_price": 1500000,
-      "n_bidders": 4,
-      "risk": 77,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "small_winner_gap",
-        "equal_scores"
-      ],
-      "overpay_uzs": 0,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 44246827,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "461282",
@@ -2406,7 +2777,7 @@
       },
       "winner": {
         "key": "inn:308560904",
-        "name": "Компания 16486"
+        "name": "Компания 16494"
       },
       "start_price": 14498000,
       "contract_price": 14450000,
@@ -2422,9 +2793,10 @@
         "equal_prices",
         "pair_concentration"
       ],
-      "overpay_uzs": 3866460,
+      "overpay_uzs": 3929231,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "520471",
@@ -2437,7 +2809,7 @@
       },
       "winner": {
         "key": "inn:309306798",
-        "name": "Компания 18170"
+        "name": "Компания 18180"
       },
       "start_price": 7920000,
       "contract_price": 7850000,
@@ -2455,8 +2827,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 4925894,
-      "group_id": "g_11",
-      "feedback": null
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "462749",
@@ -2469,7 +2842,7 @@
       },
       "winner": {
         "key": "inn:301052741",
-        "name": "Компания 3880"
+        "name": "Компания 3881"
       },
       "start_price": 1854000,
       "contract_price": 1799999,
@@ -2487,8 +2860,9 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 1115492,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "466745",
@@ -2501,7 +2875,7 @@
       },
       "winner": {
         "key": "inn:310128110",
-        "name": "Компания 20135"
+        "name": "Компания 20146"
       },
       "start_price": 8134940,
       "contract_price": 2500000,
@@ -2519,8 +2893,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 0,
-      "group_id": "g_11",
-      "feedback": null
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "481392",
@@ -2533,7 +2908,7 @@
       },
       "winner": {
         "key": "inn:302198718",
-        "name": "Компания 5075"
+        "name": "Компания 5076"
       },
       "start_price": 4326000,
       "contract_price": 4326000,
@@ -2551,8 +2926,74 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 2728818,
-      "group_id": "g_8",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "487632",
+      "date": "2026-05-20",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:301057520",
+        "name": "Компания 3889"
+      },
+      "start_price": 7000000,
+      "contract_price": 6980000,
+      "n_bidders": 4,
+      "risk": 75,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 4395563,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "490686",
+      "date": "2026-06-15",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
+      "customer": {
+        "key": "inn:305666630",
+        "name": "Заказчик 6073"
+      },
+      "winner": {
+        "key": "inn:309670180",
+        "name": "Компания 19004"
+      },
+      "start_price": 59000000,
+      "contract_price": 59000000,
+      "n_bidders": 3,
+      "risk": 75,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "pair_concentration",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 10124260,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498320",
@@ -2565,7 +3006,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 5000000,
       "contract_price": 5000000,
@@ -2582,8 +3023,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 3153973,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "520279",
@@ -2596,7 +3038,7 @@
       },
       "winner": {
         "key": "inn:309306798",
-        "name": "Компания 18170"
+        "name": "Компания 18180"
       },
       "start_price": 20295000,
       "contract_price": 20100000,
@@ -2614,40 +3056,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 12606978,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "487632",
-      "date": "2026-05-20",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:301057520",
-        "name": "Компания 3888"
-      },
-      "start_price": 7000000,
-      "contract_price": 6980000,
-      "n_bidders": 4,
-      "risk": 74,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 4395563,
-      "group_id": "g_2",
-      "feedback": null
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498318",
@@ -2660,7 +3071,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 5000000,
       "contract_price": 5000000,
@@ -2677,8 +3088,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 3153973,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "478305",
@@ -2696,7 +3108,7 @@
       "start_price": 3353680,
       "contract_price": 3353680,
       "n_bidders": 2,
-      "risk": 72,
+      "risk": 73,
       "level": "high",
       "layers": [
         "bids",
@@ -2709,25 +3121,59 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 2115483,
-      "group_id": "g_19",
-      "feedback": null
+      "group_id": "g_18",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "498205",
-      "date": "2026-07-01",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
+      "tender_id": "520325",
+      "date": "2026-10-29",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
       },
       "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
+        "key": "inn:302198718",
+        "name": "Компания 5076"
       },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
+      "start_price": 5000000,
+      "contract_price": 880000,
+      "n_bidders": 5,
+      "risk": 73,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "equal_scores",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 0,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "482439",
+      "date": "2026-05-04",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
+      },
+      "winner": {
+        "key": "inn:307834024",
+        "name": "Компания 14946"
+      },
+      "start_price": 47143886,
+      "contract_price": 47000012,
+      "n_bidders": 3,
       "risk": 72,
       "level": "high",
       "layers": [
@@ -2735,30 +3181,31 @@
         "graph"
       ],
       "top_signals": [
-        "pair_concentration",
         "customer_lock",
+        "near_start_price",
         "group_wins_inside"
       ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
+      "overpay_uzs": 5295805,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "498247",
-      "date": "2026-07-02",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
+      "tender_id": "488315",
+      "date": "2026-05-25",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
       "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
       },
       "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
+        "key": "inn:307834024",
+        "name": "Компания 14946"
       },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
+      "start_price": 177168240,
+      "contract_price": 176512000,
+      "n_bidders": 3,
       "risk": 72,
       "level": "high",
       "layers": [
@@ -2766,75 +3213,14 @@
         "graph"
       ],
       "top_signals": [
-        "pair_concentration",
         "customer_lock",
+        "near_start_price",
         "group_wins_inside"
       ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "498244",
-      "date": "2026-07-02",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "498242",
-      "date": "2026-07-02",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
+      "overpay_uzs": 19786249,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498864",
@@ -2847,7 +3233,7 @@
       },
       "winner": {
         "key": "inn:301052741",
-        "name": "Компания 3880"
+        "name": "Компания 3881"
       },
       "start_price": 12633980,
       "contract_price": 11999999,
@@ -2865,473 +3251,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 7335466,
-      "group_id": "g_6",
-      "feedback": null
-    },
-    {
-      "tender_id": "499656",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499655",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499652",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499647",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499644",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499622",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499621",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499620",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499619",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499618",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499616",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499615",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499614",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499611",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "499610",
-      "date": "2026-07-08",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 2,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "501419",
@@ -3344,7 +3266,7 @@
       },
       "winner": {
         "key": "inn:309696797",
-        "name": "Компания 19056"
+        "name": "Компания 19066"
       },
       "start_price": 10425000,
       "contract_price": 10406000,
@@ -3361,72 +3283,10 @@
         "group_wins_inside",
         "near_start_price"
       ],
-      "overpay_uzs": 1827799,
-      "group_id": "g_41",
-      "feedback": null
-    },
-    {
-      "tender_id": "520325",
-      "date": "2026-10-29",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:302198718",
-        "name": "Компания 5075"
-      },
-      "start_price": 5000000,
-      "contract_price": 880000,
-      "n_bidders": 5,
-      "risk": 72,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 0,
-      "group_id": "g_8",
-      "feedback": null
-    },
-    {
-      "tender_id": "471685",
-      "date": "2026-03-03",
-      "category": "Продукты питания",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:206896514",
-        "name": "Заказчик 4271"
-      },
-      "winner": {
-        "key": "inn:307091144",
-        "name": "Компания 13593"
-      },
-      "start_price": 138598980,
-      "contract_price": 138489120,
-      "n_bidders": 2,
-      "risk": 71,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 15882330,
-      "group_id": null,
-      "feedback": null
+      "overpay_uzs": 1842649,
+      "group_id": "g_46",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "510202",
@@ -3439,12 +3299,12 @@
       },
       "winner": {
         "key": "inn:302198718",
-        "name": "Компания 5075"
+        "name": "Компания 5076"
       },
       "start_price": 10000000,
       "contract_price": 2500000,
       "n_bidders": 5,
-      "risk": 71,
+      "risk": 72,
       "level": "high",
       "layers": [
         "bids",
@@ -3453,12 +3313,685 @@
       ],
       "top_signals": [
         "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
+        "rotation_in_group",
+        "equal_scores"
       ],
       "overpay_uzs": 0,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498205",
+      "date": "2026-07-01",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498247",
+      "date": "2026-07-02",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498244",
+      "date": "2026-07-02",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498242",
+      "date": "2026-07-02",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499656",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499655",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499652",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499647",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499644",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499622",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499621",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499620",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499619",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499618",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499616",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499615",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499614",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499611",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499610",
+      "date": "2026-07-08",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "517844",
+      "date": "2026-10-21",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
+      },
+      "winner": {
+        "key": "inn:307834024",
+        "name": "Компания 14946"
+      },
+      "start_price": 36114296,
+      "contract_price": 35616000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "customer_lock",
+        "group_wins_inside",
+        "pair_concentration"
+      ],
+      "overpay_uzs": 3668738,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "518455",
+      "date": "2026-10-22",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
+      },
+      "winner": {
+        "key": "inn:307834024",
+        "name": "Компания 14946"
+      },
+      "start_price": 38072300,
+      "contract_price": 37520000,
+      "n_bidders": 2,
+      "risk": 71,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "customer_lock",
+        "group_wins_inside",
+        "pair_concentration"
+      ],
+      "overpay_uzs": 3840658,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "523073",
@@ -3471,7 +4004,7 @@
       },
       "winner": {
         "key": "inn:300973127",
-        "name": "Компания 3784"
+        "name": "Компания 3785"
       },
       "start_price": 1540000,
       "contract_price": 1529999,
@@ -3489,8 +4022,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 961423,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "526872",
@@ -3503,7 +4037,7 @@
       },
       "winner": {
         "key": "inn:300990580",
-        "name": "Компания 3804"
+        "name": "Компания 3805"
       },
       "start_price": 3520000,
       "contract_price": 3500000,
@@ -3521,8 +4055,42 @@
         "near_start_price"
       ],
       "overpay_uzs": 2200397,
-      "group_id": "g_34",
-      "feedback": null
+      "group_id": "g_38",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "505606",
+      "date": "2026-08-13",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:312453363",
+        "name": "Компания 23427"
+      },
+      "start_price": 7310940,
+      "contract_price": 6579000,
+      "n_bidders": 7,
+      "risk": 70,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "rotation_in_group",
+        "equal_scores"
+      ],
+      "overpay_uzs": 3879762,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "506430",
@@ -3551,9 +4119,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 42154863,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 42291851,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "512371",
@@ -3566,7 +4135,7 @@
       },
       "winner": {
         "key": "inn:300990580",
-        "name": "Компания 3804"
+        "name": "Компания 3805"
       },
       "start_price": 3003000,
       "contract_price": 3000000,
@@ -3583,24 +4152,91 @@
         "near_start_price"
       ],
       "overpay_uzs": 1891276,
-      "group_id": "g_34",
-      "feedback": null
+      "group_id": "g_38",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "483894",
-      "date": "2026-05-12",
+      "tender_id": "513650",
+      "date": "2026-10-06",
       "category": "Услуги и консалтинг",
-      "region": "Самаркандская область",
+      "region": "Ташкентская область",
       "customer": {
-        "key": "inn:202157098",
-        "name": "Заказчик 2980"
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
       },
       "winner": {
-        "key": "inn:310377729",
-        "name": "Компания 20706"
+        "key": "inn:312453363",
+        "name": "Компания 23427"
       },
-      "start_price": 15450000,
-      "contract_price": 15399000,
+      "start_price": 10210200,
+      "contract_price": 7999990,
+      "n_bidders": 7,
+      "risk": 70,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "rotation_in_group",
+        "equal_scores"
+      ],
+      "overpay_uzs": 4230330,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "514933",
+      "date": "2026-10-14",
+      "category": "Услуги и консалтинг",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200555539",
+        "name": "Заказчик 1258"
+      },
+      "winner": {
+        "key": "inn:312453363",
+        "name": "Компания 23427"
+      },
+      "start_price": 9560460,
+      "contract_price": 8604414,
+      "n_bidders": 9,
+      "risk": 70,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "rotation_in_group",
+        "equal_scores"
+      ],
+      "overpay_uzs": 5074641,
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "467360",
+      "date": "2026-01-27",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:301057520",
+        "name": "Компания 3889"
+      },
+      "start_price": 7000000,
+      "contract_price": 6950000,
       "n_bidders": 2,
       "risk": 69,
       "level": "high",
@@ -3612,27 +4248,92 @@
       "top_signals": [
         "low_bid_spread",
         "near_start_price",
-        "small_winner_gap"
+        "rotation_in_group"
       ],
-      "overpay_uzs": 9694778,
-      "group_id": "g_2",
-      "feedback": null
+      "overpay_uzs": 4365563,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "493939",
-      "date": "2026-06-15",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
+      "tender_id": "470715",
+      "date": "2026-03-02",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
       "customer": {
-        "key": "inn:305666630",
-        "name": "Заказчик 6073"
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
       },
       "winner": {
-        "key": "inn:303474784",
-        "name": "Компания 7136"
+        "key": "inn:307834024",
+        "name": "Компания 14946"
       },
-      "start_price": 145000000,
-      "contract_price": 144480000,
+      "start_price": 47427208,
+      "contract_price": 46480000,
+      "n_bidders": 3,
+      "risk": 69,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "customer_lock",
+        "group_wins_inside",
+        "pair_concentration"
+      ],
+      "overpay_uzs": 4525162,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "475901",
+      "date": "2026-04-02",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
+      },
+      "winner": {
+        "key": "inn:307834024",
+        "name": "Компания 14946"
+      },
+      "start_price": 47337056,
+      "contract_price": 46704000,
+      "n_bidders": 3,
+      "risk": 69,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "customer_lock",
+        "group_wins_inside",
+        "pair_concentration"
+      ],
+      "overpay_uzs": 4828912,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "481679",
+      "date": "2026-04-30",
+      "category": "Строительные материалы",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:305501353",
+        "name": "Заказчик 6051"
+      },
+      "winner": {
+        "key": "inn:311947800",
+        "name": "Компания 23127"
+      },
+      "start_price": 71167199,
+      "contract_price": 71042098,
       "n_bidders": 2,
       "risk": 69,
       "level": "high",
@@ -3642,13 +4343,46 @@
         "graph"
       ],
       "top_signals": [
-        "rotation_in_group",
+        "low_bid_spread",
         "group_wins_inside",
-        "bid_model_high"
+        "small_winner_gap"
       ],
-      "overpay_uzs": 23489535,
-      "group_id": "g_16",
-      "feedback": null
+      "overpay_uzs": 9844194,
+      "group_id": "g_27",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "488319",
+      "date": "2026-05-25",
+      "category": "Продукты питания",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
+      },
+      "winner": {
+        "key": "inn:307834024",
+        "name": "Компания 14946"
+      },
+      "start_price": 47163886,
+      "contract_price": 46648000,
+      "n_bidders": 3,
+      "risk": 69,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "customer_lock",
+        "group_wins_inside",
+        "pair_concentration"
+      ],
+      "overpay_uzs": 4926101,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "494586",
@@ -3661,7 +4395,7 @@
       },
       "winner": {
         "key": "inn:311947800",
-        "name": "Компания 23114"
+        "name": "Компания 23127"
       },
       "start_price": 8911502,
       "contract_price": 8896505,
@@ -3678,71 +4412,43 @@
         "group_wins_inside",
         "small_winner_gap"
       ],
-      "overpay_uzs": 1188725,
-      "group_id": "g_24",
-      "feedback": null
+      "overpay_uzs": 1233350,
+      "group_id": "g_27",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "498452",
-      "date": "2026-07-02",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
+      "tender_id": "496715",
+      "date": "2026-06-26",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
       "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
       },
       "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
+        "key": "inn:301057520",
+        "name": "Компания 3889"
       },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 3,
+      "start_price": 3000000,
+      "contract_price": 2980000,
+      "n_bidders": 2,
       "risk": 69,
       "level": "high",
       "layers": [
+        "bids",
         "behavior",
         "graph"
       ],
       "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
       ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "498241",
-      "date": "2026-07-02",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
-      },
-      "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
-      },
-      "start_price": 6500000,
-      "contract_price": 6490000,
-      "n_bidders": 3,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 590911,
-      "group_id": "g_25",
-      "feedback": null
+      "overpay_uzs": 1872384,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498340",
@@ -3755,7 +4461,7 @@
       },
       "winner": {
         "key": "inn:301057520",
-        "name": "Компания 3888"
+        "name": "Компания 3889"
       },
       "start_price": 5000000,
       "contract_price": 5000000,
@@ -3773,40 +4479,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 3153973,
-      "group_id": "g_8",
-      "feedback": null
-    },
-    {
-      "tender_id": "505606",
-      "date": "2026-08-13",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:312453363",
-        "name": "Компания 23414"
-      },
-      "start_price": 7310940,
-      "contract_price": 6579000,
-      "n_bidders": 7,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "rotation_in_group",
-        "equal_scores"
-      ],
-      "overpay_uzs": 3879762,
-      "group_id": "g_14",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "511247",
@@ -3819,7 +4494,7 @@
       },
       "winner": {
         "key": "inn:309306798",
-        "name": "Компания 18170"
+        "name": "Компания 18180"
       },
       "start_price": 15180000,
       "contract_price": 11730000,
@@ -3833,200 +4508,13 @@
       ],
       "top_signals": [
         "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
+        "rotation_in_group",
+        "equal_scores"
       ],
       "overpay_uzs": 6125463,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "513650",
-      "date": "2026-10-06",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:312453363",
-        "name": "Компания 23414"
-      },
-      "start_price": 10210200,
-      "contract_price": 7999990,
-      "n_bidders": 7,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "rotation_in_group",
-        "equal_scores"
-      ],
-      "overpay_uzs": 4230330,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "514933",
-      "date": "2026-10-14",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:312453363",
-        "name": "Компания 23414"
-      },
-      "start_price": 9560460,
-      "contract_price": 8604414,
-      "n_bidders": 9,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "rotation_in_group",
-        "equal_scores"
-      ],
-      "overpay_uzs": 5074641,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "517123",
-      "date": "2026-10-16",
-      "category": "ИТ и связь",
-      "region": "Джизакская область",
-      "customer": {
-        "key": "inn:207361862",
-        "name": "Заказчик 5447"
-      },
-      "winner": {
-        "key": "inn:310684544",
-        "name": "Компания 21417"
-      },
-      "start_price": 30400000,
-      "contract_price": 30360000,
-      "n_bidders": 2,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "pair_concentration",
-        "near_start_price"
-      ],
-      "overpay_uzs": 2770412,
-      "group_id": null,
-      "feedback": null
-    },
-    {
-      "tender_id": "517104",
-      "date": "2026-10-16",
-      "category": "ИТ и связь",
-      "region": "Джизакская область",
-      "customer": {
-        "key": "inn:207361862",
-        "name": "Заказчик 5447"
-      },
-      "winner": {
-        "key": "inn:310684544",
-        "name": "Компания 21417"
-      },
-      "start_price": 24000000,
-      "contract_price": 23970000,
-      "n_bidders": 2,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "pair_concentration",
-        "near_start_price"
-      ],
-      "overpay_uzs": 2188747,
-      "group_id": null,
-      "feedback": null
-    },
-    {
-      "tender_id": "517096",
-      "date": "2026-10-16",
-      "category": "ИТ и связь",
-      "region": "Джизакская область",
-      "customer": {
-        "key": "inn:207361862",
-        "name": "Заказчик 5447"
-      },
-      "winner": {
-        "key": "inn:310684544",
-        "name": "Компания 21417"
-      },
-      "start_price": 16000000,
-      "contract_price": 15980000,
-      "n_bidders": 2,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "pair_concentration",
-        "near_start_price"
-      ],
-      "overpay_uzs": 1459164,
-      "group_id": null,
-      "feedback": null
-    },
-    {
-      "tender_id": "516598",
-      "date": "2026-10-16",
-      "category": "ИТ и связь",
-      "region": "Джизакская область",
-      "customer": {
-        "key": "inn:207361862",
-        "name": "Заказчик 5447"
-      },
-      "winner": {
-        "key": "inn:310684544",
-        "name": "Компания 21417"
-      },
-      "start_price": 16000000,
-      "contract_price": 15980000,
-      "n_bidders": 2,
-      "risk": 69,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "pair_concentration",
-        "near_start_price"
-      ],
-      "overpay_uzs": 1459164,
-      "group_id": null,
-      "feedback": null
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "526385",
@@ -4039,7 +4527,7 @@
       },
       "winner": {
         "key": "inn:308743271",
-        "name": "Компания 16854"
+        "name": "Компания 16862"
       },
       "start_price": 73317000,
       "contract_price": 73170896,
@@ -4055,25 +4543,26 @@
         "pair_concentration",
         "near_start_price"
       ],
-      "overpay_uzs": 19649486,
+      "overpay_uzs": 19966923,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "467360",
-      "date": "2026-01-27",
+      "tender_id": "483894",
+      "date": "2026-05-12",
       "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
+      "region": "Самаркандская область",
       "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
+        "key": "inn:202157098",
+        "name": "Заказчик 2980"
       },
       "winner": {
-        "key": "inn:301057520",
-        "name": "Компания 3888"
+        "key": "inn:310377729",
+        "name": "Компания 20717"
       },
-      "start_price": 7000000,
-      "contract_price": 6950000,
+      "start_price": 15450000,
+      "contract_price": 15399000,
       "n_bidders": 2,
       "risk": 68,
       "level": "high",
@@ -4084,44 +4573,13 @@
       ],
       "top_signals": [
         "low_bid_spread",
-        "rotation_in_group",
-        "near_start_price"
+        "near_start_price",
+        "small_winner_gap"
       ],
-      "overpay_uzs": 4365563,
-      "group_id": "g_8",
-      "feedback": null
-    },
-    {
-      "tender_id": "482547",
-      "date": "2026-05-18",
-      "category": "Проектирование и изыскания",
-      "region": "город Ташкент",
-      "customer": {
-        "key": "inn:200663619",
-        "name": "Заказчик 1397"
-      },
-      "winner": {
-        "key": "inn:307804630",
-        "name": "Компания 14883"
-      },
-      "start_price": 6180000,
-      "contract_price": 5880000,
-      "n_bidders": 3,
-      "risk": 68,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_scores",
-        "equal_prices",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 723303,
-      "group_id": "g_9",
-      "feedback": null
+      "overpay_uzs": 9694778,
+      "group_id": "g_23",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "487969",
@@ -4134,7 +4592,7 @@
       },
       "winner": {
         "key": "inn:302657232",
-        "name": "Компания 5721"
+        "name": "Компания 5723"
       },
       "start_price": 24714042,
       "contract_price": 24553088,
@@ -4148,11 +4606,12 @@
       "top_signals": [
         "low_bid_spread",
         "equal_prices",
-        "small_winner_gap"
+        "pair_concentration"
       ],
-      "overpay_uzs": 2241355,
+      "overpay_uzs": 2996062,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "494587",
@@ -4165,7 +4624,7 @@
       },
       "winner": {
         "key": "inn:311947800",
-        "name": "Компания 23114"
+        "name": "Компания 23127"
       },
       "start_price": 15826795,
       "contract_price": 15808071,
@@ -4183,40 +4642,233 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 2828247,
-      "group_id": "g_24",
-      "feedback": null
+      "group_id": "g_27",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "496715",
-      "date": "2026-06-26",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
+      "tender_id": "498452",
+      "date": "2026-07-02",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
       "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
       },
       "winner": {
-        "key": "inn:301057520",
-        "name": "Компания 3888"
+        "key": "inn:313051515",
+        "name": "Компания 23647"
       },
-      "start_price": 3000000,
-      "contract_price": 2980000,
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 3,
+      "risk": 68,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "498241",
+      "date": "2026-07-02",
+      "category": "ИТ и связь",
+      "region": "Наманганская область",
+      "customer": {
+        "key": "inn:207361174",
+        "name": "Заказчик 5427"
+      },
+      "winner": {
+        "key": "inn:313051515",
+        "name": "Компания 23647"
+      },
+      "start_price": 6500000,
+      "contract_price": 6490000,
+      "n_bidders": 3,
+      "risk": 68,
+      "level": "high",
+      "layers": [
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "pair_concentration",
+        "customer_lock",
+        "group_wins_inside"
+      ],
+      "overpay_uzs": 593159,
+      "group_id": "g_28",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "517123",
+      "date": "2026-10-16",
+      "category": "ИТ и связь",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:207361862",
+        "name": "Заказчик 5447"
+      },
+      "winner": {
+        "key": "inn:310684544",
+        "name": "Компания 21428"
+      },
+      "start_price": 30400000,
+      "contract_price": 30360000,
       "n_bidders": 2,
       "risk": 68,
       "level": "high",
       "layers": [
         "bids",
+        "behavior"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "pair_concentration",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 2780927,
+      "group_id": null,
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "517104",
+      "date": "2026-10-16",
+      "category": "ИТ и связь",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:207361862",
+        "name": "Заказчик 5447"
+      },
+      "winner": {
+        "key": "inn:310684544",
+        "name": "Компания 21428"
+      },
+      "start_price": 24000000,
+      "contract_price": 23970000,
+      "n_bidders": 2,
+      "risk": 68,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "pair_concentration",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 2197048,
+      "group_id": null,
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "517096",
+      "date": "2026-10-16",
+      "category": "ИТ и связь",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:207361862",
+        "name": "Заказчик 5447"
+      },
+      "winner": {
+        "key": "inn:310684544",
+        "name": "Компания 21428"
+      },
+      "start_price": 16000000,
+      "contract_price": 15980000,
+      "n_bidders": 2,
+      "risk": 68,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "pair_concentration",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 1464699,
+      "group_id": null,
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "516598",
+      "date": "2026-10-16",
+      "category": "ИТ и связь",
+      "region": "Джизакская область",
+      "customer": {
+        "key": "inn:207361862",
+        "name": "Заказчик 5447"
+      },
+      "winner": {
+        "key": "inn:310684544",
+        "name": "Компания 21428"
+      },
+      "start_price": 16000000,
+      "contract_price": 15980000,
+      "n_bidders": 2,
+      "risk": 68,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "pair_concentration",
+        "small_winner_gap"
+      ],
+      "overpay_uzs": 1464699,
+      "group_id": null,
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "459791",
+      "date": "2025-12-22",
+      "category": "Ремонт",
+      "region": "Ташкентская область",
+      "customer": {
+        "key": "inn:200595838",
+        "name": "Заказчик 1314"
+      },
+      "winner": {
+        "key": "inn:201059014",
+        "name": "Компания 912"
+      },
+      "start_price": 10270074300,
+      "contract_price": 10203200000,
+      "n_bidders": 2,
+      "risk": 67,
+      "level": "high",
+      "layers": [
         "behavior",
         "graph"
       ],
       "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "rotation_in_group"
+        "pair_concentration",
+        "group_wins_inside",
+        "customer_lock"
       ],
-      "overpay_uzs": 1872384,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 1610528016,
+      "group_id": "g_31",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "481684",
@@ -4229,7 +4881,7 @@
       },
       "winner": {
         "key": "inn:311947800",
-        "name": "Компания 23114"
+        "name": "Компания 23127"
       },
       "start_price": 8011128,
       "contract_price": 7987560,
@@ -4244,11 +4896,12 @@
       "top_signals": [
         "low_bid_spread",
         "group_wins_inside",
-        "near_start_price"
+        "small_winner_gap"
       ],
       "overpay_uzs": 1158375,
-      "group_id": "g_24",
-      "feedback": null
+      "group_id": "g_27",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "484329",
@@ -4261,7 +4914,7 @@
       },
       "winner": {
         "key": "inn:305191281",
-        "name": "Компания 9053"
+        "name": "Компания 9056"
       },
       "start_price": 200000000,
       "contract_price": 199000000,
@@ -4274,12 +4927,13 @@
       ],
       "top_signals": [
         "rotation_in_group",
-        "customer_lock",
-        "group_wins_inside"
+        "group_wins_inside",
+        "customer_lock"
       ],
-      "overpay_uzs": 41976212,
-      "group_id": "g_22",
-      "feedback": null
+      "overpay_uzs": 41992203,
+      "group_id": "g_24",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "489137",
@@ -4308,9 +4962,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 45770559,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 45921797,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "496244",
@@ -4339,9 +4994,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 41612596,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 41750755,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "496247",
@@ -4370,9 +5026,175 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 14243220,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 14290509,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499464",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:303815786",
+        "name": "Компания 7369"
+      },
+      "start_price": 5768000,
+      "contract_price": 5525000,
+      "n_bidders": 3,
+      "risk": 67,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "equal_scores",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 2149890,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499399",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:303815786",
+        "name": "Компания 7369"
+      },
+      "start_price": 4120000,
+      "contract_price": 3950000,
+      "n_bidders": 3,
+      "risk": 67,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "equal_scores",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1539207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499315",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:302335926",
+        "name": "Компания 5225"
+      },
+      "start_price": 2472000,
+      "contract_price": 2200000,
+      "n_bidders": 3,
+      "risk": 67,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "equal_scores",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 753524,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499311",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:302335926",
+        "name": "Компания 5225"
+      },
+      "start_price": 5768000,
+      "contract_price": 5300000,
+      "n_bidders": 3,
+      "risk": 67,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "equal_scores",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1924890,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "499135",
+      "date": "2026-07-13",
+      "category": "Прочее",
+      "region": "Сурхандарьинская область",
+      "customer": {
+        "key": "inn:200475851",
+        "name": "Заказчик 1107"
+      },
+      "winner": {
+        "key": "inn:302335926",
+        "name": "Компания 5225"
+      },
+      "start_price": 4120000,
+      "contract_price": 3800000,
+      "n_bidders": 3,
+      "risk": 67,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "equal_prices",
+        "equal_scores",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 1389207,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "500822",
@@ -4401,9 +5223,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 41318419,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 41455407,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498867",
@@ -4416,7 +5239,7 @@
       },
       "winner": {
         "key": "inn:301052741",
-        "name": "Компания 3880"
+        "name": "Компания 3881"
       },
       "start_price": 12633980,
       "contract_price": 7999999,
@@ -4434,8 +5257,9 @@
         "equal_scores"
       ],
       "overpay_uzs": 3335466,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "499696",
@@ -4448,7 +5272,7 @@
       },
       "winner": {
         "key": "inn:307062908",
-        "name": "Компания 13517"
+        "name": "Компания 13523"
       },
       "start_price": 2811900,
       "contract_price": 2744000,
@@ -4466,8 +5290,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 1705832,
-      "group_id": "g_14",
-      "feedback": null
+      "group_id": "g_13",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "503460",
@@ -4496,9 +5321,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 40819821,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 40955348,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "503751",
@@ -4527,9 +5353,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 35201987,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 35318222,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "510521",
@@ -4558,9 +5385,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 17118491,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 17176058,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "510632",
@@ -4589,9 +5417,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 39365967,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 39494625,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "513495",
@@ -4604,7 +5433,7 @@
       },
       "winner": {
         "key": "inn:302932452",
-        "name": "Компания 6185"
+        "name": "Компания 6187"
       },
       "start_price": 1000000000,
       "contract_price": 997500000,
@@ -4620,9 +5449,10 @@
         "equal_prices",
         "small_winner_gap"
       ],
-      "overpay_uzs": 147371573,
+      "overpay_uzs": 143861816,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "519546",
@@ -4651,9 +5481,10 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 35524622,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 35643224,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "520099",
@@ -4666,7 +5497,7 @@
       },
       "winner": {
         "key": "inn:310947327",
-        "name": "Компания 21994"
+        "name": "Компания 22005"
       },
       "start_price": 8756000,
       "contract_price": 8100000,
@@ -4684,8 +5515,9 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 4867238,
-      "group_id": "g_20",
-      "feedback": null
+      "group_id": "g_19",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "521464",
@@ -4698,7 +5530,7 @@
       },
       "winner": {
         "key": "inn:302198718",
-        "name": "Компания 5075"
+        "name": "Компания 5076"
       },
       "start_price": 1000000,
       "contract_price": 980000,
@@ -4714,9 +5546,10 @@
         "rotation_in_group",
         "group_wins_inside"
       ],
-      "overpay_uzs": 250000,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 254330,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "524089",
@@ -4745,9 +5578,43 @@
         "customer_lock",
         "group_wins_inside"
       ],
-      "overpay_uzs": 45328253,
-      "group_id": "g_26",
-      "feedback": null
+      "overpay_uzs": 45479205,
+      "group_id": "g_30",
+      "feedback": null,
+      "is_new": false
+    },
+    {
+      "tender_id": "464935",
+      "date": "2025-12-22",
+      "category": "Услуги и консалтинг",
+      "region": "Хорезмская область",
+      "customer": {
+        "key": "inn:201986982",
+        "name": "Заказчик 2829"
+      },
+      "winner": {
+        "key": "inn:303854897",
+        "name": "Компания 7419"
+      },
+      "start_price": 7846540,
+      "contract_price": 7700000,
+      "n_bidders": 2,
+      "risk": 66,
+      "level": "high",
+      "layers": [
+        "bids",
+        "behavior",
+        "graph"
+      ],
+      "top_signals": [
+        "low_bid_spread",
+        "near_start_price",
+        "rotation_in_group"
+      ],
+      "overpay_uzs": 4803016,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "469248",
@@ -4760,7 +5627,7 @@
       },
       "winner": {
         "key": "inn:306246155",
-        "name": "Компания 11506"
+        "name": "Компания 11509"
       },
       "start_price": 342000000,
       "contract_price": 340800000,
@@ -4778,7 +5645,8 @@
       ],
       "overpay_uzs": 123530699,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "469896",
@@ -4791,7 +5659,7 @@
       },
       "winner": {
         "key": "inn:306947106",
-        "name": "Компания 13285"
+        "name": "Компания 13290"
       },
       "start_price": 100000000,
       "contract_price": 85000000,
@@ -4809,8 +5677,9 @@
         "bid_model_high"
       ],
       "overpay_uzs": 38691672,
-      "group_id": "g_3",
-      "feedback": null
+      "group_id": "g_2",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "478136",
@@ -4823,7 +5692,7 @@
       },
       "winner": {
         "key": "inn:301057520",
-        "name": "Компания 3888"
+        "name": "Компания 3889"
       },
       "start_price": 1000000,
       "contract_price": 995000,
@@ -4839,9 +5708,10 @@
         "near_start_price",
         "fast_submissions"
       ],
-      "overpay_uzs": 265000,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 269330,
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "483185",
@@ -4854,7 +5724,7 @@
       },
       "winner": {
         "key": "inn:311771490",
-        "name": "Компания 22944"
+        "name": "Компания 22956"
       },
       "start_price": 105000,
       "contract_price": 104944,
@@ -4872,74 +5742,11 @@
       ],
       "overpay_uzs": 0,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "499464",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:303815786",
-        "name": "Компания 7367"
-      },
-      "start_price": 5768000,
-      "contract_price": 5525000,
-      "n_bidders": 3,
-      "risk": 66,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 2133719,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "499399",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:303815786",
-        "name": "Компания 7367"
-      },
-      "start_price": 4120000,
-      "contract_price": 3950000,
-      "n_bidders": 3,
-      "risk": 66,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1527656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "499315",
+      "tender_id": "499336",
       "date": "2026-07-13",
       "category": "Прочее",
       "region": "Сурхандарьинская область",
@@ -4949,10 +5756,10 @@
       },
       "winner": {
         "key": "inn:302335926",
-        "name": "Компания 5223"
+        "name": "Компания 5225"
       },
-      "start_price": 2472000,
-      "contract_price": 2200000,
+      "start_price": 7416000,
+      "contract_price": 7100000,
       "n_bidders": 3,
       "risk": 66,
       "level": "high",
@@ -4963,107 +5770,45 @@
       ],
       "top_signals": [
         "equal_prices",
-        "equal_scores",
+        "cover_bids",
         "rotation_in_group"
       ],
-      "overpay_uzs": 746594,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 2760573,
+      "group_id": "g_14",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "499311",
-      "date": "2026-07-13",
-      "category": "Прочее",
+      "tender_id": "503897",
+      "date": "2026-08-06",
+      "category": "Продукты питания",
       "region": "Сурхандарьинская область",
       "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
+        "key": "inn:200494662",
+        "name": "Заказчик 1169"
       },
       "winner": {
-        "key": "inn:302335926",
-        "name": "Компания 5223"
+        "key": "inn:307834024",
+        "name": "Компания 14946"
       },
-      "start_price": 5768000,
-      "contract_price": 5300000,
-      "n_bidders": 3,
-      "risk": 66,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1908719,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "499135",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
-      },
-      "winner": {
-        "key": "inn:302335926",
-        "name": "Компания 5223"
-      },
-      "start_price": 4120000,
-      "contract_price": 3800000,
-      "n_bidders": 3,
-      "risk": 66,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "equal_scores",
-        "rotation_in_group"
-      ],
-      "overpay_uzs": 1377656,
-      "group_id": "g_15",
-      "feedback": null
-    },
-    {
-      "tender_id": "504617",
-      "date": "2026-08-05",
-      "category": "Строительные материалы",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200062733",
-        "name": "Заказчик 188"
-      },
-      "winner": {
-        "key": "inn:305393917",
-        "name": "Компания 9384"
-      },
-      "start_price": 224398590,
-      "contract_price": 224398590,
+      "start_price": 173308188,
+      "contract_price": 172816000,
       "n_bidders": 2,
       "risk": 66,
       "level": "high",
       "layers": [
-        "bids",
-        "behavior"
+        "behavior",
+        "graph"
       ],
       "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "small_winner_gap"
+        "customer_lock",
+        "near_start_price",
+        "group_wins_inside"
       ],
-      "overpay_uzs": 34491268,
-      "group_id": null,
-      "feedback": null
+      "overpay_uzs": 19504911,
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "510940",
@@ -5076,7 +5821,7 @@
       },
       "winner": {
         "key": "inn:311771490",
-        "name": "Компания 22944"
+        "name": "Компания 22956"
       },
       "start_price": 130000,
       "contract_price": 129991,
@@ -5094,7 +5839,8 @@
       ],
       "overpay_uzs": 0,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "513809",
@@ -5107,7 +5853,7 @@
       },
       "winner": {
         "key": "inn:309089530",
-        "name": "Компания 17659"
+        "name": "Компания 17669"
       },
       "start_price": 100000000,
       "contract_price": 99985000,
@@ -5121,11 +5867,12 @@
       "top_signals": [
         "low_bid_spread",
         "equal_prices",
-        "small_winner_gap"
+        "near_start_price"
       ],
       "overpay_uzs": 15033736,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "512043",
@@ -5154,9 +5901,10 @@
         "equal_prices",
         "small_winner_gap"
       ],
-      "overpay_uzs": 407372833,
+      "overpay_uzs": 420740430,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "517847",
@@ -5169,7 +5917,7 @@
       },
       "winner": {
         "key": "inn:307834024",
-        "name": "Компания 14940"
+        "name": "Компания 14946"
       },
       "start_price": 188452200,
       "contract_price": 187600000,
@@ -5182,28 +5930,29 @@
       ],
       "top_signals": [
         "customer_lock",
-        "group_wins_inside",
-        "near_start_price"
+        "near_start_price",
+        "group_wins_inside"
       ],
       "overpay_uzs": 20892285,
-      "group_id": "g_39",
-      "feedback": null
+      "group_id": "g_44",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "464935",
-      "date": "2025-12-22",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
+      "tender_id": "493939",
+      "date": "2026-06-15",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
       "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
+        "key": "inn:305666630",
+        "name": "Заказчик 6073"
       },
       "winner": {
-        "key": "inn:303854897",
-        "name": "Компания 7417"
+        "key": "inn:303474784",
+        "name": "Компания 7138"
       },
-      "start_price": 7846540,
-      "contract_price": 7700000,
+      "start_price": 145000000,
+      "contract_price": 144480000,
       "n_bidders": 2,
       "risk": 65,
       "level": "high",
@@ -5213,13 +5962,14 @@
         "graph"
       ],
       "top_signals": [
-        "low_bid_spread",
         "rotation_in_group",
-        "near_start_price"
+        "group_wins_inside",
+        "bid_model_high"
       ],
-      "overpay_uzs": 4803016,
-      "group_id": "g_8",
-      "feedback": null
+      "overpay_uzs": 24361657,
+      "group_id": "g_15",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498337",
@@ -5232,7 +5982,7 @@
       },
       "winner": {
         "key": "inn:302198718",
-        "name": "Компания 5075"
+        "name": "Компания 5076"
       },
       "start_price": 5000000,
       "contract_price": 4950000,
@@ -5250,40 +6000,41 @@
         "rotation_in_group"
       ],
       "overpay_uzs": 3103973,
-      "group_id": "g_8",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "499336",
-      "date": "2026-07-13",
-      "category": "Прочее",
-      "region": "Сурхандарьинская область",
+      "tender_id": "504617",
+      "date": "2026-08-05",
+      "category": "Строительные материалы",
+      "region": "Наманганская область",
       "customer": {
-        "key": "inn:200475851",
-        "name": "Заказчик 1107"
+        "key": "inn:200062733",
+        "name": "Заказчик 188"
       },
       "winner": {
-        "key": "inn:302335926",
-        "name": "Компания 5223"
+        "key": "inn:305393917",
+        "name": "Компания 9387"
       },
-      "start_price": 7416000,
-      "contract_price": 7100000,
-      "n_bidders": 3,
+      "start_price": 224398590,
+      "contract_price": 224398590,
+      "n_bidders": 2,
       "risk": 65,
       "level": "high",
       "layers": [
         "bids",
-        "behavior",
-        "graph"
+        "behavior"
       ],
       "top_signals": [
+        "low_bid_spread",
         "equal_prices",
-        "cover_bids",
-        "rotation_in_group"
+        "small_winner_gap"
       ],
-      "overpay_uzs": 2739781,
-      "group_id": "g_15",
-      "feedback": null
+      "overpay_uzs": 34491268,
+      "group_id": null,
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "519716",
@@ -5296,7 +6047,7 @@
       },
       "winner": {
         "key": "inn:309306798",
-        "name": "Компания 18170"
+        "name": "Компания 18180"
       },
       "start_price": 7920000,
       "contract_price": 7800000,
@@ -5314,8 +6065,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 4875894,
-      "group_id": "g_11",
-      "feedback": null
+      "group_id": "g_10",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "520100",
@@ -5346,8 +6098,9 @@
         "equal_scores"
       ],
       "overpay_uzs": 4767238,
-      "group_id": "g_20",
-      "feedback": null
+      "group_id": "g_19",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "508312",
@@ -5360,7 +6113,7 @@
       },
       "winner": {
         "key": "inn:306597914",
-        "name": "Компания 12463"
+        "name": "Компания 12467"
       },
       "start_price": 7300000,
       "contract_price": 7299750,
@@ -5378,7 +6131,8 @@
       ],
       "overpay_uzs": 2700750,
       "group_id": null,
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "463046",
@@ -5391,7 +6145,7 @@
       },
       "winner": {
         "key": "inn:301057520",
-        "name": "Компания 3888"
+        "name": "Компания 3889"
       },
       "start_price": 7928940,
       "contract_price": 7900000,
@@ -5409,8 +6163,9 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 4972593,
-      "group_id": "g_8",
-      "feedback": null
+      "group_id": "g_6",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "462886",
@@ -5423,7 +6178,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 5679420,
       "contract_price": 5675000,
@@ -5440,8 +6195,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 3578128,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "483555",
@@ -5454,7 +6210,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 5000000,
       "contract_price": 5000000,
@@ -5471,8 +6227,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 3153973,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "483602",
@@ -5485,7 +6242,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 7000000,
       "contract_price": 7000000,
@@ -5502,39 +6259,42 @@
         "near_start_price"
       ],
       "overpay_uzs": 4415563,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "488315",
-      "date": "2026-05-25",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
+      "tender_id": "482547",
+      "date": "2026-05-18",
+      "category": "Проектирование и изыскания",
+      "region": "город Ташкент",
       "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
+        "key": "inn:200663619",
+        "name": "Заказчик 1397"
       },
       "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
+        "key": "inn:307804630",
+        "name": "Компания 14889"
       },
-      "start_price": 177168240,
-      "contract_price": 176512000,
+      "start_price": 6180000,
+      "contract_price": 5880000,
       "n_bidders": 3,
       "risk": 64,
       "level": "high",
       "layers": [
+        "bids",
         "behavior",
         "graph"
       ],
       "top_signals": [
-        "customer_lock",
-        "group_wins_inside",
-        "near_start_price"
+        "equal_scores",
+        "equal_prices",
+        "rotation_in_group"
       ],
-      "overpay_uzs": 19786249,
-      "group_id": "g_39",
-      "feedback": null
+      "overpay_uzs": 760473,
+      "group_id": "g_8",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "497270",
@@ -5565,8 +6325,9 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 0,
-      "group_id": "g_30",
-      "feedback": null
+      "group_id": "g_34",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "497269",
@@ -5597,8 +6358,9 @@
         "small_winner_gap"
       ],
       "overpay_uzs": 0,
-      "group_id": "g_30",
-      "feedback": null
+      "group_id": "g_34",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498756",
@@ -5611,7 +6373,7 @@
       },
       "winner": {
         "key": "inn:310377729",
-        "name": "Компания 20706"
+        "name": "Компания 20717"
       },
       "start_price": 3914000,
       "contract_price": 3898000,
@@ -5628,8 +6390,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 2452930,
-      "group_id": "g_2",
-      "feedback": null
+      "group_id": "g_23",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498742",
@@ -5642,7 +6405,7 @@
       },
       "winner": {
         "key": "inn:310377729",
-        "name": "Компания 20706"
+        "name": "Компания 20717"
       },
       "start_price": 3914000,
       "contract_price": 3899000,
@@ -5659,8 +6422,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 2453930,
-      "group_id": "g_2",
-      "feedback": null
+      "group_id": "g_23",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498734",
@@ -5673,7 +6437,7 @@
       },
       "winner": {
         "key": "inn:310377729",
-        "name": "Компания 20706"
+        "name": "Компания 20717"
       },
       "start_price": 3914000,
       "contract_price": 3899000,
@@ -5690,8 +6454,9 @@
         "near_start_price"
       ],
       "overpay_uzs": 2453930,
-      "group_id": "g_2",
-      "feedback": null
+      "group_id": "g_23",
+      "feedback": null,
+      "is_new": false
     },
     {
       "tender_id": "498335",
@@ -5704,7 +6469,7 @@
       },
       "winner": {
         "key": "inn:307011732",
-        "name": "Компания 13415"
+        "name": "Компания 13420"
       },
       "start_price": 7000000,
       "contract_price": 7000000,
@@ -5721,149 +6486,25 @@
         "near_start_price"
       ],
       "overpay_uzs": 4415563,
-      "group_id": "g_6",
-      "feedback": null
+      "group_id": "g_5",
+      "feedback": null,
+      "is_new": false
     },
     {
-      "tender_id": "498233",
-      "date": "2026-10-05",
-      "category": "ИТ и связь",
-      "region": "Наманганская область",
+      "tender_id": "503458",
+      "date": "2026-07-29",
+      "category": "Строительные материалы",
+      "region": "Республика Каракалпакстан",
       "customer": {
-        "key": "inn:207361174",
-        "name": "Заказчик 5427"
+        "key": "inn:204624765",
+        "name": "Заказчик 3866"
       },
       "winner": {
-        "key": "inn:313051515",
-        "name": "Компания 23633"
+        "key": "inn:305771991",
+        "name": "Компания 10283"
       },
-      "start_price": 6500000,
-      "contract_price": 4185000,
-      "n_bidders": 3,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "pair_concentration",
-        "customer_lock",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 0,
-      "group_id": "g_25",
-      "feedback": null
-    },
-    {
-      "tender_id": "513530",
-      "date": "2026-10-06",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 5405400,
-      "contract_price": 5000000,
-      "n_bidders": 6,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "rotation_in_group",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 3004297,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "513527",
-      "date": "2026-10-06",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:307062908",
-        "name": "Компания 13517"
-      },
-      "start_price": 5405400,
-      "contract_price": 4940000,
-      "n_bidders": 6,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "rotation_in_group",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 2944297,
-      "group_id": "g_14",
-      "feedback": null
-    },
-    {
-      "tender_id": "514497",
-      "date": "2026-10-07",
-      "category": "Услуги и консалтинг",
-      "region": "Хорезмская область",
-      "customer": {
-        "key": "inn:201986982",
-        "name": "Заказчик 2829"
-      },
-      "winner": {
-        "key": "inn:309777521",
-        "name": "Компания 19259"
-      },
-      "start_price": 3400000,
-      "contract_price": 3390000,
-      "n_bidders": 2,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "near_start_price",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 2134702,
-      "group_id": "g_8",
-      "feedback": null
-    },
-    {
-      "tender_id": "517141",
-      "date": "2026-10-16",
-      "category": "ИТ и связь",
-      "region": "Джизакская область",
-      "customer": {
-        "key": "inn:207361862",
-        "name": "Заказчик 5447"
-      },
-      "winner": {
-        "key": "inn:310684544",
-        "name": "Компания 21417"
-      },
-      "start_price": 7500000,
-      "contract_price": 7490000,
+      "start_price": 1360874757,
+      "contract_price": 1359332397,
       "n_bidders": 2,
       "risk": 64,
       "level": "high",
@@ -5873,454 +6514,13 @@
       ],
       "top_signals": [
         "low_bid_spread",
-        "pair_concentration",
+        "equal_prices",
         "near_start_price"
       ],
-      "overpay_uzs": 683358,
+      "overpay_uzs": 207631396,
       "group_id": null,
-      "feedback": null
-    },
-    {
-      "tender_id": "518646",
-      "date": "2026-10-23",
-      "category": "Услуги и консалтинг",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200055528",
-        "name": "Заказчик 135"
-      },
-      "winner": {
-        "key": "inn:310128110",
-        "name": "Компания 20135"
-      },
-      "start_price": 8140000,
-      "contract_price": 7990000,
-      "n_bidders": 2,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "rotation_in_group",
-        "near_start_price"
-      ],
-      "overpay_uzs": 4984669,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "518643",
-      "date": "2026-10-23",
-      "category": "Услуги и консалтинг",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200055528",
-        "name": "Заказчик 135"
-      },
-      "winner": {
-        "key": "inn:310128110",
-        "name": "Компания 20135"
-      },
-      "start_price": 8140000,
-      "contract_price": 7990000,
-      "n_bidders": 2,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "rotation_in_group",
-        "near_start_price"
-      ],
-      "overpay_uzs": 4984669,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "518642",
-      "date": "2026-10-23",
-      "category": "Услуги и консалтинг",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200055528",
-        "name": "Заказчик 135"
-      },
-      "winner": {
-        "key": "inn:310128110",
-        "name": "Компания 20135"
-      },
-      "start_price": 8140000,
-      "contract_price": 7990000,
-      "n_bidders": 2,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "rotation_in_group",
-        "near_start_price"
-      ],
-      "overpay_uzs": 4984669,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "519725",
-      "date": "2026-10-28",
-      "category": "Услуги и консалтинг",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200055528",
-        "name": "Заказчик 135"
-      },
-      "winner": {
-        "key": "inn:310128110",
-        "name": "Компания 20135"
-      },
-      "start_price": 8140000,
-      "contract_price": 7990000,
-      "n_bidders": 2,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "rotation_in_group",
-        "near_start_price"
-      ],
-      "overpay_uzs": 4984669,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "522050",
-      "date": "2026-11-05",
-      "category": "Услуги и консалтинг",
-      "region": "Навоийская область",
-      "customer": {
-        "key": "inn:200003425",
-        "name": "Заказчик 6"
-      },
-      "winner": {
-        "key": "inn:300965144",
-        "name": "Компания 3776"
-      },
-      "start_price": 13272600,
-      "contract_price": 2400000,
-      "n_bidders": 6,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "small_winner_gap",
-        "equal_scores"
-      ],
-      "overpay_uzs": 0,
-      "group_id": "g_7",
-      "feedback": null
-    },
-    {
-      "tender_id": "524002",
-      "date": "2026-11-17",
-      "category": "Услуги и консалтинг",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200055528",
-        "name": "Заказчик 135"
-      },
-      "winner": {
-        "key": "inn:309306798",
-        "name": "Компания 18170"
-      },
-      "start_price": 15400000,
-      "contract_price": 14900000,
-      "n_bidders": 2,
-      "risk": 64,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "rotation_in_group",
-        "group_wins_inside"
-      ],
-      "overpay_uzs": 9214238,
-      "group_id": "g_11",
-      "feedback": null
-    },
-    {
-      "tender_id": "470784",
-      "date": "2026-02-25",
-      "category": "Прочее",
-      "region": "Бухарская область",
-      "customer": {
-        "key": "inn:207308238",
-        "name": "Заказчик 5190"
-      },
-      "winner": {
-        "key": "inn:312783104",
-        "name": "Компания 23569"
-      },
-      "start_price": 51999948,
-      "contract_price": 51965760,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "near_start_price"
-      ],
-      "overpay_uzs": 11096468,
-      "group_id": null,
-      "feedback": null
-    },
-    {
-      "tender_id": "475994",
-      "date": "2026-04-06",
-      "category": "Медицина",
-      "region": "Наманганская область",
-      "customer": {
-        "key": "inn:200056938",
-        "name": "Заказчик 175"
-      },
-      "winner": {
-        "key": "inn:309296091",
-        "name": "Компания 18142"
-      },
-      "start_price": 323520000,
-      "contract_price": 323520000,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "equal_prices",
-        "near_start_price"
-      ],
-      "overpay_uzs": 84924081,
-      "group_id": null,
-      "feedback": null
-    },
-    {
-      "tender_id": "477319",
-      "date": "2026-04-06",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
-      },
-      "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
-      },
-      "start_price": 47143886,
-      "contract_price": 46368000,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "customer_lock",
-        "group_wins_inside",
-        "pair_concentration"
-      ],
-      "overpay_uzs": 4663793,
-      "group_id": "g_39",
-      "feedback": null
-    },
-    {
-      "tender_id": "494591",
-      "date": "2026-06-18",
-      "category": "Топливо",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:305501353",
-        "name": "Заказчик 6051"
-      },
-      "winner": {
-        "key": "inn:311947800",
-        "name": "Компания 23114"
-      },
-      "start_price": 6523631,
-      "contract_price": 6514692,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "low_bid_spread",
-        "group_wins_inside",
-        "near_start_price"
-      ],
-      "overpay_uzs": 769065,
-      "group_id": "g_24",
-      "feedback": null
-    },
-    {
-      "tender_id": "495353",
-      "date": "2026-06-18",
-      "category": "Дороги и благоустройство улиц",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:207225025",
-        "name": "Заказчик 4836"
-      },
-      "winner": {
-        "key": "inn:309696797",
-        "name": "Компания 19056"
-      },
-      "start_price": 9900000,
-      "contract_price": 9805000,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "group_wins_inside",
-        "customer_lock",
-        "pair_concentration"
-      ],
-      "overpay_uzs": 202585,
-      "group_id": "g_41",
-      "feedback": null
-    },
-    {
-      "tender_id": "496788",
-      "date": "2026-06-25",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
-      },
-      "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
-      },
-      "start_price": 47143886,
-      "contract_price": 46816000,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "customer_lock",
-        "group_wins_inside",
-        "pair_concentration"
-      ],
-      "overpay_uzs": 5111793,
-      "group_id": "g_39",
-      "feedback": null
-    },
-    {
-      "tender_id": "497686",
-      "date": "2026-06-30",
-      "category": "Продукты питания",
-      "region": "Сурхандарьинская область",
-      "customer": {
-        "key": "inn:200494662",
-        "name": "Заказчик 1169"
-      },
-      "winner": {
-        "key": "inn:307834024",
-        "name": "Компания 14940"
-      },
-      "start_price": 47436012,
-      "contract_price": 47152000,
-      "n_bidders": 2,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "customer_lock",
-        "group_wins_inside",
-        "pair_concentration"
-      ],
-      "overpay_uzs": 5189374,
-      "group_id": "g_39",
-      "feedback": null
-    },
-    {
-      "tender_id": "504413",
-      "date": "2026-08-03",
-      "category": "Услуги и консалтинг",
-      "region": "Ташкентская область",
-      "customer": {
-        "key": "inn:200555539",
-        "name": "Заказчик 1258"
-      },
-      "winner": {
-        "key": "inn:302194841",
-        "name": "Компания 5066"
-      },
-      "start_price": 618000,
-      "contract_price": 500000,
-      "n_bidders": 3,
-      "risk": 63,
-      "level": "high",
-      "layers": [
-        "bids",
-        "behavior",
-        "graph"
-      ],
-      "top_signals": [
-        "equal_prices",
-        "rotation_in_group",
-        "small_winner_gap"
-      ],
-      "overpay_uzs": 271831,
-      "group_id": "g_14",
-      "feedback": null
+      "feedback": null,
+      "is_new": false
     }
   ]
 }

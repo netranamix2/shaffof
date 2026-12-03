@@ -1,13 +1,32 @@
 {
-  "version": "1.0",
-  "trained_at": "2026-12-03T10:43:12+05:00",
-  "training_data": "Доказанные картели Швейцарии и Японии (размеченные наборы Mendeley) и 165 139 сделок etender.uzex.uz для норм категорий.",
-  "thresholds": { "high": 55, "medium": 35, "min_layers_for_high": 2 },
-  "validation": { "recall_at_fpr_5": 0.638, "roc_auc_coalition": 0.962, "source": "validation/metrics.json" },
-  "feedback": { "total": 12, "confirmed": 8, "false_alarm": 4, "since_last_training": 12 },
-  "next_retrain": { "policy": "Раз в месяц или после 50 новых отметок инспектора — что наступит раньше", "eta": "2027-01-01T03:00:00+05:00" },
+  "version": "2026.12.03-1",
+  "trained_at": "2026-12-03T11:02:12+05:00",
+  "training_data": "Imhof & Wallimann (Mendeley): обучение — Швейцария и Япония, проверка — Италия; нормы и пороги откалиброваны на данных etender.uzex.uz",
+  "thresholds": {
+    "high": 55,
+    "medium": 35,
+    "min_layers_for_high": 2
+  },
+  "validation": {
+    "recall_at_fpr_5": 0.638,
+    "roc_auc_coalition": 0.962,
+    "source": "validation/metrics.json"
+  },
+  "feedback": {
+    "total": 0,
+    "confirmed": 0,
+    "false_alarm": 0,
+    "since_last_training": 0
+  },
+  "next_retrain": {
+    "policy": "Раз в месяц или после 50 новых отметок инспекторов",
+    "eta": "2027-01-01T06:00:00+05:00"
+  },
   "history": [
-    { "version": "1.0", "trained_at": "2026-12-03T10:43:12+05:00", "note": "Модель ставок + коалиционная модель, пороги риска 55 / 35" },
-    { "version": "0.9", "trained_at": "2026-12-02T18:20:00+05:00", "note": "Первая модель ставок на швейцарских и японских картелях" }
+    {
+      "version": "2026.12.03-1",
+      "trained_at": "2026-12-03T11:02:12+05:00",
+      "note": "Модель ставок и коалиционная модель (картели Швейцарии и Японии); пороги риска 55 / 35"
+    }
   ]
 }
