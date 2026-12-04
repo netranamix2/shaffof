@@ -27,6 +27,25 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Section
+        id="demo"
+        label="Демо"
+        title="Shaffof за две минуты"
+        lead="Реальный проход по системе: лента дел, карточка дела, группы компаний, досье и проверка документов."
+      >
+        <Reveal>
+          <div className="glass overflow-hidden rounded-[22px] p-2 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.35)] ring-1 ring-inset ring-[#E6E9F2]">
+            <video
+              className="aspect-video w-full rounded-[16px] bg-[#0B1220]"
+              src="/demo/shaffof-demo.mp4"
+              poster="/demo/poster.jpg"
+              controls
+              playsInline
+              preload="metadata"
+            />
+          </div>
+        </Reveal>
+      </Section>
       <Section id="problem" label="Проблема" title="Сговор выглядит как обычная конкуренция">
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-8">
           <Reveal>
